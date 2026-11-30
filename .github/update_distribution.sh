@@ -534,6 +534,23 @@ JOTEGO_ENHANCED
     # Reviewed 1944-llapi12: CI run 46335045228, source af6d37fe9a315de6a35066efae824ef0e109585a.
     printf '%s  %s\n' e59be389c3fb5d5252d122b1b6d3e831785bdd959bdd9fb2939c3f9c73805b8c .github/arcade/1944.mra | sha256sum -c - || exit 1
     copy_file .github/arcade/1944.mra "${1}/_LLAPI Enhanced/_Arcade/1944.mra" || exit 1
+    # Reviewed pktgal-llapi12: CI run 46345648245, source 793e8cc46060cfcc6aaa63f494be35c6e2aaaaf6.
+    printf '%s  %s\n' db9b4c5efdba3be8db5fd4aec69081cc5fb94919ad8f1665a5088873c2b567bf '.github/arcade/Pocket Gal (Japan).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Pocket Gal (Japan).mra' "${1}/_LLAPI Enhanced/_Arcade/Pocket Gal (Japan).mra" || exit 1
+    printf '%s  %s\n' c2d54634dbc01038cdaa87f258fe0a38d6347b2c6dc88591cbfcef579fef98db '.github/arcade/Pocket Gal (Yada East bootleg).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Pocket Gal (Yada East bootleg).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Pocket Gal/Pocket Gal (Yada East bootleg).mra" || exit 1
+    printf '%s  %s\n' e36fa52e4085a96eae91db484fd867da46ba513d59938083b4b398a23136213a '.github/arcade/Pocket Gal - unknown card game.mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Pocket Gal - unknown card game.mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Pocket Gal/Pocket Gal - unknown card game.mra" || exit 1
+    printf '%s  %s\n' 4fbd7a21eeac1189cea415db6f2f582a40cdcef262309114290022870ad4daa8 '.github/arcade/Pocket Gal 2 (English).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Pocket Gal 2 (English).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Pocket Gal/Pocket Gal 2 (English).mra" || exit 1
+    printf '%s  %s\n' caffc0a581300af3dd5c03fd95931dc6a2c166e7e068ae5c2829853e1fe3e398 '.github/arcade/Pocket Gal 2 (Japanese).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Pocket Gal 2 (Japanese).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Pocket Gal/Pocket Gal 2 (Japanese).mra" || exit 1
+    printf '%s  %s\n' 402424ac81086aeafe9540712c2d78a58aca27d387d732c0b294f2b72bfd41a1 '.github/arcade/Super Pool III (English).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Super Pool III (English).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Pocket Gal/Super Pool III (English).mra" || exit 1
+    printf '%s  %s\n' af34dd1b2571ca7c41f0222bd448743f0c24e7c35fcb03f4f846be72e916f37f '.github/arcade/Super Pool III (I-Vics).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Super Pool III (I-Vics).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Pocket Gal/Super Pool III (I-Vics).mra" || exit 1
+    printf '%s  %s\n' c41ec6c4cde07bb92c0732301f449f625c3c01d179f490d43571dffc1d437ebe .github/arcade/jtpktgal_llapi20.rbf | sha256sum -c - || exit 1
+    copy_file .github/arcade/jtpktgal_llapi20.rbf "${1}/_LLAPI Enhanced/cores/jtpktgal_llapi20.rbf" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
