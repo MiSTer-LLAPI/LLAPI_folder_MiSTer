@@ -455,9 +455,9 @@ JOTEGO_ENHANCED
     copy_file .github/arcade/Toki.mra "${1}/_LLAPI Enhanced/_Arcade/Toki.mra" || exit 1
     printf '%s  %s\n' 'b25f38edd9a4bd0854f15f4e1c015f3cd05368b6aa67b9d6e0f1bf4526fffffb' .github/arcade/jttoki_llapi21.rbf | sha256sum -c - || exit 1
     copy_file .github/arcade/jttoki_llapi21.rbf "${1}/_LLAPI Enhanced/cores/jttoki_llapi21.rbf" || exit 1
-    printf '%s  %s\n' '6d955e47cf2081232cae0f6891e1e9c9cfcc6cd6865cacbd744cb144c4063b75' '.github/arcade/Final Fight.mra' | sha256sum -c - || exit 1
+    printf '%s  %s\n' 'e3ed47fd9f3cba4e437e2b4f1e65e1a53dc812e2f75fa83313baf7af04b763af' '.github/arcade/Final Fight.mra' | sha256sum -c - || exit 1
     copy_file '.github/arcade/Final Fight.mra' "${1}/_LLAPI Enhanced/_Arcade/Final Fight.mra" || exit 1
-    printf '%s  %s\n' '0d1911d731b2e440065925e3b79ccc36dbf11cdfdab916dc803f0150fe4233e9' .github/arcade/jtcps1_llapi21.rbf | sha256sum -c - || exit 1
+    printf '%s  %s\n' 'a899a372192ac9a055dd92346b06025a4af2a3a5db0ee3b7f6947b8f21365268' .github/arcade/jtcps1_llapi21.rbf | sha256sum -c - || exit 1
     copy_file .github/arcade/jtcps1_llapi21.rbf "${1}/_LLAPI Enhanced/cores/jtcps1_llapi21.rbf" || exit 1
     printf '%s  %s\n' 'ed1b545982a258dd9527c87271c4718f66c65222537b1bc55554e7d262b7897e' '.github/arcade/Teenage Mutant Ninja Turtles (World 4 Players, version X).mra' | sha256sum -c - || exit 1
     copy_file '.github/arcade/Teenage Mutant Ninja Turtles (World 4 Players, version X).mra' "${1}/_LLAPI Enhanced/_Arcade/Teenage Mutant Ninja Turtles (World 4 Players, version X).mra" || exit 1
@@ -551,6 +551,67 @@ JOTEGO_ENHANCED
     copy_file '.github/arcade/Super Pool III (I-Vics).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Pocket Gal/Super Pool III (I-Vics).mra" || exit 1
     printf '%s  %s\n' c41ec6c4cde07bb92c0732301f449f625c3c01d179f490d43571dffc1d437ebe .github/arcade/jtpktgal_llapi20.rbf | sha256sum -c - || exit 1
     copy_file .github/arcade/jtpktgal_llapi20.rbf "${1}/_LLAPI Enhanced/cores/jtpktgal_llapi20.rbf" || exit 1
+    # Reviewed cps1-multiplayer-llapi12: CI run 46358688063, source e6d1b68bd5960f6dee9eb7ddc7aeb98b835c5101.
+    printf '%s  %s\n' 48e89e46337af8f354f1fe991fca90b5b7456f22acb5d7c0a7f527f9e91d965c '.github/arcade/Adventure Quiz Capcom World 2 (Japan 920611).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Adventure Quiz Capcom World 2 (Japan 920611).mra' "${1}/_LLAPI Enhanced/_Arcade/Adventure Quiz Capcom World 2 (Japan 920611).mra" || exit 1
+    printf '%s  %s\n' 57d2a80341e287ac0b7c84303bc80d06463e26bc0503d9ab3791a8c3d1cb36f2 '.github/arcade/Captain Commando (World 911202).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Captain Commando (World 911202).mra' "${1}/_LLAPI Enhanced/_Arcade/Captain Commando (World 911202).mra" || exit 1
+    printf '%s  %s\n' 9bfa04c12802af75d02b4f3106f5ba460eca1bd1a5d6000150575608097bbd3d '.github/arcade/Dynasty Wars (USA, B-Board 89624B-x).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Dynasty Wars (USA, B-Board 89624B-x).mra' "${1}/_LLAPI Enhanced/_Arcade/Dynasty Wars (USA, B-Board 89624B-x).mra" || exit 1
+    printf '%s  %s\n' 097cc997d592e68e433b51da5f3e429e83bee562487851dd8866c9339a1deafe '.github/arcade/Forgotten Worlds (World, newer).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Forgotten Worlds (World, newer).mra' "${1}/_LLAPI Enhanced/_Arcade/Forgotten Worlds (World, newer).mra" || exit 1
+    printf '%s  %s\n' 339cd01a5f233f4ce77c0f7f54552d0dbcf561cc08a786922aa1e3b7da666754 '.github/arcade/Ghouls'"'"'n Ghosts (World).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Ghouls'"'"'n Ghosts (World).mra' "${1}/_LLAPI Enhanced/_Arcade/Ghouls'n Ghosts (World).mra" || exit 1
+    printf '%s  %s\n' 131c3397fb9e1b9aaf55ef543b6628e525d2b9f8f747a8445a1a50396410bfe4 '.github/arcade/Gulun.Pa! (Japan 931220 L) (prototype).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Gulun.Pa! (Japan 931220 L) (prototype).mra' "${1}/_LLAPI Enhanced/_Arcade/Gulun.Pa! (Japan 931220 L) (prototype).mra" || exit 1
+    printf '%s  %s\n' 5762f0a9c5b3ae5040cd733bddd95a4f68671a9c998c105e9755b7bb8cfa6e35 '.github/arcade/Knights of the Round (World 911127).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Knights of the Round (World 911127).mra' "${1}/_LLAPI Enhanced/_Arcade/Knights of the Round (World 911127).mra" || exit 1
+    printf '%s  %s\n' b45ae31ff4db8d4531fc2e4f449b1eda2e54b4c18f91b32becd423f304f8f30f '.github/arcade/Magic Sword Heroic Fantasy (World 900725).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Magic Sword Heroic Fantasy (World 900725).mra' "${1}/_LLAPI Enhanced/_Arcade/Magic Sword Heroic Fantasy (World 900725).mra" || exit 1
+    printf '%s  %s\n' a70d5a312cb38852730cf62a0cb6e2664d55da4fd44d7e9987abecdb4a2282db '.github/arcade/Magical Pumpkin Puroland de Daibouken (Japan 960712).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Magical Pumpkin Puroland de Daibouken (Japan 960712).mra' "${1}/_LLAPI Enhanced/_Arcade/Magical Pumpkin Puroland de Daibouken (Japan 960712).mra" || exit 1
+    printf '%s  %s\n' 146f166e31cfdc17e32256a9f127748494f95ecc0d624d735418a9fad1266b59 '.github/arcade/Mega Man The Power Battle (CPS1, USA 951006).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Mega Man The Power Battle (CPS1, USA 951006).mra' "${1}/_LLAPI Enhanced/_Arcade/Mega Man The Power Battle (CPS1, USA 951006).mra" || exit 1
+    printf '%s  %s\n' 293d5a404fed7819ec1344e29d893bed7daf9303cea137dbd5338afc1f21767f '.github/arcade/Mega Twins (World 900619).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Mega Twins (World 900619).mra' "${1}/_LLAPI Enhanced/_Arcade/Mega Twins (World 900619).mra" || exit 1
+    printf '%s  %s\n' a883408c19f29c48417eef1533f95de68b6f1a03c2659dda17ee1b98be64e600 '.github/arcade/Mercs (World 900302).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Mercs (World 900302).mra' "${1}/_LLAPI Enhanced/_Arcade/Mercs (World 900302).mra" || exit 1
+    printf '%s  %s\n' 820af90e1afbe30179c340d833fcdd194d858281f72f508ab7c8c18237c0e162 '.github/arcade/Nemo (World 901130).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Nemo (World 901130).mra' "${1}/_LLAPI Enhanced/_Arcade/Nemo (World 901130).mra" || exit 1
+    printf '%s  %s\n' 38a5ec775dc764b11a36cf3ce7749b657d83159a077db8aca16b1f5c1133daa2 '.github/arcade/Pang! 3 (Europe 950601).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Pang! 3 (Europe 950601).mra' "${1}/_LLAPI Enhanced/_Arcade/Pang! 3 (Europe 950601).mra" || exit 1
+    printf '%s  %s\n' c37779a1585ff47ef7efa07f12990a82be84b1c2e17a57dad15cb520071f254c '.github/arcade/Pnickies (Japan 940608).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Pnickies (Japan 940608).mra' "${1}/_LLAPI Enhanced/_Arcade/Pnickies (Japan 940608).mra" || exit 1
+    printf '%s  %s\n' 17d905033177276a503394faa50886815250c6d97cf36dd03eb8aae51885476e '.github/arcade/Pokonyan! Balloon (Japan 940322).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Pokonyan! Balloon (Japan 940322).mra' "${1}/_LLAPI Enhanced/_Arcade/Pokonyan! Balloon (Japan 940322).mra" || exit 1
+    printf '%s  %s\n' 8601f598342788ee961d49fe002e21e0746229025b74014184fe7b5a809bc21d '.github/arcade/Quiz & Dragons Capcom Quiz Game (USA 920701).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Quiz & Dragons Capcom Quiz Game (USA 920701).mra' "${1}/_LLAPI Enhanced/_Arcade/Quiz & Dragons Capcom Quiz Game (USA 920701).mra" || exit 1
+    printf '%s  %s\n' 9ce9469b794d50160d84922e7756621f4d5ce9449feba5eba74884ec1521bb7a '.github/arcade/Quiz Tonosama no Yabou 2 Zenkoku-ban (Japan 950123).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Quiz Tonosama no Yabou 2 Zenkoku-ban (Japan 950123).mra' "${1}/_LLAPI Enhanced/_Arcade/Quiz Tonosama no Yabou 2 Zenkoku-ban (Japan 950123).mra" || exit 1
+    printf '%s  %s\n' 0db85af770c48ebb279695446837a81c87497268f1eb6a9f11e4372a4fab8a71 '.github/arcade/Street Fighter II The World Warrior (World 910522).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Street Fighter II The World Warrior (World 910522).mra' "${1}/_LLAPI Enhanced/_Arcade/Street Fighter II The World Warrior (World 910522).mra" || exit 1
+    printf '%s  %s\n' e35f819397882c2785b911670348d0d7f03a3672e4f5fd3fe93b2bc4f1e50ac3 '.github/arcade/Street Fighter II'"'"' Champion Edition (World 920513).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Street Fighter II'"'"' Champion Edition (World 920513).mra' "${1}/_LLAPI Enhanced/_Arcade/Street Fighter II' Champion Edition (World 920513).mra" || exit 1
+    printf '%s  %s\n' 9af06401615c222ac21254da5aaba6dcd0dd752477dbf83499ce6432afad53bb '.github/arcade/Street Fighter II'"'"' Champion Re-Edit (Hack, v0.29.7).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Street Fighter II'"'"' Champion Re-Edit (Hack, v0.29.7).mra' "${1}/_LLAPI Enhanced/_Arcade/Street Fighter II' Champion Re-Edit (Hack, v0.29.7).mra" || exit 1
+    printf '%s  %s\n' 86d9adffcaef1e80a6fc3566f42feacf6e4a87c6577091a42e9a340e48063263 '.github/arcade/Street Fighter II'"'"' Hyper Fighting (World 921209).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Street Fighter II'"'"' Hyper Fighting (World 921209).mra' "${1}/_LLAPI Enhanced/_Arcade/Street Fighter II' Hyper Fighting (World 921209).mra" || exit 1
+    printf '%s  %s\n' c055b332178243a21a5dd5607a79103d4cf844f383d5112ba624af2ab51c4132 '.github/arcade/Street Fighter II'"'"' Special Champion Edition (Sr Street hack).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Street Fighter II'"'"' Special Champion Edition (Sr Street hack).mra' "${1}/_LLAPI Enhanced/_Arcade/Street Fighter II' Special Champion Edition (Sr Street hack).mra" || exit 1
+    printf '%s  %s\n' f3703be11416a23427b2d6cac6437cb6cd0438d730a49fd3418b516d4799f2e6 '.github/arcade/Street Fighter Zero (CPS Changer, Japan 951020).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Street Fighter Zero (CPS Changer, Japan 951020).mra' "${1}/_LLAPI Enhanced/_Arcade/Street Fighter Zero (CPS Changer, Japan 951020).mra" || exit 1
+    printf '%s  %s\n' a02e7f85ef9e77bf6f1c9232e50d7a6e0bead5b9ffe89a219915404c45cae2c8 '.github/arcade/Strider (USA, B-Board 89624B-2).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Strider (USA, B-Board 89624B-2).mra' "${1}/_LLAPI Enhanced/_Arcade/Strider (USA, B-Board 89624B-2).mra" || exit 1
+    printf '%s  %s\n' 013ab6a477b38ea935040cd24bfe60f0af9965dc0323b8966df1612d62fd8263 '.github/arcade/The King of Dragons (World 910805).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/The King of Dragons (World 910805).mra' "${1}/_LLAPI Enhanced/_Arcade/The King of Dragons (World 910805).mra" || exit 1
+    printf '%s  %s\n' 364f953cf9f0e3e30af6df24aab81c9a8d6f0b7f1951fc7405a65a70f1f2056e '.github/arcade/Three Wonders (World 910520).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Three Wonders (World 910520).mra' "${1}/_LLAPI Enhanced/_Arcade/Three Wonders (World 910520).mra" || exit 1
+    printf '%s  %s\n' 3bc03b880ffcf52e69944be0bd199d63c8557bdf4d1ba6c69a39b7b8ca389c1a '.github/arcade/U.N. Squadron (USA).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/U.N. Squadron (USA).mra' "${1}/_LLAPI Enhanced/_Arcade/U.N. Squadron (USA).mra" || exit 1
+    printf '%s  %s\n' 1deb1d76839fe83adb6265ac06437e1b8461b4fe14214c9a23fb0fd772eefdd4 '.github/arcade/Varth Operation Thunderstorm (World 920714).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Varth Operation Thunderstorm (World 920714).mra' "${1}/_LLAPI Enhanced/_Arcade/Varth Operation Thunderstorm (World 920714).mra" || exit 1
+    printf '%s  %s\n' ea664cd8db9ebfbc5d081fa5b73df69a1113e64cf94f6527c554655e1eab6a0b '.github/arcade/Willow (World).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Willow (World).mra' "${1}/_LLAPI Enhanced/_Arcade/Willow (World).mra" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
