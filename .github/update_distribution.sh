@@ -506,7 +506,7 @@ JOTEGO_ENHANCED
     printf '%s  %s\n' '838fbcf8463414b8fc4ce0797bc22438cff924f777a20d565dbea6954f2086cf' '.github/arcade/Rainbow Islands - Extra Version.mra' | sha256sum -c - || exit 1
     copy_file '.github/arcade/Rainbow Islands - Extra Version.mra' "${1}/_LLAPI Enhanced/_Arcade/Rainbow Islands - Extra Version.mra" || exit 1
     # Keep the public 1944 MRA and its RBF path when updating the LLAPI driver.
-    printf '%s  %s\n' '08575ee5683bef6a90959bb9077f826060f55c83bc669ff24695f8f9710086f9' '.github/arcade/jt1944ll12t1.rbf' | sha256sum -c - || exit 1
+    printf '%s  %s\n' '0071475a7234878fd21446dcf5ac8d98c4e5caee94e0da85fc35204b5b798e4c' '.github/arcade/jt1944ll12t1.rbf' | sha256sum -c - || exit 1
     copy_file '.github/arcade/jt1944ll12t1.rbf' "${1}/_LLAPI Enhanced/cores/jt1944_llapi050.rbf" || exit 1
     printf '%s  %s\n' '253363c3f855ac61eb441c3ea3146c310d2d90598c21fce13fa1ac611eef1bc9' '.github/consoles/SNES_20261124.rbf' | sha256sum -c - || exit 1
     copy_file '.github/consoles/SNES_20261124.rbf' "${1}/_LLAPI Enhanced/_Console/SNES_20261124.rbf" || exit 1
@@ -531,6 +531,9 @@ JOTEGO_ENHANCED
     copy_file '.github/arcade/Juuouki (set 7, Japan) (8751 317-0077).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Altered Beast/Juuouki (set 7, Japan) (8751 317-0077).mra" || exit 1
     printf '%s  %s\n' b11bca902da7ee34b5b5506591ef1aa9a16102c036917fedf18c914176ad9570 .github/arcade/jtaltbeast_llapi21.rbf | sha256sum -c - || exit 1
     copy_file .github/arcade/jtaltbeast_llapi21.rbf "${1}/_LLAPI Enhanced/cores/jtaltbeast_llapi21.rbf" || exit 1
+    # Reviewed 1944-llapi12: CI run 46335045228, source af6d37fe9a315de6a35066efae824ef0e109585a.
+    printf '%s  %s\n' e59be389c3fb5d5252d122b1b6d3e831785bdd959bdd9fb2939c3f9c73805b8c .github/arcade/1944.mra | sha256sum -c - || exit 1
+    copy_file .github/arcade/1944.mra "${1}/_LLAPI Enhanced/_Arcade/1944.mra" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
