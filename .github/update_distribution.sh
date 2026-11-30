@@ -632,6 +632,11 @@ JOTEGO_ENHANCED
     copy_file '.github/arcade/Bionic Commando (Euro).mra' "${1}/_LLAPI Enhanced/_Arcade/Bionic Commando (Euro).mra" || exit 1
     printf '%s  %s\n' a8aa88cb711dbe6afbe6d7c0a4275caad03e699fdc8aa84e7f4f12dfb74c3bbc .github/arcade/jtbiocom_llapi10.rbf | sha256sum -c - || exit 1
     copy_file .github/arcade/jtbiocom_llapi10.rbf "${1}/_LLAPI Enhanced/cores/jtbiocom_llapi10.rbf" || exit 1
+    # Reviewed ajax-llapi12: CI run 46493517156, source e8a69ff04f3c645bbc25afadc4c164301fbbe5f0.
+    printf '%s  %s\n' 39da0bd47560015e8064f7feaee83f953d0f8ea8a8abec88c9a89b59c4fb192b .github/arcade/Ajax.mra | sha256sum -c - || exit 1
+    copy_file .github/arcade/Ajax.mra "${1}/_LLAPI Enhanced/_Arcade/Ajax.mra" || exit 1
+    printf '%s  %s\n' 0df84fec5965504c4de4d43187c60d6f18cc62039ac958d123baacfada393cbc .github/arcade/jtajax_llapi10.rbf | sha256sum -c - || exit 1
+    copy_file .github/arcade/jtajax_llapi10.rbf "${1}/_LLAPI Enhanced/cores/jtajax_llapi10.rbf" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
