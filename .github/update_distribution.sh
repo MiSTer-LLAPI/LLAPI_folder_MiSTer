@@ -612,6 +612,11 @@ JOTEGO_ENHANCED
     copy_file '.github/arcade/Varth Operation Thunderstorm (World 920714).mra' "${1}/_LLAPI Enhanced/_Arcade/Varth Operation Thunderstorm (World 920714).mra" || exit 1
     printf '%s  %s\n' ea664cd8db9ebfbc5d081fa5b73df69a1113e64cf94f6527c554655e1eab6a0b '.github/arcade/Willow (World).mra' | sha256sum -c - || exit 1
     copy_file '.github/arcade/Willow (World).mra' "${1}/_LLAPI Enhanced/_Arcade/Willow (World).mra" || exit 1
+    # Reviewed cal50-llapi12: CI run 46392299676, source dba3fcc6228edc597bf7e0720bbf2355428bfafc.
+    printf '%s  %s\n' c1677ab7fd4f3996dd9a5304c640893f45491b73de2693d976fd71a3c4d15744 '.github/arcade/Caliber 50 (Ver. 1.01).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Caliber 50 (Ver. 1.01).mra' "${1}/_LLAPI Enhanced/_Arcade/Caliber 50 (Ver. 1.01).mra" || exit 1
+    printf '%s  %s\n' 596e89056599fd1497d5376a6df26eeda26b53aba90a93d9c5c0de754af3d44e .github/arcade/jtcal50_llapi20.rbf | sha256sum -c - || exit 1
+    copy_file .github/arcade/jtcal50_llapi20.rbf "${1}/_LLAPI Enhanced/cores/jtcal50_llapi20.rbf" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
