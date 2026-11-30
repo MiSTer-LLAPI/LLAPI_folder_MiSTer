@@ -617,6 +617,11 @@ JOTEGO_ENHANCED
     copy_file '.github/arcade/Caliber 50 (Ver. 1.01).mra' "${1}/_LLAPI Enhanced/_Arcade/Caliber 50 (Ver. 1.01).mra" || exit 1
     printf '%s  %s\n' 596e89056599fd1497d5376a6df26eeda26b53aba90a93d9c5c0de754af3d44e .github/arcade/jtcal50_llapi20.rbf | sha256sum -c - || exit 1
     copy_file .github/arcade/jtcal50_llapi20.rbf "${1}/_LLAPI Enhanced/cores/jtcal50_llapi20.rbf" || exit 1
+    # Reviewed commando-llapi12: CI run 46415445972, source 48bdd87f59de4ded4eeb0a4540ba4fd3d3552bc0.
+    printf '%s  %s\n' 6156202bcf1320fd74d8ae7a8362d08934cae8a74699228a0c013737d880be48 .github/arcade/Commando.mra | sha256sum -c - || exit 1
+    copy_file .github/arcade/Commando.mra "${1}/_LLAPI Enhanced/_Arcade/Commando.mra" || exit 1
+    printf '%s  %s\n' 0cdbd2a06747a6f83a80b315609dca3c0ce15e4691ee4e8ef94891974feadf0e .github/arcade/jtcommnd_llapi10.rbf | sha256sum -c - || exit 1
+    copy_file .github/arcade/jtcommnd_llapi10.rbf "${1}/_LLAPI Enhanced/cores/jtcommnd_llapi10.rbf" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
