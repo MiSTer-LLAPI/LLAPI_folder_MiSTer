@@ -512,6 +512,25 @@ JOTEGO_ENHANCED
     copy_file '.github/consoles/SNES_20261124.rbf' "${1}/_LLAPI Enhanced/_Console/SNES_20261124.rbf" || exit 1
     printf '%s  %s\n' 'd79c6f723cc6445743eee52ef3f2cc45d2b534166459507bcb9b8e07e0e5da85' '.github/consoles/NeoGeo_Turbo_20261127.rbf' | sha256sum -c - || exit 1
     copy_file '.github/consoles/NeoGeo_Turbo_20261127.rbf' "${1}/_LLAPI Enhanced/_Console/NeoGeo_Turbo_20261127.rbf" || exit 1
+    # Reviewed altered-beast-llapi12: CI run 46326691011, source d7efd5f29979f53c411a9d7983e761635ccf6ab8.
+    printf '%s  %s\n' 92bbe86aa99ad86cf1e2fb97b66fa5ac08fea79b942de1fa3153eaafd6de4b44 '.github/arcade/Altered Beast (set 8) (8751 317-0078).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Altered Beast (set 8) (8751 317-0078).mra' "${1}/_LLAPI Enhanced/_Arcade/Altered Beast (set 8) (8751 317-0078).mra" || exit 1
+    printf '%s  %s\n' 28018bcb1ac0e62edf85b673d0de23fcfbf410d1220439b46e896565f35d8fba '.github/arcade/Altered Beast (set 2) (MC-8123B 317-0066).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Altered Beast (set 2) (MC-8123B 317-0066).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Altered Beast/Altered Beast (set 2) (MC-8123B 317-0066).mra" || exit 1
+    printf '%s  %s\n' b283c03a14af3ae782042b19748761edd1602f362abd30bb1507cba72182dc9f '.github/arcade/Altered Beast (set 4) (MC-8123B 317-0066).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Altered Beast (set 4) (MC-8123B 317-0066).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Altered Beast/Altered Beast (set 4) (MC-8123B 317-0066).mra" || exit 1
+    printf '%s  %s\n' 7f5f3a6724a70f7a31f6045716eb7b2253274d9224dd9de2462e090a44db77ef '.github/arcade/Altered Beast (set 5) (FD1094 317-0069).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Altered Beast (set 5) (FD1094 317-0069).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Altered Beast/Altered Beast (set 5) (FD1094 317-0069).mra" || exit 1
+    printf '%s  %s\n' 0f7166dce1e013ca39d6ee061b5e03e6ec91548e8dbc749259616f3b607300c2 '.github/arcade/Altered Beast (set 6) (8751 317-0076).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Altered Beast (set 6) (8751 317-0076).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Altered Beast/Altered Beast (set 6) (8751 317-0076).mra" || exit 1
+    printf '%s  %s\n' c5ddfcc833afb1bda8232f1579c555d835098057df7c5fdaf5c89836aa376501 '.github/arcade/Juuouki (set 1, Japan) (FD1094 317-0065).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Juuouki (set 1, Japan) (FD1094 317-0065).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Altered Beast/Juuouki (set 1, Japan) (FD1094 317-0065).mra" || exit 1
+    printf '%s  %s\n' 229cfe9bc116f10fa69f02953a37488f93aca6d766f5b95b3121b49c430de9d2 '.github/arcade/Juuouki (set 3, Japan) (FD1094 317-0068).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Juuouki (set 3, Japan) (FD1094 317-0068).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Altered Beast/Juuouki (set 3, Japan) (FD1094 317-0068).mra" || exit 1
+    printf '%s  %s\n' f2fa5599025148f2556a7b438b9fa64c0e8435dc2a9deadd849ac10421b5a391 '.github/arcade/Juuouki (set 7, Japan) (8751 317-0077).mra' | sha256sum -c - || exit 1
+    copy_file '.github/arcade/Juuouki (set 7, Japan) (8751 317-0077).mra' "${1}/_LLAPI Enhanced/_Arcade/_alternatives/_Altered Beast/Juuouki (set 7, Japan) (8751 317-0077).mra" || exit 1
+    printf '%s  %s\n' b11bca902da7ee34b5b5506591ef1aa9a16102c036917fedf18c914176ad9570 .github/arcade/jtaltbeast_llapi21.rbf | sha256sum -c - || exit 1
+    copy_file .github/arcade/jtaltbeast_llapi21.rbf "${1}/_LLAPI Enhanced/cores/jtaltbeast_llapi21.rbf" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
