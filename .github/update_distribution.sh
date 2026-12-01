@@ -255,6 +255,173 @@ DOC
     rm -rf "${TMP_SINGLE}"
 }
 
+# Explicit maintainer exception (2026-12-01): compiled Jaguar binaries may be
+# distributed as experimental despite failed timing and incomplete physical CDC.
+# The versioned manifest pins every input; stable acceptance remains false.
+install_jaguar_experimental() {
+    python3 - "${1}" <<'JAGUAR_EXPERIMENTAL'
+import hashlib
+import json
+import math
+import re
+import stat
+import sys
+from pathlib import Path, PurePosixPath
+from zipfile import ZipFile
+
+target = Path(sys.argv[1])
+docs = PurePosixPath('docs/Jaguar-LLAPI-Experimental')
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit('Jaguar experimental: ' + message)
+
+def relative_path(value):
+    require(isinstance(value, str) and value and '\\' not in value,
+            'invalid relative path')
+    path = PurePosixPath(value)
+    require(not path.is_absolute() and '..' not in path.parts
+            and path.as_posix() == value and value != '.', 'unsafe relative path: ' + value)
+    return path
+
+with ZipFile('.github/Jaguar-LLAPI-Experimental-20261201.zip') as archive:
+    members, seen = {}, set()
+    for member in archive.infolist():
+        name = member.filename[:-1] if member.is_dir() else member.filename
+        name = relative_path(name).as_posix()
+        require(name not in seen, 'duplicate archive member: ' + name)
+        seen.add(name)
+        kind = stat.S_IFMT(member.external_attr >> 16)
+        require(kind in (0, stat.S_IFDIR if member.is_dir() else stat.S_IFREG)
+                and not (member.flag_bits & 1), 'unsupported archive member: ' + name)
+        if not member.is_dir():
+            members[name] = member
+    require('MANIFEST.json' in members, 'manifest must be at the archive root')
+    # Read through ZipFile for CRC verification; never extract archive paths.
+    archive_files = {name: archive.read(member) for name, member in members.items()}
+manifest_bytes = archive_files['MANIFEST.json']
+manifest = json.loads(manifest_bytes)
+consumed = {'MANIFEST.json'}
+
+def checked_input(spec):
+    require(isinstance(spec, dict) and set(spec) == {'path', 'bytes', 'sha256'},
+            'invalid pinned-file record')
+    relative = relative_path(spec['path']).as_posix()
+    require(relative in archive_files, 'missing archive input: ' + relative)
+    require(type(spec['bytes']) is int and spec['bytes'] > 0
+            and isinstance(spec['sha256'], str)
+            and re.fullmatch(r'[0-9a-f]{64}', spec['sha256']), 'invalid file hash/size')
+    payload = archive_files[relative]
+    require(len(payload) == spec['bytes']
+            and hashlib.sha256(payload).hexdigest() == spec['sha256'],
+            'hash/size mismatch: ' + str(relative))
+    consumed.add(relative)
+    return payload
+
+require(isinstance(manifest, dict) and set(manifest) == {
+    'schema_version', 'channel', 'source_repository', 'source_commit', 'run_id',
+    'run_attempt', 'controller_profile', 'driver_version', 'hardware_validation',
+    'stable_accepted', 'variants', 'documents'}, 'invalid manifest schema')
+require(type(manifest['schema_version']) is int and manifest['schema_version'] == 1,
+        'unsupported manifest version')
+require(manifest['channel'] == 'experimental' and manifest['stable_accepted'] is False
+        and manifest['hardware_validation'] == 'pending', 'invalid release classification')
+require(manifest['source_repository'] == 'MiSTer-LLAPI/Jaguar_MiSTer'
+        and isinstance(manifest['source_commit'], str)
+        and re.fullmatch(r'[0-9a-f]{40}', manifest['source_commit']), 'invalid source identity')
+require(all(isinstance(manifest[key], str) and re.fullmatch(r'[1-9][0-9]*', manifest[key])
+            for key in ('run_id', 'run_attempt')), 'invalid CI identity')
+require(type(manifest['controller_profile']) is int and manifest['controller_profile'] == 1
+        and manifest['driver_version'] == '1.2', 'unexpected LLAPI profile/driver')
+expected = {
+    'single': ('Jaguar_LLAPI_Single', 'Jaguar_LLAPI_Single_Experimental_20261201.rbf'),
+    'dual': ('Jaguar_LLAPI', 'Jaguar_LLAPI_DS_Experimental_20261201.rbf'),
+}
+require(isinstance(manifest['variants'], dict)
+        and set(manifest['variants']) in ({'single'}, {'single', 'dual'}),
+        'provide Single SDRAM, optionally with Dual SDRAM; unknown variants are not allowed')
+categories = {'setup', 'hold', 'recovery', 'removal', 'minimum pulse width'}
+payloads = {docs / 'MANIFEST.json': manifest_bytes}
+builds = []
+for variant, (revision, menu_name) in expected.items():
+    if variant not in manifest['variants']:
+        continue
+    entry = manifest['variants'][variant]
+    require(isinstance(entry, dict) and set(entry) == {
+        'revision', 'menu_name', 'cdc_status', 'worst_slack_ns', 'files'},
+        'invalid variant schema: ' + variant)
+    require(entry['revision'] == revision and entry['menu_name'] == menu_name
+            and entry['cdc_status'] == 'incomplete', 'unexpected variant identity/status')
+    files = entry['files']
+    require(isinstance(files, dict) and set(files) == {'rbf', 'build', 'timing', 'cdc', 'sta'},
+            'missing or unexpected variant inputs')
+    data = {name: checked_input(spec) for name, spec in files.items()}
+    build, timing, cdc = (json.loads(data[name]) for name in ('build', 'timing', 'cdc'))
+    require(build['schema_version'] == 1 and build['variant'] == variant
+            and build['revision'] == revision, 'BUILD variant mismatch')
+    require(all(build[key] == manifest[key] for key in (
+        'source_commit', 'run_id', 'run_attempt', 'controller_profile',
+        'driver_version', 'hardware_validation')), 'BUILD provenance mismatch')
+    require(build['compile_success'] is True and build['compile_returncode'] == 0
+            and build['candidate_accepted'] is False
+            and build['five_category_timing_passed'] is False
+            and build['physical_cdc_passed'] is False, 'unexpected candidate acceptance state')
+    require(build['compiled_rbf'] == {
+        'name': revision + '.rbf', 'bytes': files['rbf']['bytes'],
+        'sha256': files['rbf']['sha256']}, 'RBF does not match BUILD receipt')
+    require(timing['accepted'] is False and set(timing['worst_slack_ns']) == categories
+            and set(timing['required_categories']) == categories, 'unexpected timing receipt')
+    slack = timing['worst_slack_ns']
+    require(all(type(value) in (int, float) and math.isfinite(value) for value in slack.values())
+            and min(slack.values()) < 0 and slack == entry['worst_slack_ns'],
+            'timing values do not match the reviewed exception')
+    require(timing['report_sha256'] == files['sta']['sha256'], 'STA receipt hash mismatch')
+    require(cdc['schema_version'] == 1 and cdc['revision'] == revision
+            and cdc['accepted'] is False and isinstance(cdc.get('failure'), str)
+            and bool(cdc['failure'].strip()) and cdc['max_data_path_delay_ns'] is None
+            and type(cdc['total_data_paths']) is int and 0 <= cdc['total_data_paths'] < 44,
+            'CDC receipt does not document incomplete physical validation')
+    for role, report_name in (('timing', 'TIMING.json'), ('cdc', 'cdc/CDC.json'),
+                              ('sta', revision + '.sta.rpt')):
+        require(build['report_files_sha256'].get(report_name) == files[role]['sha256'],
+                'report does not match BUILD receipt: ' + report_name)
+    payloads[PurePosixPath('_LLAPI/_Experimental') / menu_name] = data['rbf']
+    for role, name in (('build', 'BUILD.json'), ('timing', 'TIMING.json'),
+                       ('cdc', 'CDC.json'), ('sta', revision + '.sta.rpt')):
+        payloads[docs / variant / name] = data[role]
+    builds.append(build)
+
+documents = manifest['documents']
+require(isinstance(documents, dict) and {'README.md', 'LICENSE', 'SOURCE.json'} <= set(documents),
+        'README, license and source provenance are required')
+for name, spec in documents.items():
+    destination = docs / relative_path(name)
+    require(destination not in payloads, 'duplicate output: ' + str(destination))
+    payloads[destination] = checked_input(spec)
+require(all(build['source_files_sha256'].get('LICENSE') == documents['LICENSE']['sha256']
+            for build in builds), 'license does not match the compiled source')
+source = json.loads(payloads[docs / 'SOURCE.json'])
+require(all(source[key] == manifest[key] for key in (
+    'source_repository', 'source_commit', 'run_id', 'run_attempt')),
+    'source document provenance mismatch')
+require(source['source_url'] == 'https://github.com/MiSTer-LLAPI/Jaguar_MiSTer/tree/'
+        + manifest['source_commit'], 'source URL must identify the compiled commit')
+require(set(archive_files) == consumed, 'archive contains unpinned files')
+require(all(parent not in payloads for relative in payloads for parent in relative.parents),
+        'conflicting output paths')
+
+# No files are installed until every provided binary and all evidence are verified.
+# Write the verified bytes, not a second read of potentially changed inputs.
+for relative, payload in payloads.items():
+    destination = target / relative
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(payload)
+    require(destination.read_bytes() == payload, 'installed bytes differ: ' + str(relative))
+print('Installed Jaguar ' + '/'.join(name for name in expected if name in manifest['variants'])
+      + ' experimental artifacts; stable acceptance remains false.')
+JAGUAR_EXPERIMENTAL
+}
+
 # Experimental Enhanced package; existing LLAPI finals remain separate.
 install_1944_enhanced() {
     local TARGET_DIR="${1}" TMP_ENHANCED ASSET
@@ -381,6 +548,7 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]] ; then
     install_amiga_experimental "${1}"
     install_psx_experimental "${1}"
     install_psx_single_diagnostic "${1}"
+    install_jaguar_experimental "${1}"
     install_1943_enhanced "${1}"
     install_contra_enhanced "${1}"
     install_goldenaxe_enhanced "${1}"
