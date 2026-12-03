@@ -255,8 +255,9 @@ DOC
     rm -rf "${TMP_SINGLE}"
 }
 
-# Explicit maintainer exception (2026-12-01): compiled Jaguar binaries may be
-# distributed as experimental despite failed timing and incomplete physical CDC.
+# Explicit maintainer exception (2026-12-03): both compiled Jaguar profile-3
+# binaries may be distributed under Enhanced Experimental despite failed timing
+# and incomplete physical CDC. These are the exact reviewed run's artifacts.
 # The versioned manifest pins every input; stable acceptance remains false.
 install_jaguar_experimental() {
     python3 - "${1}" <<'JAGUAR_EXPERIMENTAL'
@@ -284,7 +285,7 @@ def relative_path(value):
             and path.as_posix() == value and value != '.', 'unsafe relative path: ' + value)
     return path
 
-with ZipFile('.github/Jaguar-LLAPI-Experimental-20261201.zip') as archive:
+with ZipFile('.github/Jaguar-LLAPI-Experimental-20261203.zip') as archive:
     members, seen = {}, set()
     for member in archive.infolist():
         name = member.filename[:-1] if member.is_dir() else member.filename
@@ -331,15 +332,18 @@ require(manifest['source_repository'] == 'MiSTer-LLAPI/Jaguar_MiSTer'
         and re.fullmatch(r'[0-9a-f]{40}', manifest['source_commit']), 'invalid source identity')
 require(all(isinstance(manifest[key], str) and re.fullmatch(r'[1-9][0-9]*', manifest[key])
             for key in ('run_id', 'run_attempt')), 'invalid CI identity')
-require(type(manifest['controller_profile']) is int and manifest['controller_profile'] == 1
+require(manifest['source_commit'] == '243a28de9dd2d75f96528f3336bac78291ad2e0d'
+        and manifest['run_id'] == '47082542982' and manifest['run_attempt'] == '1',
+        'not the reviewed experimental source/build')
+require(type(manifest['controller_profile']) is int and manifest['controller_profile'] == 3
         and manifest['driver_version'] == '1.2', 'unexpected LLAPI profile/driver')
 expected = {
-    'single': ('Jaguar_LLAPI_Single', 'Jaguar_LLAPI_Single_Experimental_20261201.rbf'),
-    'dual': ('Jaguar_LLAPI', 'Jaguar_LLAPI_DS_Experimental_20261201.rbf'),
+    'single': ('Jaguar_LLAPI_Single', 'Jaguar_LLAPI_Single_Experimental_20261203.rbf'),
+    'dual': ('Jaguar_LLAPI', 'Jaguar_LLAPI_DS_Experimental_20261203.rbf'),
 }
 require(isinstance(manifest['variants'], dict)
-        and set(manifest['variants']) in ({'single'}, {'single', 'dual'}),
-        'provide Single SDRAM, optionally with Dual SDRAM; unknown variants are not allowed')
+        and set(manifest['variants']) == {'single', 'dual'},
+        'both reviewed Single SDRAM and Dual SDRAM artifacts are required')
 categories = {'setup', 'hold', 'recovery', 'removal', 'minimum pulse width'}
 payloads = {docs / 'MANIFEST.json': manifest_bytes}
 builds = []
@@ -377,15 +381,39 @@ for variant, (revision, menu_name) in expected.items():
             'timing values do not match the reviewed exception')
     require(timing['report_sha256'] == files['sta']['sha256'], 'STA receipt hash mismatch')
     require(cdc['schema_version'] == 1 and cdc['revision'] == revision
-            and cdc['accepted'] is False and isinstance(cdc.get('failure'), str)
-            and bool(cdc['failure'].strip()) and cdc['max_data_path_delay_ns'] is None
-            and type(cdc['total_data_paths']) is int and 0 <= cdc['total_data_paths'] < 44,
+            and cdc['accepted'] is False
+            and cdc.get('failure') == 'Jaguar LLAPI CDC gate: no explicit clock-uncertainty point for 0/request->request_meta'
+            and cdc['max_data_path_delay_ns'] is None and cdc['bound_ns'] == 8.0
+            and type(cdc['total_data_paths']) is int and cdc['total_data_paths'] == 0,
             'CDC receipt does not document incomplete physical validation')
     for role, report_name in (('timing', 'TIMING.json'), ('cdc', 'cdc/CDC.json'),
                               ('sta', revision + '.sta.rpt')):
         require(build['report_files_sha256'].get(report_name) == files[role]['sha256'],
                 'report does not match BUILD receipt: ' + report_name)
-    payloads[PurePosixPath('_LLAPI/_Experimental') / menu_name] = data['rbf']
+    # Preserve the complete original evidence, including fitter/top-path logs
+    # and settings. Recalculating the outer manifest must not replace a hash
+    # recorded by the original build. The retained RBF is renamed at ZIP root.
+    reports = build.get('report_files_sha256')
+    require(isinstance(reports, dict) and reports,
+            'complete original report inventory is required: ' + variant)
+    original_rbf = relative_path(build['experimental_artifact']['path']).as_posix()
+    require(reports.get(original_rbf) == files['rbf']['sha256'],
+            'retained RBF is missing from the original report inventory')
+    for report_name, expected_hash in reports.items():
+        report_name = relative_path(report_name).as_posix()
+        require(isinstance(expected_hash, str) and re.fullmatch(r'[0-9a-f]{64}', expected_hash),
+                'invalid original report hash: ' + report_name)
+        if report_name == original_rbf:
+            original_bytes = data['rbf']
+        else:
+            evidence_path = (PurePosixPath('evidence') / variant / report_name).as_posix()
+            require(evidence_path in archive_files,
+                    'missing original report: ' + evidence_path)
+            original_bytes = archive_files[evidence_path]
+        require(hashlib.sha256(original_bytes).hexdigest() == expected_hash,
+                'original BUILD report hash mismatch: ' + report_name)
+    # The complete distribution renames this staging root to _SNAC+LLAPI Enhanced.
+    payloads[PurePosixPath('_LLAPI Enhanced/_Experimental') / menu_name] = data['rbf']
     for role, name in (('build', 'BUILD.json'), ('timing', 'TIMING.json'),
                        ('cdc', 'CDC.json'), ('sta', revision + '.sta.rpt')):
         payloads[docs / variant / name] = data[role]
