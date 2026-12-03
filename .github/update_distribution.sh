@@ -805,6 +805,12 @@ JOTEGO_ENHANCED
     copy_file .github/arcade/Ajax.mra "${1}/_LLAPI Enhanced/_Arcade/Ajax.mra" || exit 1
     printf '%s  %s\n' 0df84fec5965504c4de4d43187c60d6f18cc62039ac958d123baacfada393cbc .github/arcade/jtajax_llapi10.rbf | sha256sum -c - || exit 1
     copy_file .github/arcade/jtajax_llapi10.rbf "${1}/_LLAPI Enhanced/cores/jtajax_llapi10.rbf" || exit 1
+    # Maintainer-requested N64 LLAPI 1.2 rumble test builds. Verify both exact
+    # compiled binaries and preserve their original timing acceptance results.
+    printf '%s  %s\n' 71a36e51cc987367e0ca7eceddeaae6ef2ecd5590152cce11387554859a3a57b .github/N64-LLAPI12-Rumble-Experimental-20261203.zip | sha256sum -c - || exit 1
+    python3 .github/n64_experimental.py install \
+        --archive .github/N64-LLAPI12-Rumble-Experimental-20261203.zip \
+        --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
