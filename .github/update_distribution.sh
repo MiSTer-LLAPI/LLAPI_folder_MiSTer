@@ -835,9 +835,9 @@ JOTEGO_ENHANCED
     copy_file .github/arcade/jtajax_llapi10.rbf "${1}/_LLAPI Enhanced/cores/jtajax_llapi10.rbf" || exit 1
     # Maintainer-requested N64 LLAPI 1.2 rumble test builds. Verify both exact
     # compiled binaries and preserve their original timing acceptance results.
-    printf '%s  %s\n' 71a36e51cc987367e0ca7eceddeaae6ef2ecd5590152cce11387554859a3a57b .github/N64-LLAPI12-Rumble-Experimental-20261203.zip | sha256sum -c - || exit 1
+    printf '%s  %s\n' b12ae077de4b1e229af91085ec2760e453bda49fc2810d875bacc6a10bc670f3 .github/N64-LLAPI12-Rumble-Experimental-20261203-r2.zip | sha256sum -c - || exit 1
     python3 .github/n64_experimental.py install \
-        --archive .github/N64-LLAPI12-Rumble-Experimental-20261203.zip \
+        --archive .github/N64-LLAPI12-Rumble-Experimental-20261203-r2.zip \
         --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
