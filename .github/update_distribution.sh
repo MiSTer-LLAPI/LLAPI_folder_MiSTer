@@ -839,6 +839,12 @@ JOTEGO_ENHANCED
     python3 .github/n64_experimental.py install \
         --archive .github/N64-LLAPI12-Rumble-Experimental-20261203-r2.zip \
         --target "${1}" || exit 1
+    # Experimental controller profiles retain the original source/build evidence
+    # and acceptance flags. Validate all six complete packages before writing.
+    python3 .github/controller_profiles_experimental.py install \
+        --archive .github/LLAPI-Controller-Profiles-Experimental-20261203.zip \
+        --sha256 fa74183bad49a3c34274b72e8a3d5291c91e146388832b793b4bd4639e029703 \
+        --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
