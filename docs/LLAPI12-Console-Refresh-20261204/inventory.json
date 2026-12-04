@@ -49,8 +49,8 @@
   "sms_current_status": {
     "repository": "MiSTer-LLAPI/SMS_MiSTer",
     "branch": "feature/llapi12-upstream-refresh",
-    "status_snapshot_at": "2026-12-04T21:12:47.375908+00:00",
-    "phase": "dez suites funcionais e 22 testes dos helpers aprovados no terceiro CI; Quartus em curso",
+    "status_snapshot_at": "2026-12-04T21:36:27Z",
+    "phase": "functional_ci_passed_docker_image_pull_last_observed",
     "complete_source_published": true,
     "published_feature_head": "b61fec67b3fb359f96d1980230220e3f63658da4",
     "published_source_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331",
@@ -92,7 +92,14 @@
       "compile_job": {
         "id": 145366000664,
         "status": "in_progress",
-        "conclusion": null
+        "conclusion": null,
+        "last_internal_phase_observed": {
+          "phase": "docker-pull started",
+          "started_at": "2026-12-04T21:09:54.750996+00:00",
+          "observed_at": "2026-12-04T21:32:23Z",
+          "source": "live GitHub Actions UI",
+          "quartus_started_observed": false
+        }
       }
     },
     "compiler_contract": {
@@ -336,7 +343,7 @@
       ],
       "reusable_integrations": [],
       "source_audit": "audit_sega/audit-summary.json",
-      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "refresh_status": "Implementação de fontes revista;11grupos funcionais PASS; patch público reproduzível, sem ramo/PR remoto do core, Quartus ou novoRBF",
       "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
       "implementation_note_pt": "Port de baixo volume upstream; preservar CD, BRAM, áudio, reset e mapa Mega Drive 3/6 botões.",
       "priority_group": 1,
@@ -361,6 +368,23 @@
         "driver_label": "LLAPI12",
         "preserve_existing_classic": true,
         "status": "destino planeado; não constitui publicação de novo RBF"
+      },
+      "current_candidate": {
+        "local_source_commit": "0b803de2b8f5cb912e291b6e57bc72438e1ae4ce",
+        "source_tree": "e4fee7b15a2d6210a2ede30a08ea8d9e4dd12946",
+        "upstream_commits_integrated": 5,
+        "remaining_upstream_commits_at_snapshot": 0,
+        "functional_suites_passed": 11,
+        "publication_method": "reproducible source patch in central docs",
+        "documentation": "candidates/MegaCD/README.pt.md",
+        "patch_reapplication_exact_tree": true,
+        "core_branch_created": false,
+        "core_pr_created": false,
+        "quartus_compiled": false,
+        "new_rbf_generated": false,
+        "new_rbf_published": false,
+        "hardware_tested": false,
+        "physical_cdc_verified": false
       }
     },
     {
@@ -405,7 +429,7 @@
       ],
       "reusable_integrations": [],
       "source_audit": "audit_sega/audit-summary.json",
-      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "refresh_status": "Implementação de fontes revista;11grupos funcionais PASS; patch público reproduzível, sem ramo/PR remoto do core, Quartus ou novoRBF",
       "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
       "implementation_note_pt": "Preservar modos 2/6 botões, remapeamento III, multitap e correção do caminho voltab.mif.",
       "priority_group": 1,
@@ -437,6 +461,23 @@
         "driver_label": "LLAPI12",
         "preserve_existing_classic": true,
         "status": "destino planeado; não constitui publicação de novo RBF"
+      },
+      "current_candidate": {
+        "local_source_commit": "767defc31e1e90fa0ebe7b327ba451d59df97702",
+        "source_tree": "37da343d0b9e7e03380e38c3a8d431c836ae2a72",
+        "upstream_commits_integrated": 5,
+        "remaining_upstream_commits_at_snapshot": 0,
+        "functional_suites_passed": 11,
+        "publication_method": "reproducible source patch in central docs",
+        "documentation": "candidates/TurboGrafx16/README.pt.md",
+        "patch_reapplication_exact_tree": true,
+        "core_branch_created": false,
+        "core_pr_created": false,
+        "quartus_compiled": false,
+        "new_rbf_generated": false,
+        "new_rbf_published": false,
+        "hardware_tested": false,
+        "physical_cdc_verified": false
       }
     },
     {
@@ -493,7 +534,7 @@
         }
       ],
       "source_audit": "audit_driver/audit_summary.json",
-      "refresh_status": "Candidato-fonte publicado no draft PR1, com upstream af4d36f3 integrado e13suites funcionais PASS; receita antiga bloqueada, novo build/RBF pendentes.",
+      "refresh_status": "Fonte e receita atualizadas publicadas; CI passou25helpers/13suites/upstreamgate, preparação/compilação/STA em curso; semRBF observado ou aprovação física",
       "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
       "implementation_note_pt": "Reutilizar perfis/CDC 1.2; integrar savestates de oito slots e teclado. Spinner SAC não está automaticamente implementado.",
       "priority_group": 1,
@@ -519,11 +560,11 @@
         "preserve_existing_classic": true,
         "status": "destino planeado; não constitui publicação de novo RBF"
       },
-      "published_feature_head": "4f95d7d00577f43ae6ff36de42c57f735cff897b",
-      "published_source_tree": "b2ec01a5942c4f75e72c3c8b35e5af0e7782f7c0",
+      "published_feature_head": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+      "published_source_tree": "216bb0b1f717c5c880b0a194b15cfb3c6e6ceb73",
       "draft_pr": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/pull/1",
       "current_candidate": {
-        "source_commit": "4f95d7d00577f43ae6ff36de42c57f735cff897b",
+        "source_commit": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
         "upstream_commit": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
         "previous_llapi12_commit": "01d9247c974dafd3d560962f8fb463d86b16430d",
         "upstream_commits_integrated": 4,
@@ -535,7 +576,18 @@
         "hardware_tested": false,
         "physical_cdc_verified": false,
         "documentation": "candidates/ColecoVision/README.pt.md",
-        "planned_rbf": "ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf"
+        "planned_rbf": "ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf",
+        "source_tree": "216bb0b1f717c5c880b0a194b15cfb3c6e6ceb73",
+        "build_helper_tests_passed": 25,
+        "compiler_recipe": "pinned native17.0.2Lite with actual version/functional receipt gates",
+        "build_run": {
+          "id": 47428811699,
+          "job_id": 145376344071,
+          "url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/actions/runs/47428811699",
+          "head_sha": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+          "status": "in_progress",
+          "compiler_started_observed": false
+        }
       }
     },
     {
@@ -1685,7 +1737,8 @@
     "catalogue_listing_is_possession": false,
     "physical_stock_checked": false,
     "user_confirmed": [
-      "cabo Vectrex disponível, explicitamente confirmado pelo utilizador"
+      "cabo Vectrex disponível, explicitamente confirmado pelo utilizador",
+      "BlisSTer para o ensaio Vectrex, confirmado pelo utilizador em2026-12-04; revisão e firmware não informados"
     ],
     "snac_llapi_distinction": "SNAC liga sinais do comando diretamente ao core; LLAPI recebe relatórios através de adaptador Bliss-Box. Compatibilidade de um cabo num caminho não valida automaticamente o outro.",
     "gpa_llapi_path": "comando -> cabo correspondente -> GPA -> Level Shifter LLAPI -> USER I/O -> core LLAPI",
@@ -1729,7 +1782,7 @@
         "listed": true,
         "physical_stock": "not_checked_or_confirmed"
       },
-      "hardware_available": "User explicitly confirmed that the Vectrex cable is available; quantity and full test setup not supplied",
+      "hardware_available": "Cabo Vectrex e BlisSTer confirmados pelo utilizador; firmware/revisão, quantidade de conjuntos e resultados físicos pendentes",
       "controller_id": {
         "value": 5,
         "hex": "0x05",
@@ -1767,7 +1820,7 @@
         "status": "destino planeado; não constitui publicação de novo RBF"
       },
       "test_hardware_order": [
-        "Primeiro uma porta com o cabo confirmado pelo utilizador",
+        "Primeiro uma porta com o cabo Vectrex e BlisSTer confirmados pelo utilizador",
         "Segundo jogador quando existir um segundo conjunto completo de ensaio; não assumir quantidade de comandos/cabos"
       ],
       "source_candidate": {
@@ -1783,6 +1836,13 @@
         "publication_commit": "8cd7f9561e712a44d84332fdf87c201b8412aaa2",
         "url": "https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/blob/8cd7f9561e712a44d84332fdf87c201b8412aaa2/docs/LLAPI12-Console-Refresh-20261204/candidates/Vectrex/README.pt.md",
         "functional_suites_passed": 10
+      },
+      "user_confirmed_test_adapter": {
+        "model": "BlisSTer",
+        "confirmed_date": "2026-12-04",
+        "firmware": null,
+        "revision": null,
+        "hardware_tested": false
       }
     },
     {
@@ -2090,8 +2150,8 @@
     "branch": "docs/llapi12-console-refresh-20261204",
     "directory": "docs/LLAPI12-Console-Refresh-20261204",
     "base_main_commit": "b699956320ded6c2061752d6ba15348889826cac",
-    "scope": "Plano central, inventário, candidato-fonte Vectrex e candidato-fonte ColecoVision; fontes/proveniência/testes publicados, sem novos RBFs nesta revisão documental.",
-    "revision_note": "Atualiza SMS b61fec67, terceiro CI e histórico das duas tentativas anteriores; ColecoVision PR1 e13suites; preserva Vectrex e destinos Enhanced."
+    "scope": "Plano/inventário; Vectrex+BlisSTer; fonte/receita Coleco; patches reproduzíveis MegaCD/TurboGrafx16; sem novos RBFs nesta revisão",
+    "revision_note": "Acrescenta candidatos MegaCD/TurboGrafx16 com revisão e reaplicação exata, atualiza receitaColeco1525/run47428811699 e regista BlisSTer para Vectrex."
   },
   "distribution_policy": {
     "user_instruction": "Todos os novos updates e novas consolas devem ficar na pasta Enhanced do Update All.",

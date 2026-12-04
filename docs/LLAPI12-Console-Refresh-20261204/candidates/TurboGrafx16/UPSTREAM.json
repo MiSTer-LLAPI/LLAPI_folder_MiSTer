@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "core": "TurboGrafx16",
+  "status": "source_candidate_no_quartus_build",
+  "driver_version": "1.2",
+  "upstream_repository": "MiSTer-devel/TurboGrafx16_MiSTer",
+  "upstream_branch": "master",
+  "upstream_commit": "827d45f45799b8ab3a536510847f2108a92e81bd",
+  "original_llapi_repository": "MiSTer-LLAPI/TurboGrafx16_MiSTer",
+  "original_llapi_branch": "master",
+  "original_llapi_commit": "28c46a2550f4268bc61d009af12a96b8f2955181",
+  "upstream_and_legacy_heads_verified_date": "2026-12-04",
+  "upstream_commits_since_common_base": [
+    "827d45f45799b8ab3a536510847f2108a92e81bd",
+    "f85714847abf81b99212ef290fbcfddc61ac9718",
+    "9e13306f6e7f263c861e8e5b397a5ddadb52ca12",
+    "03e7e7ae3f63f68d1ae429894f9f599211573e58",
+    "c70d048d252acbc1fb9901dd89614713b8767983"
+  ],
+  "canonical_sha256": {
+    "llapi/rtl/llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "llapi/rtl/llapi_controller_port.sv": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+    "llapi/rtl/llapi_snapshot_cdc.sv": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27"
+  },
+  "manual_profiles": {
+    "0": "USB",
+    "1": "PC Engine2B ID23",
+    "2": "PC Engine6B ID54",
+    "3": "Mega Drive IDs20/21",
+    "4": "Saturn IDs3/8",
+    "5": "Generic raw explicit historical layout"
+  },
+  "profile_status_fields": [
+    [
+      42,
+      40
+    ],
+    [
+      45,
+      43
+    ]
+  ],
+  "pce_iii_remap_status_fields": [
+    [
+      63,
+      62
+    ],
+    [
+      47,
+      46
+    ]
+  ],
+  "native_status_preserved": {
+    "snac": 13,
+    "special": [
+      27,
+      26
+    ],
+    "controller_2_turbo_6": [
+      30,
+      29
+    ],
+    "turbo_tap": 2,
+    "legacy_p1_iii_remap": [
+      63,
+      62
+    ]
+  },
+  "llapi_enabled_when": "SNAC off, Special None, at least one physical input profile1..5",
+  "native_preservation": {
+    "top_reconstructed_exactly": true,
+    "other_active_files_compared": 106,
+    "preserved_legacy_fix": "rtl/HUC6280/psg.vhd MIF path rtl/HUC6280/voltab.mif"
+  },
+  "native_toolchain": {
+    "qpf": "17.0",
+    "last_quartus_metadata": "17.0.2 Standard Edition",
+    "native_pll_qip": "sys/pll_q17.qip",
+    "required_sdc": [
+      "sys/sys_top.sdc",
+      "TurboGrafx16.sdc",
+      "llapi/constraints.sdc"
+    ],
+    "automatic_multicorner": false,
+    "reviewed_build_image": null
+  },
+  "cdc": {
+    "payload_bits": 22,
+    "ports": 2,
+    "expected_net_bounds": 50,
+    "bound_ns": 8.0,
+    "router_duplicates_rejected": true,
+    "physical_full_path_all_corner_review": "pending"
+  },
+  "functional_tests": {
+    "suites": 11,
+    "accepted_for_functional_review": true,
+    "source_hash_count": 123
+  },
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "planned_rbf": "TurboGrafx16_LLAPI12_Experimental_20261204.rbf",
+  "quartus_compiled": false,
+  "rbf_generated": false,
+  "timing_accepted": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "stable_accepted": false,
+  "publication": "not_performed",
+  "limitations": [
+    "Generic raw preserves the historical map; no new keypad or analog-to-digital mappings are claimed.",
+    "Mouse, Pachinko, XE-1AP and SNAC use native paths and suspend LLAPI without changing profiles.",
+    "Physical port2 alone stays player2; zero connected LLAPI ports restore all five USB slots.",
+    "The native Controller 2/2Turbo/6 choice is independent from the physical LLAPI profile.",
+    "Functional tests do not simulate the complete CD/audio machine or prove fitted timing/hardware.",
+    "Verify the latest upstream again before compiling and before publishing."
+  ]
+}

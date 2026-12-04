@@ -2,16 +2,20 @@
 
 Este plano só se aplica depois de existir um RBF experimental ligado a um
 commit e a relatórios Quartus revistos. A simulação não concluiu estes ensaios.
-O cabo Vectrex foi confirmado pelo utilizador; modelo do adaptador e firmware
-ainda devem constar da ficha do ensaio.
+O utilizador confirmou em 4 de dezembro de 2026 que tem **cabo Vectrex e
+BlisSTer**. Este é o conjunto previsto para o primeiro ensaio. A revisão do
+BlisSTer, o firmware e os resultados físicos continuam por registar; não são
+inferidos a partir da disponibilidade do cabo.
 
 ## Identificação a registar
 
 | Campo | Resultado |
 |---|---|
-| Adaptador, revisão e ligação (BlisSTer ou GPA/level shifter) | Pendente |
+| Adaptador | BlisSTer, confirmado pelo utilizador |
+| Revisão do BlisSTer e ligação usada | Pendente |
 | Firmware do adaptador | Pendente |
-| Cabo e comando Vectrex, um ou dois exemplares disponíveis | Pendente |
+| Cabo Vectrex | Disponibilidade confirmada pelo utilizador |
+| Comando Vectrex e quantidade de conjuntos completos | Pendente |
 | SDRAM instalada, pelo menos 32 MB segundo upstream | Pendente |
 | MiSTer Main e nome/SHA-256 do RBF experimental | Pendente |
 | Commit de fonte e referência dos relatórios de compilação | Pendente |
@@ -19,7 +23,9 @@ ainda devem constar da ficha do ensaio.
 
 ## Uma porta
 
-1. Começar com ambos os Inputs em USB e registar o funcionamento nativo de
+1. Usar o conjunto Vectrex com BlisSTer confirmado para este ensaio e registar
+   em que porta física está ligado. Começar com ambos os Inputs em USB e
+   registar o funcionamento nativo de
    botões, analógicos, Pause e View disponíveis por USB. Escolher manualmente
    **P1 Input → Vectrex LLAPI**, mantendo P2 em USB.
 2. No comando P1, mover apenas X: extremo esquerdo, posições intermédias,

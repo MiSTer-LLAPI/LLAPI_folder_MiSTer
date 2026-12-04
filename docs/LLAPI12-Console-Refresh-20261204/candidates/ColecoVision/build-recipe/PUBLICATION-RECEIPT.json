@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-04T21:29:00Z",
+  "repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+  "branch": "feature/llapi12-upstream-refresh",
+  "local_reviewed_commit": "ecaec98ebdd063955317a5230c63525b8e071a0f",
+  "published_commit": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+  "source_tree": "216bb0b1f717c5c880b0a194b15cfb3c6e6ceb73",
+  "parent": "4f95d7d00577f43ae6ff36de42c57f735cff897b",
+  "tree_verified": {
+    "leaf_entries": 170,
+    "remote_api_truncated": false,
+    "all_paths_modes_types_git_objects_match_local": true
+  },
+  "source_url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/commit/1525e35196f2dfbcb25159abe736af930f2d9dd1",
+  "metadata_note": "The remote commit uses GitHub commit metadata; its complete tree and parent match the reviewed local commit.",
+  "publication_method": "Create exact tree/commit, then compare-and-swap update_ref with expected4f95; force:false",
+  "upstream_reverified_before_publication": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+  "master_unchanged": "3f78d7fa4ebdd8aafc83eb49d815721ca0615954",
+  "draft_pr": {
+    "url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/pull/1",
+    "number": 1,
+    "draft": true,
+    "head": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+    "title_body_updated": true,
+    "comments_posted": false,
+    "reviewers_requested": false
+  },
+  "workflow": {
+    "run_id": 47428811699,
+    "url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/actions/runs/47428811699",
+    "event": "push",
+    "attempt": 1,
+    "job_id": 145376344071,
+    "source_commit": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+    "additional_dispatch_sent": false,
+    "status_when_receipt_created": "in_progress"
+  },
+  "independent_review": "validation/INDEPENDENT_REVIEW.json",
+  "existing_rbf_objects_changed": false,
+  "new_rbf_uploaded": false,
+  "update_all_changed": false,
+  "central_docs_changed": false,
+  "timing_accepted": false,
+  "physical_cdc_accepted": false,
+  "hardware_tested": false,
+  "stable_accepted": false
+}

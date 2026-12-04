@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-04T21:36:14.654782+00:00",
+  "core": "TurboGrafx16",
+  "local_source_commit": "767defc31e1e90fa0ebe7b327ba451d59df97702",
+  "local_source_tree": "37da343d0b9e7e03380e38c3a8d431c836ae2a72",
+  "parents": [
+    "28c46a2550f4268bc61d009af12a96b8f2955181",
+    "827d45f45799b8ab3a536510847f2108a92e81bd"
+  ],
+  "upstream_commits_integrated": 5,
+  "source_files_changed": 30,
+  "patch": {
+    "file": "TurboGrafx16_LLAPI12_source.patch",
+    "bytes": 176096,
+    "sha256": "3af53617b9f4eb133dcb88f843217f286fbabfd2ec8928b369d5fefb0ece59d6",
+    "base_commit": "28c46a2550f4268bc61d009af12a96b8f2955181",
+    "excludes": "releases/**",
+    "contains_binary_payloads": false
+  },
+  "inherited_upstream_release_object": {
+    "upstream_commit": "827d45f45799b8ab3a536510847f2108a92e81bd",
+    "path": "releases/TurboGrafx16_20260603.rbf",
+    "mode": "100644",
+    "type": "blob",
+    "git_blob_sha": "99e9c67d15fe58737377a95820887b26ef5efbd5",
+    "new_llapi_build": false
+  },
+  "reapplication": {
+    "method": "temporary Git index from legacy, apply source-only patch, add exact pre-existing upstream release object",
+    "exact_complete_tree": "37da343d0b9e7e03380e38c3a8d431c836ae2a72",
+    "passed": true
+  },
+  "functional_validation": {
+    "file": "validation/functional-first/VALIDATION.json",
+    "sha256": "efb747ce1c1329fca0e00611d67f2eabe1fc2f50001246a68dd0405fa67d8364",
+    "suites_passed": 11,
+    "tested_hashes_rechecked": 123
+  },
+  "independent_review": {
+    "file": "validation/INDEPENDENT_REVIEW.json",
+    "sha256": "6c0c91aa1b4fa44e01458673c4c979fe8f6fc3c808d8f4f78d4dda69278f07bd",
+    "blocking_findings": [],
+    "serial_p2_nonzero_iii_remap": "not directly exercised by the serial fixture; shared decoder and top/bridge wiring reviewed; physical test pending"
+  },
+  "publication": {
+    "method": "reproducible source patch in central documentation",
+    "target_core_branch_created": false,
+    "target_core_pull_request_created": false,
+    "connector_write_attempt": "GitHub API403 Resource not accessible by integration before any branch/commit mutation",
+    "central_publication": "pending"
+  },
+  "quartus_compiled": false,
+  "rbf_generated": false,
+  "timing_accepted": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "stable_accepted": false,
+  "update_all_changed": false,
+  "planned_destination": "_SNAC+LLAPI Enhanced/_Experimental"
+}

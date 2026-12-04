@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-04T21:32:08.369242+00:00",
+  "source_commit": "0b803de2b8f5cb912e291b6e57bc72438e1ae4ce",
+  "source_tree": "e4fee7b15a2d6210a2ede30a08ea8d9e4dd12946",
+  "reviewer": "root",
+  "review_type": "read_only_source_and_existing_test_evidence",
+  "source_hashes_rechecked": 19,
+  "checks": [
+    "Entire MegaCD.sv and files.qip diff against upstream a3a3da81 inspected.",
+    "Manual ID/profile validation, original Sega/Avenue6/generic button layouts and OSD combination inspected.",
+    "Five USB slots and physical port2-alone player2 policy inspected.",
+    "Native SNAC priority and exact pin permutations, swap, multitap and mouse settings inspected.",
+    "Lightgun axes and trigger retain the same uncomposed USB source.",
+    "128-bit status and region status_in preserve both manual selections above bit63.",
+    "Guide-only detection and two-port reset/mailbox/read-only canonical transport inspected.",
+    "Native fixtures exercise 8192 combinations and source guards cover native top and208 other active files.",
+    "Current tested source hashes match the existing full functional PASS receipt."
+  ],
+  "source_publication_approved": true,
+  "quartus_build_approved": false,
+  "rbf_published": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "findings": [],
+  "limitations": [
+    "Source review and functional simulations do not prove fitted timing, full CD/audio behavior or physical hardware.",
+    "No build workflow or RBF exists for this candidate."
+  ]
+}

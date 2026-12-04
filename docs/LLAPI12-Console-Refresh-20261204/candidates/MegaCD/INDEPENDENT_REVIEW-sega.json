@@ -1,0 +1,62 @@
+{
+  "schema": "megacd-independent-source-review-v1",
+  "reviewed_at": "2026-12-04T21:31:33.588374+00:00",
+  "reviewed_commit": "0b803de2b8f5cb912e291b6e57bc72438e1ae4ce",
+  "reviewed_tree": "e4fee7b15a2d6210a2ede30a08ea8d9e4dd12946",
+  "parents": [
+    "a3a3da81d04b22533def34f26eb9d748be9d2d0c",
+    "9ab86b1829721938e30cc1b9a448c43ae9881b7e"
+  ],
+  "working_tree_clean": true,
+  "accepted_for_source_review": true,
+  "blocking_findings": [],
+  "upstream_source_objects_byte_identical": 208,
+  "native_unchanged_method": "Every upstream leaf outside top/files.qip and docs/releases compared by mode,type,Git object; source reviewed manually for the allowed integration changes.",
+  "functional_receipt": "/workspace/scratch/a7b2f860c4e3/console_refresh_20261204/megacd_candidate/validation/functional-initial/VALIDATION.json",
+  "functional_receipt_sha256": "92edf8c4bcb43c6d5bf1e9ff8cb70620dbfb8a174d442089166cba41c2f69df8",
+  "functional_suites_recorded_pass": 11,
+  "functional_source_hashes_match_current": {
+    "MegaCD.sv": "3658be226c7fb4898d37e2a99dba7dea3bfb75c5859cdb401374cc781bd2c272",
+    "files.qip": "3bb9fb3d0d2bcbfff09c75d190356dbdfe37a9ea99cfe6584294b04b0a3f1079",
+    "MegaCD.qsf": "432dbdfe62b4d328a394f0a8de11b34b051c8f7d80d69656c3a07a0eda3571e6",
+    "llapi/constraints.sdc": "c70a402207ee6742ded0ed63c24983d2e0b4d8fb573771c065080859c45d5630",
+    "llapi/rtl/llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "llapi/rtl/llapi_controller_port.sv": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+    "llapi/rtl/llapi_snapshot_cdc.sv": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27",
+    "llapi/rtl/megacd_llapi_decode.sv": "876ce8adb27f6cf46e6f371690e6cbf180795cb06a45365e5d33fab7c04b91ce",
+    "llapi/rtl/megacd_llapi_bridge.sv": "2bc01e969d0c7a0ebb53a5834bfcf8a4ba2e13eb1c5184d20b1dc16e1959a2a4",
+    "llapi/tests/extract_native_routes.py": "eb09035adec5ee709344b3290ca5b46e8845e0305418624ad07b14cb1bdf8b35",
+    "llapi/tests/llapi_test_peer.sv": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77",
+    "llapi/tests/run_tests.py": "85c60792ac300aed8e106359d3f99e9a16da5ceaac61c74343f2c1f216dbec01",
+    "llapi/tests/tb_llapi12_port.sv": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3",
+    "llapi/tests/tb_megacd_decode.sv": "ca897acf04bcb11a171f0b627670983a175813d842f11e9b5140366c860101f0",
+    "llapi/tests/tb_megacd_native_routes.sv": "efe142c169a48209a52258a4c008aa8d54583db197e0c64488fc49fd590fa2d8",
+    "llapi/tests/tb_megacd_serial_bridge.sv": "f0e4e55a212f9aaf9b0c5b43ad89240b2cbe8df48c2b3c434d36757036888c91",
+    "llapi/tests/tb_snapshot_cdc.sv": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400",
+    "llapi/tests/test_cdc_constraints.tcl": "2ae2b132695141ab80f0ca832bad460e0656469b9c3da5b6e0e86b83ba47e59b",
+    "llapi/tests/test_guide_menu.py": "43a8a1ceb9303967b3d7256f022c43fbba5bfadb175c65696f9dd7972a210f52"
+  },
+  "review_findings": [
+    "The three button layouts exactly preserve the original MegaCD LLAPI mapping: IDs20/21/3/8/11; ID54; explicit generic raw fallback. Manual selection never changes from a reported ID.",
+    "Status expands to128 bits and region_reset rewrites {status[127:8],2b00,status[5:0]}, preserving both new manual fields64..69. All previous native status/control statements remain unchanged.",
+    "Both transports are disabled/reset while SNAC owns status46. Exactly one top USER_OUT mux selects the unchanged native SNAC register mapping or LLAPI pins; no competing physical output owner remains.",
+    "The lightgun JOY buttons now use the same unshifted USB source as its X/Y axes; native GUN_A/B/C/START still come from the unchanged lightgun module, independent of LLAPI slot allocation. Mouse routing is unchanged.",
+    "All five USB words retain order with0/1/2 active LLAPI ports. A lone physical port2 remains logical player2 before the native swap; this intentional departure from legacy compaction is documented.",
+    "Identity8/buttons8/HAT4 cross in one canonical20-bit mailbox per port; decode and manual selection share clk_sys. Reset/OSD/SNAC/disabled-input assertion and synchronized release require fresh complete reports.",
+    "Guide uses only mask bits10..15, displays detected families/IDs independently of selection and retains observations while OSD pauses transport. Lower10 native menu-mask bits remain unchanged.",
+    "46 additional8ns net bounds, exact endpoint queries and eight scoped QIP preservation guards are present; test fixtures reject expanded router duplicates. These are source/fixture properties, not fitted physical CDC proof."
+  ],
+  "limitations": [
+    "No Quartus, fitted timing, full-path CDC or hardware acceptance.",
+    "No continuous analog or LLAPI mouse/lightgun support is claimed; USB supplies those native paths.",
+    "Generic raw is the historical low-eight-button map, not a verified model-specific promise.",
+    "P2-alone allocation intentionally differs from legacy and still needs physical/usage checks.",
+    "No full CD/BRAM/audio machine simulation or save/load hardware test was run in this review."
+  ],
+  "reviewer_reran_tests": false,
+  "reviewer_changed_source": false,
+  "quartus_compiled": false,
+  "hardware_tested": false,
+  "physical_cdc_accepted": false,
+  "publication_performed": false
+}

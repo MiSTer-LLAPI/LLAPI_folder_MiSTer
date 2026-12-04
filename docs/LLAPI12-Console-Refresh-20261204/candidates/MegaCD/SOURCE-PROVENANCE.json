@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "core": "MegaCD",
+  "state": "local_source_candidate_functional_pass_no_quartus",
+  "branch": "feature/llapi12-upstream-20261204",
+  "local_commit": "0b803de2b8f5cb912e291b6e57bc72438e1ae4ce",
+  "local_tree": "e4fee7b15a2d6210a2ede30a08ea8d9e4dd12946",
+  "parents": [
+    "a3a3da81d04b22533def34f26eb9d748be9d2d0c",
+    "9ab86b1829721938e30cc1b9a448c43ae9881b7e"
+  ],
+  "source_directory": "/workspace/scratch/a7b2f860c4e3/console_refresh_20261204/MegaCD_MiSTer",
+  "upstream_repository": "MiSTer-devel/MegaCD_MiSTer",
+  "upstream_commit": "a3a3da81d04b22533def34f26eb9d748be9d2d0c",
+  "original_llapi_repository": "MiSTer-LLAPI/MegaCD_MiSTer",
+  "original_llapi_commit": "9ab86b1829721938e30cc1b9a448c43ae9881b7e",
+  "preserved_legacy_release_history": true,
+  "source_patch": "MegaCD_LLAPI12_source.patch",
+  "source_patch_base": "9ab86b1829721938e30cc1b9a448c43ae9881b7e",
+  "source_patch_sha256": "23462d2fb87ce667cd704f13a0c035ab398e84b43f8a5a605fbd47138a483b07",
+  "source_patch_excludes": [
+    "docs/",
+    "releases/"
+  ],
+  "source_files_changed_vs_legacy": {
+    "MegaCD.qsf": {
+      "bytes": 3303,
+      "sha256": "432dbdfe62b4d328a394f0a8de11b34b051c8f7d80d69656c3a07a0eda3571e6"
+    },
+    "MegaCD.sv": {
+      "bytes": 36647,
+      "sha256": "3658be226c7fb4898d37e2a99dba7dea3bfb75c5859cdb401374cc781bd2c272"
+    },
+    "files.qip": {
+      "bytes": 2325,
+      "sha256": "3bb9fb3d0d2bcbfff09c75d190356dbdfe37a9ea99cfe6584294b04b0a3f1079"
+    },
+    "llapi/README.pt.md": {
+      "bytes": 8683,
+      "sha256": "d82693a66827a5718a16680efa6bf1a552b4fa1b9c91e75ea1a113d13ee7a023"
+    },
+    "llapi/UPSTREAM.json": {
+      "bytes": 2761,
+      "sha256": "f66341d6f065658823b0c1f8da13158a2de8c607be7d2e4a75f7323c1e3738e8"
+    },
+    "llapi/constraints.sdc": {
+      "bytes": 2361,
+      "sha256": "c70a402207ee6742ded0ed63c24983d2e0b4d8fb573771c065080859c45d5630"
+    },
+    "llapi/rtl/llapi_controller_port.sv": {
+      "bytes": 2202,
+      "sha256": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75"
+    },
+    "llapi/rtl/llapi_protocol.sv": {
+      "bytes": 33207,
+      "sha256": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a"
+    },
+    "llapi/rtl/llapi_snapshot_cdc.sv": {
+      "bytes": 3579,
+      "sha256": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27"
+    },
+    "llapi/rtl/megacd_llapi_bridge.sv": {
+      "bytes": 5110,
+      "sha256": "2bc01e969d0c7a0ebb53a5834bfcf8a4ba2e13eb1c5184d20b1dc16e1959a2a4"
+    },
+    "llapi/rtl/megacd_llapi_decode.sv": {
+      "bytes": 1985,
+      "sha256": "876ce8adb27f6cf46e6f371690e6cbf180795cb06a45365e5d33fab7c04b91ce"
+    },
+    "llapi/tests/extract_native_routes.py": {
+      "bytes": 8167,
+      "sha256": "eb09035adec5ee709344b3290ca5b46e8845e0305418624ad07b14cb1bdf8b35"
+    },
+    "llapi/tests/llapi_test_peer.sv": {
+      "bytes": 2431,
+      "sha256": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77"
+    },
+    "llapi/tests/run_tests.py": {
+      "bytes": 6509,
+      "sha256": "85c60792ac300aed8e106359d3f99e9a16da5ceaac61c74343f2c1f216dbec01"
+    },
+    "llapi/tests/tb_llapi12_port.sv": {
+      "bytes": 6744,
+      "sha256": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3"
+    },
+    "llapi/tests/tb_megacd_decode.sv": {
+      "bytes": 3087,
+      "sha256": "ca897acf04bcb11a171f0b627670983a175813d842f11e9b5140366c860101f0"
+    },
+    "llapi/tests/tb_megacd_native_routes.sv": {
+      "bytes": 4748,
+      "sha256": "efe142c169a48209a52258a4c008aa8d54583db197e0c64488fc49fd590fa2d8"
+    },
+    "llapi/tests/tb_megacd_serial_bridge.sv": {
+      "bytes": 10720,
+      "sha256": "f0e4e55a212f9aaf9b0c5b43ad89240b2cbe8df48c2b3c434d36757036888c91"
+    },
+    "llapi/tests/tb_snapshot_cdc.sv": {
+      "bytes": 2331,
+      "sha256": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400"
+    },
+    "llapi/tests/test_cdc_constraints.tcl": {
+      "bytes": 4821,
+      "sha256": "2ae2b132695141ab80f0ca832bad460e0656469b9c3da5b6e0e86b83ba47e59b"
+    },
+    "llapi/tests/test_guide_menu.py": {
+      "bytes": 1176,
+      "sha256": "43a8a1ceb9303967b3d7256f022c43fbba5bfadb175c65696f9dd7972a210f52"
+    },
+    "rtl/GEN/T80/T80.vhd": {
+      "bytes": 35313,
+      "sha256": "b84d143eab87e7df2ec1e9d81a68381d820803ace42cebd3ce69690f5e101c2c"
+    },
+    "rtl/GEN/audio_iir_filter.v": {
+      "bytes": 5325,
+      "sha256": "4dc9835935df5c3918fd6d78c4a101d34709bf51f07eed0d66fd2e3abe84adbb"
+    },
+    "rtl/GEN/gen.sv": {
+      "bytes": 27358,
+      "sha256": "ab0ad885822a48cdd2ef45035742389b82e6a1260160bb3a86c2982600837c26"
+    },
+    "rtl/GEN/genesis_lpf.v": {
+      "bytes": 3361,
+      "sha256": "ea1d11ca3b4d4eeb9a8c0bdfd6a7137d89428477b54f83e7459cbf0dab4df310"
+    },
+    "rtl/audio_fix.sv": {
+      "bytes": 1709,
+      "sha256": "fcbb36378b33602183808bdb540679451ce7dd22516e25d0c5ea1b5de9b2d9cb"
+    },
+    "sys/audio_out.sv": {
+      "bytes": 6483,
+      "sha256": "11aab123cce330e894d3ce9cf18e71460edbee43d3580a76d3bd1d516b3df40c"
+    },
+    "sys/emu_ports.vh": {
+      "bytes": 4025,
+      "sha256": "0b8f96815236ea4fcfec6fa3592b58f4c53f12094f31a26fd509709b503225e0"
+    },
+    "sys/hps_io.sv": {
+      "bytes": 26631,
+      "sha256": "fc939385b3fdd920e70de93b37e4bbde2ed759bba4f7888bde67f577814e708f"
+    },
+    "sys/osd.v": {
+      "bytes": 7644,
+      "sha256": "3d544d9ed6e3e39b49ec814dff884176e7f6a052e4a5693a9c5f0e6005e9d83e"
+    },
+    "sys/sys.qip": {
+      "bytes": 3306,
+      "sha256": "246a7032e993b5e0591d22122921fd919e55dc49441fe6b2ee2b80e98fd40f84"
+    },
+    "sys/sys_top.v": {
+      "bytes": 44952,
+      "sha256": "9bc5562bcc9d923aa3bff1a9c976c52492edb9ef981f428b7a4101c919a711b8"
+    }
+  },
+  "functional_receipt": "VALIDATION.json",
+  "functional_receipt_sha256": "92edf8c4bcb43c6d5bf1e9ff8cb70620dbfb8a174d442089166cba41c2f69df8",
+  "functional_suites_passed": 11,
+  "source_hashes_still_match_validation": true,
+  "new_source_whitespace_check": "PASS with cr-at-eol; byte-identical canonical protocol whitespace preserved separately",
+  "native_active_files_compared": 208,
+  "native_top_preservation": "All original statements match after reversing the documented integration substitutions",
+  "required_sdc": [
+    "sys/sys_top.sdc",
+    "MegaCD.sdc",
+    "llapi/constraints.sdc"
+  ],
+  "quartus_compiled": false,
+  "rbf_generated": false,
+  "timing_accepted": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "publication": "pending_central_documentation_only",
+  "destination_when_artifacts_accepted": "_SNAC+LLAPI Enhanced/_Experimental",
+  "remote_core_branch_created": false,
+  "remote_core_pull_request_created": false,
+  "source_reconstruction": "SOURCE-REVIEW.json",
+  "reconstructed_complete_tree": "e4fee7b15a2d6210a2ede30a08ea8d9e4dd12946"
+}

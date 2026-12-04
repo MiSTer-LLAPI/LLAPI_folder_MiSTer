@@ -2,17 +2,19 @@
 
 **Auditoria: 4 de dezembro de 2026. Âmbito: 17 projetos, 20 variantes regulares.** O objetivo é integrar o upstream atual de cada core e o transporte LLAPI 1.2, preservando perfis, periféricos e variantes existentes. [inventory.json](inventory.json) contém SHAs completos, ramos, URLs, cabos, proveniência e estado de validação.
 
-## Estado atual — 4 de dezembro, compilação do piloto em curso
+## Estado atual — 4 de dezembro, 21:36 UTC
 
 **SMS é o piloto, com o upstream atual e LLAPI 1.2 publicados no ramo de integração.** O head [b61fec67](https://github.com/MiSTer-LLAPI/SMS_MiSTer/commit/b61fec67b3fb359f96d1980230220e3f63658da4) tem a árvore `56aab2fbc6fc801b36803d9d7f2cbd9ddc148331`, idêntica à fonte revista. O histórico LLAPI original foi preservado pelo [merge 0b7a08a3](https://github.com/MiSTer-LLAPI/SMS_MiSTer/commit/0b7a08a3d9370e1b4ca01bcfdc0b1ec75abbed17); o [draft PR #3](https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/3) permanece aberto.
 
-**As dez suites funcionais e os 22 testes dos helpers do terceiro run passaram no CI; a compilação está em curso.** Os testes incluem a distinção entre Start Mega Drive e Pause SMS, a comunicação série real simulada, os dois jogadores, mailboxes coerentes e encaminhamento nativo USB gun/paddle. A correção acrescenta a reprodução das duplicações do router, mantendo as verificações estritas das constraints. Os resultados são ligados ao commit remoto e aos ZIPs originais de validação.
+**As dez suites funcionais e os 22 testes dos helpers do terceiro run passaram no CI. A última fase interna observada foi a descarga da imagem Docker, ainda em curso às 21:32 UTC; não existe confirmação de arranque do compilador nesse instante.** Os testes incluem a distinção entre Start Mega Drive e Pause SMS, a comunicação série real simulada, os dois jogadores, mailboxes coerentes e encaminhamento nativo USB gun/paddle. A correção acrescenta a reprodução das duplicações do router, mantendo as verificações estritas das constraints. Os resultados são ligados ao commit remoto e aos ZIPs originais de validação.
 
 O primeiro build não gerou RBF: Quartus 20 selecionou um QIP inexistente. A [correção #4](https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/4) fixa **Quartus 17.0.2 Build 602 Lite**, cuja versão real foi confirmada no segundo run. Esse [segundo run 47417227582](https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47417227582) gerou um RBF, mas foi rejeitado: o router duplicou registos do mailbox e o SDC recusou endpoints ambíguos; um cenário de temperatura teve ainda setup HDMI de **−0,146 ns**. O RBF fica preservado como evidência e não foi publicado no Update All.
 
 A [correção #5](https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/5) preserva os registos apenas dentro do mailbox LLAPI, mantém todos os limites de 8 ns e separa falhas de timing de erros de leitura SDC. O [terceiro run 47425547408](https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47425547408) volta a medir os resultados. Ainda não há novo RBF publicado desta ronda; timing, CDC físico e hardware não estão aprovados pelos testes funcionais. O Update All mantém os builds experimentais do trabalho anterior.
 
-**ColecoVision também tem o candidato-fonte publicado:** [draft PR #1](https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/pull/1), commit `4f95d7d00577f43ae6ff36de42c57f735cff897b`, integrando os quatro commits upstream auditados. Conserva os oito slots de save states e o teclado numérico, os perfis manuais de ambos os jogadores e o Controller Guide informativo. As 13 suites funcionais passaram; a receita antiga de compilação está bloqueada porque não corresponde ao novo candidato. [Fontes e recibos Coleco](candidates/ColecoVision/README.pt.md). Ainda não há build Quartus, novo RBF ou publicação dessa atualização no Update All.
+**ColecoVision tem a fonte e a nova receita publicadas:** [draft PR #1](https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/pull/1), commit [`1525e351`](https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/commit/1525e35196f2dfbcb25159abe736af930f2d9dd1), com os quatro commits upstream integrados. Conserva oito slots de save states, teclado numérico, perfis manuais e Guide informativo. Os 25 testes dos helpers, as 13 suites funcionais e o gate de upstream passaram no [run 47428811699](https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/actions/runs/47428811699). A etapa agrupada de preparação/compilação/STA está em curso, sem confirmação de RBF ou aprovação física. [Fontes e recibos Coleco](candidates/ColecoVision/README.pt.md).
+
+**MegaCD e TurboGrafx16 já têm a implementação de fontes revista, com 11 grupos de testes aprovados em cada core.** Cada candidato integra os cinco commits upstream auditados, mantém perfis manuais/Guide informativo e preserva as funções nativas. O conector recusou a escrita nos respetivos repositórios; as fontes estão publicadas como patches reproduzíveis no repositório central: [MegaCD](candidates/MegaCD/README.pt.md) e [TurboGrafx16](candidates/TurboGrafx16/README.pt.md). A reaplicação dos patches reconstrói as árvores completas revistas, incluindo os objetos históricos herdados. Não foi criado um ramo/PR remoto desses cores, não foi executado Quartus e não existem RBFs novos dessas duas migrações.
 
 ## Destino no Update All
 
@@ -38,9 +40,9 @@ As 20 variantes são os RBFs de consola diretamente em `_LLAPI`: 17 projetos mai
 | Projeto | Variantes regulares | Upstream auditado | Base de integração | Commits a rever |
 | --- | --- | --- | --- | --- |
 | SMS | normal | [bb77fbd8](https://github.com/MiSTer-devel/SMS_MiSTer/tree/bb77fbd8deca57e384d276e0ddb0454ee0242d32) | piloto publicado; integração dos 76 commits | 0 na base auditada |
-| MegaCD | normal | [a3a3da81](https://github.com/MiSTer-devel/MegaCD_MiSTer/tree/a3a3da81d04b22533def34f26eb9d748be9d2d0c) | legado `9ab86b18` | 5 |
-| TurboGrafx16 | normal | [827d45f4](https://github.com/MiSTer-devel/TurboGrafx16_MiSTer/tree/827d45f45799b8ab3a536510847f2108a92e81bd) | legado `28c46a25` | 5 |
-| ColecoVision | normal | [af4d36f3](https://github.com/MiSTer-devel/ColecoVision_MiSTer/tree/af4d36f3440a2b77f75944ad931f8f58622d12a6) | candidato publicado `4f95d7d0`, perfis 1.2 | 0 na base auditada |
+| MegaCD | normal | [a3a3da81](https://github.com/MiSTer-devel/MegaCD_MiSTer/tree/a3a3da81d04b22533def34f26eb9d748be9d2d0c) | candidato em patch `0b803de2`, 11 grupos PASS | 0 na base auditada |
+| TurboGrafx16 | normal | [827d45f4](https://github.com/MiSTer-devel/TurboGrafx16_MiSTer/tree/827d45f45799b8ab3a536510847f2108a92e81bd) | candidato em patch `767defc3`, 11 grupos PASS | 0 na base auditada |
+| ColecoVision | normal | [af4d36f3](https://github.com/MiSTer-devel/ColecoVision_MiSTer/tree/af4d36f3440a2b77f75944ad931f8f58622d12a6) | publicado `1525e351`, receita em execução | 0 na base auditada |
 | Gameboy | normal | [f6796f3a](https://github.com/MiSTer-devel/Gameboy_MiSTer/tree/f6796f3a021db61f804c3151678941ce4d74a3b9) | legado `3cc0566c` | 11 |
 | GBA | normal, Accuracy | [93790a02](https://github.com/MiSTer-devel/GBA_MiSTer/tree/93790a023395bbd90e5eaf4dfb2cb5910afd55f5) | legado normal/Accuracy | 6 / 0 no accuracy; rever 16 do master |
 | MegaDrive | normal | [1b3f21f4](https://github.com/MiSTer-devel/MegaDrive_MiSTer/tree/1b3f21f4dc958a3e133c40e1828ba531b87a56f9) | legado `9d00b8c6` | 14 |
@@ -64,7 +66,7 @@ Reutilizar em especial:
 
 ## Cabos e material de ensaio
 
-**Produto listado não equivale a posse ou stock físico confirmado.** A confirmação explícita do utilizador aplica-se ao **cabo Vectrex**. Os restantes produtos abaixo foram encontrados e lidos no catálogo; a disponibilidade para os ensaios permanece a confirmar.
+**Produto listado não equivale a posse ou stock físico confirmado.** A confirmação explícita do utilizador aplica-se ao **cabo Vectrex e ao BlisSTer para esse ensaio**. Revisão e firmware do BlisSTer continuam por registar. Os restantes produtos abaixo foram encontrados e lidos no catálogo; a disponibilidade para os ensaios permanece a confirmar.
 
 | Família | Cores ou uso | Cabo UltimateMiSTer verificado |
 | --- | --- | --- |
@@ -82,7 +84,7 @@ Reutilizar em especial:
 
 ## Prioridade das novas consolas
 
-**Vectrex é a primeira nova integração**, porque o cabo está confirmado e o comando é documentado. [VEC=5 na API](https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit); [botões físicos 1–4→HID1–4](https://cdn.shopify.com/s/files/1/0674/4742/3196/files/vec_480x480.png?v=1712172889). O [relatório LLAPI](https://bliss-box.com/pages/integration) transporta X/Y nos bytes 4/5. Usar analógico contínuo e verificar centro, escala/polaridade e quatro botões, primeiro numa porta e depois em duas quando existir um segundo conjunto de ensaio. Preservar P2 VecVoice. O [upstream auditado](https://github.com/MiSTer-devel/Vectrex_MiSTer/tree/33a82999e2ffaede20e50693db469bf9b0f57705) exige SDRAM ≥ 32 MB. O [candidato-fonte Vectrex](candidates/Vectrex/README.pt.md) conserva o patch completo, a prova de reaplicação e os 10 testes funcionais aprovados. Ainda não houve compilação Quartus, geração de RBF ou publicação deste port no Update All.
+**Vectrex é a primeira nova integração**, com cabo Vectrex e **BlisSTer confirmados pelo utilizador**. A [ficha de ensaio](candidates/Vectrex/HARDWARE-TEST.pt.md) já identifica esse conjunto; firmware, revisão e resultados continuam pendentes. [VEC=5 na API](https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit); [botões físicos 1–4→HID1–4](https://cdn.shopify.com/s/files/1/0674/4742/3196/files/vec_480x480.png?v=1712172889). O [relatório LLAPI](https://bliss-box.com/pages/integration) transporta X/Y nos bytes 4/5. Usar analógico contínuo e verificar centro, escala/polaridade e quatro botões, primeiro numa porta e depois em duas quando existir um segundo conjunto de ensaio. Preservar P2 VecVoice. O [upstream auditado](https://github.com/MiSTer-devel/Vectrex_MiSTer/tree/33a82999e2ffaede20e50693db469bf9b0f57705) exige SDRAM ≥ 32 MB. O [candidato-fonte Vectrex](candidates/Vectrex/README.pt.md) conserva o patch completo, a prova de reaplicação e os 10 testes funcionais aprovados. Ainda não houve compilação Quartus, geração de RBF ou publicação deste port no Update All.
 
 | Candidato | Condição para avançar |
 | --- | --- |
@@ -97,7 +99,7 @@ Estes seis candidatos constam da [lista oficial de consolas](https://mister-deve
 ## Sequência e critérios
 
 1. **Concluir SMS**: acompanhar a validação CI do commit remoto, depois build, timing/CDC físico e ensaio com cabo DB9/BlisSTer ou GPA. Usar SMS ID22 e Mega Drive ID20/21 com o cabo DB9 documentado; verificar Pause/Start, USB, gun/paddle e os modos SNAC/Gear2Gear. Registar o modelo e firmware do adaptador usado.
-2. **Migrações menores**: Coleco (4 commits), MegaCD e TurboGrafx16 (5 cada), depois Gameboy/GBA, conforme material de ensaio disponível. Coleco reutiliza 1.2 e a família DB9; o cabo PCE/TG16 depende do conector do comando. GBA Accuracy mantém validação própria.
+2. **Migrações menores**: concluir a validação da receita Coleco e preparar os builds dos candidatos MegaCD/TurboGrafx16 já revistos; depois Gameboy/GBA, conforme material de ensaio disponível. Coleco reutiliza 1.2 e a família DB9; o cabo PCE/TG16 depende do conector do comando. GBA Accuracy mantém validação própria.
 3. **Integrações intermédias**: MegaDrive, 32X, SGB e NES; rever clocks e periféricos.
 4. **Validação dedicada**: SNES NTT, Lynx/ComLynx, Atari7800, N64 rumble/80MHz, Saturn Single/Dual e PSX rumble. Rever NeoGeo Enhanced em paralelo sem refazer o port.
 5. **Novos cores**: Vectrex primeiro; Channel F condicionado ao cabo; restantes com comandos alternativos explicitamente identificados.

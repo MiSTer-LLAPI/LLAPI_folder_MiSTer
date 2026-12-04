@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "core": "MegaCD",
+  "source_commit": "0b803de2b8f5cb912e291b6e57bc72438e1ae4ce",
+  "expected_tree": "e4fee7b15a2d6210a2ede30a08ea8d9e4dd12946",
+  "reconstructed_tree": "e4fee7b15a2d6210a2ede30a08ea8d9e4dd12946",
+  "accepted_for_source_reconstruction": true,
+  "recipe": "read-tree legacy; apply --cached source patch; restore one historical official release object from upstream parent; write-tree",
+  "patch_base": "9ab86b1829721938e30cc1b9a448c43ae9881b7e",
+  "upstream_parent": "a3a3da81d04b22533def34f26eb9d748be9d2d0c",
+  "ordered_local_merge_parents": [
+    "a3a3da81d04b22533def34f26eb9d748be9d2d0c",
+    "9ab86b1829721938e30cc1b9a448c43ae9881b7e"
+  ],
+  "patch_sha256": "23462d2fb87ce667cd704f13a0c035ab398e84b43f8a5a605fbd47138a483b07",
+  "upstream_release_restored_from_parent": {
+    "path": "releases/MegaCD_20260603.rbf",
+    "mode": "100644",
+    "git_blob_sha": "dbe84a877371c4baf8b615e6bdb282f6208ebb24"
+  },
+  "all_other_paths_reconstructed_by_patch_and_legacy_parent": true,
+  "tracked_checkout_modified": false,
+  "new_rbf_generated": false,
+  "quartus_compiled": false,
+  "timing_accepted": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "publication": "pending_central_documentation_only",
+  "remote_core_branch_created": false,
+  "remote_core_pull_request_created": false
+}
