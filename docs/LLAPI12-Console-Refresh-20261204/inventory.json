@@ -49,122 +49,164 @@
   "sms_current_status": {
     "repository": "MiSTer-LLAPI/SMS_MiSTer",
     "branch": "feature/llapi12-upstream-refresh",
-    "remote_branch_created": true,
-    "branch_status_source": "head e draft PR confirmados via conector; publicação e conferência de bytes comunicadas pelo responsável da integração",
-    "parents": [
-      "de92ad2b4a40391d41eacb5e0ce681fa9ef27e47",
-      "bb77fbd8deca57e384d276e0ddb0454ee0242d32"
-    ],
+    "status_snapshot_at": "2026-12-04T21:12:47.375908+00:00",
+    "phase": "dez suites funcionais e 22 testes dos helpers aprovados no terceiro CI; Quartus em curso",
+    "complete_source_published": true,
+    "published_feature_head": "b61fec67b3fb359f96d1980230220e3f63658da4",
+    "published_source_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331",
+    "draft_pr": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/3",
+    "published_legacy_history_merge": "0b7a08a3d9370e1b4ca01bcfdc0b1ec75abbed17",
+    "upstream_commit": "bb77fbd8deca57e384d276e0ddb0454ee0242d32",
+    "legacy_llapi_commit": "de92ad2b4a40391d41eacb5e0ce681fa9ef27e47",
+    "remote_tree_matches_reviewed_local_tree": true,
     "functional_validation": {
-      "scope": "9 suites de base PASS; hashes abaixo pertencem ao snapshot de base. 2/2 verificações dirigidas de encaminhamento nativo PASS após guard USB gun/paddle; resultados funcionais não aprovam Quartus/timing/hardware.",
-      "checked_at": "2026-12-04T19:41:58.013002+00:00",
-      "suites_total": 9,
-      "suites_passed": 9,
-      "cases": [
-        {
-          "case": "cdc_inventory",
-          "passed": true
-        },
-        {
-          "case": "llapi12_port_ack0",
-          "passed": true
-        },
-        {
-          "case": "llapi12_port_ack1",
-          "passed": true
-        },
-        {
-          "case": "mailbox_20_half31",
-          "passed": true
-        },
-        {
-          "case": "mailbox_20_half7",
-          "passed": true
-        },
-        {
-          "case": "sms_decode",
-          "passed": true
-        },
-        {
-          "case": "sms_serial_half31001",
-          "passed": true
-        },
-        {
-          "case": "sms_serial_half9311",
-          "passed": true
-        },
-        {
-          "case": "unchanged_contracts_and_pin_mux",
-          "passed": true
-        }
-      ],
-      "source_sha256": {
-        "llapi/rtl/llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
-        "llapi/rtl/llapi_controller_port.sv": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
-        "llapi/rtl/llapi_snapshot_cdc.sv": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27",
-        "llapi/rtl/sms_llapi_decode.sv": "5823ff71b30641fdaafcf530685bd925be3441fea59c895f4591e8758de009cd",
-        "llapi/rtl/sms_llapi_bridge.sv": "76ec147ebe9219ee7d1452aca4071ceaf7b3f16c8223845814c41e4d47828559",
-        "SMS.sv": "77a994b83c6e4762c5593cb072cb9e2fabacfb0a8afe724480e1eaa4517aa88a",
-        "files.qip": "ea09e7c5174a11beae18cef8f5ca1aa683b3f06f49b6228be5340dc9b9dc8146",
-        "llapi/constraints.sdc": "35b3c29feebff205b9fe3376846880754def533956d83ada1fa68a8c08facdb6",
-        "llapi/tests/llapi_test_peer.sv": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77",
-        "llapi/tests/run_tests.py": "df0e6714f95ec9430886ba136466e3b04b264eaadc0ab5c0b40dec1c98e564ac",
-        "llapi/tests/tb_llapi12_port.sv": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3",
-        "llapi/tests/tb_sms_decode.sv": "eccf15571fc8c18c29c4bc6a17118606482129982827d3fcea771889a02ab6c0",
-        "llapi/tests/tb_sms_serial_bridge.sv": "111937e85b570a874b438dab84bd8bbefd6688e2679ebb115c7fd748fc80feb8",
-        "llapi/tests/tb_snapshot_cdc.sv": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400",
-        "llapi/tests/test_cdc_constraints.tcl": "11d66288fb30e32d0c1a3a8ea6ab9211e22ea1a11b3a62eadca1d7ff482faa86"
+      "scope": "full_functional",
+      "status": "passed_remote_third_run",
+      "remote_commit_ci_verified": true,
+      "local_repair_validation": {
+        "build_helper_tests_passed": 22,
+        "targeted_native_route_suites_passed": 2,
+        "cdc_qip_and_duplicate_rejection_fixtures_passed": true,
+        "independent_review": true,
+        "rtl_changed": false
       },
-      "integration_review_status": "Correções MD Start versus SMS Pause e encaminhamento USB gun/paddle concluídas; validação CI do commit remoto em execução.",
-      "final_validation_complete": false,
-      "targeted_native_routing": {
-        "total": 2,
-        "passed": 2,
-        "basis": "Resultado comunicado pelo responsável da integração após a correção USB gun/paddle; não reinterpretar como aprovação física."
-      },
-      "base_corrections": [
-        "Start Mega Drive não aciona Pause SMS",
-        "Encaminhamento correto dos pares USB gun/paddle"
-      ],
-      "remote_commit_ci_verified": false
+      "source_commit": "b61fec67b3fb359f96d1980230220e3f63658da4",
+      "suites_total": 10,
+      "suites_passed": 10,
+      "build_wrapper_unit_tests_passed": 22,
+      "artifact_id": 15891030716,
+      "original_zip_sha256": "62f77759046e171639fd149998e4966df179b6239a047e5b8fe320048b442c9e",
+      "original_zip_bytes": 125194
     },
+    "ci_run": {
+      "id": 47425547408,
+      "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47425547408",
+      "head_sha": "b61fec67b3fb359f96d1980230220e3f63658da4",
+      "status": "in_progress",
+      "conclusion": null,
+      "validate_job": {
+        "id": 145364978322,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "compile_job": {
+        "id": 145366000664,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    },
+    "compiler_contract": {
+      "version": "17.0.2 Build 602 Lite Edition",
+      "image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+      "repair_pr": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/4"
+    },
+    "previous_attempts": [
+      {
+        "run_id": 47413861152,
+        "head_sha": "3385733fae6d6406d78c8324e7eee60ccb6a5d5e",
+        "validate": "success",
+        "compile": "failure",
+        "rbf_generated": false,
+        "cause": "Quartus 20 selecionou sys/pll_q20.qip inexistente; corrigido usando versão nativa 17.0.2.",
+        "evidence_preserved": true
+      },
+      {
+        "run_id": 47417227582,
+        "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47417227582",
+        "head_sha": "c24d1cdfa7533da85482cc62ca5330d5cd9d245c",
+        "validate": "success",
+        "compile": "failure",
+        "functional_validation": {
+          "scope": "full_functional",
+          "suites_total": 10,
+          "suites_passed": 10,
+          "cases": [
+            {
+              "case": "cdc_inventory",
+              "passed": true
+            },
+            {
+              "case": "llapi12_port_ack0",
+              "passed": true
+            },
+            {
+              "case": "llapi12_port_ack1",
+              "passed": true
+            },
+            {
+              "case": "mailbox_20_half31",
+              "passed": true
+            },
+            {
+              "case": "mailbox_20_half7",
+              "passed": true
+            },
+            {
+              "case": "sms_decode",
+              "passed": true
+            },
+            {
+              "case": "sms_native_routes",
+              "passed": true
+            },
+            {
+              "case": "sms_serial_half31001",
+              "passed": true
+            },
+            {
+              "case": "sms_serial_half9311",
+              "passed": true
+            },
+            {
+              "case": "unchanged_contracts_and_pin_mux",
+              "passed": true
+            }
+          ],
+          "sources_sha256": {
+            "llapi/rtl/llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+            "llapi/rtl/llapi_controller_port.sv": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+            "llapi/rtl/llapi_snapshot_cdc.sv": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27",
+            "llapi/rtl/sms_llapi_decode.sv": "5823ff71b30641fdaafcf530685bd925be3441fea59c895f4591e8758de009cd",
+            "llapi/rtl/sms_llapi_bridge.sv": "76ec147ebe9219ee7d1452aca4071ceaf7b3f16c8223845814c41e4d47828559",
+            "SMS.sv": "3c55e569fe445c6dfda5384fc87fd0d0a44059846478be8a59bdf0afe4542d65",
+            "files.qip": "ea09e7c5174a11beae18cef8f5ca1aa683b3f06f49b6228be5340dc9b9dc8146",
+            "llapi/constraints.sdc": "35b3c29feebff205b9fe3376846880754def533956d83ada1fa68a8c08facdb6",
+            "llapi/tests/extract_native_routes.py": "fe93fb6766b7f880c0a6b564c178b4645ec1ec6427c5296d54b6a710486ef5e9",
+            "llapi/tests/llapi_test_peer.sv": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77",
+            "llapi/tests/run_tests.py": "7c225de23c2c31836d84ea7de02e136e32505b714e9cc96fff5e059768b60325",
+            "llapi/tests/tb_llapi12_port.sv": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3",
+            "llapi/tests/tb_sms_decode.sv": "eccf15571fc8c18c29c4bc6a17118606482129982827d3fcea771889a02ab6c0",
+            "llapi/tests/tb_sms_native_routes.sv": "c84148157841b405fa4dd7c598c5ca32474169f8cd60d9ef96267207a93b75c3",
+            "llapi/tests/tb_sms_serial_bridge.sv": "111937e85b570a874b438dab84bd8bbefd6688e2679ebb115c7fd748fc80feb8",
+            "llapi/tests/tb_snapshot_cdc.sv": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400",
+            "llapi/tests/test_cdc_constraints.tcl": "11d66288fb30e32d0c1a3a8ea6ab9211e22ea1a11b3a62eadca1d7ff482faa86"
+          },
+          "remote_commit_ci_verified": true,
+          "artifact_id": 15883594009,
+          "original_zip_sha256": "6c00473eb536bcc50b383d72667cc69643292c48d978aa4ff5d6107690b07052",
+          "build_wrapper_unit_tests_passed": 21,
+          "source_commit": "c24d1cdfa7533da85482cc62ca5330d5cd9d245c"
+        },
+        "rbf_generated": true,
+        "rbf_sha256": "00932e70ec278777efd2909a2ad1c0518b89834d0e271afceb6675d330b26834",
+        "rbf_bytes": 4154252,
+        "compiler_observed": "17.0.2 Build 602 07/19/2017 SJ Lite Edition",
+        "changed_tracked_sources": [],
+        "constraints_passed": false,
+        "multicorner_setup_slack_ns": -0.146,
+        "cause": "O router duplicou holding[20] e request_level; a seleção estrita do SDC LLAPI recusou endpoints ambíguos. Margem setup multicorner HDMI também negativa.",
+        "repair_pr": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/5",
+        "evidence_preserved": true,
+        "published_to_update_all": false
+      }
+    ],
     "quartus_compiled": false,
     "timing_accepted": false,
     "physical_cdc_verified": false,
     "hardware_tested": false,
-    "new_rbf_generated": false,
+    "new_rbf_generated_observed": false,
     "new_rbf_published": false,
     "update_all_changed_by_this_refresh": false,
-    "next": "Concluir validação CI no run 47413861152; depois Quartus/timing/CDC físico e hardware, antes de preparar RBF LLAPI12 em _SNAC+LLAPI Enhanced/_Experimental.",
-    "source_upload_status": "RTL, testes, helpers, documentação, SMS.sv e files.qip publicados e conferidos; histórico LLAPI preservado por merge; workflow publicado no commit 3385733f",
-    "complete_source_published": true,
-    "initial_local_source_tree": "9144ab36b0b3078cbc5744ec78b52905e80a8426",
-    "initial_local_source_tree_note": "Snapshot inicial; não representa a revisão atual em curso.",
-    "source_publication": {
-      "driver_rtl_and_helpers_published": true,
-      "integration_tests_workflow_complete": true,
-      "draft_pr": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/3",
-      "observed_pr_head": "3385733fae6d6406d78c8324e7eee60ccb6a5d5e",
-      "basis": "Estado de publicação e conferência de bytes comunicado pelo responsável da integração; commits, workflow e run no head 3385733f confirmados via conector.",
-      "integration_and_tests_published": true,
-      "documentation_published": true,
-      "top_and_qip_published": true,
-      "byte_verification": "Fontes publicadas conferidas byte a byte pelo responsável da integração; estado não equivale a aprovação Quartus.",
-      "workflow_published": true,
-      "legacy_history_merge": "0b7a08a3d9370e1b4ca01bcfdc0b1ec75abbed17",
-      "legacy_history_merge_url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/commit/0b7a08a3d9370e1b4ca01bcfdc0b1ec75abbed17",
-      "observed_head_url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/commit/3385733fae6d6406d78c8324e7eee60ccb6a5d5e",
-      "observed_head_change": "Build and verify the complete SMS upstream refresh with LLAPI 1.2",
-      "workflow_path": ".github/workflows/llapi12-upstream-refresh.yml",
-      "workflow_blob": "c4a5c6db4e79fa0f10d3c8732e4bbdccb3a109b1",
-      "workflow_url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/blob/3385733fae6d6406d78c8324e7eee60ccb6a5d5e/.github/workflows/llapi12-upstream-refresh.yml",
-      "cleanup_commits": [
-        "22d0d3d7ee3b2cd892d17a895432b212ffde2cbe",
-        "6ffd6608898e733702eef35604df6e1827e15a6e"
-      ]
-    },
-    "published_feature_head": "3385733fae6d6406d78c8324e7eee60ccb6a5d5e",
-    "published_legacy_history_merge": "0b7a08a3d9370e1b4ca01bcfdc0b1ec75abbed17",
     "planned_distribution": {
       "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
       "after_validation": "_SNAC+LLAPI Enhanced/_Console",
@@ -172,21 +214,14 @@
       "preserve_existing_classic": true,
       "status": "destino planeado; não constitui publicação de novo RBF"
     },
-    "status_snapshot_at": "2026-12-04T20:00:17Z",
-    "ci_run": {
-      "id": 47413861152,
-      "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47413861152",
-      "head_sha": "3385733fae6d6406d78c8324e7eee60ccb6a5d5e",
-      "status": "in_progress",
-      "conclusion": null,
-      "checked_at": "2026-12-04T20:00:17Z",
-      "validate_job": {
-        "id": 145324285223,
-        "status": "in_progress",
-        "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47413861152/job/145324285223"
-      },
-      "quartus_compile_started": false,
-      "snapshot_note": "Consultar o run para o estado posterior; um run iniciado não equivale a validação ou compilação aprovada."
+    "next": "Concluir o terceiro build, rever os relatórios originais e publicar o RBF em Enhanced/_Experimental apenas se a integração/constraints forem verificadas; estado de timing preservado.",
+    "cdc_repair": {
+      "pr": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/5",
+      "local_commit": "fcb2cbba096548886ad9278df3c7779b0297b44f",
+      "uploaded_head": "842e3eb200be4f3b40c15703e0f2502d27d01a6f",
+      "merge_commit": "b61fec67b3fb359f96d1980230220e3f63658da4",
+      "exact_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331",
+      "scope": "Oito assignments limitados ao mailbox, diagnóstico de seleção, fixtures de duplicação real Quartus, distinção de falha timing/SDC e timestamps do processo. Todos os limites de 8ns e flags de aceitação conservados."
     }
   },
   "projects": [
@@ -230,7 +265,7 @@
       ],
       "reusable_integrations": [],
       "source_audit": "SMS_MiSTer/llapi/UPSTREAM.json",
-      "refresh_status": "fontes/testes/helpers/documentação/workflow publicados; merge LLAPI 0b7a08a3 preservado, head 3385733f; 9 suites de base PASS + 2/2 dirigidas; CI validate em execução às 20:00 UTC; Quartus/hardware pendentes; sem novo RBF",
+      "refresh_status": "Fonte b61fec67 publicada; tree56aab2fb idêntica à correção revista; terceiro run47425547408 com10suites funcionais e22testes helpers PASS, Quartus em curso. O RBF do segundo run foi rejeitado por erro SDC e não publicado.",
       "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
       "implementation_note_pt": "Piloto: quatro modos USER I/O explícitos; conservar SNAC, Gear2Gear, USB e ID22 SMS / IDs20–21 Mega Drive.",
       "priority_group": 0,
@@ -256,7 +291,8 @@
         "preserve_existing_classic": true,
         "status": "destino planeado; não constitui publicação de novo RBF"
       },
-      "published_feature_head": "3385733fae6d6406d78c8324e7eee60ccb6a5d5e"
+      "published_feature_head": "b61fec67b3fb359f96d1980230220e3f63658da4",
+      "published_source_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331"
     },
     {
       "project": "MegaCD",
@@ -457,7 +493,7 @@
         }
       ],
       "source_audit": "audit_driver/audit_summary.json",
-      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "refresh_status": "Candidato-fonte publicado no draft PR1, com upstream af4d36f3 integrado e13suites funcionais PASS; receita antiga bloqueada, novo build/RBF pendentes.",
       "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
       "implementation_note_pt": "Reutilizar perfis/CDC 1.2; integrar savestates de oito slots e teclado. Spinner SAC não está automaticamente implementado.",
       "priority_group": 1,
@@ -482,6 +518,24 @@
         "driver_label": "LLAPI12",
         "preserve_existing_classic": true,
         "status": "destino planeado; não constitui publicação de novo RBF"
+      },
+      "published_feature_head": "4f95d7d00577f43ae6ff36de42c57f735cff897b",
+      "published_source_tree": "b2ec01a5942c4f75e72c3c8b35e5af0e7782f7c0",
+      "draft_pr": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/pull/1",
+      "current_candidate": {
+        "source_commit": "4f95d7d00577f43ae6ff36de42c57f735cff897b",
+        "upstream_commit": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+        "previous_llapi12_commit": "01d9247c974dafd3d560962f8fb463d86b16430d",
+        "upstream_commits_integrated": 4,
+        "remaining_upstream_commits_at_audit": 0,
+        "functional_suites_passed": 13,
+        "quartus_compiled": false,
+        "new_rbf_generated": false,
+        "new_rbf_published": false,
+        "hardware_tested": false,
+        "physical_cdc_verified": false,
+        "documentation": "candidates/ColecoVision/README.pt.md",
+        "planned_rbf": "ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf"
       }
     },
     {
@@ -1682,7 +1736,7 @@
         "enum": "VEC",
         "source": "https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit"
       },
-      "proposal_status": "Primeira nova integração; preparação isolada autorizada em curso por outro responsável. Sem build, publicação de RBF ou ensaio físico neste snapshot.",
+      "proposal_status": "Candidato-fonte preparado, 10 verificações funcionais PASS e patch público; Quartus, RBF, CDC físico e hardware pendentes.",
       "alternate_controller_route": "Analogue PlayStation controller through cable14084 is a separate possible profile; implementation and hardware tests required",
       "requirements": [
         "Use continuous analogue X/Y, not HAT-only directions",
@@ -1715,7 +1769,21 @@
       "test_hardware_order": [
         "Primeiro uma porta com o cabo confirmado pelo utilizador",
         "Segundo jogador quando existir um segundo conjunto completo de ensaio; não assumir quantidade de comandos/cabos"
-      ]
+      ],
+      "source_candidate": {
+        "source_commit": "d8612f8538111d60fedd66938c3c47a67ccfccf2",
+        "source_base": "33a82999e2ffaede20e50693db469bf9b0f57705",
+        "source_tree": "dea65aa020024d2752409f06d2c9aa87222e2b38",
+        "patch_reapplication_exact_tree": true,
+        "quartus_compiled": false,
+        "rbf_generated": false,
+        "hardware_tested": false,
+        "physical_cdc_verified": false,
+        "stable_accepted": false,
+        "publication_commit": "8cd7f9561e712a44d84332fdf87c201b8412aaa2",
+        "url": "https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/blob/8cd7f9561e712a44d84332fdf87c201b8412aaa2/docs/LLAPI12-Console-Refresh-20261204/candidates/Vectrex/README.pt.md",
+        "functional_suites_passed": 10
+      }
     },
     {
       "core": "Channel F",
@@ -2022,8 +2090,8 @@
     "branch": "docs/llapi12-console-refresh-20261204",
     "directory": "docs/LLAPI12-Console-Refresh-20261204",
     "base_main_commit": "b699956320ded6c2061752d6ba15348889826cac",
-    "scope": "apenas README.pt.md e inventory.json; sem alterações a branches principais, binários ou base do updater",
-    "revision_note": "Regista preferência explícita Enhanced para todos os builds futuros e o estado de fontes SMS publicadas, sem alterar binários ou base do updater."
+    "scope": "Plano central, inventário, candidato-fonte Vectrex e candidato-fonte ColecoVision; fontes/proveniência/testes publicados, sem novos RBFs nesta revisão documental.",
+    "revision_note": "Atualiza SMS b61fec67, terceiro CI e histórico das duas tentativas anteriores; ColecoVision PR1 e13suites; preserva Vectrex e destinos Enhanced."
   },
   "distribution_policy": {
     "user_instruction": "Todos os novos updates e novas consolas devem ficar na pasta Enhanced do Update All.",
