@@ -1,0 +1,158 @@
+{
+  "verified_at": "2026-12-04T22:00:25.643166+00:00",
+  "repository": "MiSTer-LLAPI/LLAPI_folder_MiSTer",
+  "published": true,
+  "live_catalog_verified": true,
+  "source_package_sha256": "f409f28d111ef10398b00c53eb2574381837da824d01381f89eb45bf5eb7d290",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "develop_publication_commit": "f1f64daa16204e509fc85e79430a30608728a674",
+  "live_refs": {
+    "refs/heads/develop": "f1f64daa16204e509fc85e79430a30608728a674",
+    "refs/heads/main": "db8c969bd87641aeeccbbb831c69d1672100ba5e"
+  },
+  "distribution_run_id": 47432876481,
+  "distribution_run_url": "https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/actions/runs/47432876481",
+  "database": {
+    "url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/main/llapidb.json.zip",
+    "sha256": "ce130468c93d7bff143a870a484e1d9e01666676ce509abff0dc7c39a6460c5e",
+    "bytes": 43161,
+    "exact_update_all_endpoint_verified": true,
+    "base_files_url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/b1524db640a4bbabf527c97f88f33815812b01c3/"
+  },
+  "catalogue": {
+    "before_entries": 1236,
+    "after_entries": 1250,
+    "added_paths": [
+      "_SNAC+LLAPI Enhanced/_Experimental/SMS_LLAPI12_Experimental_20261204.rbf",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/MANIFEST.json",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/README.pt.md",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/SOURCE-INVENTORY.json",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/VERIFIED-SUMMARY.json",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/build-api.json",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/build.zip",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/functional-api.json",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/functional.zip",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/jobs-api.json",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/run-api.json",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/source-commit-api.json",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/source-tree-api.json",
+      "|docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/source.tar.gz"
+    ],
+    "removed_paths": [],
+    "changed_preexisting_paths": [],
+    "unchanged_preexisting_files": 1236,
+    "unchanged_preexisting_rbfs": 162
+  },
+  "served_downloads": [
+    {
+      "path": "docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/MANIFEST.json",
+      "url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/b1524db640a4bbabf527c97f88f33815812b01c3/docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/MANIFEST.json",
+      "bytes": 7000,
+      "sha256": "b5415d183e8025acf7de8d73ce59fd9429d6c60efb3294e21b6ea47aea9b7d7c"
+    },
+    {
+      "path": "docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/README.pt.md",
+      "url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/b1524db640a4bbabf527c97f88f33815812b01c3/docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/README.pt.md",
+      "bytes": 844,
+      "sha256": "3c48038506da34f0839a9c7c7493c6e957724085624b447178db2d6a615589df"
+    },
+    {
+      "path": "_SNAC+LLAPI Enhanced/_Experimental/SMS_LLAPI12_Experimental_20261204.rbf",
+      "url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/b1524db640a4bbabf527c97f88f33815812b01c3/_SNAC%2BLLAPI%20Enhanced/_Experimental/SMS_LLAPI12_Experimental_20261204.rbf",
+      "bytes": 4184168,
+      "sha256": "52ad733cae3685a7a4edd116a88a2871d41e1d7c86d41aa856abea1c422e87f3"
+    },
+    {
+      "path": "docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/VERIFIED-SUMMARY.json",
+      "url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/b1524db640a4bbabf527c97f88f33815812b01c3/docs/LLAPI12-Console-Refresh-Experimental/SMS-20261204-f409f28d111e/cores/SMS/VERIFIED-SUMMARY.json",
+      "bytes": 2923,
+      "sha256": "77914d9e86a5c5637745a1b9cd47da5e2a880691f29e96fc30649e2fdd65faba"
+    }
+  ],
+  "cores": [
+    {
+      "core": "SMS",
+      "variant": "normal",
+      "source_commit": "b61fec67b3fb359f96d1980230220e3f63658da4",
+      "upstream_commit": "bb77fbd8deca57e384d276e0ddb0454ee0242d32",
+      "run_id": "47425547408",
+      "rbf": {
+        "member": "experimental/SMS.rbf",
+        "bytes": 4184168,
+        "sha256": "52ad733cae3685a7a4edd116a88a2871d41e1d7c86d41aa856abea1c422e87f3",
+        "menu_name": "SMS_LLAPI12_Experimental_20261204.rbf"
+      },
+      "disposition": "timing_passed_hardware_pending",
+      "original_outcomes": {
+        "build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "candidate_accepted": false,
+        "changed_tracked_sources": [],
+        "compile_and_timing_passed": true,
+        "compile_returncode": 0,
+        "compile_success": true,
+        "compiler_version": {
+          "accepted": true,
+          "expected": "17.0.2 Build 602 Lite Edition",
+          "observed_version_lines": [
+            "17.0.2 Build 602 07/19/2017 SJ Lite Edition"
+          ]
+        },
+        "compiler_version_passed": true,
+        "constraints_passed": true,
+        "driver_verified": true,
+        "errors": [],
+        "expected_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "five_category_timing_passed": true,
+        "generated_inputs_sha256": {
+          "build_id.v": "5a25b89f5fbacfe854742bf1f68ab32527e2bbfe1d4a3ce735599480405b4355"
+        },
+        "hardware_validation": "pending",
+        "image_pull_returncode": 0,
+        "latest_upstream_passed": true,
+        "multicorner_sta_returncode": 0,
+        "multicorner_sta_success": true,
+        "multicorner_timing_passed": true,
+        "physical_cdc_passed": false,
+        "physical_cdc_status": "pending_full_path_all_corner_analysis",
+        "publication": "not_performed",
+        "rbf_generated": true,
+        "reported_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "runtime_clock_modes_sta": "pending",
+        "stable_accepted": false,
+        "synthesis_driver_verified": true,
+        "upstream_sdc_preserved": true,
+        "version_returncode": 0
+      },
+      "native_worst_slack_ns": {
+        "hold": 0.246,
+        "minimum pulse width": 1.122,
+        "recovery": 3.346,
+        "removal": 0.747,
+        "setup": 0.622
+      },
+      "multicorner_worst_slack_ns": {
+        "hold": 0.109,
+        "minimum pulse width": 1.122,
+        "recovery": 3.346,
+        "removal": 0.302,
+        "setup": 0.42
+      },
+      "source_files_verified": 196,
+      "source_git_tree_verified": true,
+      "unexpanded_alternate_target_gitlinks": {
+        "mist/mist-modules": {
+          "mode": "160000",
+          "git_commit_sha": "9bf1ea25deffe35159cec8762a4f689c1db74a8b"
+        }
+      },
+      "original_actions_archives_preserved": true,
+      "limitations": [
+        "Net-delay bounds do not prove full-path, all-corner CDC acceptance.",
+        "Multicorner STA covers fitted clocks, not every runtime clock reconfiguration.",
+        "Synthetic controller tests do not establish physical adapter/controller compatibility."
+      ]
+    }
+  ],
+  "hardware_validation": "pending",
+  "stable_accepted": false
+}

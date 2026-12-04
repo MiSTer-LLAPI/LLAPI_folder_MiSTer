@@ -49,8 +49,8 @@
   "sms_current_status": {
     "repository": "MiSTer-LLAPI/SMS_MiSTer",
     "branch": "feature/llapi12-upstream-refresh",
-    "status_snapshot_at": "2026-12-04T21:36:27Z",
-    "phase": "functional_ci_passed_docker_image_pull_last_observed",
+    "status_snapshot_at": "2026-12-04T22:00:25.643166+00:00",
+    "phase": "published_experimental_compile_and_timing_passed_hardware_pending",
     "complete_source_published": true,
     "published_feature_head": "b61fec67b3fb359f96d1980230220e3f63658da4",
     "published_source_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331",
@@ -82,24 +82,45 @@
       "id": 47425547408,
       "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47425547408",
       "head_sha": "b61fec67b3fb359f96d1980230220e3f63658da4",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "validate_job": {
         "id": 145364978322,
         "status": "completed",
-        "conclusion": "success"
+        "conclusion": "success",
+        "started_at": "2026-12-04T21:08:03Z",
+        "completed_at": "2026-12-04T21:09:47Z"
       },
       "compile_job": {
         "id": 145366000664,
-        "status": "in_progress",
-        "conclusion": null,
-        "last_internal_phase_observed": {
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-04T21:09:49Z",
+        "completed_at": "2026-12-04T21:39:35Z",
+        "superseded_ui_observation": {
           "phase": "docker-pull started",
           "started_at": "2026-12-04T21:09:54.750996+00:00",
           "observed_at": "2026-12-04T21:32:23Z",
           "source": "live GitHub Actions UI",
-          "quartus_started_observed": false
+          "quartus_started_observed": false,
+          "superseded_by_completed_log": true,
+          "interpretation": "A UI mostrava um fragmento antigo; o log final comprova a descarga terminada às 21:11:25 e compilação das 21:11:26 às 21:37:36 UTC."
+        },
+        "last_internal_phase_observed": {
+          "phase": "multicorner-sta finished",
+          "finished_at": "2026-12-04T21:39:31.522509+00:00",
+          "source": "original completed GitHub Actions job log",
+          "quartus_started_observed": true
         }
+      },
+      "run_attempt": 1,
+      "phase_times_utc": {
+        "pull_started": "2026-12-04T21:09:54.750996+00:00",
+        "pull_finished": "2026-12-04T21:11:25.090900+00:00",
+        "compile_started": "2026-12-04T21:11:26.084499+00:00",
+        "compile_finished": "2026-12-04T21:37:36.749323+00:00",
+        "multicorner_started": "2026-12-04T21:37:36.813020+00:00",
+        "multicorner_finished": "2026-12-04T21:39:31.522509+00:00"
       }
     },
     "compiler_contract": {
@@ -207,21 +228,21 @@
         "published_to_update_all": false
       }
     ],
-    "quartus_compiled": false,
-    "timing_accepted": false,
+    "quartus_compiled": true,
+    "timing_accepted": true,
     "physical_cdc_verified": false,
     "hardware_tested": false,
-    "new_rbf_generated_observed": false,
-    "new_rbf_published": false,
-    "update_all_changed_by_this_refresh": false,
+    "new_rbf_generated_observed": true,
+    "new_rbf_published": true,
+    "update_all_changed_by_this_refresh": true,
     "planned_distribution": {
       "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
       "after_validation": "_SNAC+LLAPI Enhanced/_Console",
       "driver_label": "LLAPI12",
       "preserve_existing_classic": true,
-      "status": "destino planeado; não constitui publicação de novo RBF"
+      "status": "Publicado e verificado no endpoint exato Update All em Enhanced/_Experimental; timing aprovado, CDC físico e hardware pendentes."
     },
-    "next": "Concluir o terceiro build, rever os relatórios originais e publicar o RBF em Enhanced/_Experimental apenas se a integração/constraints forem verificadas; estado de timing preservado.",
+    "next": "Ensaiar em hardware e concluir análise física CDC; preservar estado experimental enquanto esses gates estiverem pendentes.",
     "cdc_repair": {
       "pr": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/5",
       "local_commit": "fcb2cbba096548886ad9278df3c7779b0297b44f",
@@ -229,6 +250,129 @@
       "merge_commit": "b61fec67b3fb359f96d1980230220e3f63658da4",
       "exact_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331",
       "scope": "Oito assignments limitados ao mailbox, diagnóstico de seleção, fixtures de duplicação real Quartus, distinção de falha timing/SDC e timestamps do processo. Todos os limites de 8ns e flags de aceitação conservados."
+    },
+    "previous_status_snapshot_at": "2026-12-04T21:36:27Z",
+    "build_evidence": {
+      "source_commit": "b61fec67b3fb359f96d1980230220e3f63658da4",
+      "source_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331",
+      "compiler_observed": [
+        "17.0.2 Build 602 07/19/2017 SJ Lite Edition"
+      ],
+      "compiler_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+      "original_outcomes": {
+        "driver_verified": true,
+        "latest_upstream_passed": true,
+        "compiler_version_passed": true,
+        "compile_success": true,
+        "multicorner_sta_success": true,
+        "rbf_generated": true,
+        "five_category_timing_passed": true,
+        "multicorner_timing_passed": true,
+        "constraints_passed": true,
+        "synthesis_driver_verified": true,
+        "compile_and_timing_passed": true,
+        "candidate_accepted": false,
+        "stable_accepted": false,
+        "physical_cdc_passed": false,
+        "physical_cdc_status": "pending_full_path_all_corner_analysis",
+        "hardware_validation": "pending",
+        "runtime_clock_modes_sta": "pending",
+        "changed_tracked_sources": []
+      },
+      "native_worst_slack_ns": {
+        "hold": 0.246,
+        "minimum pulse width": 1.122,
+        "recovery": 3.346,
+        "removal": 0.747,
+        "setup": 0.622
+      },
+      "multicorner_worst_slack_ns": {
+        "hold": 0.109,
+        "minimum pulse width": 1.122,
+        "recovery": 3.346,
+        "removal": 0.302,
+        "setup": 0.42
+      },
+      "cdc_scoped_net_bounds": {
+        "mailbox_data_bits": 20,
+        "ports": 2,
+        "expected_bounds": 46,
+        "bound_ns": 8.0
+      },
+      "generated_rbf": {
+        "name": "SMS.rbf",
+        "bytes": 4184168,
+        "sha256": "52ad733cae3685a7a4edd116a88a2871d41e1d7c86d41aa856abea1c422e87f3",
+        "archived_as": "experimental/SMS.rbf"
+      },
+      "original_actions_archives": [
+        {
+          "artifact_id": 15891030716,
+          "name": "SMS-LLAPI12-functional-evidence",
+          "bytes": 125194,
+          "digest": "sha256:62f77759046e171639fd149998e4966df179b6239a047e5b8fe320048b442c9e",
+          "original_zip_preserved": true,
+          "api_digest_and_size_verified": true
+        },
+        {
+          "artifact_id": 15891178175,
+          "name": "SMS-LLAPI12-original-reports-and-experimental-rbf",
+          "bytes": 2344280,
+          "digest": "sha256:8985e824fd94ef7a69328f6de348a2ac084669207775b79e5d940ee6337e22d5",
+          "original_zip_preserved": true,
+          "api_digest_and_size_verified": true
+        },
+        {
+          "artifact_id": 15891908748,
+          "name": "SMS-LLAPI12-latest-upstream-evidence",
+          "bytes": 675,
+          "digest": "sha256:b85d79325a0a7cc91f23a97e27875f7597753b60de4301eec2d2a61857871b27",
+          "original_zip_preserved": true,
+          "api_digest_and_size_verified": true
+        }
+      ]
+    },
+    "timing_scope": "Native and explicit multicorner STA of fitted clocks passed; runtime-clock combinations and full-path physical CDC remain pending.",
+    "distribution_publication": {
+      "repository": "MiSTer-LLAPI/LLAPI_folder_MiSTer",
+      "package_uploaded": true,
+      "uploaded_feature_commit": "f1f64daa16204e509fc85e79430a30608728a674",
+      "develop_commit": "f1f64daa16204e509fc85e79430a30608728a674",
+      "verified_uploaded_tree": "4925f5db64d85039279c9c50aefac6953ea4a7cf",
+      "package_path": ".github/LLAPI12-Console-Refresh-SMS-Experimental-20261204.zip",
+      "package_sha256": "f409f28d111ef10398b00c53eb2574381837da824d01381f89eb45bf5eb7d290",
+      "upload_byte_readback_verified": true,
+      "run": {
+        "id": 47432876481,
+        "url": "https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/actions/runs/47432876481",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "update_all_availability_confirmed": true,
+      "observation_source": "Final publication receipt: exact Update All endpoint and RBF downloaded through the database were verified.",
+      "compiled_core_source_unchanged": "b61fec67b3fb359f96d1980230220e3f63658da4",
+      "verified_at": "2026-12-04T22:00:25.643166+00:00",
+      "generated_distribution_commit": "db8c969bd87641aeeccbbb831c69d1672100ba5e",
+      "base_files_url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/b1524db640a4bbabf527c97f88f33815812b01c3/",
+      "database": {
+        "url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/main/llapidb.json.zip",
+        "sha256": "ce130468c93d7bff143a870a484e1d9e01666676ce509abff0dc7c39a6460c5e",
+        "bytes": 43161,
+        "exact_update_all_endpoint_verified": true,
+        "base_files_url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/b1524db640a4bbabf527c97f88f33815812b01c3/"
+      },
+      "catalogue_summary": {
+        "before_entries": 1236,
+        "after_entries": 1250,
+        "removed_paths": [],
+        "changed_preexisting_paths": [],
+        "unchanged_preexisting_files": 1236,
+        "unchanged_preexisting_rbfs": 162,
+        "added_paths_count": 14
+      },
+      "publication_receipt": "publication/publication-SMS.json",
+      "publication_receipt_sha256": "f957264ea26b56c17d446ee2225b5ba95bfe78e9c7a231a26c2d14930cad0e08"
     }
   },
   "projects": [
@@ -272,7 +416,7 @@
       ],
       "reusable_integrations": [],
       "source_audit": "SMS_MiSTer/llapi/UPSTREAM.json",
-      "refresh_status": "Fonte b61fec67 publicada; tree56aab2fb idêntica à correção revista; terceiro run47425547408 com10suites funcionais e22testes helpers PASS, Quartus em curso. O RBF do segundo run foi rejeitado por erro SDC e não publicado.",
+      "refresh_status": "SMS publicado e verificado no Update All Enhanced/_Experimental: fonte b61fec67, build47425547408 PASS, distribuição47432876481 concluída e main db8c969 no snapshot; CDC físico/hardware pendentes.",
       "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
       "implementation_note_pt": "Piloto: quatro modos USER I/O explícitos; conservar SNAC, Gear2Gear, USB e ID22 SMS / IDs20–21 Mega Drive.",
       "priority_group": 0,
@@ -296,10 +440,12 @@
         "after_validation": "_SNAC+LLAPI Enhanced/_Console",
         "driver_label": "LLAPI12",
         "preserve_existing_classic": true,
-        "status": "destino planeado; não constitui publicação de novo RBF"
+        "status": "Publicado e verificado no endpoint exato Update All em Enhanced/_Experimental; timing aprovado, CDC físico e hardware pendentes."
       },
       "published_feature_head": "b61fec67b3fb359f96d1980230220e3f63658da4",
-      "published_source_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331"
+      "published_source_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331",
+      "current_build_evidence_ref": "#/sms_current_status/build_evidence",
+      "publication_receipt": "publication/publication-SMS.json"
     },
     {
       "project": "MegaCD",
@@ -534,7 +680,7 @@
         }
       ],
       "source_audit": "audit_driver/audit_summary.json",
-      "refresh_status": "Fonte e receita atualizadas publicadas; CI passou25helpers/13suites/upstreamgate, preparação/compilação/STA em curso; semRBF observado ou aprovação física",
+      "refresh_status": "ColecoVision publicado e verificado no Update All Enhanced/_Experimental: fonte 1525e351, build 47428811699 PASS e distribuição 47434193695 success; main 906bb1d6 no snapshot. CDC físico/hardware pendentes.",
       "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
       "implementation_note_pt": "Reutilizar perfis/CDC 1.2; integrar savestates de oito slots e teclado. Spinner SAC não está automaticamente implementado.",
       "priority_group": 1,
@@ -558,7 +704,7 @@
         "after_validation": "_SNAC+LLAPI Enhanced/_Console",
         "driver_label": "LLAPI12",
         "preserve_existing_classic": true,
-        "status": "destino planeado; não constitui publicação de novo RBF"
+        "status": "Publicado e verificado no endpoint exato Update All em Enhanced/_Experimental, com nome Upstream distinto; timing aprovado, CDC físico e hardware pendentes."
       },
       "published_feature_head": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
       "published_source_tree": "216bb0b1f717c5c880b0a194b15cfb3c6e6ceb73",
@@ -570,9 +716,9 @@
         "upstream_commits_integrated": 4,
         "remaining_upstream_commits_at_audit": 0,
         "functional_suites_passed": 13,
-        "quartus_compiled": false,
-        "new_rbf_generated": false,
-        "new_rbf_published": false,
+        "quartus_compiled": true,
+        "new_rbf_generated": true,
+        "new_rbf_published": true,
         "hardware_tested": false,
         "physical_cdc_verified": false,
         "documentation": "candidates/ColecoVision/README.pt.md",
@@ -585,10 +731,154 @@
           "job_id": 145376344071,
           "url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/actions/runs/47428811699",
           "head_sha": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
-          "status": "in_progress",
-          "compiler_started_observed": false
+          "status": "completed",
+          "compiler_started_observed": true,
+          "conclusion": "success",
+          "run_attempt": 1,
+          "job_status": "completed",
+          "job_conclusion": "success",
+          "started_at": "2026-12-04T21:27:38Z",
+          "completed_at": "2026-12-04T21:41:55Z"
+        },
+        "timing_accepted": true,
+        "build_evidence": {
+          "source_commit": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+          "source_tree": "216bb0b1f717c5c880b0a194b15cfb3c6e6ceb73",
+          "compiler_observed": [
+            "17.0.2 Build 602 07/19/2017 SJ Lite Edition"
+          ],
+          "compiler_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+          "original_outcomes": {
+            "driver_verified": true,
+            "latest_upstream_passed": true,
+            "compiler_version_passed": true,
+            "compile_success": true,
+            "multicorner_sta_success": true,
+            "rbf_generated": true,
+            "five_category_timing_passed": true,
+            "multicorner_timing_passed": true,
+            "constraints_passed": true,
+            "synthesis_driver_verified": true,
+            "compile_and_timing_passed": true,
+            "candidate_accepted": false,
+            "stable_accepted": false,
+            "physical_cdc_passed": false,
+            "physical_cdc_status": "pending_full_path_all_corner_analysis",
+            "hardware_validation": "pending",
+            "runtime_clock_modes_sta": "pending",
+            "changed_tracked_sources": [],
+            "functional_passed": true
+          },
+          "native_worst_slack_ns": {
+            "hold": 0.205,
+            "minimum pulse width": 1.122,
+            "recovery": 4.226,
+            "removal": 0.625,
+            "setup": 0.495
+          },
+          "multicorner_worst_slack_ns": {
+            "hold": 0.031,
+            "minimum pulse width": 1.122,
+            "recovery": 4.226,
+            "removal": 0.237,
+            "setup": 0.435
+          },
+          "cdc_scoped_net_bounds": {
+            "mailbox_data_bits": 48,
+            "ports": 2,
+            "expected_bounds": 102,
+            "bound_ns": 8.0
+          },
+          "generated_rbf": {
+            "name": "ColecoVision.rbf",
+            "bytes": 2856988,
+            "sha256": "658e1ee1cf0ad0b6eb3e07a7b916a4a7acf6ca9e985b3d22066df8058382890e",
+            "archived_as": "experimental/ColecoVision.rbf"
+          },
+          "original_actions_archives": [
+            {
+              "artifact_id": 15892713139,
+              "name": "ColecoVision-Upstream-LLAPI12-functional-evidence",
+              "bytes": 193116,
+              "digest": "sha256:aeca03f8ea60d999f569edf87fd4d3837bb9b2169c72a0fcee6656dd4d85d5cf",
+              "original_zip_preserved": true,
+              "api_digest_and_size_verified": true
+            },
+            {
+              "artifact_id": 15893397548,
+              "name": "ColecoVision-Upstream-LLAPI12-original-reports-and-experimental-rbf",
+              "bytes": 1495311,
+              "digest": "sha256:8ec5d6ad330456c8ba2e7f36aa7d7ef2539a5f9f1cde1db245130783d3be20d5",
+              "original_zip_preserved": true,
+              "api_digest_and_size_verified": true
+            },
+            {
+              "artifact_id": 15893592231,
+              "name": "ColecoVision-Upstream-LLAPI12-latest-upstream-evidence",
+              "bytes": 680,
+              "digest": "sha256:f5f842921283dae1ad3324e568a3bc1008101448d5a73ad841a0138aec7df007",
+              "original_zip_preserved": true,
+              "api_digest_and_size_verified": true
+            }
+          ],
+          "functional_source_hashes_verified": 35
+        },
+        "source_intake": {
+          "active_files_verified": 143,
+          "historical_rbf_objects_preserved": 27,
+          "historical_upstream_rbfs": 23,
+          "historical_llapi_rbfs": 4,
+          "git_trees_recomputed": 16,
+          "all_active_files_match_git_and_ci_hashes": true
+        },
+        "distribution_preparation": {
+          "state": "Published experimental RBF verified through exact Update All endpoint and served download",
+          "menu_prefix": "ColecoVision_Upstream_LLAPI12",
+          "older_Coleco_entries_preserved": true,
+          "package_published": true,
+          "update_all_availability_confirmed": true,
+          "repository": "MiSTer-LLAPI/LLAPI_folder_MiSTer",
+          "uploaded_feature_commit": "9ddb13b050ecf1ef3b8956861e2d75e4e3ba5e48",
+          "develop_commit": "9ddb13b050ecf1ef3b8956861e2d75e4e3ba5e48",
+          "verified_uploaded_tree": "94755b66b986f9914fd91c36bff41b1d74ee0282",
+          "package_url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/9ddb13b050ecf1ef3b8956861e2d75e4e3ba5e48/.github/LLAPI12-Console-Refresh-ColecoVision-Upstream-Experimental-20261204.zip",
+          "package_bytes": 2038306,
+          "package_sha256": "9b05aaf2e6b339e55ef6a66bab40e16bb930515557b28cb15c1d1d3c841ed888",
+          "upload_byte_readback_verified": true,
+          "run": {
+            "id": 47434193695,
+            "url": "https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/actions/runs/47434193695",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          "publication_receipt_pending": false,
+          "compiled_core_source_unchanged": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+          "verified_at": "2026-12-04T22:05:39.929449+00:00",
+          "generated_distribution_commit": "906bb1d6d69946040b7e1fe27d373da0aea9dde4",
+          "base_files_url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/e72227c4d2355fc8096807e55f196b5adb93de41/",
+          "database": {
+            "url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/main/llapidb.json.zip",
+            "sha256": "4ee14f7b51fbdf14f96d4d92250dea684010dbd72dd856c81f89ff6791213708",
+            "bytes": 43595,
+            "exact_update_all_endpoint_verified": true,
+            "base_files_url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/e72227c4d2355fc8096807e55f196b5adb93de41/"
+          },
+          "catalogue_summary": {
+            "before_entries": 1250,
+            "after_entries": 1264,
+            "removed_paths": [],
+            "changed_preexisting_paths": [],
+            "unchanged_preexisting_files": 1250,
+            "unchanged_preexisting_rbfs": 163,
+            "added_paths_count": 14
+          },
+          "publication_receipt": "publication/ColecoVision/publication-ColecoVision.json",
+          "publication_receipt_sha256": "d54f63033406027b80b161411d3832c07626a7d2d6319afcce9b120d8d30101b",
+          "observation_source": "Final publication receipt: exact Update All endpoint and RBF downloaded through the database were verified."
         }
-      }
+      },
+      "publication_receipt": "publication/ColecoVision/publication-ColecoVision.json"
     },
     {
       "project": "Gameboy",
@@ -2036,7 +2326,7 @@
       "items": [
         "SMS"
       ],
-      "reason": "Concluir CI/build/validação do piloto SMS antes de repetir o fluxo. Fontes e workflow publicados; validar SMS ID22 e MD3/6 IDs20/21 com cabo DB9 documentado."
+      "reason": "SMS publicado e verificado no Update All com build/timing/constraints aprovados; seguem ensaio físico e CDC. Validar SMS ID22 e MD3/6 IDs20/21 com cabo DB9 documentado."
     },
     {
       "stage": 1,
@@ -2047,7 +2337,7 @@
         "Gameboy",
         "GBA normal/Accuracy"
       ],
-      "reason": "Coleco tem 4 commits upstream e integração 1.2 reaproveitável; MegaCD/TurboGrafx16 têm 5 cada. Escolher em função do material disponível e manter ensaios específicos por variante."
+      "reason": "Coleco publicado e verificado com build/timing/constraints aprovados; seguem ensaios físicos. MegaCD/TurboGrafx16 têm candidatos de fontes publicados, 5 commits integrados e 11 suites cada, sem Quartus/RBF. Gameboy/GBA seguem conforme material e variantes."
     },
     {
       "stage": 2,
@@ -2109,40 +2399,64 @@
   "evidence_snapshots": [
     {
       "snapshot_path": "audit_nintendo/report.json",
-      "sha256": "05beef62d38c101da85621c33c418d46deb3aa3a0720acffe175d3e2ea07b0c9"
+      "sha256": "05beef62d38c101da85621c33c418d46deb3aa3a0720acffe175d3e2ea07b0c9",
+      "historical": true
     },
     {
       "snapshot_path": "audit_sega/audit-summary.json",
-      "sha256": "98c13155e45aa373e60d8f5149f2bc119bcb40b07de6f685928360bda1557ef9"
+      "sha256": "98c13155e45aa373e60d8f5149f2bc119bcb40b07de6f685928360bda1557ef9",
+      "historical": true
     },
     {
       "snapshot_path": "audit_driver/audit_summary.json",
-      "sha256": "712b9345ab34e61c744cbe43d17ecd0b4700e8e029ad037bbe77ff84485a18f1"
+      "sha256": "712b9345ab34e61c744cbe43d17ecd0b4700e8e029ad037bbe77ff84485a18f1",
+      "historical": true
     },
     {
       "snapshot_path": "audit_driver/cable-compatibility.json",
-      "sha256": "944ce34b7b2dc34b8ab5eb908e32817deb18e9b9e10e8ad9957721185017cee8"
+      "sha256": "944ce34b7b2dc34b8ab5eb908e32817deb18e9b9e10e8ad9957721185017cee8",
+      "historical": true
     },
     {
       "snapshot_path": "SMS-STATUS.json",
-      "sha256": "d76440db11622382dce8740fcbd3bc2d2abb19b9f52ea497d26d6052b1577ac8"
+      "sha256": "d76440db11622382dce8740fcbd3bc2d2abb19b9f52ea497d26d6052b1577ac8",
+      "historical": true
     },
     {
       "snapshot_path": "SMS_MiSTer/llapi/UPSTREAM.json",
-      "sha256": "8932244a337a54124b246561af0492000c6a5ee79b8072a2107d02a62966b0c5"
+      "sha256": "8932244a337a54124b246561af0492000c6a5ee79b8072a2107d02a62966b0c5",
+      "historical": true
     },
     {
       "snapshot_path": "validation/SMS/functional-final/VALIDATION.json",
-      "sha256": "3f49a07bb15aa331078c5bc4a58bb1351a3c5f2bc18a0e197a6563ee0ea83f9e"
+      "sha256": "3f49a07bb15aa331078c5bc4a58bb1351a3c5f2bc18a0e197a6563ee0ea83f9e",
+      "historical": true
     },
     {
       "snapshot_path": "controller_catalog_20261204/catalog-after.json",
-      "sha256": "a71420000e8c4433f6c6978fd2db9296e5ce805c1b408636e4d3e1cd4d0e89d4"
+      "sha256": "a71420000e8c4433f6c6978fd2db9296e5ce805c1b408636e4d3e1cd4d0e89d4",
+      "historical": true
     },
     {
       "snapshot_path": "validation/SMS/functional-final-v2/VALIDATION.json",
       "sha256": "4374b0fdde2e46865562117ce6821c5c3261ad90fd927c540db26a0ab7a32047",
-      "scope": "9 suites de base PASS; revisão final ainda em curso"
+      "scope": "9 suites de base PASS; revisão final ainda em curso",
+      "historical": true
+    },
+    {
+      "snapshot_path": "validation/SMS/run_47425547408/COMPLETION_VERIFICATION.json",
+      "sha256": "83e57fd91a1921c792bb4160dcb0ee7a11daaf0e6434dafe79cda01a6b9eb895",
+      "scope": "Build SMS final e observação UI supersedida pelo log original"
+    },
+    {
+      "snapshot_path": "coleco_build_recipe/CI-COMPLETION-RECEIPT.json",
+      "sha256": "6ecdca37bda7a8bd54c7856b21fb43acde59b4789bc8614662937ad8aca66a7b",
+      "scope": "Fonte/PR/CI Coleco concluídos"
+    },
+    {
+      "snapshot_path": "coleco_build_recipe/validation/run_47428811699/ARTIFACT-REVIEW.json",
+      "sha256": "6edd0bcf0906d7f1676f040fc98e22b83cac81c74e181414b43ca1a2dc9e4959",
+      "scope": "Releitura de reports Coleco e hashes dos originais"
     }
   ],
   "documentation_publication": {
@@ -2150,8 +2464,12 @@
     "branch": "docs/llapi12-console-refresh-20261204",
     "directory": "docs/LLAPI12-Console-Refresh-20261204",
     "base_main_commit": "b699956320ded6c2061752d6ba15348889826cac",
-    "scope": "Plano/inventário; Vectrex+BlisSTer; fonte/receita Coleco; patches reproduzíveis MegaCD/TurboGrafx16; sem novos RBFs nesta revisão",
-    "revision_note": "Acrescenta candidatos MegaCD/TurboGrafx16 com revisão e reaplicação exata, atualiza receitaColeco1525/run47428811699 e regista BlisSTer para Vectrex."
+    "scope": "Fecho factual dos builds e publicações SMS/Coleco; seis ficheiros: plano, inventário, dois recibos originais, resumo e verificador real de publicação. Mantém candidatos-fonte MegaCD/TurboGrafx16/Vectrex e BlisSTer.",
+    "revision_note": "SMS e Coleco confirmados no endpoint exato Update All e por downloads dos RBFs; conserva fontes, runs, hashes, timings e flags físicos pendentes. Sem campos de publicação por preencher.",
+    "draft_base_commit": "6164040c7ac2056adcddea15ff24205d1c8b84bb",
+    "publication_summary": "publication/PUBLICATION-SUMMARY.json",
+    "publication_verification_script": "publication/verify_live_publication.py",
+    "verification_script_preserved_byte_exact": true
   },
   "distribution_policy": {
     "user_instruction": "Todos os novos updates e novas consolas devem ficar na pasta Enhanced do Update All.",
@@ -2174,6 +2492,23 @@
       "experimental_tree": "3011cf261f4c712615c96675223e1bedc69355cb",
       "console_tree": "cf65755e43c7f275454b1f91a380945ddf5c75ff"
     },
-    "current_update_changes": "Apenas documentação; nenhum RBF ou alteração da base do updater nesta revisão."
-  }
+    "current_update_changes": "SMS e Coleco acrescentados e verificados em Enhanced/_Experimental: 1236→1250→1264 entradas, 28 adições, 0 alterações/remoções de entradas anteriores. Os 162 RBFs anteriores ao SMS e os 163 anteriores ao Coleco foram preservados. Esta revisão só publica documentação e recibos.",
+    "latest_verified_snapshot": {
+      "verified_at": "2026-12-04T22:05:39.929449+00:00",
+      "repository": "MiSTer-LLAPI/LLAPI_folder_MiSTer",
+      "main_commit": "906bb1d6d69946040b7e1fe27d373da0aea9dde4",
+      "payload_base_url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/e72227c4d2355fc8096807e55f196b5adb93de41/",
+      "database_url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/main/llapidb.json.zip",
+      "database_sha256": "4ee14f7b51fbdf14f96d4d92250dea684010dbd72dd856c81f89ff6791213708",
+      "database_bytes": 43595,
+      "catalogue_entries": 1264,
+      "exact_update_all_endpoint_verified": true,
+      "publication_receipts": [
+        "publication/publication-SMS.json",
+        "publication/ColecoVision/publication-ColecoVision.json"
+      ],
+      "note": "Os dois recibos preservam snapshots cronológicos; a base Coleco posterior conserva a entrada SMS já publicada."
+    }
+  },
+  "evidence_snapshot_interpretation": "As entradas historical=true e os documentos/recibos de fases anteriores são registos históricos. Os paths, SHAs e descrições originais são preservados; expressões como revisão em curso descrevem a fase de origem. O estado atual é o deste inventário/plano e dos recibos em publication/, sem reinterpretar testes anteriores como validação física."
 }

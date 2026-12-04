@@ -1,0 +1,31 @@
+{
+  "phase": "SMS and ColecoVision upstream refresh, LLAPI 1.2",
+  "published": true,
+  "live_catalog_verified": true,
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "final_main_commit": "906bb1d6d69946040b7e1fe27d373da0aea9dde4",
+  "final_develop_commit": "9ddb13b050ecf1ef3b8956861e2d75e4e3ba5e48",
+  "final_database": {
+    "url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/main/llapidb.json.zip",
+    "sha256": "4ee14f7b51fbdf14f96d4d92250dea684010dbd72dd856c81f89ff6791213708",
+    "bytes": 43595,
+    "exact_update_all_endpoint_verified": true,
+    "base_files_url": "https://raw.githubusercontent.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/e72227c4d2355fc8096807e55f196b5adb93de41/"
+  },
+  "prior_entries": 1236,
+  "final_entries": 1264,
+  "added_entries": 28,
+  "unchanged_prior_entries": 1236,
+  "unchanged_prior_rbfs": 162,
+  "final_rbfs": 164,
+  "new_rbf_paths": [
+    "_SNAC+LLAPI Enhanced/_Experimental/ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf",
+    "_SNAC+LLAPI Enhanced/_Experimental/SMS_LLAPI12_Experimental_20261204.rbf"
+  ],
+  "core_receipts": [
+    "publication-SMS.json",
+    "ColecoVision/publication-ColecoVision.json"
+  ],
+  "hardware_validation": "pending",
+  "stable_accepted": false
+}
