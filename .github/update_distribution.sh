@@ -853,6 +853,11 @@ JOTEGO_ENHANCED
         --target "${1}" || exit 1
     # Apply the requested SNES NTT menu names after predecessor verification.
     python3 .github/controller_profiles_catalog.py --target "${1}" || exit 1
+    # Console upstream refreshes use separately pinned original build packages.
+    # Add only to Enhanced experimental staging; keep all existing catalog entries.
+    python3 .github/console_refresh_experimental.py install \
+        --catalog .github/console_refresh_packages.json \
+        --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2

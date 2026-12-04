@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "package": "LLAPI12-Console-Refresh-Experimental",
+  "date": "20261204",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "cores": {
+    "SMS": {
+      "ready_for_experimental_handoff": false,
+      "expected_source_commit": null,
+      "expected_run_id": null,
+      "source_directory": null,
+      "source_commit_api": null,
+      "source_tree_api": null,
+      "build_archive": null,
+      "build_api": null,
+      "build_artifact_id": null,
+      "functional_archive": null,
+      "functional_api": null,
+      "functional_artifact_id": null,
+      "run_api": null,
+      "jobs_api": null
+    }
+  }
+}

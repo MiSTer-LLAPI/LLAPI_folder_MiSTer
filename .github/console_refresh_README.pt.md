@@ -1,0 +1,87 @@
+# Pacotes de atualização das consolas LLAPI 1.2
+
+## SMS — pacote experimental verificado
+
+O catálogo fixa o pacote [LLAPI12-Console-Refresh-SMS-Experimental-20261204.zip](LLAPI12-Console-Refresh-SMS-Experimental-20261204.zip), com **2 907 317 bytes** e SHA256 `f409f28d111ef10398b00c53eb2574381837da824d01381f89eb45bf5eb7d290`. Esta integração parte de `develop` em `d02f62854445c3836c39f87a8736458c32dbadc9` e passa a disponibilizar o pacote através do Update All quando for integrada na distribuição.
+
+| Evidência | Resultado |
+| --- | --- |
+| Fonte compilada | [`b61fec67b3fb359f96d1980230220e3f63658da4`](https://github.com/MiSTer-LLAPI/SMS_MiSTer/commit/b61fec67b3fb359f96d1980230220e3f63658da4), árvore `56aab2fbc6fc801b36803d9d7f2cbd9ddc148331` |
+| Upstream incorporado e verificado antes do build | [`bb77fbd8deca57e384d276e0ddb0454ee0242d32`](https://github.com/MiSTer-devel/SMS_MiSTer/commit/bb77fbd8deca57e384d276e0ddb0454ee0242d32) |
+| GitHub Actions | [Run 47425547408](https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47425547408), validação e compilação concluídas com sucesso |
+| Funcional e helpers | 10 suítes funcionais e 22 testes dos helpers PASS |
+| Ferramenta | Quartus 17.0.2 Build 602 Lite Edition, imagem e versão verificadas |
+| Constraints e síntese | SDC nativa e LLAPI OK nas duas análises; dois motores LLAPI sintetizados |
+| Pior setup nativo / multicorner | +0,622 ns / +0,420 ns; cinco categorias aprovadas, quatro cantos multicorner completos |
+| RBF instalado | `SMS_LLAPI12_Experimental_20261204.rbf`, 4 184 168 bytes |
+| SHA256 do RBF | `52ad733cae3685a7a4edd116a88a2871d41e1d7c86d41aa856abea1c422e87f3` |
+| Estado | `timing_passed_hardware_pending`; validação física de CDC e hardware pendente |
+
+O pacote conserva os ZIPs Actions funcional e de build originais, os digests/API, os relatórios de Quartus e as fontes. A verificação local voltou a interpretar os relatórios originais e confirmou a árvore Git completa e os bytes das 196 fontes incluídas. `candidate_accepted`, `stable_accepted` e `physical_cdc_passed` continuam falsos; passar a compilação e timing não altera esses estados.
+
+A primeira tentativa, [run 47413861152](https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47413861152), não gerou RBF. A segunda, [run 47417227582](https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47417227582), gerou um RBF que foi rejeitado: o router duplicou registos do mailbox, a leitura das constraints falhou e existiu setup multicorner negativo. O terceiro run acima recompilou a correção de preservação/anti-duplicação e é a única origem do binário deste catálogo. As tentativas anteriores ficam como evidência histórica.
+
+O ficheiro `console_refresh_inputs_SMS.pending.json` continua a ser um template de preparação recusado pelo empacotador enquanto estiver incompleto. O manifest efetivo está dentro do pacote verificado.
+
+## Destino e preservação do catálogo
+
+O destino público é **`_SNAC+LLAPI Enhanced/_Experimental`**, conforme pedido do utilizador. O updater monta temporariamente `_LLAPI Enhanced/_Experimental` e renomeia a pasta antes de gerar o índice. O novo instalador corre depois das renomeações SNES NTT e antes dessa mudança de pasta.
+
+Os pacotes só acrescentam ficheiros nesses destinos e na documentação própria. Uma entrada já existente com bytes diferentes é recusada antes de qualquer escrita. Uma repetição com os mesmos bytes é permitida. Os scripts e contratos dos pacotes anteriores permanecem intactos, incluindo os clássicos e os nomes **SNES NTT**.
+
+O nome desta entrada é `SMS_LLAPI12_Experimental_20261204.rbf`. Futuras consolas/variantes exigem uma entrada explícita em `VALIDATORS`, com o seu contrato de testes, relatórios e nome; acrescentar um nome ao manifest não ativa um core sem revisão.
+
+## Comprovativos necessários para selar um pacote
+
+Para o **run final**, conservar os ficheiros originais:
+
+- ZIP Actions funcional e ZIP Actions de build, sem recompressão interna ou edição; respetivas respostas API com ID, tamanho, digest SHA256 e associação ao run/source SHA.
+- Respostas API do run concluído e dos jobs, demonstrando validação remota concluída com sucesso e o resultado real da compilação.
+- Resposta Git API do commit e da árvore recursiva completa, mais uma cópia local de todos os ficheiros compilados. O empacotador confere o hash SHA256 e Git de cada ficheiro, reconstrói o SHA da árvore e gera o arquivo de fontes. Apenas os RBFs históricos em `releases/` podem ser omitidos do arquivo, mantendo-se no inventário completo.
+- `BUILD.json`, relatórios nativos e multicorner, configuração original/compilada, inputs gerados, RBF e hashes, todos dentro do ZIP original de build.
+
+A árvore SMS contém também `mist/mist-modules`, gitlink `9bf1ea25deffe35159cec8762a4f689c1db74a8b`. Pertence ao target alternativo MiST e não é selecionado por `SMS.qsf`, `files.qip` ou `sys/sys.qip` do MiSTer. Esta referência exata e `.gitmodules` são preservadas, e o gitlink participa no cálculo do SHA da árvore. O conteúdo do submódulo **não é expandido nem declarado como compilado**; qualquer outro gitlink requer revisão explícita. Os MRA/MGL em `releases/` continuam no arquivo de fontes.
+
+O parser de evidência SMS foi copiado sem alterações de `llapi/build_helpers/evidence.py`, SHA256 `19e71166f6022c0db83dd12f6d47a7e59afbf6683a0267386d064941baad546f`. O instalador exige que o build tenha usado os mesmos bytes desse parser. Apenas a mensagem exata `Critical Warning (332148): Timing requirements not met` é classificada exclusivamente como timing: mantém a reprovação do timing, sem inventar uma falha de leitura SDC. Todos os outros erros e avisos críticos continuam fatais às constraints. As rotinas de arquivo/JSON e o empacotamento determinista são reutilizados dos scripts existentes, sem mudar os seus contratos.
+
+O runner revisto `llapi/build_helpers/quartus_runner.py` também é preservado sem alterações, SHA256 `7e40d4d48485c319380c36e8f5e887ce2d788775a4c3eb6b0271b283de86afba`. O instalador exige a imagem `raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce`, o resultado original de `COMPILER-VERSION.json` e o log que demonstra **17.0.2 Build 602 Lite Edition**. `compiler_version_passed` integra a aceitação combinada. Uma falha alheia ao timing não é classificada como timing negativo.
+
+Os testes funcionais devem abranger o core completo e os seus hashes devem corresponder às fontes compiladas. O motor 1.2 e o adapter são conferidos pelos hashes canónicos. A consulta ao último upstream é comprovada pelo recibo original do build; consultar novamente o upstream antes de compilar e antes da publicação final.
+
+Um run **sem RBF** é evidência de falha e não produz entrada instalável. Um RBF com timing reprovado só pode ser apresentado como **diagnóstico experimental com timing reprovado**, preservando todos os resultados. A síntese dos dois motores LLAPI, a leitura das constraints, a origem do código e a integridade dos comprovativos têm de estar verificadas. CDC físico e hardware continuam pendentes; o instalador nunca converte esses estados em aprovação.
+
+## Preparação e verificação
+
+Preencher uma cópia do template apenas após a revisão dos resultados reais. Os caminhos dos inputs são caminhos locais explícitos; os ZIPs/API ficam preservados no pacote.
+
+```bash
+python3 .github/package_console_refresh.py \
+  --inputs /caminho/SMS-handoff.json \
+  --output .github/LLAPI12-Console-Refresh-SMS-Experimental-20261204.zip \
+  --receipt /caminho/SMS-package-receipt.json
+```
+
+O recibo produzido contém o SHA256 real do pacote. Só então acrescentar a entrada correspondente ao catálogo:
+
+```json
+{
+  "archive": "LLAPI12-Console-Refresh-SMS-Experimental-20261204.zip",
+  "sha256": "SHA256_REAL_DO_PACOTE_VERIFICADO"
+}
+```
+
+Verificar e instalar primeiro num diretório temporário. A instalação de todos os pacotes é validada antes de escrever ficheiros. Manter as limitações e os resultados originais no manifest e no resumo produzido.
+
+```bash
+python3 .github/tests/test_console_refresh_experimental.py
+python3 .github/console_refresh_experimental.py verify \
+  --catalog .github/console_refresh_packages.json
+```
+
+## Ficheiros de distribuição e publicação
+
+Usar preferencialmente o mesmo percurso dos pacotes existentes: upload do ZIP em `.github/`, se ficar abaixo de 25 MB, seguido do catálogo com hash e do hook do updater no commit revisto. Publicar também os novos scripts, testes, documentação e template para permitir reproduzir a verificação. Não publicar o template como manifest nem acrescentar um hash provisório ao catálogo.
+
+Conjunto de alterações desta integração: `console_refresh_experimental.py`, `console_refresh_evidence.py`, `console_refresh_quartus_runner.py`, `package_console_refresh.py`, `console_refresh_packages.json`, `console_refresh_inputs_SMS.pending.json`, `console_refresh_README.pt.md`, `tests/test_console_refresh_experimental.py`, o hook em `update_distribution.sh` e o ZIP real. Os pacotes antigos não são substituídos.
+
+Se um pacote individual ultrapassar 25 MB, manter os ZIPs originais e preparar uma rota de asset de GitHub Release com SHA256 fixado e transferência verificada. Essa rota não está ativa nesta preparação; não cortar relatórios nem recomprimir os artefactos originais para contornar o limite.

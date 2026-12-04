@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "packages": [
+    {
+      "archive": "LLAPI12-Console-Refresh-SMS-Experimental-20261204.zip",
+      "sha256": "f409f28d111ef10398b00c53eb2574381837da824d01381f89eb45bf5eb7d290"
+    }
+  ]
+}
