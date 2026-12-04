@@ -1,0 +1,41 @@
+{
+  "accepted": true,
+  "report": "/core/llapi-reports/build/original-reports/output_files/NES.sta.rpt",
+  "required_categories": [
+    "hold",
+    "minimum pulse width",
+    "recovery",
+    "removal",
+    "setup"
+  ],
+  "report_sha256": "b6b9bc6b0345cdd23bd4590c1c6ecb5b69195de74580433f585deb89c359205f",
+  "all_reported_rows": [
+    [
+      "setup",
+      0.268
+    ],
+    [
+      "hold",
+      0.177
+    ],
+    [
+      "recovery",
+      3.547
+    ],
+    [
+      "removal",
+      0.815
+    ],
+    [
+      "minimum pulse width",
+      1.122
+    ]
+  ],
+  "worst_slack_ns": {
+    "hold": 0.177,
+    "minimum pulse width": 1.122,
+    "recovery": 3.547,
+    "removal": 0.815,
+    "setup": 0.268
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "accepted": true,
+  "report": "/core/llapi-reports/build/original-reports/output_files/Atari5200_LLAPI.sta.rpt",
+  "required_categories": [
+    "hold",
+    "minimum pulse width",
+    "recovery",
+    "removal",
+    "setup"
+  ],
+  "report_sha256": "b8815ac1c7000ccb81f04f708885387b2b6caf609e8a26868a6cfe8b6a2a2b36",
+  "all_reported_rows": [
+    [
+      "setup",
+      0.436
+    ],
+    [
+      "hold",
+      0.249
+    ],
+    [
+      "recovery",
+      3.234
+    ],
+    [
+      "removal",
+      0.678
+    ],
+    [
+      "minimum pulse width",
+      1.091
+    ]
+  ],
+  "worst_slack_ns": {
+    "hold": 0.249,
+    "minimum pulse width": 1.091,
+    "recovery": 3.234,
+    "removal": 0.678,
+    "setup": 0.436
+  }
+}

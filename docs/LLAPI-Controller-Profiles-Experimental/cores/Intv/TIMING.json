@@ -1,0 +1,41 @@
+{
+  "accepted": true,
+  "report": "/core/llapi-reports/build/original-reports/output_files/Intv_LLAPI.sta.rpt",
+  "required_categories": [
+    "hold",
+    "minimum pulse width",
+    "recovery",
+    "removal",
+    "setup"
+  ],
+  "report_sha256": "31b5ef6c82f3283d4c8df79bc3bc29ccf386659ffabe9a5f7d12bbe77398589b",
+  "all_reported_rows": [
+    [
+      "setup",
+      0.58
+    ],
+    [
+      "hold",
+      0.246
+    ],
+    [
+      "recovery",
+      3.99
+    ],
+    [
+      "removal",
+      0.91
+    ],
+    [
+      "minimum pulse width",
+      1.122
+    ]
+  ],
+  "worst_slack_ns": {
+    "hold": 0.246,
+    "minimum pulse width": 1.122,
+    "recovery": 3.99,
+    "removal": 0.91,
+    "setup": 0.58
+  }
+}
