@@ -21,10 +21,27 @@ CORE_CONFIG = {
     'Intv': ('Intv_MiSTer', 'Intv_LLAPI', '1.2'),
     'Atari5200': ('Atari800_MiSTer', 'Atari5200_LLAPI', '1.2'),
 }
+NATIVE_CORES = {'Intv', 'Atari5200'}
+LLAPI12_CORES = ('ColecoVision', 'Atari7800', 'SNES', 'NES')
+LEGACY_PACKAGE = 'LLAPI-Controller-Profiles-Experimental'
+LLAPI12_PACKAGE = 'LLAPI12-Controller-Profiles-Experimental'
+LLAPI12_DRIVER = 'llapi/rtl/llapi_protocol.sv'
+LLAPI12_DRIVER_SHA256 = 'e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a'
+PREVIOUS_VARIANTS = {
+    'ColecoVision': {'menu_name': 'ColecoVision_LLAPI_Experimental_20261203.rbf',
+                    'sha256': 'a6003be74aa75ec9a444f6b03a37e9fef7a478737324f743d3d1292df791a32a'},
+    'Atari7800': {'menu_name': 'Atari7800_LLAPI_Experimental_20261203.rbf',
+                 'sha256': 'feee4f8b0571c35ffb4a622156ce75d1cadc26435bbfaaae0db574db2e4214ad'},
+    'SNES': {'menu_name': 'SNES_LLAPI_Experimental_20261203.rbf',
+             'sha256': '866a2ee18171a15e4737233b58766bda1ea18d71960ddafa54307ee7aec912ab'},
+    'NES': {'menu_name': 'NES_LLAPI_Experimental_20261203.rbf',
+            'sha256': '8bdeee0f89c86973ff3d56b947cb6549b84c5bcbbdf9f9c0283e035c58b0623e'},
+}
 CONTROLLER_IDS = [1, 4, 6, 11, 14, 34, 43, 47]
 DESTINATION = '_SNAC+LLAPI Enhanced/_Experimental'
 STAGING_DESTINATION = '_LLAPI Enhanced/_Experimental'
 DOCS = PurePosixPath('docs/LLAPI-Controller-Profiles-Experimental')
+LLAPI12_DOCS = PurePosixPath('docs/LLAPI12-Controller-Profiles-Experimental')
 MAX_ARCHIVE_BYTES = 25_000_000
 MAX_MEMBER_BYTES = 64 * 1024 * 1024
 MAX_EXPANDED_BYTES = 512 * 1024 * 1024
@@ -144,7 +161,7 @@ def verify_artifact(data, api_data, artifact_id, entry):
 
 
 def verify_functional(core, files, source_hashes, source_commit):
-    native = CORE_CONFIG[core][2] == '1.2'
+    native = core in NATIVE_CORES
     names = (['transport/TRANSPORT_VALIDATION.json',
               'native/' + ('INTV' if core == 'Intv' else 'ATARI5200') + '_VALIDATION.json']
              if native else ['functional/VALIDATION.json'])
@@ -195,8 +212,35 @@ def verify_timing(build, reports):
     return timing
 
 
-def verify_core(core, entry, files, date):
+def verify_driver12(core, source_hashes, functional, reports, revision):
+    require(source_hashes.get(LLAPI12_DRIVER) == LLAPI12_DRIVER_SHA256,
+            'compiled source is not the exact Enhanced 1.2 driver')
+    receipt = json_bytes(functional['functional/VALIDATION.json'])
+    functional_hashes = receipt.get('sources_sha256', receipt.get('source_sha256', {}))
+    require(functional_hashes.get(LLAPI12_DRIVER) == LLAPI12_DRIVER_SHA256,
+            'functional tests did not use the exact Enhanced 1.2 driver')
+    require('llapi/rtl/llapi_controller_port.sv' in functional_hashes,
+            'functional tests omit the actual LLAPI 1.2 port adapter')
+    map_path = 'original-reports/output_files/' + revision + '.map.rpt'
+    require(map_path in reports, 'missing original map report for Enhanced 1.2')
+    mapping = reports[map_path].decode(errors='replace')
+    require(re.search(r'^\s*;\s*(?:\./)?' + re.escape(LLAPI12_DRIVER)
+                      + r'\s*;\s*yes\s*;', mapping, re.M),
+            'Enhanced 1.2 driver was not used in the synthesized netlist')
+    # These are actual resource-table rows, not parser messages for unused entities.
+    nodes = set()
+    for line in mapping.splitlines():
+        columns = [column.strip() for column in line.split(';')]
+        if len(columns) >= 11 and columns[-3] == 'LLAPI_Enhanced':
+            nodes.add(columns[-4])
+    require(len(nodes) == 2, 'expected exactly two synthesized Enhanced 1.2 port instances')
+
+
+def verify_core(core, entry, files, date, enhanced=False):
     repository, revision, transport = CORE_CONFIG[core]
+    if enhanced:
+        require(core in LLAPI12_CORES, 'unsupported Enhanced 1.2 migration core')
+        transport = '1.2'
     require(entry['repository'] == 'MiSTer-LLAPI/' + repository and
             entry['revision'] == revision and entry['transport'] == transport,
             'incorrect core/repository/transport identity: ' + core)
@@ -244,7 +288,8 @@ def verify_core(core, entry, files, date):
     require(len(reports[rbf_name]) == binary['bytes'] > 0 and
             sha256(reports[rbf_name]) == binary['sha256'], 'generated RBF hash/size mismatch')
     expected_rbf = {'member': rbf_name, 'bytes': binary['bytes'], 'sha256': binary['sha256'],
-                    'menu_name': core + '_LLAPI_Experimental_' + date + '.rbf'}
+                    'menu_name': core + ('_LLAPI12_' if enhanced else '_LLAPI_')
+                                 + 'Experimental_' + date + '.rbf'}
     require(entry['rbf'] == expected_rbf, 'RBF output identity mismatch')
     report_hashes = build['report_files_sha256']
     require(report_hashes and set(reports) == set(report_hashes) |
@@ -271,11 +316,13 @@ def verify_core(core, entry, files, date):
     require(all(sha256(data) == source_hashes[path] for path, data in source.items()),
             'source snapshot file hash mismatch')
     verify_functional(core, functional, source_hashes, entry['source_commit'])
+    if enhanced:
+        verify_driver12(core, source_hashes, functional, reports, revision)
     timing = verify_timing(build, reports)
-    if transport == 'legacy':
+    if core not in NATIVE_CORES:
         require(build['candidate_accepted'] is False and build['physical_cdc_passed'] is False and
                 build['compile_and_timing_passed'] == build['five_category_timing_passed'],
-                'legacy acceptance flags changed')
+                'controller-profile acceptance flags changed')
     else:
         require(build['nominal_candidate_accepted'] == bool(build['five_category_timing_passed']
                 and build['physical_cdc_passed']), 'native acceptance flags inconsistent')
@@ -312,30 +359,40 @@ def validate_package(data, expected_sha256):
     files = zip_files(data)
     require('MANIFEST.json' in files and 'README.pt.md' in files, 'missing package manifest/README')
     manifest = json_bytes(files['MANIFEST.json'])
+    package = manifest.get('package')
+    enhanced = package == LLAPI12_PACKAGE
+    core_names = LLAPI12_CORES if enhanced else tuple(CORE_CONFIG)
+    docs = LLAPI12_DOCS if enhanced else DOCS
     require(manifest.get('schema_version') == 1 and
-            manifest.get('package') == 'LLAPI-Controller-Profiles-Experimental' and
+            package in (LEGACY_PACKAGE, LLAPI12_PACKAGE) and
             manifest.get('destination') == DESTINATION and
             manifest.get('stable_accepted') is False and manifest.get('hardware_validation') == 'pending' and
             manifest.get('controller_guide') == 'not_included' and
             manifest.get('controller_type_ids') == CONTROLLER_IDS, 'unsupported package identity/policy')
     require(isinstance(manifest.get('date'), str) and re.fullmatch('[0-9]{8}', manifest['date']),
             'invalid package date')
-    require(set(manifest['cores']) == set(CORE_CONFIG), 'package must contain all six requested cores')
+    require(set(manifest['cores']) == set(core_names), 'package must contain exactly the requested cores')
+    if enhanced:
+        require(manifest.get('driver_version') == '1.2' and
+                manifest.get('driver_sha256') == LLAPI12_DRIVER_SHA256 and
+                manifest.get('preserved_previous_variants') == PREVIOUS_VARIANTS,
+                'Enhanced 1.2 package must preserve the previous experimental variants')
     require(set(manifest['files']) == set(files) - {'MANIFEST.json'}, 'outer file inventory mismatch')
     for name, receipt in manifest['files'].items():
         require(set(receipt) == {'bytes', 'sha256'} and type(receipt['bytes']) is int and
                 len(files[name]) == receipt['bytes'] and sha256(files[name]) == receipt['sha256'],
                 'package member hash/size mismatch: ' + name)
-    payloads = {DOCS / name: contents for name, contents in files.items()}
+    payloads = {docs / name: contents for name, contents in files.items()}
     summaries = []
-    for core in CORE_CONFIG:
+    for core in core_names:
         try:
-            rbf, receipts, summary = verify_core(core, manifest['cores'][core], files, manifest['date'])
+            rbf, receipts, summary = verify_core(core, manifest['cores'][core], files,
+                                                manifest['date'], enhanced=enhanced)
         except (KeyError, TypeError, ValueError) as error:
             raise ValueError(core + ': ' + str(error)) from error
         payloads[PurePosixPath(STAGING_DESTINATION) / summary['rbf']['menu_name']] = rbf
         for name, contents in receipts.items():
-            payloads[DOCS / 'cores' / core / name] = contents
+            payloads[docs / 'cores' / core / name] = contents
         summaries.append(summary)
     return manifest, payloads, summaries
 
@@ -354,6 +411,12 @@ def install_package(data, expected_sha256, target):
                 break
             require(not parent.is_symlink() and (not parent.exists() or parent.is_dir()),
                     'unsafe destination parent: ' + str(parent))
+    previous = manifest.get('preserved_previous_variants', {})
+    for core, record in previous.items():
+        existing = target / STAGING_DESTINATION / record['menu_name']
+        require(existing.is_file() and not existing.is_symlink() and
+                sha256(existing.read_bytes()) == record['sha256'],
+                'previous experimental RBF missing or changed: ' + core)
     for name, contents in payloads.items():
         destination = target / str(name)
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -368,7 +431,8 @@ def install_package(data, expected_sha256, target):
                 temporary.unlink(missing_ok=True)
     return {'package_sha256': sha256(data), 'date': manifest['date'], 'files_installed': len(payloads),
             'staging_destination': STAGING_DESTINATION, 'final_destination': DESTINATION,
-            'stable_accepted': False, 'hardware_validation': 'pending', 'cores': summaries}
+            'stable_accepted': False, 'hardware_validation': 'pending', 'cores': summaries,
+            'preserved_previous_variants': previous}
 
 
 def main():
