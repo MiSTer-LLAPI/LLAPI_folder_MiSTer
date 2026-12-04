@@ -41,21 +41,31 @@ class ExperimentalPackageTests(unittest.TestCase):
     def tearDown(self):
         self.temporary.cleanup()
 
-    def make_core(self, index, core):
+    def make_core(self, index, core, enhanced=False, engine_override=None,
+                  map_override=None, functional_engine=True):
         _, revision, transport = installer.CORE_CONFIG[core]
+        native = core in installer.NATIVE_CORES
+        if enhanced:
+            transport = '1.2'
         commit, tree, run = f'{index:040x}', f'{index + 20:040x}', str(1000 + index)
         source = {'llapi/rtl/fixture.sv': b'module fixture; endmodule\n', 'LICENSE': b'Test fixture\n'}
+        if enhanced:
+            source[installer.LLAPI12_DRIVER] = (self.canonical_engine()
+                                               if engine_override is None else engine_override)
+            source['llapi/rtl/llapi_controller_port.sv'] = b'module llapi_controller_port; endmodule\n'
         hashes = {name: installer.sha256(data) for name, data in source.items()}
         hashes['releases/historical.rbf'] = installer.sha256(b'not a new build')
         source_inventory = hashes
         if core in ('ColecoVision', 'Atari7800'):
             source_inventory = {'source_commit': commit, 'source_tree': tree,
                                 'files': {name: {'sha256': value} for name, value in hashes.items()}}
-        elif transport == '1.2':
+        elif native:
             source_inventory = {'source_commit': commit, 'source_tree': tree,
                                 'tracked_files_sha256': hashes}
         checked_hashes = {name: hashes[name] for name in source}
-        if transport == '1.2':
+        if enhanced and not functional_engine:
+            checked_hashes.pop(installer.LLAPI12_DRIVER)
+        if native:
             functional = {
                 'transport/TRANSPORT_VALIDATION.json': encoded({
                     'status': 'PASS_SIMULATION_ONLY', 'tests': [{'status': 'PASS'}],
@@ -83,6 +93,12 @@ class ExperimentalPackageTests(unittest.TestCase):
                    'compile.log': b'Quartus Prime Timing Analyzer was successful. 0 errors.\n',
                    'TIMING.json': encoded({'accepted': passed, 'worst_slack_ns': worst,
                                            'report_sha256': installer.sha256(sta)})}
+        if enhanced:
+            map_path = 'original-reports/output_files/' + revision + '.map.rpt'
+            mapping = ('; llapi/rtl/llapi_protocol.sv ; yes ; User SystemVerilog HDL File ; /core/llapi/rtl/llapi_protocol.sv ; ;\n'
+                       '; |LLAPI_Enhanced:port[0].protocol| ; 900 ; 410 ; 0 ; 0 ; 0 ; 0 ; |sys_top|emu:emu|LLAPI_Enhanced:port[0].protocol ; LLAPI_Enhanced ; work ;\n'
+                       '; |LLAPI_Enhanced:port[1].protocol| ; 844 ; 410 ; 0 ; 0 ; 0 ; 0 ; |sys_top|emu:emu|LLAPI_Enhanced:port[1].protocol ; LLAPI_Enhanced ; work ;\n').encode()
+            reports[map_path] = mapping if map_override is None else map_override
         # These deliberately tiny bytes are unit-test data, never public artifacts.
         rbf = ('SYNTHETIC UNIT TEST ONLY: ' + core).encode()
         build = {'schema_version': 1, 'revision': revision, 'source_commit': commit,
@@ -99,7 +115,7 @@ class ExperimentalPackageTests(unittest.TestCase):
                                                  'sha256': installer.sha256(sta)}},
                  'generated_rbf': {'name': revision + '.rbf', 'bytes': len(rbf), 'sha256': installer.sha256(rbf)},
                  'limitations': ['Synthetic package-installer unit-test fixture only.']}
-        if transport == 'legacy':
+        if not native:
             build.update(candidate_accepted=False, compile_and_timing_passed=passed,
                          physical_cdc_status='pending_full_path_all_corner_analysis')
         else:
@@ -116,7 +132,7 @@ class ExperimentalPackageTests(unittest.TestCase):
                                           'size_in_bytes': len(data),
                                           'workflow_run': {'id': int(run), 'head_sha': commit}})
         directory = self.root / core
-        directory.mkdir()
+        directory.mkdir(exist_ok=True)
         given = {'ready_for_experimental_handoff': True, 'source_commit': commit, 'source_tree': tree,
                  'run_id': run, 'build_artifact_id': index, 'functional_artifact_id': index + 10}
         for role, data in blobs.items():
@@ -124,6 +140,41 @@ class ExperimentalPackageTests(unittest.TestCase):
             path.write_bytes(data)
             given[role] = str(path)
         self.inputs['cores'][core] = given
+
+    @classmethod
+    def previous_release_files(cls):
+        if not hasattr(cls, '_previous_release'):
+            archive = Path(packager.__file__).with_name('LLAPI-Controller-Profiles-Experimental-20261203.zip')
+            cls._previous_release = installer.zip_files(archive.read_bytes())
+        return cls._previous_release
+
+    @classmethod
+    def canonical_engine(cls):
+        source = installer.tar_source_files(cls.previous_release_files()['cores/Intv/source.tar.gz'])
+        engine = source[installer.LLAPI12_DRIVER]
+        if installer.sha256(engine) != installer.LLAPI12_DRIVER_SHA256:
+            raise AssertionError('The preserved release does not contain the reference driver')
+        return engine
+
+    def make_enhanced_package(self, **coleco_options):
+        self.inputs = {'date': '20261204', 'package': installer.LLAPI12_PACKAGE, 'cores': {}}
+        for index, core in enumerate(installer.LLAPI12_CORES, 1):
+            self.make_core(index, core, enhanced=True,
+                           **(coleco_options if core == 'ColecoVision' else {}))
+        readme = Path(packager.__file__).with_name('controller_profiles_llapi12_README.pt.md').read_text()
+        self.package, self.receipt = packager.make_package(self.inputs, readme)
+
+    def seed_previous_variants(self, target):
+        expected = {}
+        destination = target / installer.STAGING_DESTINATION
+        destination.mkdir(parents=True)
+        for core, record in installer.PREVIOUS_VARIANTS.items():
+            archive = self.previous_release_files()['cores/' + core + '/build.zip']
+            binary = installer.zip_files(archive)['experimental/' + installer.CORE_CONFIG[core][1] + '.rbf']
+            self.assertEqual(installer.sha256(binary), record['sha256'])
+            (destination / record['menu_name']).write_bytes(binary)
+            expected[record['menu_name']] = binary
+        return expected
 
     def mutate(self, core, change):
         files = installer.zip_files(self.package)
@@ -230,6 +281,63 @@ class ExperimentalPackageTests(unittest.TestCase):
         inputs['cores']['SNES']['ready_for_experimental_handoff'] = False
         with self.assertRaisesRegex(ValueError, 'handoff has not been approved'):
             packager.make_package(inputs, 'fixture')
+
+    def test_llapi12_installs_beside_unchanged_previous_variants(self):
+        self.make_enhanced_package()
+        target = self.root / 'both-versions'
+        previous = self.seed_previous_variants(target)
+        result = installer.install_package(self.package, installer.sha256(self.package), target)
+        destination = target / installer.STAGING_DESTINATION
+        self.assertEqual(len(list(destination.glob('*.rbf'))), 8)
+        self.assertEqual(result['preserved_previous_variants'], installer.PREVIOUS_VARIANTS)
+        for name, binary in previous.items():
+            self.assertEqual((destination / name).read_bytes(), binary)
+        for core in installer.LLAPI12_CORES:
+            self.assertTrue((destination / (core + '_LLAPI12_Experimental_20261204.rbf')).is_file())
+            given = self.inputs['cores'][core]
+            installed = target / str(installer.LLAPI12_DOCS) / 'cores' / core / 'build.zip'
+            self.assertEqual(installed.read_bytes(), Path(given['build_archive']).read_bytes())
+
+    def test_llapi12_wrong_engine_cannot_be_packaged(self):
+        with self.assertRaisesRegex(ValueError, 'not the exact Enhanced 1.2 driver'):
+            self.make_enhanced_package(engine_override=b'module LLAPI_Enhanced; endmodule\n')
+
+    def test_llapi12_unused_driver_cannot_be_packaged(self):
+        with self.assertRaisesRegex(ValueError, 'not used in the synthesized netlist'):
+            self.make_enhanced_package(map_override=b'; llapi/rtl/llapi_protocol.sv ; no ; User SystemVerilog HDL File ;\n')
+
+    def test_llapi12_missing_second_engine_cannot_be_packaged(self):
+        mapping = (b'; llapi/rtl/llapi_protocol.sv ; yes ; User SystemVerilog HDL File ;\n'
+                   b'; |LLAPI_Enhanced:port[0].protocol| ; 900 ; 410 ; 0 ; 0 ; 0 ; 0 ; |sys_top|emu:emu|LLAPI_Enhanced:port[0].protocol ; LLAPI_Enhanced ; work ;\n')
+        with self.assertRaisesRegex(ValueError, 'exactly two synthesized'):
+            self.make_enhanced_package(map_override=mapping)
+
+    def test_llapi12_untested_engine_cannot_be_packaged(self):
+        with self.assertRaisesRegex(ValueError, 'functional tests did not use'):
+            self.make_enhanced_package(functional_engine=False)
+
+    def test_llapi12_cannot_overwrite_previous_filename(self):
+        self.make_enhanced_package()
+        def change(files, entry):
+            entry['rbf']['menu_name'] = installer.PREVIOUS_VARIANTS['SNES']['menu_name']
+        self.assert_rejected_without_outputs(self.mutate('SNES', change), 'RBF output identity mismatch')
+
+    def test_llapi12_missing_previous_variant_rejected_before_outputs(self):
+        self.make_enhanced_package()
+        self.assert_rejected_without_outputs(self.package, 'previous experimental RBF missing or changed')
+
+    def test_llapi12_changed_previous_variant_rejected_before_new_outputs(self):
+        self.make_enhanced_package()
+        target = self.root / 'changed-previous'
+        previous = self.seed_previous_variants(target)
+        destination = target / installer.STAGING_DESTINATION
+        changed = destination / installer.PREVIOUS_VARIANTS['NES']['menu_name']
+        changed.write_bytes(b'changed previous RBF')
+        with self.assertRaisesRegex(ValueError, 'previous experimental RBF missing or changed'):
+            installer.install_package(self.package, installer.sha256(self.package), target)
+        self.assertEqual(len(list(destination.glob('*.rbf'))), 4)
+        self.assertEqual(changed.read_bytes(), b'changed previous RBF')
+        self.assertFalse((target / 'docs').exists())
 
 
 if __name__ == '__main__':

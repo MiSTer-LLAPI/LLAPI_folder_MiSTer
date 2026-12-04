@@ -845,6 +845,12 @@ JOTEGO_ENHANCED
         --archive .github/LLAPI-Controller-Profiles-Experimental-20261203.zip \
         --sha256 fa74183bad49a3c34274b72e8a3d5291c91e146388832b793b4bd4639e029703 \
         --target "${1}" || exit 1
+    # Enhanced LLAPI 1.2 variants keep the four earlier experimental binaries.
+    # Verify original build evidence and preserved predecessor hashes before install.
+    python3 .github/controller_profiles_experimental.py install \
+        --archive .github/LLAPI12-Controller-Profiles-Experimental-20261204.zip \
+        --sha256 3961500445820655dcf2423afebed31805d43f7b7d5f0748b973d9a51c29718c \
+        --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
