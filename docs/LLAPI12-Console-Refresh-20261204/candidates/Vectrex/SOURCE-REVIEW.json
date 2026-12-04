@@ -1,0 +1,112 @@
+{
+  "created_at": "2026-12-04T20:15:35.638699+00:00",
+  "source_commit": "d8612f8538111d60fedd66938c3c47a67ccfccf2",
+  "upstream_commit": "33a82999e2ffaede20e50693db469bf9b0f57705",
+  "branch": "feature/llapi12-vectrex-candidate",
+  "working_tree_clean": true,
+  "latest_master_ref_verified": "33a82999e2ffaede20e50693db469bf9b0f57705",
+  "latest_master_check_date": "2026-12-04",
+  "latest_master_check_command": [
+    "git",
+    "ls-remote",
+    "--exit-code",
+    "--refs",
+    "https://github.com/MiSTer-devel/Vectrex_MiSTer.git",
+    "refs/heads/master"
+  ],
+  "native_entries_unchanged": 191,
+  "native_entries_changed": [
+    "Vectrex.sv",
+    "files.qip"
+  ],
+  "native_equivalence_method": "Compare mode/type/git-object of every pre-existing upstream tree entry against the candidate commit; only Vectrex.sv/files.qip differ.",
+  "native_changes": {
+    "Vectrex.sv": {
+      "upstream": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "cfc86b47e3348be8cd1b9763a4f8f5664e55eb6b"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "659243eed5fb4713e5a7f106dc1616d7b23fa8b8"
+      }
+    },
+    "files.qip": {
+      "upstream": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "4c4a0d2e870608dd2b296ffe26d8c4767f2e62d2"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "41df9fb2760b3ad413d41253b0a4d78c74c5ba7b"
+      }
+    }
+  },
+  "added_files": [
+    "llapi/HARDWARE-TEST.pt.md",
+    "llapi/README.md",
+    "llapi/UPSTREAM.json",
+    "llapi/constraints.sdc",
+    "llapi/rtl/llapi_controller_port.sv",
+    "llapi/rtl/llapi_protocol.sv",
+    "llapi/rtl/llapi_snapshot_cdc.sv",
+    "llapi/rtl/vectrex_llapi_bridge.sv",
+    "llapi/rtl/vectrex_llapi_decode.sv",
+    "llapi/tests/extract_native_routes.py",
+    "llapi/tests/llapi_test_peer.sv",
+    "llapi/tests/run_tests.py",
+    "llapi/tests/tb_llapi12_port.sv",
+    "llapi/tests/tb_snapshot_cdc.sv",
+    "llapi/tests/tb_vectrex_decode.sv",
+    "llapi/tests/tb_vectrex_serial_bridge.sv",
+    "llapi/tests/tb_vectrex_status.sv",
+    "llapi/tests/test_cdc_constraints.tcl"
+  ],
+  "patch": "Vectrex-LLAPI12-candidate.patch",
+  "patch_sha256": "7f89e161fda0beafb73b8b4119d61ca37d8ce213546ac91d2c3630d23e01225d",
+  "validation": "validation/functional-final/VALIDATION.json",
+  "validation_sha256": "b0239b3e467334a950d235f1233e4f7d424213aa897eda9da4090abdab9715fb",
+  "validation_cases": 10,
+  "accepted_for_functional_review": true,
+  "validation_source_hashes_match_commit": true,
+  "hardware_plan": "HARDWARE-TEST.pt.md",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "native_declared_quartus": "17.0.2 Lite Edition",
+  "build_recipe_added": false,
+  "quartus_compiled": false,
+  "rbf_generated": false,
+  "timing_accepted": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "stable_accepted": false,
+  "publication": "source_candidate_documentation_only; no binary distribution",
+  "format_note": "git diff --check is clean excluding byte-identical canonical llapi_protocol.sv, whose inherited whitespace is retained to preserve its reviewed SHA-256.",
+  "patch_base_commit_trailer": "33a82999e2ffaede20e50693db469bf9b0f57705",
+  "source_tree": "dea65aa020024d2752409f06d2c9aa87222e2b38",
+  "patch_reapplication": {
+    "checked_at": "2026-12-04T20:27:47.724955+00:00",
+    "method": "Isolated Git index: read-tree exact upstream; apply --cached --check; apply --cached; write-tree and compare exact candidate tree. No checkout or historical RBF download.",
+    "base_commit": "33a82999e2ffaede20e50693db469bf9b0f57705",
+    "expected_candidate_commit": "d8612f8538111d60fedd66938c3c47a67ccfccf2",
+    "expected_candidate_tree": "dea65aa020024d2752409f06d2c9aa87222e2b38",
+    "reapplied_tree": "dea65aa020024d2752409f06d2c9aa87222e2b38",
+    "exact_tree_match": true,
+    "changed_files_match": true,
+    "changed_file_count": 20,
+    "source_worktree_unchanged": true,
+    "source_validation_hashes_rechecked": true
+  },
+  "publication_scope": {
+    "repository": "MiSTer-LLAPI/LLAPI_folder_MiSTer",
+    "branch": "docs/llapi12-console-refresh-20261204",
+    "directory": "docs/LLAPI12-Console-Refresh-20261204/candidates/Vectrex",
+    "source_branch_published": false,
+    "binary_or_catalog_published": false,
+    "receipt": "Remote documentation commit and verified file hashes are recorded separately after publication."
+  },
+  "latest_master_check_at": "2026-12-04T20:28:39.488747+00:00"
+}

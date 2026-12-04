@@ -1,0 +1,95 @@
+{
+  "accepted_for_functional_review": true,
+  "upstream_reference": "33a82999e2ffaede20e50693db469bf9b0f57705",
+  "checked_at": "2026-12-04T20:11:49.819578+00:00",
+  "driver_version": "1.2",
+  "tests": [
+    {
+      "case": "cdc_inventory",
+      "passed": true,
+      "result": "PASS Vectrex CDC Tcl inventory:70uniquephysicalbounds;missing/duplicate/ambiguous/missing-sync-stage-reject"
+    },
+    {
+      "case": "llapi12_port_ack0",
+      "passed": true,
+      "result": "PASS Enhanced1.2 actual wire port ACK0: 83 assertions; 17 valid snapshots; HAT/noise/repoll/errors/truncation/watchdog/recovery/disable"
+    },
+    {
+      "case": "llapi12_port_ack1",
+      "passed": true,
+      "result": "PASS Enhanced1.2 actual wire port ACK1: 82 assertions; 17 valid snapshots; HAT/noise/repoll/errors/truncation/watchdog/recovery/disable"
+    },
+    {
+      "case": "mailbox_32_half31",
+      "passed": true,
+      "result": "PASS mailbox width=32 half=31 updates=4 releases=1"
+    },
+    {
+      "case": "mailbox_32_half7",
+      "passed": true,
+      "result": "PASS mailbox width=32 half=7 updates=4 releases=1"
+    },
+    {
+      "case": "source_contracts",
+      "passed": true,
+      "result": "PASS canonical transport/adapter/mailbox/fixtures, native pots/buttons/voice/UI/SDCs/compiler settings, 50MHz port clock, manual profiles and one USER_IO owner"
+    },
+    {
+      "case": "vectrex_decode",
+      "passed": true,
+      "result": "PASS Vectrex decode/native routes: 1056 assertions; both full axes, Y polarity/centre, native buttons, manual raw profiles and invalid IDs"
+    },
+    {
+      "case": "vectrex_serial_half20833",
+      "passed": true,
+      "result": "PASS Vectrex serial: half=20833ps, 18 requested changes, 95 complete reports, 8045882 assertions, 1609149 atomic checks; axes/2players/buttons/Y/USB/Pause/View/VecVoice/manual/Guide/truncation/timeout/reconnect/reset"
+    },
+    {
+      "case": "vectrex_serial_half31711",
+      "passed": true,
+      "result": "PASS Vectrex serial: half=31711ps, 18 requested changes, 95 complete reports, 5285902 assertions, 1057153 atomic checks; axes/2players/buttons/Y/USB/Pause/View/VecVoice/manual/Guide/truncation/timeout/reconnect/reset"
+    },
+    {
+      "case": "vectrex_status",
+      "passed": true,
+      "result": "PASS Vectrex native status persistence: 273 assertions, all16 paired input profiles, both Custom banks, init/profile/view updates"
+    }
+  ],
+  "sources_sha256": {
+    "Vectrex.sv": "c2fab68edfb270b27f97f9f6bd757ee0ebad69f45ffcfee1779ff8f5bd2cd07d",
+    "files.qip": "9a66acf290fa2466a638ebe7c68b55c7c79bdab1671c17039023d7e75c88222b",
+    "Vectrex.qsf": "76644dfc3e24cee4be204d548300f4e9b67576bb03709a94c7a42d0017cad8c4",
+    "Vectrex.sdc": "effffda5416231dc84275e5a49c3116de85e928fefdb8b5d1b367a9c5160fdf5",
+    "sys/sys_top.sdc": "594ce599375fbdc3c050cdecab99d3294e224da674c1f1505b62b24f127ef7bc",
+    "rtl/videodr0me_fb/vfb_control_pkg.sv": "eb350abd78a3ab95719d694fe67da2bb00cd6b0ef21dc8729eecce68c42c810d",
+    "rtl/videodr0me_fb/vfb_profile_resolver.sv": "4ac4aeb96cb1e15b73efef2bedc6ab8628fac432295df4492dc849090c439deb",
+    "rtl/vectrex_status_guard.sv": "e2f696648d9e3a0c48b332bd3bea355637ad965cc822dc54a4704fbdbfa0bdfe",
+    "rtl/vectrex.vhd": "1ec455eb2ef48e6d51c16d3537befbe77fe809ce8d51efdcd49fa4373dbb85d6",
+    "rtl/pll.v": "200d109e4005fccffae2994d38c36942cd225493bda74f442b52e0edba93e568",
+    "llapi/UPSTREAM.json": "3e601d15e26012d8e7ff84b92a1efddbc6812109ecfcfd9871b55747a5447dc6",
+    "llapi/constraints.sdc": "0b5d50f1cb6d295c756299e386f31e21ac90117703640386ed8a16f97cba1415",
+    "llapi/rtl/llapi_controller_port.sv": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+    "llapi/rtl/llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "llapi/rtl/llapi_snapshot_cdc.sv": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27",
+    "llapi/rtl/vectrex_llapi_bridge.sv": "b4c82f42d824666a91f06d576a67b61d30972022e4b5541d73c031b7df36dac3",
+    "llapi/rtl/vectrex_llapi_decode.sv": "e5e930e0cae144d7b66dc0ad7051acc5f5288fb5a3a076b6d2e9b7edd9306e50",
+    "llapi/tests/extract_native_routes.py": "1b5b808399b4bf6d758e96757fa351de110cf99b05697b596a514a9052d26b01",
+    "llapi/tests/llapi_test_peer.sv": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77",
+    "llapi/tests/run_tests.py": "c1c17e944380ccedfb9fba5d1231ead98dc333ebbf37254a9a9aaf0f2be40654",
+    "llapi/tests/tb_llapi12_port.sv": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3",
+    "llapi/tests/tb_snapshot_cdc.sv": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400",
+    "llapi/tests/tb_vectrex_decode.sv": "0985b6e9049c7c2b64e28fbcff9afc2845db2ee04071ee7434ea7b5f2466fb29",
+    "llapi/tests/tb_vectrex_serial_bridge.sv": "9c017513ae6f1facfe2710cea6725eaf51ed435bbaa4847cebfcbd7f637d9c38",
+    "llapi/tests/tb_vectrex_status.sv": "9bd76a9cd32956414930300278427ccdfc30424024a954622a393e0820954932",
+    "llapi/tests/test_cdc_constraints.tcl": "47a605d8aa7e08885079db72b3ff14e9fc7afc7732868ddaa1ee38aa96232ed6"
+  },
+  "native_routes_generated_sha256": "e93fc33dcf01b300e73602a619abdd2315026b421ea81347eef04b69bba9b00f",
+  "compiler": "/workspace/scratch/a7b2f860c4e3/tools/iverilog/bin/iverilog",
+  "runtime": "/workspace/scratch/a7b2f860c4e3/tools/iverilog/bin/vvp",
+  "quartus_compiled": false,
+  "timing_accepted": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "stable_accepted": false,
+  "publication": "not_performed"
+}

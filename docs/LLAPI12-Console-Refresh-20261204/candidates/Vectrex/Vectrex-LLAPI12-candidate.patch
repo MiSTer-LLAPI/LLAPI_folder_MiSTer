@@ -1,0 +1,2498 @@
+From d8612f8538111d60fedd66938c3c47a67ccfccf2 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Fri, 4 Dec 2026 20:15:08 +0000
+Subject: [PATCH] Vectrex: prepare LLAPI 1.2 experimental analog input support
+
+---
+ Vectrex.sv                              |  55 +-
+ files.qip                               |   6 +
+ llapi/HARDWARE-TEST.pt.md               |  67 ++
+ llapi/README.md                         | 146 +++++
+ llapi/UPSTREAM.json                     |  80 +++
+ llapi/constraints.sdc                   |  50 ++
+ llapi/rtl/llapi_controller_port.sv      |  42 ++
+ llapi/rtl/llapi_protocol.sv             | 793 ++++++++++++++++++++++++
+ llapi/rtl/llapi_snapshot_cdc.sv         |  97 +++
+ llapi/rtl/vectrex_llapi_bridge.sv       |  97 +++
+ llapi/rtl/vectrex_llapi_decode.sv       |  41 ++
+ llapi/tests/extract_native_routes.py    |  74 +++
+ llapi/tests/llapi_test_peer.sv          |  74 +++
+ llapi/tests/run_tests.py                | 147 +++++
+ llapi/tests/tb_llapi12_port.sv          | 115 ++++
+ llapi/tests/tb_snapshot_cdc.sv          |  54 ++
+ llapi/tests/tb_vectrex_decode.sv        |  55 ++
+ llapi/tests/tb_vectrex_serial_bridge.sv | 167 +++++
+ llapi/tests/tb_vectrex_status.sv        |  66 ++
+ llapi/tests/test_cdc_constraints.tcl    |  51 ++
+ 20 files changed, 2271 insertions(+), 6 deletions(-)
+ create mode 100644 llapi/HARDWARE-TEST.pt.md
+ create mode 100644 llapi/README.md
+ create mode 100644 llapi/UPSTREAM.json
+ create mode 100644 llapi/constraints.sdc
+ create mode 100644 llapi/rtl/llapi_controller_port.sv
+ create mode 100644 llapi/rtl/llapi_protocol.sv
+ create mode 100644 llapi/rtl/llapi_snapshot_cdc.sv
+ create mode 100644 llapi/rtl/vectrex_llapi_bridge.sv
+ create mode 100644 llapi/rtl/vectrex_llapi_decode.sv
+ create mode 100644 llapi/tests/extract_native_routes.py
+ create mode 100644 llapi/tests/llapi_test_peer.sv
+ create mode 100644 llapi/tests/run_tests.py
+ create mode 100644 llapi/tests/tb_llapi12_port.sv
+ create mode 100644 llapi/tests/tb_snapshot_cdc.sv
+ create mode 100644 llapi/tests/tb_vectrex_decode.sv
+ create mode 100644 llapi/tests/tb_vectrex_serial_bridge.sv
+ create mode 100644 llapi/tests/tb_vectrex_status.sv
+ create mode 100644 llapi/tests/test_cdc_constraints.tcl
+
+diff --git a/Vectrex.sv b/Vectrex.sv
+index cfc86b47e3348be8cd1b9763a4f8f5664e55eb6b..659243eed5fb4713e5a7f106dc1616d7b23fa8b8 100644
+--- a/Vectrex.sv
++++ b/Vectrex.sv
+@@ -45,10 +45,13 @@ wire [1:0] vfb_profile_res;
+ wire       fifo_full_led;
+ wire       save_hold_reset, save_pending, save_available, save_error;
+ logic [22:0] reset_timeout = 23'd0;
++wire [6:0] llapi_user_out;
++wire llapi_selected;
++wire [1:0] llapi_connected, llapi_guide_connected;
+ 
+ // Default values for unused framework ports.
+ assign ADC_BUS  = 'Z;
+-assign USER_OUT = '1;
++assign USER_OUT = llapi_selected ? llapi_user_out : 7'h7f;
+ assign {UART_RTS, UART_TXD, UART_DTR} = 0;
+ assign {SD_SCK, SD_MOSI, SD_CS} = 'Z;
+ 
+@@ -219,6 +222,28 @@ localparam CONF_STR = {
+ 	"P5-,future updates:;",
+ 	"P5-;",
+ 	"P5-,buymeacoffee.com/videodr0me;",
++	"P6,Controller Inputs;",
++	"P6-;",
++	"P6O[53:52],P1 Input,USB,Vectrex LLAPI,Analog raw LLAPI,Digital raw LLAPI;",
++	"P6O[117:116],P2 Input,USB,Vectrex LLAPI,Analog raw LLAPI,Digital raw LLAPI;",
++	"P6-;",
++	"P6-,Profiles are chosen manually.;",
++	"P6-,USB remains the fallback.;",
++	"P6-,VecVoice reserves virtual P2.;",
++	"P7,Controller Guide;",
++	"P7-;",
++	"P7-,Sampled before OSD opened:;",
++	"hDP7-,P1 LLAPI report received;",
++	"HDP7-,P1 no LLAPI report;",
++	"hEP7-,P2 LLAPI report received;",
++	"HEP7-,P2 no LLAPI report;",
++	"P7-;",
++	"P7-,Vectrex: native buttons 1-4;",
++	"P7-,and continuous X/Y axes.;",
++	"P7-,Raw: first four buttons.;",
++	"P7-,Analog uses X/Y, digital HAT.;",
++	"P7-,Pause/View: USB or keyboard.;",
++	"P7-,Detection never sets profile.;",
+ 	"-;",
+ 	"R7,Reset;",
+ 	"J1,Button 1,Button 2,Button 3,Button 4,Pause,View;",
+@@ -277,6 +302,10 @@ pll_vfb pll_vfb
+ 
+ wire [127:0] status, host_status, stored_status;
+ wire [35:0]  settings_bus;
++// Current Custom profiles occupy 36 of their 38 reserved bits. The two
++// remaining bits in each slot are manual LLAPI input choices; status=stored
++// preserves them across video profile edits. Guard this allocation in tests.
++assign llapi_selected = (status[53:52] != 0) || (status[117:116] != 0);
+ 
+ profile_settings_t    profile_settings;
+ diagnostic_settings_t diagnostic_settings;
+@@ -288,6 +317,7 @@ wire         menu_info_req;
+ wire [7:0]   menu_info;
+ wire [10:0]  ps2_key;
+ wire [15:0]  joystick_0, joystick_1;
++wire [15:0]  usb_joystick_0, usb_joystick_1;
+ wire         artwork_valid_125;
+ (* altera_attribute = {"-name SYNCHRONIZER_IDENTIFICATION FORCED_IF_ASYNCHRONOUS"} *)
+ logic artwork_valid_meta = 1'b0, artwork_valid_sync = 1'b0;
+@@ -302,7 +332,8 @@ always_ff @(posedge clk_sys) begin
+ end
+ wire artwork_loaded = artwork_valid_sync && !artwork_valid_seen;
+ // Bits 11:9 select the profile text. Bit 12 enables the selected Custom controls.
+-wire [15:0] status_menu_mask = {save_available, profile_menu_mask[14:9], status[ST_SPEECH],
++wire [15:0] status_menu_mask = {save_available, llapi_guide_connected[1], llapi_guide_connected[0],
++                                profile_menu_mask[12:9], status[ST_SPEECH],
+                                 profile_menu_mask[7:5], save_error, profile_menu_mask[3:0]};
+ 
+ // At startup, wait until Main asserts reset, then completes a settings write with reset clear.
+@@ -361,6 +392,7 @@ vfb_profile_resolver profile_resolver (
+ wire  [1:0] buttons;
+ 
+ wire [15:0] joya_0, joya_1;
++wire [15:0] usb_joya_0, usb_joya_1;
+ wire        ioctl_wr;
+ wire [24:0] ioctl_addr;
+ wire [7:0]  ioctl_dout;
+@@ -415,10 +447,21 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
+ 	.ioctl_index        (ioctl_index),
+ 	.ioctl_wait         (vfb_ioctl_wait),
+ 
+-	.joystick_l_analog_0(joya_0),
+-	.joystick_l_analog_1(joya_1),
+-	.joystick_0         (joystick_0),
+-	.joystick_1         (joystick_1)
++	.joystick_l_analog_0(usb_joya_0),
++	.joystick_l_analog_1(usb_joya_1),
++	.joystick_0         (usb_joystick_0),
++	.joystick_1         (usb_joystick_1)
++);
++
++vectrex_llapi_bridge llapi_bridge (
++	.clk_50(CLK_50M), .clk_sys(clk_sys), .reset(video_reset),
++	.osd_open(OSD_STATUS), .vblank(vfb_vblank), .port2_voice(status[ST_SPEECH]),
++	.profile_0(status[53:52]), .profile_1(status[117:116]),
++	.user_in(USER_IN), .user_out(llapi_user_out),
++	.usb_joy_0(usb_joystick_0), .usb_joy_1(usb_joystick_1),
++	.usb_axes_0(usb_joya_0), .usb_axes_1(usb_joya_1),
++	.joy_0(joystick_0), .joy_1(joystick_1), .axes_0(joya_0), .axes_1(joya_1),
++	.connected(llapi_connected), .guide_connected(llapi_guide_connected)
+ );
+ 
+ vectrex_cartridge_save cartridge_save (
+diff --git a/files.qip b/files.qip
+index 4c4a0d2e870608dd2b296ffe26d8c4767f2e62d2..41df9fb2760b3ad413d41253b0a4d78c74c5ba7b 100644
+--- a/files.qip
++++ b/files.qip
+@@ -57,4 +57,10 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/videodr0me_fb/vfb_interlacer.
+ set_global_assignment -name SYSTEMVERILOG_FILE rtl/vectrex_beam_adapter.sv
+ set_global_assignment -name SYSTEMVERILOG_FILE rtl/vectrex_video.sv
+ set_global_assignment -name SDC_FILE Vectrex.sdc
++set_global_assignment -name SYSTEMVERILOG_FILE llapi/rtl/llapi_protocol.sv
++set_global_assignment -name SYSTEMVERILOG_FILE llapi/rtl/llapi_controller_port.sv
++set_global_assignment -name SYSTEMVERILOG_FILE llapi/rtl/llapi_snapshot_cdc.sv
++set_global_assignment -name SYSTEMVERILOG_FILE llapi/rtl/vectrex_llapi_decode.sv
++set_global_assignment -name SYSTEMVERILOG_FILE llapi/rtl/vectrex_llapi_bridge.sv
++set_global_assignment -name SDC_FILE llapi/constraints.sdc
+ set_global_assignment -name SYSTEMVERILOG_FILE Vectrex.sv
+diff --git a/llapi/HARDWARE-TEST.pt.md b/llapi/HARDWARE-TEST.pt.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..7003bca4c03187827522efd5a969d05e6f0d27e1
+--- /dev/null
++++ b/llapi/HARDWARE-TEST.pt.md
+@@ -0,0 +1,67 @@
++# Vectrex LLAPI 1.2 — ensaio físico pendente
++
++Este plano só se aplica depois de existir um RBF experimental ligado a um
++commit e a relatórios Quartus revistos. A simulação não concluiu estes ensaios.
++O cabo Vectrex foi confirmado pelo utilizador; modelo do adaptador e firmware
++ainda devem constar da ficha do ensaio.
++
++## Identificação a registar
++
++| Campo | Resultado |
++|---|---|
++| Adaptador, revisão e ligação (BlisSTer ou GPA/level shifter) | Pendente |
++| Firmware do adaptador | Pendente |
++| Cabo e comando Vectrex, um ou dois exemplares disponíveis | Pendente |
++| SDRAM instalada, pelo menos 32 MB segundo upstream | Pendente |
++| MiSTer Main e nome/SHA-256 do RBF experimental | Pendente |
++| Commit de fonte e referência dos relatórios de compilação | Pendente |
++| Programa/jogo usado para observar resposta analógica | Pendente |
++
++## Uma porta
++
++1. Começar com ambos os Inputs em USB e registar o funcionamento nativo de
++   botões, analógicos, Pause e View disponíveis por USB. Escolher manualmente
++   **P1 Input → Vectrex LLAPI**, mantendo P2 em USB.
++2. No comando P1, mover apenas X: extremo esquerdo, posições intermédias,
++   centro e extremo direito. Confirmar resposta contínua e ausência de
++   movimento em Y. Repetir apenas Y para baixo/centro/cima, confirmando a
++   polaridade no jogo com orientação de vídeo Normal.
++3. Soltar o joystick após cada extremo. Confirmar centro estável, sem uma
++   direção digital extrema. Registar mínimos, máximos e centro se o programa
++   de teste os expuser; não pressupor que o curso mecânico ocupa 0–255.
++4. Verificar os quatro botões separadamente e combinações conhecidas. Cada
++   botão deve manter a função 1–4; a integração não acrescenta atalhos entre
++   esses botões. Confirmar Pause/View USB enquanto LLAPI está ativo.
++5. Abrir o OSD: o Guide deve mostrar a observação **anterior à abertura**,
++   sem alterar o perfil. Fechar o menu e confirmar recuperação após um novo
++   relatório. Se o comando for retirado durante o menu, não interpretar o
++   Guide retido como deteção atual.
++6. Com o USB em repouso, retirar o comando enquanto um eixo e um botão estão
++   ativos. Confirmar libertação após o timeout e fallback USB sem input preso.
++   Voltar a ligar e confirmar ambos os eixos e botões. Repetir após OSD e
++   reset do core; mudar temporariamente o Input para USB e de novo para
++   Vectrex, sem reutilização de um relatório invalidado.
++
++## Duas portas
++
++1. Quando houver dois conjuntos disponíveis, escolher Vectrex LLAPI para
++   P1/P2. Repetir centro, extremos, polaridade e quatro botões em cada porta.
++   Manter direções opostas e botões distintos simultaneamente para confirmar
++   independência e ausência de troca de jogadores/eixos.
++2. Retirar e voltar a ligar primeiro P1 e depois P2, deixando o outro comando
++   em movimento. O outro jogador deve continuar a funcionar e os Inputs
++   escolhidos devem permanecer iguais.
++3. Com software compatível, selecionar **System → Port 2 → VecVoice**.
++   Confirmar fala e P1 operacional; LLAPI P2 deixa de substituir o joystick
++   virtual enquanto VecVoice está selecionado. Pause/View USB continuam
++   disponíveis. Regressar a Joystick e confirmar recuperação de P2 com o
++   perfil anteriormente escolhido.
++4. Gravar/reabrir as definições. Alterar e copiar os perfis visuais Custom 1/2
++   através dos controlos nativos e confirmar que os dois Inputs escolhidos
++   e as definições visuais permanecem independentes.
++
++Registar **passou / falhou / não ensaiado**, resultado observado e reprodução
++para cada passo. Centro, polaridade, independência, recuperação ou fala
++incorretos mantêm o candidato experimental. O destino previsto é
++`_SNAC+LLAPI Enhanced/_Experimental`; estes resultados não autorizam promoção
++automática para a pasta validada.
+diff --git a/llapi/README.md b/llapi/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8e9e34785e19d43a0d063e2129e068a916e811ef
+--- /dev/null
++++ b/llapi/README.md
+@@ -0,0 +1,146 @@
++# Vectrex LLAPI 1.2 candidate
++
++This is a source candidate based on MiSTer-devel commit
++`33a82999e2ffaede20e50693db469bf9b0f57705`, the official master observed on
++4 December 2026. Its intended distribution directory is
++`_SNAC+LLAPI Enhanced/_Experimental`. No RBF, Quartus compilation, timing
++acceptance or physical controller result is claimed here.
++
++Only `Vectrex.sv` and `files.qip` change among the native files. The machine,
++renderer, saved settings resolver, VecVoice implementation, clocks, original
++constraints and Quartus settings remain the pinned upstream versions.
++The upstream README requires at least 32 MB SDRAM.
++
++## Manual controller inputs
++
++The Controller Inputs menu chooses each player independently. Both inputs
++default to USB. Detection never changes either choice.
++
++| Input | Buttons | Movement | Acceptance |
++|---|---|---|---|
++| USB | Original HPS mapping | Original HPS axes/directions | Native behavior |
++| Vectrex LLAPI | Physical buttons 1–4, raw report bits 0–3 | Continuous main X and Y | Requires Vectrex controller ID 5 |
++| Analog raw LLAPI | First four raw report buttons in bit order | Continuous main X and Y | Any valid standard controller report; no model-specific button mapping is implied |
++| Digital raw LLAPI | First four raw report buttons in bit order | Strict HAT directions only | Any valid standard report; analog axes are deliberately not used in this selected profile |
++
++The raw options are explicit mapping choices for experimentation. They do not
++claim that every controller's face-button labels correspond to Vectrex 1–4.
++Digital raw does not derive directions from axis thresholds. The canonical
++adapter treats HAT bytes outside 0–7 as neutral.
++
++Absent, invalid or incompatible LLAPI input falls back to the same player's
++original USB slot, including both USB axes. There is no player renumbering.
++A valid neutral LLAPI report still owns its selected player's game inputs;
++USB game buttons cannot leak through that neutral report.
++
++Pause, View and higher USB button bits remain available even while LLAPI supplies
++the four game buttons and axes. No new multi-button shortcuts are imposed on the
++native four-button Vectrex controller. MiSTer menu access remains available from
++the existing USB/keyboard/board controls.
++
++The Controller Guide displays whether each selected LLAPI port had a valid
++report before the OSD opened. It labels this as a saved observation: the serial
++transport pauses while OSD is open. A received report can belong to a controller
++rejected by the selected native Vectrex profile; it is not a compatibility claim.
++
++## Both analog axes and the native Y convention
++
++The manufacturer protocol puts main X/Y in raw status bytes 4/5. The canonical
++adapter exposes these as `LLAPI_ANALOG[7:0]` and `[15:8]`. Both are transferred
++with the identity, four buttons and strict HAT as one 32-bit mailbox snapshot.
++Neither axis is reduced to a D-pad or replaced with a constant.
++
++Existing LLAPI ports use unsigned offset-binary axes with the conventional
++centre at 128. This integration converts each byte to signed eight-bit form
++by subtracting 128 (`^ 8'h80`). It then uses the original Vectrex top-level
++potentiometer expressions unchanged. In particular, Y is complemented once
++at the native `pot_y` connection, with the original exact-zero special case.
++
++| Raw byte | Native X | Native Y for the same raw value |
++|---:|---:|---:|
++| 0 | -128 | 127 |
++| 127 | -1 | 0 |
++| 128 | 0 | 0 |
++| 129 | 1 | -2 |
++| 255 | 127 | -128 |
++
++The two zero entries in Y come from the upstream one's-complement behavior;
++this candidate preserves it. Analog profiles suppress HAT directions so a
++centred axis cannot take the native digital-fallback branch with a stale
++direction. Mechanical travel, adapter calibration and firmware-dependent
++range remain to be measured with the user's Vectrex cable.
++
++## VecVoice, settings and physical pins
++
++VecVoice is the native internally emulated SP0256, selected by the existing
++Port 2 menu. It did not own physical USER_IO pins in this upstream version.
++When selected, LLAPI cannot replace P2's native USB inputs, while the original
++voice implementation and selection remain untouched. Returning Port 2 to
++Joystick restores the manually selected P2 LLAPI input if its report is valid.
++
++Current Custom visual settings occupy 36 of the 38 reserved bits in each
++native settings slot. Input choices use bits 52–53 and 116–117, above the
++36-bit visual fields. The native resolver starts with `status = stored` and
++overwrites only the defined visual fields, preserving both input choices
++through profile edits, seed results and preset copies. Bit 15 remains the
++native `CUSTOM_INIT_BIT`. The focused test rejects a layout other than the
++reviewed 36-bit visual fields/38-bit capacity, so future upstream growth
++cannot silently consume these input settings.
++
++One top-level mux owns `USER_OUT`. Each serial port is disabled independently
++when its selected input is USB; if both are USB every USER_IO output is
++released. P1 uses pins 0/1, P2 uses 4/5, pin 2 carries OSD state while LLAPI is
++selected, and pins 3/6 remain released.
++
++The transport clocks remain 50 MHz, independent of the native 24 MHz machine
++clock. Renderer vblank is synchronized into each 50 MHz instance. Each
++mailbox asserts resets together and releases them synchronously in its own
++clock domain. Framework reset, input disable and OSD opening invalidate game
++reports. After release, only a new complete report can restore ownership.
++Warm game/cartridge resets keep the independently running input link, as
++USB does; they do not replay a previously invalidated report.
++
++The additional SDC contains 70 exact-register net bounds for the two 32-bit
++mailboxes, valid bits, requests and acknowledgements. It adds no false paths
++and changes no upstream SDC. These net bounds do not establish full-path,
++all-corner physical CDC acceptance.
++
++## Reproducible functional checks
++
++Run with Icarus Verilog and Tcl available:
++
++```sh
++python3 llapi/tests/run_tests.py --output /path/to/new-empty-report-directory
++```
++
++Use `--iverilog /absolute/path/to/iverilog` when the simulator is not on PATH.
++The suite covers every raw value on both axes, native button order, the exact
++Y-centre convention, manual profiles, the real native settings guard and
++extracted status composition, two unrelated core-clock ratios, complete
++serial reports, atomic updates, partial reports, timeout, reconnect, per-port
++disable, OSD/Guide behavior, USB fallback/Pause/View and VecVoice.
++
++The canonical transport, adapter, mailbox and inherited wire/mailbox fixtures
++are checked by SHA-256. Native potentiometer, button, voice and UI expressions
++are extracted from the production top, compared with upstream and exercised
++in simulation. Original native constraints and clock/project settings are
++also checked against the pinned upstream commit.
++
++This phase does not choose a Docker image or add a build workflow. The native
++project declares Quartus 17.0.2 Lite Edition; a later build recipe must use a
++compatible native toolchain, query the latest official master again, retain
++the original reports/RBF and keep functional, timing, CDC and hardware
++acceptance separate.
++
++## Primary sources
++
++- [Pinned upstream Vectrex](https://github.com/MiSTer-devel/Vectrex_MiSTer/tree/33a82999e2ffaede20e50693db469bf9b0f57705)
++- [Bliss-Box integration protocol](https://bliss-box.com/pages/integration)
++- [Bliss-Box controller API and VEC ID](https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit)
++- [Manufacturer Vectrex button diagram](https://cdn.shopify.com/s/files/1/0674/4742/3196/files/vec_480x480.png?v=1712172889)
++- [Original Saturn LLAPI axis conversion](https://github.com/MiSTer-LLAPI/Saturn_MiSTer/blob/bd82d9ac2165c3a33acc0b643e94b477372465fc/Saturn.sv)
++
++No concrete public Vectrex LLAPI predecessor was identified in the checked
++organization, distribution catalogue and upstream sources. The shared
++transport and its original integrations were studied; this is not a claim
++that no private or third-party Vectrex port ever existed.
+diff --git a/llapi/UPSTREAM.json b/llapi/UPSTREAM.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..15aea3ec4c8f2ae3133ec07dbad3d6918749be0a
+--- /dev/null
++++ b/llapi/UPSTREAM.json
+@@ -0,0 +1,80 @@
++{
++  "schema_version": 1,
++  "checked_date": "2026-12-04",
++  "upstream_repository": "MiSTer-devel/Vectrex_MiSTer",
++  "upstream_branch": "master",
++  "upstream_commit": "33a82999e2ffaede20e50693db469bf9b0f57705",
++  "upstream_tree": "2644f3e1618867d0ee7cd9cb861be48dd2f0a6a2",
++  "candidate_branch": "feature/llapi12-vectrex-candidate",
++  "previous_llapi_port": "No concrete public Vectrex LLAPI base identified in the checked organization/catalogue/upstream sources; not a claim about all third-party history.",
++  "driver_version": "1.2",
++  "driver_path": "llapi/rtl/llapi_protocol.sv",
++  "driver_sha256": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
++  "controller_adapter_sha256": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
++  "atomic_mailbox_sha256": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27",
++  "native_source_changes": [
++    "Vectrex.sv",
++    "files.qip"
++  ],
++  "native_declared_quartus": "17.0.2 Lite Edition",
++  "toolchain_selected_for_build": null,
++  "controller_contract": {
++    "native_id": 5,
++    "raw_button_bits": [
++      0,
++      1,
++      2,
++      3
++    ],
++    "raw_status_x_byte": 4,
++    "raw_status_y_byte": 5,
++    "raw_axis_convention": "unsigned offset binary, centre128; subtract128 before the unchanged native pot routes",
++    "y_polarity": "native top complements signed Y when nonzero; no second inversion",
++    "snapshot_data_bits_per_port": 32,
++    "ports": 2,
++    "cdc_net_bounds": 70
++  },
++  "manual_profiles": {
++    "0": "USB",
++    "1": "Vectrex LLAPI, requires native ID5",
++    "2": "Analog raw LLAPI, first four report buttons plus continuous X/Y",
++    "3": "Digital raw LLAPI, first four report buttons plus strict HAT"
++  },
++  "status_layout": {
++    "p1_input_bits": [
++      52,
++      53
++    ],
++    "p2_input_bits": [
++      116,
++      117
++    ],
++    "custom_profile_bits": 36,
++    "custom_capacity_bits": 38,
++    "custom_init_bit_unchanged": 15,
++    "guard": "Future native profile layout growth into either input field must fail validation."
++  },
++  "guide": "Last report presence sampled before OSD; does not change manual profile or claim live detection while LLAPI is paused.",
++  "usb_fallback": "Fixed native player slots; USB Pause/View and higher bits always preserved.",
++  "vecvoice": "Unchanged internal native SP0256 emulation; LLAPI P2 replacement disabled when selected, native USB path preserved.",
++  "clock_contract": {
++    "transport_hz": 50000000,
++    "native_machine_hz": 24000000,
++    "vblank": "Renderer vblank is independently synchronized into each 50MHz transport instance."
++  },
++  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
++  "quartus_compiled": false,
++  "rbf_generated": false,
++  "timing_accepted": false,
++  "physical_cdc_verified": false,
++  "hardware_tested": false,
++  "stable_accepted": false,
++  "publication": "not_performed",
++  "primary_sources": [
++    "https://github.com/MiSTer-devel/Vectrex_MiSTer/tree/33a82999e2ffaede20e50693db469bf9b0f57705",
++    "https://bliss-box.com/pages/integration",
++    "https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit",
++    "https://cdn.shopify.com/s/files/1/0674/4742/3196/files/vec_480x480.png?v=1712172889",
++    "https://github.com/MiSTer-LLAPI/Saturn_MiSTer/blob/bd82d9ac2165c3a33acc0b643e94b477372465fc/Saturn.sv"
++  ]
++}
+diff --git a/llapi/constraints.sdc b/llapi/constraints.sdc
+new file mode 100644
+index 0000000000000000000000000000000000000000..8a0482c4b4834cd6a6743e3082af2943ca2912e7
+--- /dev/null
++++ b/llapi/constraints.sdc
+@@ -0,0 +1,50 @@
++# SPDX-License-Identifier: GPL-2.0-or-later
++# The platform SDC already places the source and core clocks in exclusive
++# groups. Apply physical net bounds without relaxing any original clock/path
++# checks. A fitted full-path, all-corner CDC audit is still required: a net
++# bound alone does not include any inserted data mux or establish acceptance.
++namespace eval ::vectrex_llapi_cdc {
++    variable names [dict create]
++    variable applied 0
++    foreach_in_collection item [get_registers {*llapi_bridge*}] {
++        set name [get_register_info $item -name]
++        if {[regexp {(?:^|\|)(?:[^|:]+:)?port\[([01])\]\.mailbox\|([^|]+)$} $name -> port leaf]} {
++            if {[dict exists $names $port/$leaf]} {
++                error "Vectrex LLAPI CDC: duplicate register $port/$leaf"
++            }
++            dict set names $port/$leaf $name
++        }
++    }
++    proc exact {port leaf} {
++        variable names
++        if {![dict exists $names $port/$leaf]} {
++            error "Vectrex LLAPI CDC: missing register $port/$leaf"
++        }
++        set name [dict get $names $port/$leaf]
++        # Substitute single-character wildcards only for literal bus brackets,
++        # then validate the selected full name and uniqueness independently.
++        set selected [get_registers [list [string map [list {[} ? {]} ?] $name]]]
++        set actual {}
++        foreach_in_collection item $selected {lappend actual [get_register_info $item -name]}
++        if {[llength $actual] != 1 || [lindex $actual 0] ne $name} {
++            error "Vectrex LLAPI CDC: ambiguous selection for $name"
++        }
++        return $selected
++    }
++    proc bound {port from to} {
++        variable applied
++        set_net_delay -max 8.0 -from [exact $port $from] -to [exact $port $to]
++        incr applied
++    }
++    foreach port {0 1} {
++        for {set bit 0} {$bit < 32} {incr bit} {
++            bound $port [format {holding[%d]} $bit] [format {dst_data[%d]} $bit]
++        }
++        bound $port {holding[32]} dst_valid
++        bound $port request_level arrived_meta
++        bound $port captured_level returned_meta
++        # These stages must survive and retain ordinary same-clock timing.
++        foreach leaf {arrived_sync returned_sync} {exact $port $leaf}
++    }
++    if {$applied != 70} {error "Vectrex LLAPI CDC: incomplete physical net coverage"}
++}
+diff --git a/llapi/rtl/llapi_controller_port.sv b/llapi/rtl/llapi_controller_port.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..9afad93063eaec3c703fb907232f56a47d52206f
+--- /dev/null
++++ b/llapi/rtl/llapi_controller_port.sv
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++// Controller-report adapter for the unchanged LLAPI Enhanced 1.2 engine.
++// This layer preserves full raw reports and the cores' strict HAT convention.
++module llapi_controller_port #(
++    parameter bit EXTENDED_POLL_ACK = 0
++) (
++    input wire CLK_50M, ENABLE, IO_LATCH_IN, IO_DATA_IN, LLAPI_SYNC,
++    output wire IO_LATCH_OUT, IO_DATA_OUT, LLAPI_EN,
++    output wire [7:0] LLAPI_TYPE, LLAPI_MODES,
++    output wire [31:0] LLAPI_BUTTONS,
++    output wire [71:0] LLAPI_ANALOG,
++    output wire LLAPI_VALID, LLAPI_UPDATE
++);
++    wire [31:0] raw_buttons;
++    wire status_valid, status_update, link_fault;
++    // Enhanced1.2's public snapshot is coherent. A link fault also invalidates
++    // the consumer immediately; the existing mailbox transfers the release.
++    assign LLAPI_VALID = status_valid && !link_fault;
++    assign LLAPI_UPDATE = status_update || link_fault;
++    // HAT0..7 are directions; every other FULL BYTE value is neutral.
++    // Preserve all 24 controller buttons and all 72 analog/HAT bits unchanged.
++    assign LLAPI_BUTTONS = {4'd0,
++        (LLAPI_ANALOG[71:64] < 8 ? raw_buttons[27:24] : 4'd0),
++        raw_buttons[23:0]};
++    LLAPI_Enhanced #(
++        .AUTO_MODES(0), .COMMAND_INTERFACE(0), .ALLOW_MODE_WRITES(0),
++        .RAW_COMMANDS(0), .IMMEDIATE_REPOLL(1),
++        .EXTENDED_POLL_ACK(EXTENDED_POLL_ACK)
++    ) protocol (
++        .CLK_50M(CLK_50M), .REPOLL_OFF(1'b0), .ENABLE(ENABLE),
++        .IO_LATCH_IN(IO_LATCH_IN), .IO_LATCH_OUT(IO_LATCH_OUT),
++        .IO_DATA_IN(IO_DATA_IN), .IO_DATA_OUT(IO_DATA_OUT),
++        .LLAPI_SYNC(LLAPI_SYNC), .LLAPI_EN(LLAPI_EN), .LLAPI_TYPE(LLAPI_TYPE),
++        .LLAPI_MODES(LLAPI_MODES), .LLAPI_BUTTONS(raw_buttons), .LLAPI_ANALOG(LLAPI_ANALOG),
++        .CMD_VALID(1'b0), .CMD_OPCODE(8'd0), .CMD_PAYLOAD(16'd0),
++        .CMD_RAW(1'b0), .CMD_TX_LENGTH(5'd0), .CMD_RX_LENGTH(4'd0), .CMD_TX_DATA(192'd0),
++        .CMD_READY(), .CMD_DONE(), .CMD_ERROR(), .CMD_REPLY(), .CMD_REPLY_LENGTH(),
++        .MODES_VALID(), .STATUS_VALID(status_valid), .STATUS_UPDATE(status_update),
++        .LINK_FAULT(link_fault), .FAULT_REASON(), .TYPE_CHANGED(),
++        .LAST_FAULT_REASON(), .poll_timing_us()
++    );
++endmodule
+diff --git a/llapi/rtl/llapi_protocol.sv b/llapi/rtl/llapi_protocol.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..7a3c8540b5c94921c2ae21f92e9becbf337236a3
+--- /dev/null
++++ b/llapi/rtl/llapi_protocol.sv
+@@ -0,0 +1,793 @@
++/* HDL implementation of Low-Latency API protocol
++* 
++* Copyright 2019 Jamie Dickson aka Kitrinx
++* Copyright 2026 Ricardo Saraiva aka RickDangerous (UltimateMiSTer.com)
++* 
++* Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
++* documentation files (the "Software"), to deal in the Software without restriction, including without limitation
++* the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
++* and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
++* 
++* The above copyright notice and this permission notice shall be included in all copies or substantial portions
++* of the Software.
++* 
++* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
++* TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
++* THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
++* CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
++* IN THE SOFTWARE.
++*/
++
++// Feb, 1 2019 - Initial Release
++
++// LLAPI Enhanced v1.0.0: extended Poll ACK and immediate repoll support.
++// v1.1: require consecutive high DATA samples at receive start.
++// v1.2: cover all payload commands for premature replies and preserve
++// the command slot when an invalid command is rejected.
++
++// ***** NOTE ******
++// On IO board 5.5 the bliss box requires external pull-up resistors to communicate properly
++
++// Data payload bit order:
++
++// Byte 0:
++// uint8_t Controller Type (or error code)
++// Notable ID's are:
++// 18 - NES
++// 21 - Gen 3 button
++// 22 - Gen 6 button
++// 27 - SNES
++// 28 - NES Zapper
++// 41 - Atari Paddles
++// 51 - NeGcon
++// 65 - PSX Digital
++// 11 - PSX DS
++// 12 - PSX DS2
++// more info: https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit
++
++// Bytes 1-2:
++// Buttons
++// XXX: These are not accurate in 3.0, see the linked document instead
++// System SNES    Genesis PSX    Gun   Saturn
++//  0:     Y       A       □      Click A
++//  1:     B       B       ×      Light B
++//  2:     X       X       △      NA    X
++//  3:     A       Y       ○      NA    Y
++//  4:     Select  Mode    Select NA    NA
++//  5:     Start   Start   Start  NA    Start
++//  6:     LT      NA      L1     NA    L
++//  7:     RT      NA      R1     NA    R
++
++//  8:     NA      Z       L2     NA    Z
++//  9:     NA      C       R2     NA    C
++// 10:     U       U       U      NA    NA
++// 11:     D       D       D      NA    NA
++// 12:     L       L       L      NA    NA
++// 13:     R       R       R      NA    NA
++// 14:     0       NA      L3     NA    NA
++// 15:     1       NA      R3     NA    NA
++
++// 16:     2       NA      NA     NA    NA
++// 17:     3       NA      NA     NA    NA
++// 18:     4       NA      NA     NA    NA
++// 19:     5       NA      NA     NA    NA
++// 20:     6       NA      NA     NA    NA
++// 21:     7       NA      NA     NA    NA
++// 22:     8       NA      NA     NA    NA
++// 23: This bit can be the "special" trigger button for retroarch
++// more info: https://docs.google.com/spreadsheets/d/1Bk3j5kaKfV1tOfzCq3GLKFsff027RdmwOuSfBLM3Ims/edit#gid=0
++
++// Bytes 4-12: (uint8_t's)
++// 04: Axis 1 X
++// 05: Axis 1 Y
++// 06: Axis 1 Z
++// 07: Axis 2 X
++// 08: Axis 2 Y
++// 09: Axis 2 Z
++// 10: Slider
++// 11: Dial
++// 12: Hat
++
++// Modes:
++// 0: autopause state
++// 1:
++// 2: 
++// 3: Hotswap Disabled
++// 4: UDLR mode
++// 5: Analog to D-pad
++// 6: autopause dis.
++// 7: d-pad only mode
++
++module LLAPI_Enhanced #(
++    parameter bit AUTO_MODES = 1,
++    parameter bit COMMAND_INTERFACE = 0,
++    parameter bit ALLOW_MODE_WRITES = 0,
++    parameter bit RAW_COMMANDS = 0,
++    parameter bit IMMEDIATE_REPOLL = 0,
++    parameter bit EXTENDED_POLL_ACK = 0
++)
++(
++	input         CLK_50M,
++	input         REPOLL_OFF,
++    input         ENABLE,        // If 0, module will be disabled and pins will be set to Z
++	input         IO_LATCH_IN,   // D+ top level IO pin
++	output reg    IO_LATCH_OUT,
++	input         IO_DATA_IN,    // D- top level IO pin
++	output reg    IO_DATA_OUT,
++	input         LLAPI_SYNC,     // Pos edge corresponds with when the core needs the data, from core
++	output        LLAPI_EN,       // High when device is communicating, passed to core
++	output [7:0]  LLAPI_TYPE,     // Enumerated controller type, passed to core
++	output [7:0]  LLAPI_MODES,    // Modes that the bliss box may be in, passed to core
++	output [31:0] LLAPI_BUTTONS,  // Vector of buttons, 1 == pressed, passed to core
++	output [71:0] LLAPI_ANALOG,   // Unsigned 8 bit vector of analog axis, passed to core
++    input CMD_VALID,
++    input [7:0] CMD_OPCODE,
++    input [15:0] CMD_PAYLOAD, // low byte first: duration, then level for 1C
++    output CMD_READY,
++    output reg CMD_DONE,
++    output reg [7:0] CMD_ERROR, // 0=completed, E0=timeout, E1=rejected, E2=premature reply during payload transmission
++    output reg [103:0] CMD_REPLY,
++    output reg [3:0] CMD_REPLY_LENGTH,
++    output reg MODES_VALID,
++    // CLK_50M domain. VALID refers to the last complete status snapshot,
++    // not proof of physical presence. UPDATE/FAULT are one-cycle events.
++    output STATUS_VALID,
++    output reg STATUS_UPDATE,
++    output reg LINK_FAULT,
++    // Valid only with LINK_FAULT: 1 timeout, 2 rejected status, 3 receive-phase watchdog.
++    output [1:0] FAULT_REASON,
++    // Pulse with the new complete snapshot on a direct valid-to-valid ID change.
++    output reg TYPE_CHANGED,
++    // Persists through successful reports and rediscovery until this port is disabled.
++    output reg [1:0] LAST_FAULT_REASON,
++    // Extension command descriptor, sampled with CMD_VALID && CMD_READY.
++    input CMD_RAW,
++    input [4:0] CMD_TX_LENGTH,
++    input [3:0] CMD_RX_LENGTH,
++    input [191:0] CMD_TX_DATA,
++    output [63:0] poll_timing_us
++);
++
++// Commands
++enum bit [7:0] {
++	LLAPI_POLL               = 8'h00, // Holds latch low until done
++	LLAPI_STATUS             = 8'h01, // Returns 13 bytes, see above
++	LLAPI_PRESSURE_STATUS    = 8'h02, // Returns 13 bytes: player ID then 12 pressures
++	LLAPI_SET_MODES          = 8'h20, // Requires 1 byte payload
++	LLAPI_GET_MODES          = 8'h21, // Returns bit field of active modes, 1 byte. see above
++	// Rumble
++	LLAPI_RUMBLE_CONST_START_FROM_PARMS = 8'h11, //must set parms first
++	LLAPI_RUBMLE_CONST_END              = 8'h12,
++	LLAPI_RUMBLE_SINE_START_FROM_PARMS  = 8'h14, //must set parms first
++	LLAPI_RUMBLE_SINE_END               = 8'h18,
++	LLAPI_RUMBLE_CONST_JOLT             = 8'h1A,
++	LLAPI_RUMBLE_SINE_JOLT              = 8'h1B,
++	LLAPI_RUMBLE_PARMS                  = 8'h1C //followed by 2 bytes of data containing the parms (duration and then level)
++} commands;
++
++// Errors
++enum bit [7:0] {
++	LLAPI_ERROR_NODATA       = 8'h00,
++	LLAPI_ERROR_AP_NO_REPORT = 8'hFF
++} errors;
++
++// Timing (one 50mhz cycle == 0.02us)
++enum bit [20:0] {
++	TIME_POLL   = 21'd350000, // 7ms - default polling period if no sync is used
++	TIME_SETTLE = 21'd150,    // 3us - to account for bidirectional IO pins slew rate
++	TIME_WAIT   = 21'd500,    // 10us - time to wait after a reply before writing again
++	TIME_LEADIN = 21'd84,     // 1.5us - at start of new transactions
++	TIME_BIT_H  = 21'd109,    // 2.2us - always-high first bit-half
++	TIME_BIT_R  = 21'd115,    // 2.3us - variable second bit-half
++	TIME_SYNC_H = 21'd49,     // 1us - sync pulse between bytes high time
++	TIME_SYNC_L = 21'd50,     // 1us - sync pulse between bytes low time
++	TIME_BUFFER = 21'd9500    // 3 scanlines of wiggle room
++} time_periods;
++
++typedef enum bit [3:0] {
++	READ_IDLE,
++	READ_POLL,
++	WRITE_STATUS,
++	READ_STATUS,
++	WRITE_SETUP,
++	WRITE_MODES,
++	READ_MODES,
++    READ_COMMAND,
++    WRITE_PAYLOAD
++} execution_stage;
++
++typedef enum bit [3:0] {
++	STATE_IDLE,
++	STATE_WRITE_START,
++	STATE_WRITE,
++	STATE_WRITE_END,
++	STATE_READ_START,
++	STATE_READ_WAIT,
++	STATE_READ,
++	STATE_READ_END,
++    STATE_WAIT_RELEASE
++} execution_state;
++
++// Conservative receive-start limit: 1 ms at 50 MHz; requires hardware validation.
++localparam [20:0] RECEIVE_START_TIMEOUT = 21'd50000;
++
++logic [20:0]  cycle, poll_offset, poll_counter, poll_offset_latch, sync_counter;
++// count reaches at most TIME_WAIT+1=501; larger values reset before increment commits.
++localparam integer COUNT_WIDTH = $clog2(TIME_WAIT + 2);
++logic [COUNT_WIDTH-1:0] count;
++localparam bit RAW_ENABLED = COMMAND_INTERFACE && RAW_COMMANDS;
++localparam integer WRITE_BITS = RAW_ENABLED ? 200 : 32;
++logic [WRITE_BITS-1:0] write_buffer;
++logic [3:0]   write_length;
++logic [2:0]   read_bit; // Relies on overflow
++logic [3:0]   read_byte;
++logic [7:0]   read_buffer[13];
++logic [3:0]   read_length;
++
++logic repoll_pending;
++logic modes_attempted, command_busy, command_slot;
++localparam integer PAYLOAD_COUNT_BITS = RAW_ENABLED ? 5 : 2;
++logic [PAYLOAD_COUNT_BITS-1:0] payload_remaining;
++wire request_raw = RAW_ENABLED && CMD_RAW;
++logic raw_selected;
++wire raw_active = RAW_ENABLED && command_busy && raw_selected;
++logic [7:0] active_opcode;
++localparam integer TRANSACTION_LIMIT = TIME_POLL > RECEIVE_START_TIMEOUT ? TIME_POLL : RECEIVE_START_TIMEOUT;
++localparam integer TRANSACTION_WIDTH = $clog2(TRANSACTION_LIMIT + 1);
++logic [TRANSACTION_WIDTH-1:0] transaction_timer;
++function automatic valid_command(input [7:0] op);
++    valid_command = op == 8'h02 || op == 8'h21 || op == 8'h11 || op == 8'h12 ||
++        op == 8'h14 || op == 8'h18 || op == 8'h1a || op == 8'h1b || op == 8'h1c ||
++        (ALLOW_MODE_WRITES && op == 8'h20);
++endfunction
++// The built-in scheduler owns poll/status; mode writes retain their typed opt-in.
++wire extension_valid = CMD_OPCODE > 8'h01 && CMD_OPCODE != 8'h20 &&
++    !valid_command(CMD_OPCODE) && CMD_TX_LENGTH <= 24 && CMD_RX_LENGTH <= 13;
++
++function automatic protocol_error(input [7:0] v);
++    protocol_error = v == 8'hf1 || v == 8'hfe || v == 8'hff;
++endfunction
++logic [31:0] pending_buttons;
++logic [71:0] pending_analog;
++// Decode the receive buffer directly; public registers still update only after packet_complete.
++assign pending_buttons = {
++							4'd0, 
++							(read_buffer[12][3] ? 4'd0 :
++							{
++								(read_buffer[12][2:0] == 3'h0 || read_buffer[12][2:0] == 3'h1 || read_buffer[12][2:0] == 3'h7), //U
++								(read_buffer[12][2:0] == 3'h4 || read_buffer[12][2:0] == 3'h3 || read_buffer[12][2:0] == 3'h5), //D
++								(read_buffer[12][2:0] == 3'h6 || read_buffer[12][2:0] == 3'h5 || read_buffer[12][2:0] == 3'h7), //L
++								(read_buffer[12][2:0] == 3'h2 || read_buffer[12][2:0] == 3'h1 || read_buffer[12][2:0] == 3'h3) //R
++							}),
++							read_buffer[3],
++							read_buffer[2],
++							read_buffer[1]
++						};
++assign pending_analog = {
++							read_buffer[12],
++							read_buffer[11],
++							read_buffer[10],
++							read_buffer[9],
++							read_buffer[8],
++							read_buffer[7],
++							read_buffer[6],
++							read_buffer[5],
++							read_buffer[4]
++						};
++logic [7:0] pending_type;
++logic packet_complete;
++logic [31:0]  lljs_buttons;
++logic [71:0]  lljs_analog;
++logic [7:0]   lljs_type;
++logic [7:0]   lljs_modes;
++
++reg   [20:0]  poll_time = TIME_POLL;
++
++logic latch;
++logic is_latched;
++logic data_in, data_out;
++logic enable;
++logic old_sync, new_sync, old_data;
++
++execution_stage stage = READ_IDLE;
++execution_state state = STATE_IDLE;
++
++wire auxiliary = command_busy || stage == READ_MODES;
++wire repoll_due = IMMEDIATE_REPOLL && !REPOLL_OFF && repoll_pending && stage == READ_IDLE;
++wire transaction_active = state != STATE_WAIT_RELEASE && (stage != READ_IDLE || state != STATE_IDLE || repoll_due);
++// Until the device acknowledges 0x00, keep the normal 7 ms poll deadline.
++// A responsive adapter may then hold D+ low while sampling its controller.
++// The local READ_START counter bounds this phase, independently of the
++// saturating whole-transaction counter. STATUS starts on a fresh budget.
++wire extended_ack_wait = EXTENDED_POLL_ACK && stage == READ_POLL && state == STATE_READ_START;
++wire watchdog_expired = transaction_active && !extended_ack_wait &&
++    transaction_timer >= ((stage == READ_POLL || raw_active) ? TIME_POLL : RECEIVE_START_TIMEOUT);
++wire premature_reply = command_busy && state == STATE_IDLE && stage == WRITE_PAYLOAD && is_latched;
++wire poll_due = sync_counter >= ((enable && poll_time > TIME_BUFFER &&
++    poll_offset < poll_time - TIME_BUFFER) ? poll_time - poll_offset : poll_time);
++assign CMD_READY = COMMAND_INTERFACE && ENABLE && enable && command_slot &&
++    !command_busy && stage == READ_IDLE && state == STATE_IDLE &&
++    !is_latched && data_in && (!poll_due || repoll_due) && cycle > TIME_WAIT;
++assign LLAPI_TYPE = lljs_type;
++assign LLAPI_BUTTONS = lljs_buttons;
++assign LLAPI_ANALOG = lljs_analog;
++assign LLAPI_MODES = lljs_modes;
++assign LLAPI_EN = enable;
++// Reuse existing snapshot identity and link state: no extra validity register.
++assign STATUS_VALID = ENABLE && enable && lljs_type != 0 && !protocol_error(lljs_type);
++
++assign FAULT_REASON = LINK_FAULT ? LAST_FAULT_REASON : 2'd0;
++
++always_comb begin
++	if (latch) begin
++		IO_LATCH_OUT = 1'b0;
++		IO_DATA_OUT = data_out;
++	end else begin
++		IO_LATCH_OUT = 1'b1;
++		IO_DATA_OUT = 1'b1;
++	end
++end
++
++// Use the regular synchronous disable path on the first clock after FPGA configuration.
++logic startup_complete = 1'b0;
++always_ff @(posedge CLK_50M) begin
++    startup_complete <= 1'b1;
++    if (ENABLE && startup_complete) begin
++    CMD_DONE <= 0; STATUS_UPDATE <= 0; TYPE_CHANGED <= 0; LINK_FAULT <= 0;
++    if (transaction_active) begin
++        if (transaction_timer != {TRANSACTION_WIDTH{1'b1}}) transaction_timer <= transaction_timer + 1'b1;
++    end else transaction_timer <= 0;
++	old_sync <= new_sync;
++	new_sync <= LLAPI_SYNC;
++	cycle <= cycle + 1'b1;
++
++	if (~latch) begin
++		is_latched <= ~IO_LATCH_IN;
++		old_data <= data_in;
++		data_in <= IO_DATA_IN;
++	end
++
++	if (~old_sync && new_sync && sync_counter > poll_offset_latch) begin
++		sync_counter <= 0;
++		poll_time <= poll_counter > (TIME_BUFFER + TIME_WAIT) ? poll_counter - TIME_BUFFER : TIME_POLL; // about 3 scanlines of wobble room
++		poll_counter <= 0;
++	end else begin
++		if (sync_counter != 21'h1fffff) sync_counter <= sync_counter + 1'b1;
++		if (poll_counter != 21'h1fffff) poll_counter <= poll_counter + 1'b1;
++	end
++
++	if (stage == READ_POLL || stage == READ_STATUS)
++		if (poll_offset != 21'h1fffff) poll_offset <= poll_offset + 1'b1;
++
++    // The deadline wins the entire clock, including status and auxiliary reply publication.
++    if (watchdog_expired || premature_reply) begin
++        repoll_pending <= 0;
++        if (is_latched || !data_in) state <= STATE_WAIT_RELEASE; else state <= STATE_IDLE;
++        stage <= READ_IDLE; cycle <= 0; count <= 0; transaction_timer <= 0;
++        latch <= 0; data_out <= 1; packet_complete <= 0; payload_remaining <= 0;
++        LINK_FAULT <= 1;
++        LAST_FAULT_REASON <= (state == STATE_READ || state == STATE_READ_WAIT) ? 2'd3 : 2'd1;
++        if (premature_reply && !watchdog_expired) LAST_FAULT_REASON <= 2'd2;
++        if (command_busy) begin
++            CMD_DONE <= 1;
++            CMD_ERROR <= watchdog_expired ? 8'he0 : 8'he2;
++            command_busy <= 0;
++        end
++        if (!auxiliary || is_latched || !data_in) begin
++            enable <= 0; lljs_type <= 0; lljs_buttons <= 0;
++            lljs_analog <= 72'h080000808080808080;
++            lljs_modes <= 0; MODES_VALID <= 0; modes_attempted <= 0;
++        end
++    end else case (state)
++		STATE_IDLE: begin
++			if (is_latched) begin // remote device wants to talk
++				enable <= 1'b1;
++				cycle <= 0;
++				count <= 0;
++				read_byte <= 0;
++                packet_complete <= 0;
++				state <= STATE_READ_START;
++			end else if (stage == WRITE_PAYLOAD) begin
++                if (cycle > TIME_WAIT && data_in) begin
++                    cycle <= 0; state <= STATE_WRITE_START; stage <= READ_COMMAND;
++                end
++            end else if (CMD_READY && CMD_VALID) begin
++                CMD_REPLY <= 0; CMD_REPLY_LENGTH <= 0;
++                if (!(request_raw ? extension_valid : valid_command(CMD_OPCODE))) begin CMD_DONE <= 1; CMD_ERROR <= 8'he1; end
++                else begin
++                    command_slot <= 0; CMD_ERROR <= 0;
++                    command_busy <= 1; active_opcode <= CMD_OPCODE; raw_selected <= request_raw;
++                    write_buffer <= request_raw ? {CMD_TX_DATA, CMD_OPCODE} : {CMD_PAYLOAD, CMD_OPCODE};
++                    payload_remaining <= request_raw ? CMD_TX_LENGTH : CMD_OPCODE == 8'h1c ? 2 : (CMD_OPCODE == 8'h20 ? 1 : 0);
++                    read_length <= request_raw ? CMD_RX_LENGTH : CMD_OPCODE == 8'h02 ? 13 : (CMD_OPCODE == 8'h21 ? 1 : 0);
++                    stage <= READ_COMMAND; state <= STATE_WRITE_START;
++                    cycle <= 0; transaction_timer <= 0;
++                end
++            end else if (stage == WRITE_STATUS) begin // We just got a poll result
++				if (cycle > TIME_WAIT) begin
++					cycle <= 0;
++					state <= STATE_WRITE_START;
++					stage <= READ_STATUS;
++					read_length <= 'd13;
++					write_buffer <= {24'd0, LLAPI_STATUS};
++				end
++			end else if (stage == WRITE_MODES) begin
++				if (cycle > TIME_WAIT) begin
++					cycle <= 0;
++					stage <= READ_MODES;
++					read_length <= 1'd1;
++					state <= STATE_WRITE_START;
++					write_buffer <= {24'd0, LLAPI_GET_MODES};
++				end
++			end else if (repoll_due || (poll_due && !auxiliary)) begin // Let an accepted auxiliary transaction finish or time out.
++				count <= count + 1'b1;
++				if (repoll_due ?
++                    (cycle > TIME_WAIT && data_in) : count > TIME_WAIT) begin
++                    repoll_pending <= 0;
++					if (stage != READ_IDLE) begin // IO timeout, device disconnect/defunct
++						enable <= 1'b0; LINK_FAULT <= 1; LAST_FAULT_REASON <= 2'd1;
++						poll_offset <= 0;
++						poll_time <= poll_offset_latch > TIME_BUFFER ? poll_offset_latch : TIME_POLL;
++						poll_offset_latch <= 21'd350000;
++						lljs_buttons <= 24'h0;
++						lljs_type <= 8'h0;
++						lljs_analog <= 72'h080000808080808080;
++                        lljs_modes <= 0; MODES_VALID <= 0; modes_attempted <= 0;
++					end
++					poll_offset <= 0;
++					sync_counter <= 0;
++					cycle <= 0;
++					count <= 0;
++					read_length <= 0;
++					state <= STATE_WRITE_START;
++                    transaction_timer <= 0; payload_remaining <= 0;
++					stage <= READ_POLL;
++					write_buffer <= {24'd0, LLAPI_POLL};
++				end
++			end
++		end
++
++		STATE_WRITE_START: begin
++			if (cycle == 0) begin
++				data_out <= 1'b0; 
++				latch <= 1'b1; // Take control
++				write_length <= 'h8; // Always 8 for now
++			end else if (cycle >= TIME_LEADIN) begin
++				cycle <= 0;
++				state <= STATE_WRITE;
++			end
++		end
++
++		STATE_WRITE: begin
++			if (write_length == 0) begin
++				state <= STATE_WRITE_END;
++				cycle <= 0;
++			end else if (cycle == 'd0) begin // high half-bit
++				data_out <= 1'b1;
++			end else if (cycle == TIME_BIT_H) begin // data half-bit
++				data_out <= ~write_buffer[0];
++				write_buffer <= write_buffer >> 1;
++			end else if (cycle >= (TIME_BIT_R + TIME_BIT_H)) begin
++				write_length <= write_length - 1'b1;
++				cycle <= 0;
++			end
++		end
++
++		STATE_WRITE_END: begin
++			if (cycle == 0)
++				data_out <= 1'b1;
++			else if (cycle == TIME_SYNC_H)
++				data_out <= 1'b0;
++			else if (cycle == (TIME_SYNC_H + TIME_SYNC_L)) begin
++				latch <= 1'b0; // Release
++			end else if (cycle >= (TIME_SYNC_H + TIME_SYNC_L + TIME_SETTLE)) begin
++				state <= STATE_IDLE;
++                if (command_busy && payload_remaining != 0) begin
++                    payload_remaining <= payload_remaining - 1'b1;
++                    stage <= WRITE_PAYLOAD;
++                end else if (command_busy && read_length == 0) begin
++                    command_busy <= 0; CMD_DONE <= 1; stage <= READ_IDLE;
++                    if (active_opcode == 8'h20) begin modes_attempted <= 0; MODES_VALID <= 0; lljs_modes <= 0; end
++                end
++                cycle <= 0;
++            end
++        end
++
++        STATE_READ_START: begin
++            if (cycle >= (extended_ack_wait ? 21'd2000000 :
++                          (stage == READ_POLL || raw_active) ? TIME_POLL : RECEIVE_START_TIMEOUT)) begin
++                // Discard this transaction and wait for both input lines to release.
++                // Never repeatedly transmit into a device holding the bus low.
++                state <= STATE_WAIT_RELEASE;
++                stage <= READ_IDLE;
++                cycle <= 0; count <= 0;
++                packet_complete <= 0;
++                latch <= 0; data_out <= 1;
++                enable <= 0; LINK_FAULT <= 1; LAST_FAULT_REASON <= 2'd1;
++                lljs_type <= 0; lljs_modes <= 0; lljs_buttons <= 0;
++                modes_attempted <= 0; MODES_VALID <= 0;
++                lljs_analog <= 72'h080000808080808080;
++            end else if (cycle >= TIME_SETTLE && ~is_latched) begin // Just a busy wait/poll/blip
++				cycle <= 0;
++				if (stage == READ_POLL) begin // Poll processing gets its own budget.
++                    stage <= WRITE_STATUS; transaction_timer <= 0;
++                end
++				state <= STATE_IDLE;
++			end else if (count >= 'd10) begin // Allows for latch to be seen if both are released together
++				cycle <= 'd10;
++				read_bit <= 3'h0;
++				state <= STATE_READ;
++			end else if (cycle >= TIME_LEADIN && data_in) begin
++				count <= count + 1'b1;
++			end else begin
++				// A low sample breaks the high run, including during a long Poll ACK.
++				count <= 0;
++			end
++		end
++
++        STATE_WAIT_RELEASE: begin
++            latch <= 0; data_out <= 1;
++            if (is_latched || !data_in) cycle <= 0;
++            else if (cycle >= TIME_SETTLE) begin
++                state <= STATE_IDLE; stage <= READ_IDLE;
++                cycle <= 0; count <= 0;
++                poll_offset <= 0; poll_offset_latch <= 0;
++                poll_time <= TIME_POLL;
++                sync_counter <= TIME_POLL; poll_counter <= 0;
++            end
++        end
++
++		// Allow the actual byte-sync edge to arrive before falling back.
++		// Ignore early edges belonging to the preceding final data bit.
++		STATE_READ_WAIT: begin // the space between the bytes
++			if (cycle > ((TIME_SYNC_H + TIME_SYNC_L) * 2) ||
++				((cycle > TIME_SYNC_H) && ~old_data && data_in)) begin // Re align during wait if needed
++				cycle <= 0;
++				read_bit <= 3'h0;
++				if (read_byte >= read_length) state <= STATE_READ_END; else state <= STATE_READ;
++			end
++		end
++
++		STATE_READ: begin
++			if (~is_latched) begin // Accounts from random timing errors or unexpected events
++				cycle <= 0;
++				state <= STATE_IDLE;
++			end else if (read_byte >= read_length || read_byte >= 13) begin
++                state <= STATE_READ_END; cycle <= 0;
++            end else if (cycle == (TIME_BIT_H + (TIME_BIT_R >> 1))) begin // latch in the middle of the data window
++				read_buffer[read_byte][read_bit] <= ~data_in;
++				read_bit <= read_bit + 1'b1;
++			end else if (cycle >= TIME_BIT_H + TIME_BIT_R) begin
++				cycle <= 0;
++				if (read_bit == 3'h0) begin // This relies on overflow behavior
++					if (read_byte == 0) begin
++						if (stage == READ_STATUS) begin
++							pending_type <= read_buffer[0];
++						end
++					end else if (read_byte == 'd12 && stage == READ_STATUS) begin
++                        packet_complete <= 1;
++						
++
++						
++					end
++					poll_offset_latch <= poll_offset < (21'h1fffff - TIME_BUFFER) ? poll_offset + TIME_BUFFER : 21'h1fffff;
++					read_byte <= read_byte + 1'd1;
++                    if (!raw_active && read_byte == 0 && stage != READ_MODES && protocol_error(read_buffer[0])) read_length <= 1;
++					state <= STATE_READ_WAIT;
++				end
++			end
++		end
++		/*
++		#define DPAD_UP      0x04    00000100
++		#define DPAD_DOWN    0x08    00001000
++		#define DPAD_LEFT    0x10    00010000  
++		#define DPAD_RIGHT   0x20    00100000
++
++		#define DPAD_UPLEFT        0x14
++		#define DPAD_DOWNLEFT    0x18
++		#define DPAD_UPRIGHT    0x24
++		#define DPAD_DOWNRIGHT    0x28
++		#define DPAD_REST    0xff
++		*/
++
++		STATE_READ_END: begin
++			// latch data to correct registers based on stage
++			if (cycle >= TIME_WAIT) begin // bliss box holds the line low for about 3us after reply
++                packet_complete <= 0;
++                stage <= READ_IDLE;
++                // Publish type, buttons and all axes together after a complete packet.
++                if (stage == READ_STATUS && packet_complete && pending_type != 0 && !protocol_error(pending_type)) begin
++                    STATUS_UPDATE <= 1;
++                    repoll_pending <= IMMEDIATE_REPOLL;
++                    TYPE_CHANGED <= STATUS_VALID && pending_type != lljs_type;
++                    command_slot <= 1;
++                    lljs_type <= pending_type;
++                    lljs_buttons <= pending_buttons;
++                    lljs_analog <= pending_analog;
++                    if (MODES_VALID && pending_type == lljs_type && lljs_modes[7]) begin
++                        lljs_buttons[27] <= pending_buttons[27] | (pending_analog[15:8] < 50);
++                        lljs_buttons[26] <= pending_buttons[26] | (pending_analog[15:8] > 200);
++                        lljs_buttons[25] <= pending_buttons[25] | (pending_analog[7:0] < 50);
++                        lljs_buttons[24] <= pending_buttons[24] | (pending_analog[7:0] > 200);
++                    end
++                    // Both manual and automatic mode reads belong to this controller ID.
++                    if (pending_type != lljs_type || (AUTO_MODES && !modes_attempted)) begin
++                        lljs_modes <= 0; MODES_VALID <= 0;
++                        if (AUTO_MODES) begin
++                            stage <= WRITE_MODES; modes_attempted <= 1; transaction_timer <= 0;
++                        end
++                    end
++                end
++                if (stage == READ_STATUS && ((read_byte == 1 && protocol_error(read_buffer[0])) || (packet_complete && pending_type == 0))) begin
++                    LINK_FAULT <= 1; LAST_FAULT_REASON <= 2'd2; enable <= 0; lljs_type <= 0; lljs_buttons <= 0;
++                    lljs_analog <= 72'h080000808080808080;
++                    lljs_modes <= 0; MODES_VALID <= 0; modes_attempted <= 0;
++                end
++                if ((stage == READ_MODES || (command_busy && active_opcode == 8'h21)) && read_byte == 1) begin
++                    if (!protocol_error(read_buffer[0])) begin
++                        lljs_modes <= read_buffer[0]; MODES_VALID <= 1;
++                    end else begin lljs_modes <= 0; MODES_VALID <= 0; end
++                end
++                if (command_busy) begin
++                    CMD_DONE <= 1; command_busy <= 0;
++                    CMD_REPLY_LENGTH <= read_byte;
++                    for (integer n=0; n<13; n=n+1)
++                        if (n < read_byte) CMD_REPLY[n*8 +: 8] <= read_buffer[n];
++                    if (!raw_active && read_byte == 1 && protocol_error(read_buffer[0])) CMD_ERROR <= read_buffer[0];
++                end
++                cycle <= 0;
++                state <= STATE_IDLE;
++			end
++		end
++
++		default: begin
++			cycle <= 0;
++			count <= 0;
++			stage <= READ_IDLE;
++			state <= STATE_IDLE;
++		end
++    endcase
++    end else begin
++        // ENABLE low resets only this instance; reuse it for per-port rediscovery.
++        // Intentional disable is not a communication fault.
++        STATUS_UPDATE <= 0; TYPE_CHANGED <= 0; LINK_FAULT <= 0; LAST_FAULT_REASON <= 0;
++        // ENABLE low resets transaction/synchronization state deterministically.
++        repoll_pending <= 0;
++        modes_attempted <= 0; MODES_VALID <= 0; command_busy <= 0; command_slot <= 0;
++        raw_selected <= 0; payload_remaining <= 0; active_opcode <= 0; transaction_timer <= 0;
++        CMD_DONE <= 0; CMD_ERROR <= 0; CMD_REPLY <= 0; CMD_REPLY_LENGTH <= 0;
++        pending_type <= 0;   packet_complete <= 0;
++        cycle <= 0; count <= 0; poll_offset <= 0; poll_counter <= 0;
++        poll_offset_latch <= 0; sync_counter <= 0; poll_time <= TIME_POLL;
++        write_buffer <= 0; write_length <= 0;
++        read_bit <= 0; read_byte <= 0; read_length <= 0;
++        is_latched <= 0; data_in <= 1; old_data <= 1; data_out <= 1;
++        old_sync <= 0; new_sync <= 0;
++		latch <= 1'b0;
++		enable <= 1'b0;
++		lljs_analog <= 0;
++		lljs_buttons <= 0;
++		lljs_modes <= 0;
++		lljs_type <= 0;
++		state <= STATE_IDLE;
++		stage <= READ_IDLE;
++	end
++end
++
++// Passive measurements in the same domain as the serial state machine.
++// The optional diagnostic output has no path back into the driver or pins.
++`ifdef JTFRAME_LLAPI_POLL_DIAG
++wire diag_tx_start = state == STATE_WRITE_START && cycle == 0;
++wire diag_busy_done = state == STATE_READ_START && stage == READ_POLL &&
++                      cycle >= TIME_SETTLE && !is_latched;
++wire diag_valid_report = state == STATE_READ_END && cycle >= TIME_WAIT &&
++                         stage == READ_STATUS && packet_complete &&
++                         pending_type != 0 && !protocol_error(pending_type);
++llapi_poll_timing timing (
++    .clk(CLK_50M), .observe(ENABLE && startup_complete && !LINK_FAULT && !watchdog_expired),
++    .poll_start(diag_tx_start && stage == READ_POLL),
++    .busy_release(diag_busy_done), .status_start(diag_tx_start && stage == READ_STATUS),
++    .report(diag_valid_report), .vblank_rise(new_sync && !old_sync),
++    .snapshot(poll_timing_us)
++);
++`else
++assign poll_timing_us = 64'd0;
++`endif
++
++endmodule
++
++
++// MIT compatibility wrapper: keep the existing 1944 bridge unchanged.
++module LLAPI #(parameter bit EXTENDED_POLL_ACK = 0) (
++ input REPOLL_OFF, CLK_50M, ENABLE, IO_LATCH_IN, IO_DATA_IN, LLAPI_SYNC,
++ output IO_LATCH_OUT, IO_DATA_OUT, LLAPI_EN,
++ output [7:0] LLAPI_TYPE, LLAPI_MODES,
++ output [31:0] LLAPI_BUTTONS,
++ output [71:0] LLAPI_ANALOG,
++ output STATUS_VALID, STATUS_UPDATE, LINK_FAULT, TYPE_CHANGED,
++ output [1:0] LAST_FAULT_REASON,
++ output [63:0] poll_timing_us
++);
++ LLAPI_Enhanced #(.AUTO_MODES(1), .IMMEDIATE_REPOLL(1), .COMMAND_INTERFACE(0), .ALLOW_MODE_WRITES(0),
++                   .EXTENDED_POLL_ACK(EXTENDED_POLL_ACK)) enhanced (
++ .CLK_50M(CLK_50M), .ENABLE(ENABLE), .REPOLL_OFF(REPOLL_OFF), .IO_LATCH_IN(IO_LATCH_IN),
++ .IO_DATA_IN(IO_DATA_IN), .LLAPI_SYNC(LLAPI_SYNC),
++ .IO_LATCH_OUT(IO_LATCH_OUT), .IO_DATA_OUT(IO_DATA_OUT),
++ .LLAPI_EN(LLAPI_EN), .LLAPI_TYPE(LLAPI_TYPE), .LLAPI_MODES(LLAPI_MODES),
++ .LLAPI_BUTTONS(LLAPI_BUTTONS), .LLAPI_ANALOG(LLAPI_ANALOG),
++ .CMD_RAW(1'b0), .CMD_TX_LENGTH(5'd0), .CMD_RX_LENGTH(4'd0), .CMD_TX_DATA(192'd0),
++ .CMD_VALID(1'b0), .CMD_OPCODE(8'd0), .CMD_PAYLOAD(16'd0),
++ .STATUS_VALID(STATUS_VALID), .STATUS_UPDATE(STATUS_UPDATE), .LINK_FAULT(LINK_FAULT),
++ .TYPE_CHANGED(TYPE_CHANGED), .LAST_FAULT_REASON(LAST_FAULT_REASON), .poll_timing_us(poll_timing_us),
++ .CMD_READY(), .CMD_DONE(), .CMD_ERROR(), .CMD_REPLY(), .CMD_REPLY_LENGTH()
++ );
++endmodule
++
++// A snapshot holds one complete cycle. Wait for both follow-up events even
++// if a new report arrives before the first vblank. An interrupted measurement
++// is discarded; the most recent complete snapshot survives OSD suspension.
++// Quantization is one microsecond. FFFF is unavailable, FFFE is saturation.
++module llapi_poll_timing(
++    input clk, observe, poll_start, busy_release, status_start, report, vblank_rise,
++    output reg [63:0] snapshot = 64'hffff_ffff_ffff_ffff
++);
++    localparam [2:0] IDLE=0, WAIT_BUSY=1, WAIT_STATUS=2, WAIT_REPORT=3, WAIT_ENDS=4;
++    localparam [15:0] MAX_US=16'hfffe;
++    reg [2:0] phase = IDLE;
++    reg [5:0] divider = 0;
++    reg [15:0] age_us = 0;
++    reg [15:0] poll_us, status_us, next_poll_us, next_vblank_us;
++    reg saw_poll, saw_vblank;
++    wire us_tick = divider == 6'd49;
++    wire [15:0] elapsed = us_tick && age_us < MAX_US ? age_us + 16'd1 : age_us;
++
++    always @(posedge clk) begin
++        if (!observe) begin
++            phase <= IDLE;
++            divider <= 0;
++            age_us <= 0;
++        end else begin
++            divider <= us_tick ? 6'd0 : divider + 6'd1;
++            age_us <= elapsed;
++            case (phase)
++                IDLE: if (poll_start) begin
++                    phase <= WAIT_BUSY;
++                    age_us <= 0;
++                end
++                WAIT_BUSY: if (busy_release) begin
++                    poll_us <= elapsed;
++                    phase <= WAIT_STATUS;
++                    age_us <= 0;
++                end
++                WAIT_STATUS: if (status_start) begin
++                    status_us <= elapsed;
++                    phase <= WAIT_REPORT;
++                end
++                WAIT_REPORT: if (report) begin
++                    phase <= WAIT_ENDS;
++                    age_us <= 0;
++                    saw_poll <= 0;
++                    saw_vblank <= vblank_rise;
++                    next_vblank_us <= 0;
++                end
++                WAIT_ENDS: begin
++                    if (poll_start && !saw_poll) begin
++                        saw_poll <= 1;
++                        next_poll_us <= elapsed;
++                    end
++                    if (vblank_rise && !saw_vblank) begin
++                        saw_vblank <= 1;
++                        next_vblank_us <= elapsed;
++                    end
++                    if ((saw_poll || poll_start) && (saw_vblank || vblank_rise)) begin
++                        snapshot <= {poll_us, status_us, saw_poll ? next_poll_us : elapsed,
++                                     saw_vblank ? next_vblank_us : elapsed};
++                        phase <= poll_start ? WAIT_BUSY : IDLE;
++                        age_us <= 0;
++                    end
++                end
++                default: phase <= IDLE;
++            endcase
++        end
++    end
++endmodule
+diff --git a/llapi/rtl/llapi_snapshot_cdc.sv b/llapi/rtl/llapi_snapshot_cdc.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..5255e21549c14a10d89cccced69eaaf6400174f7
+--- /dev/null
++++ b/llapi/rtl/llapi_snapshot_cdc.sv
+@@ -0,0 +1,97 @@
++// SPDX-License-Identifier: MIT
++// Four-phase level-handshake mailbox with latest-sample coalescing. A loss of validity
++// is delivered before a subsequent reconnect, even while a transfer is busy.
++// Both reset inputs must assert together and release synchronously to their
++// respective clocks. Physical bundled-data timing still requires STA review.
++module llapi_snapshot_cdc #(
++    parameter integer WIDTH = 41
++) (
++    input wire src_clk, src_reset,
++    input wire src_valid, src_update,
++    input wire [WIDTH-1:0] src_data,
++    input wire dst_clk, dst_reset,
++    output reg dst_valid,
++    output reg dst_update,
++    output reg [WIDTH-1:0] dst_data
++);
++    reg [WIDTH:0] holding;
++    localparam IDLE = 2'd0, WAIT_CAPTURE = 2'd1, WAIT_RELEASE = 2'd2;
++    reg [1:0] phase;
++    reg request_level, captured_level;
++    (* async_reg = "true" *) reg returned_meta, returned_sync;
++    (* async_reg = "true" *) reg arrived_meta, arrived_sync;
++    reg previously_valid;
++    reg clear_queued, sample_queued;
++    reg [WIDTH-1:0] newest;
++    wire clear_event = previously_valid && !src_valid;
++    wire sample_event = src_valid && (src_update || !previously_valid);
++
++    always @(posedge src_clk or posedge src_reset) begin
++        if (src_reset) begin
++            holding <= 0;
++            phase <= IDLE;
++            request_level <= 0;
++            returned_meta <= 0;
++            returned_sync <= 0;
++            previously_valid <= 0;
++            clear_queued <= 0;
++            sample_queued <= 0;
++            newest <= 0;
++        end else begin
++            returned_meta <= captured_level;
++            returned_sync <= returned_meta;
++            previously_valid <= src_valid;
++            if (sample_event) begin
++                newest <= src_data;
++                sample_queued <= 1;
++            end
++            if (!src_valid) sample_queued <= 0;
++            if (clear_event) clear_queued <= 1;
++            case (phase)
++                IDLE: begin
++                    if (clear_event || clear_queued) begin
++                        holding <= 0;
++                        clear_queued <= 0;
++                        request_level <= 1;
++                        phase <= WAIT_CAPTURE;
++                    end else if (src_valid && (sample_event || sample_queued)) begin
++                        holding <= {1'b1, sample_event ? src_data : newest};
++                        sample_queued <= 0;
++                        request_level <= 1;
++                        phase <= WAIT_CAPTURE;
++                    end
++                end
++                WAIT_CAPTURE: if (returned_sync) begin
++                    request_level <= 0;
++                    phase <= WAIT_RELEASE;
++                end
++                WAIT_RELEASE: if (!returned_sync) phase <= IDLE;
++                default: begin
++                    phase <= IDLE;
++                    request_level <= 0;
++                end
++            endcase
++        end
++    end
++
++    always @(posedge dst_clk or posedge dst_reset) begin
++        if (dst_reset) begin
++            arrived_meta <= 0;
++            arrived_sync <= 0;
++            captured_level <= 0;
++            dst_data <= 0;
++            dst_valid <= 0;
++            dst_update <= 0;
++        end else begin
++            arrived_meta <= request_level;
++            arrived_sync <= arrived_meta;
++            dst_update <= 0;
++            if (arrived_sync && !captured_level) begin
++                {dst_valid, dst_data} <= holding;
++                dst_update <= 1;
++                captured_level <= 1;
++            end
++            if (!arrived_sync) captured_level <= 0;
++        end
++    end
++endmodule
+diff --git a/llapi/rtl/vectrex_llapi_bridge.sv b/llapi/rtl/vectrex_llapi_bridge.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..8b8fd2e35a203d0a6854d11802d860d6e037cade
+--- /dev/null
++++ b/llapi/rtl/vectrex_llapi_bridge.sv
+@@ -0,0 +1,97 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++// Two independent LLAPI 1.2 inputs. Buttons, both continuous axes and identity
++// cross together; USB fallback keeps each player's original HPS slot.
++module vectrex_llapi_bridge (
++    input wire clk_50, clk_sys,
++    input wire reset, osd_open, vblank, port2_voice,
++    input wire [1:0] profile_0, profile_1,
++    input wire [6:0] user_in,
++    output wire [6:0] user_out,
++    input wire [15:0] usb_joy_0, usb_joy_1, usb_axes_0, usb_axes_1,
++    output reg [15:0] joy_0, joy_1, axes_0, axes_1,
++    output wire [1:0] connected,
++    output reg [1:0] guide_connected
++);
++    wire [1:0] latch_out, data_out;
++    wire [7:0] mapped_joy [0:1];
++    wire [15:0] mapped_axes [0:1];
++    // The top owns USER_OUT through one mux; pins 3/6 stay released.
++    assign user_out = {1'b1, data_out[1], latch_out[1], 1'b1,
++                       osd_open, data_out[0], latch_out[0]};
++
++    genvar i;
++    generate for (i = 0; i < 2; i = i + 1) begin: port
++        wire [1:0] profile = i == 0 ? profile_0 : profile_1;
++        wire selected = profile != 0;
++        wire reset_request = reset || !selected || osd_open;
++        reg [1:0] reset_50_pipe = 2'b11, reset_sys_pipe = 2'b11;
++        always @(posedge clk_50 or posedge reset_request)
++            if (reset_request) reset_50_pipe <= 2'b11;
++            else reset_50_pipe <= {reset_50_pipe[0], 1'b0};
++        always @(posedge clk_sys or posedge reset_request)
++            if (reset_request) reset_sys_pipe <= 2'b11;
++            else reset_sys_pipe <= {reset_sys_pipe[0], 1'b0};
++        wire reset_50 = reset_50_pipe[1];
++        wire reset_sys = reset_sys_pipe[1];
++
++        (* async_reg = "true" *) reg vblank_meta, vblank_sync;
++        always @(posedge clk_50 or posedge reset_50)
++            if (reset_50) begin vblank_meta <= 0; vblank_sync <= 0; end
++            else begin vblank_meta <= vblank; vblank_sync <= vblank_meta; end
++
++        wire [7:0] controller_type;
++        wire [31:0] buttons;
++        wire [71:0] analog_data;
++        wire valid_50, update_50, valid_sys, supported;
++        wire [31:0] snapshot;
++        llapi_controller_port #(.EXTENDED_POLL_ACK(i == 0)) transport (
++            .CLK_50M(clk_50), .ENABLE(!reset_50), .LLAPI_SYNC(vblank_sync),
++            .IO_LATCH_IN(user_in[i == 0 ? 0 : 4]), .IO_LATCH_OUT(latch_out[i]),
++            .IO_DATA_IN(user_in[i == 0 ? 1 : 5]), .IO_DATA_OUT(data_out[i]),
++            .LLAPI_EN(), .LLAPI_TYPE(controller_type), .LLAPI_MODES(),
++            .LLAPI_BUTTONS(buttons), .LLAPI_ANALOG(analog_data),
++            .LLAPI_VALID(valid_50), .LLAPI_UPDATE(update_50)
++        );
++        // All 32 changing bits are consumed: type8, buttons4, X8/Y8, HAT4.
++        // AUTO_MODES=0 in the canonical adapter; no controller mode writes.
++        llapi_snapshot_cdc #(.WIDTH(32)) mailbox (
++            .src_clk(clk_50), .src_reset(reset_50),
++            .src_valid(valid_50), .src_update(update_50),
++            .src_data({controller_type, buttons[3:0], analog_data[15:0], buttons[27:24]}),
++            .dst_clk(clk_sys), .dst_reset(reset_sys),
++            .dst_valid(valid_sys), .dst_update(), .dst_data(snapshot)
++        );
++        vectrex_llapi_decode decode (
++            .profile(profile), .controller_type(snapshot[31:24]),
++            .buttons(snapshot[23:20]), .raw_axes(snapshot[19:4]),
++            .hat_directions(snapshot[3:0]), .supported(supported),
++            .joy(mapped_joy[i]), .analog_axes(mapped_axes[i])
++        );
++        // VecVoice keeps ownership of the emulated P2 port. Its native core
++        // implementation and USB inputs are preserved; LLAPI cannot replace them.
++        assign connected[i] = valid_sys && !reset_sys && supported &&
++                              !(i == 1 && port2_voice);
++
++        // LLAPI is paused while OSD is open, as in the original ports. The Guide
++        // explicitly describes this retained observation as sampled before OSD.
++        always @(posedge clk_sys or posedge reset)
++            if (reset) guide_connected[i] <= 0;
++            else if (!selected) guide_connected[i] <= 0;
++            else if (!osd_open) guide_connected[i] <= valid_sys && !reset_sys;
++    end endgenerate
++
++    always @* begin
++        joy_0 = usb_joy_0; joy_1 = usb_joy_1;
++        axes_0 = usb_axes_0; axes_1 = usb_axes_1;
++        if (connected[0]) begin
++            joy_0[7:0] = mapped_joy[0];
++            axes_0 = mapped_axes[0];
++        end
++        if (connected[1]) begin
++            joy_1[7:0] = mapped_joy[1];
++            axes_1 = mapped_axes[1];
++        end
++        // Upstream Pause/View and all higher USB bits remain available. Native
++        // Vectrex has only four buttons; do not invent game-button shortcuts.
++    end
++endmodule
+diff --git a/llapi/rtl/vectrex_llapi_decode.sv b/llapi/rtl/vectrex_llapi_decode.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..3f412b1feeb1004a77f10c5b725e147a65b24b5d
+--- /dev/null
++++ b/llapi/rtl/vectrex_llapi_decode.sv
+@@ -0,0 +1,41 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++// Manual input profiles. Detection never writes or selects a profile.
++module vectrex_llapi_decode (
++    input wire [1:0] profile,
++    input wire [7:0] controller_type,
++    input wire [3:0] buttons, hat_directions,
++    input wire [15:0] raw_axes,
++    output reg supported,
++    output reg [7:0] joy,
++    output reg [15:0] analog_axes
++);
++    // 0=USB, 1=native Vectrex, 2=raw analogue pad, 3=raw digital pad.
++    // Vectrex physical buttons 1..4 are raw bits 0..3. The raw profiles
++    // deliberately use that same simple order; no model-specific map is implied.
++    always @* begin
++        supported = 0;
++        joy = 0;
++        analog_axes = 0;
++        if (controller_type != 0 && controller_type != 8'hff) begin
++            case (profile)
++                2'd1: supported = controller_type == 8'd5;
++                2'd2, 2'd3: supported = 1;
++                default: supported = 0;
++            endcase
++        end
++        if (supported) begin
++            joy[7:4] = buttons;
++            if (profile == 2'd3)
++                joy[3:0] = hat_directions;
++            else begin
++                // Offset-binary unsigned 0..255 becomes signed -128..127.
++                // Y is not inverted here: the original top-level pot_y route
++                // supplies its existing inversion exactly once.
++                analog_axes = raw_axes ^ 16'h8080;
++                // An analogue profile never substitutes HAT directions at
++                // an axis centre. The native top treats signed zero specially.
++                joy[3:0] = 0;
++            end
++        end
++    end
++endmodule
+diff --git a/llapi/tests/extract_native_routes.py b/llapi/tests/extract_native_routes.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f957e1e414b116a4a69db905b369a6e12df89478
+--- /dev/null
++++ b/llapi/tests/extract_native_routes.py
+@@ -0,0 +1,74 @@
++#!/usr/bin/env python3
++"""Exercise the actual Vectrex pot routes and native status composition."""
++from pathlib import Path
++import re
++import sys
++
++
++def clean(text):
++    return re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
++
++
++def connection(text, name):
++    matches = list(re.finditer(r"\." + re.escape(name) + r"\s*\(", text))
++    if len(matches) != 1:
++        raise ValueError(f"Expected exactly one {name} connection")
++    start = matches[0].end()
++    depth = 1
++    for i in range(start, len(text)):
++        depth += (text[i] == "(") - (text[i] == ")")
++        if not depth:
++            return text[start:i].strip()
++    raise ValueError("Unclosed connection: " + name)
++
++
++def extract(top, resolver):
++    top, resolver = clean(top), clean(resolver)
++    pots = {name: connection(top, name) for name in ("pot_x_1", "pot_y_1", "pot_x_2", "pot_y_2")}
++    buttons = {name: connection(top, name) for name in ("up_1", "dn_1", "lf_1", "rt_1", "up_2", "dn_2", "lf_2", "rt_2")}
++    mux = re.findall(r"assign\s+USER_OUT\s*=\s*(.*?);", top)
++    selected = re.findall(r"assign\s+llapi_selected\s*=\s*(.*?);", top)
++    status_block = re.findall(r"always_comb\s+begin\s+status\s*=\s*stored;.*?\bend\b", resolver, re.S)
++    if len(mux) != 1 or len(selected) != 1 or len(status_block) != 1:
++        raise ValueError("Missing or ambiguous native pin mux/status composition")
++    assignments = "\n".join("    assign " + name + " = " + expression + ";" for name, expression in pots.items())
++    return f"""// Generated from production Vectrex.sv and unchanged native resolver.
++`timescale 1ps/1ps
++module vectrex_native_routes_from_top(
++    input wire [127:0] status,
++    input wire [6:0] llapi_user_out,
++    input wire [15:0] joystick_0, joystick_1, joya_0, joya_1,
++    output wire [6:0] user_out,
++    output wire [7:0] pot_x_1, pot_y_1, pot_x_2, pot_y_2,
++    output wire [3:0] buttons_1, buttons_2,
++    output wire voice, pause_button, view_button
++);
++    import vfb_control_pkg::*;
++    wire llapi_selected = {selected[0]};
++    assign user_out = {mux[0]};
++{assignments}
++    assign buttons_1 = {{{buttons['rt_1']}, {buttons['lf_1']}, {buttons['dn_1']}, {buttons['up_1']}}};
++    assign buttons_2 = {{{buttons['rt_2']}, {buttons['lf_2']}, {buttons['dn_2']}, {buttons['up_2']}}};
++    assign voice = {connection(top, 'speech_mode')};
++    assign pause_button = {connection(top, 'user_button')};
++    assign view_button = {connection(top, 'view_button')};
++endmodule
++
++module vectrex_status_from_native_resolver(
++    input wire [127:0] stored,
++    input wire [2:0] view_status, profile,
++    input wire initialized,
++    input wire [vfb_control_pkg::PROFILE_BITS-1:0] custom1_status, custom2_status,
++    output logic [127:0] status
++);
++    import vfb_control_pkg::*;
++    {status_block[0]}
++endmodule
++"""
++
++
++if __name__ == "__main__":
++    root = Path(__file__).resolve().parents[2]
++    Path(sys.argv[1]).write_text(extract((root / "Vectrex.sv").read_text(),
++        (root / "rtl/videodr0me_fb/vfb_profile_resolver.sv").read_text()))
++    print("PASS extraction of actual native axes/buttons/VecVoice/Pause/View/USER_IO and status composition")
+diff --git a/llapi/tests/llapi_test_peer.sv b/llapi/tests/llapi_test_peer.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..e1de4a8a28ce214ce138f1e05c3fef0eeb78e897
+--- /dev/null
++++ b/llapi/tests/llapi_test_peer.sv
+@@ -0,0 +1,74 @@
++// SPDX-License-Identifier: MIT
++// Synthetic open-drain LLAPI peer using the documented 50 MHz wire timings.
++// Drives only pins; never forces or assigns registers inside the host driver.
++`timescale 1ns/1ps
++module llapi_test_peer (
++    input wire clk, host_latch, host_data,
++    output reg release_latch = 1,
++    output reg release_data = 1
++);
++    integer commands = 0;
++    time last_poll_started = 0;
++    integer reports = 0;
++    task automatic cycles(input integer count);
++        repeat (count) @(negedge clk);
++    endtask
++
++    task automatic command(input [7:0] expected);
++        reg [7:0] observed;
++        @(negedge host_latch);
++        if (expected == 0) last_poll_started = $time;
++        cycles(251);
++        for (integer bit_index = 0; bit_index < 8; bit_index = bit_index + 1) begin
++            observed[bit_index] = !host_data;
++            if (bit_index != 7) cycles(224);
++        end
++        if (observed !== expected)
++            $fatal(1, "LLAPI command %02x, expected %02x", observed, expected);
++        @(posedge host_latch);
++        commands = commands + 1;
++    endtask
++
++    task automatic prepare_status;
++        command(8'h00);
++        cycles(152);
++        release_latch = 0;
++        release_data = 0;
++        cycles(200);
++        release_latch = 1;
++        release_data = 1;
++        command(8'h01);
++        cycles(600);
++    endtask
++
++    task automatic status_bytes_with_leadin(input [103:0] payload, input integer count, input integer leadin);
++        release_latch = 0;
++        release_data = 1;
++        cycles(leadin);
++        for (integer byte_index = 0; byte_index < count; byte_index = byte_index + 1) begin
++            for (integer bit_index = 0; bit_index < 8; bit_index = bit_index + 1) begin
++                release_data = 1;
++                cycles(109);
++                release_data = !payload[byte_index*8 + bit_index];
++                cycles(115);
++            end
++            release_data = 1;
++            cycles(49);
++            release_data = 0;
++            cycles(50);
++        end
++        release_latch = 1;
++        release_data = 1;
++        if (count == 13) reports = reports + 1;
++    endtask
++
++    task automatic status_bytes(input [103:0] payload, input integer count);
++        status_bytes_with_leadin(payload,count,100);
++    endtask
++
++    task automatic exchange(input [103:0] payload);
++        prepare_status();
++        status_bytes(payload, 13);
++        cycles(800);
++    endtask
++endmodule
+diff --git a/llapi/tests/run_tests.py b/llapi/tests/run_tests.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..badf151fbdd56d4aa84785a6e4b5a13e439da032
+--- /dev/null
++++ b/llapi/tests/run_tests.py
+@@ -0,0 +1,147 @@
++#!/usr/bin/env python3
++"""Functional Vectrex candidate verification; no FPGA/timing/hardware acceptance."""
++import argparse
++from concurrent.futures import ThreadPoolExecutor, as_completed
++from datetime import datetime, timezone
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import sys
++
++from extract_native_routes import clean, connection, extract
++
++UPSTREAM = "33a82999e2ffaede20e50693db469bf9b0f57705"
++CANONICAL = {
++    "llapi/rtl/llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
++    "llapi/rtl/llapi_controller_port.sv": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
++    "llapi/rtl/llapi_snapshot_cdc.sv": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27",
++    "llapi/tests/llapi_test_peer.sv": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77",
++    "llapi/tests/tb_llapi12_port.sv": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3",
++    "llapi/tests/tb_snapshot_cdc.sv": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400",
++}
++
++
++def sha256(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--iverilog", default=os.environ.get("IVERILOG", "iverilog"))
++    args = parser.parse_args()
++    root = Path(__file__).resolve().parents[2]
++    output = args.output.resolve()
++    if output.exists() and any(output.iterdir()):
++        raise SystemExit("Use a new empty validation directory; evidence is not overwritten")
++    output.mkdir(parents=True, exist_ok=True)
++    compiler = shutil.which(args.iverilog)
++    if not compiler:
++        raise SystemExit("iverilog not found; supply --iverilog")
++    runtime = Path(compiler).with_name("vvp")
++    if not runtime.is_file():
++        raise SystemExit("vvp is required next to iverilog")
++    rtl = ["llapi/rtl/llapi_protocol.sv", "llapi/rtl/llapi_controller_port.sv", "llapi/rtl/llapi_snapshot_cdc.sv",
++           "llapi/rtl/vectrex_llapi_decode.sv", "llapi/rtl/vectrex_llapi_bridge.sv"]
++    package = "rtl/videodr0me_fb/vfb_control_pkg.sv"
++    resolver = "rtl/videodr0me_fb/vfb_profile_resolver.sv"
++    tracked = ["Vectrex.sv", "files.qip", "Vectrex.qsf", "Vectrex.sdc", "sys/sys_top.sdc", package, resolver,
++               "rtl/vectrex_status_guard.sv", "rtl/vectrex.vhd", "rtl/pll.v"]
++    tracked += [str(p.relative_to(root)) for p in sorted((root / "llapi").rglob("*"))
++                if p.is_file() and p.suffix in (".sv", ".py", ".tcl", ".sdc", ".json")]
++    hashes = {name: sha256(root / name) for name in tracked}
++    generated = output / "vectrex_native_routes_from_top.sv"
++    generated.write_text(extract((root / "Vectrex.sv").read_text(), (root / resolver).read_text()))
++    results = []
++
++    def command(name, argv, timeout=180):
++        try:
++            run = subprocess.run(argv, cwd=root, capture_output=True, text=True, timeout=timeout)
++            text = run.stdout + run.stderr
++            (output / (name + ".log")).write_text(text)
++            if run.returncode:
++                raise RuntimeError(f"{name} exited {run.returncode}: {text[-4000:]}")
++            return text
++        except subprocess.TimeoutExpired as exc:
++            (output / (name + ".log")).write_text("TIMEOUT: " + str(exc))
++            raise RuntimeError(name + " timed out") from exc
++
++    cases = [("vectrex_decode", "tb_vectrex_decode", []), ("vectrex_status", "tb_vectrex_status", [])]
++    cases += [(f"mailbox_32_half{half}", "tb_snapshot_cdc",
++               ["-Ptb_snapshot_cdc.WIDTH=32", f"-Ptb_snapshot_cdc.DEST_HALF={half}"]) for half in (7, 31)]
++    cases += [(f"llapi12_port_ack{ack}", "tb_llapi12_port", [f"-Ptb_llapi12_port.EXTENDED_ACK={ack}"]) for ack in (0, 1)]
++    cases += [(f"vectrex_serial_half{half}", "tb_vectrex_serial_bridge",
++               [f"-Ptb_vectrex_serial_bridge.CORE_HALF_PS={half}"]) for half in (20833, 31711)]
++
++    def simulation(case):
++        name, top, parameters = case
++        executable = output / (name + ".vvp")
++        sources = [package, *rtl, "rtl/vectrex_status_guard.sv", str(generated),
++                   "llapi/tests/llapi_test_peer.sv", f"llapi/tests/{top}.sv"]
++        try:
++            command(name + "_compile", [compiler, "-g2012", "-s", top, *parameters, "-o", str(executable), *sources], 60)
++            log = command(name, [str(runtime), str(executable)])
++            checkpoints = [line for line in log.splitlines() if line.startswith("PASS ")]
++            if not checkpoints:
++                raise RuntimeError("no non-vacuous PASS checkpoint")
++            return {"case": name, "passed": True, "result": checkpoints[0]}
++        except Exception as exc:
++            return {"case": name, "passed": False, "error": str(exc)}
++
++    with ThreadPoolExecutor(max_workers=2) as pool:
++        for future in as_completed([pool.submit(simulation, case) for case in cases]):
++            result = future.result()
++            results.append(result)
++            print(result.get("result", "FAIL " + result["case"] + ": " + result.get("error", "")), flush=True)
++    try:
++        log = command("cdc_inventory", ["tclsh", "llapi/tests/test_cdc_constraints.tcl", "llapi/constraints.sdc"], 30)
++        assert log.startswith("PASS "), "constraint inventory did not reach PASS"
++        results.append({"case": "cdc_inventory", "passed": True, "result": log.strip()})
++    except Exception as exc:
++        results.append({"case": "cdc_inventory", "passed": False, "error": str(exc)})
++    try:
++        for name, digest in CANONICAL.items():
++            assert hashes[name] == digest, "Changed canonical transport/mailbox/fixture: " + name
++        changed = subprocess.check_output(["git", "diff", "--name-only", UPSTREAM], cwd=root, text=True).splitlines()
++        native_changed = [name for name in changed if not name.startswith("llapi/")]
++        assert set(native_changed) <= {"Vectrex.sv", "files.qip"}, "Unexpected native source changes: " + str(native_changed)
++        for name in (package, resolver, "rtl/vectrex_status_guard.sv", "rtl/vectrex.vhd", "rtl/pll.v", "Vectrex.qsf", "Vectrex.sdc", "sys/sys_top.sdc"):
++            original = subprocess.check_output(["git", "show", UPSTREAM + ":" + name], cwd=root)
++            assert (root / name).read_bytes() == original, "Native contract changed: " + name
++        original_top = clean(subprocess.check_output(["git", "show", UPSTREAM + ":Vectrex.sv"], cwd=root, text=True))
++        top = clean((root / "Vectrex.sv").read_text())
++        for name in ("pot_x_1", "pot_y_1", "pot_x_2", "pot_y_2", "up_1", "dn_1", "lf_1", "rt_1", "up_2", "dn_2", "lf_2", "rt_2", "speech_mode", "user_button", "view_button"):
++            assert re.sub(r"\s+", "", connection(top, name)) == re.sub(r"\s+", "", connection(original_top, name)), "Native input route changed: " + name
++        assignments = re.findall(r"\bUSER_OUT\s*(?:\[[^\]]+\])?\s*(?:<=|=(?!=))", top)
++        assert len(assignments) == 1, "USER_IO has multiple owners"
++        assert "P6O[53:52],P1 Input,USB,Vectrex LLAPI,Analog raw LLAPI,Digital raw LLAPI;" in top
++        assert "P6O[117:116],P2 Input,USB,Vectrex LLAPI,Analog raw LLAPI,Digital raw LLAPI;" in top
++        assert "Sampled before OSD opened:" in top, "Guide must not imply live detection while paused"
++        compact = re.sub(r"\s+", "", top)
++        assert ".clk_50(CLK_50M),.clk_sys(clk_sys),.reset(video_reset)" in compact
++        assert ".vblank(vfb_vblank),.port2_voice(status[ST_SPEECH])" in compact
++        qip = (root / "files.qip").read_text()
++        assert all(name in qip for name in rtl) and "SDC_FILE llapi/constraints.sdc" in qip
++        assert {name: sha256(root / name) for name in tracked} == hashes, "Sources changed during validation"
++        results.append({"case": "source_contracts", "passed": True,
++                        "result": "PASS canonical transport/adapter/mailbox/fixtures, native pots/buttons/voice/UI/SDCs/compiler settings, 50MHz port clock, manual profiles and one USER_IO owner"})
++    except Exception as exc:
++        results.append({"case": "source_contracts", "passed": False, "error": str(exc)})
++    accepted = bool(results) and all(row["passed"] for row in results)
++    receipt = {"accepted_for_functional_review": accepted, "upstream_reference": UPSTREAM,
++               "checked_at": datetime.now(timezone.utc).isoformat(), "driver_version": "1.2",
++               "tests": sorted(results, key=lambda row: row["case"]), "sources_sha256": hashes,
++               "native_routes_generated_sha256": sha256(generated), "compiler": compiler, "runtime": str(runtime),
++               "quartus_compiled": False, "timing_accepted": False, "physical_cdc_verified": False,
++               "hardware_tested": False, "stable_accepted": False, "publication": "not_performed"}
++    (output / "VALIDATION.json").write_text(json.dumps(receipt, indent=2) + "\n")
++    print(f"{'PASS' if accepted else 'FAIL'} {len(results)} functional suites/guards; reports: {output}")
++    return 0 if accepted else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/llapi/tests/tb_llapi12_port.sv b/llapi/tests/tb_llapi12_port.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..23e989d6f401afcf9367592eb9d177f4a8508103
+--- /dev/null
++++ b/llapi/tests/tb_llapi12_port.sv
+@@ -0,0 +1,115 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++// Behavioral tests of the exact production Enhanced1.2 engine and adapter.
++// Only open-drain wire pins are driven. No production register is forced.
++`timescale 1ns/1ps
++module tb_llapi12_port #(parameter bit EXTENDED_ACK=0);
++    reg clk=0,enable=0;
++    always #10 clk=~clk;
++    wire host_latch,host_data,remote_latch,remote_data;
++    wire valid,update,connected;
++    wire [7:0] kind,modes;
++    wire [31:0] buttons;
++    wire [71:0] analog;
++    llapi_controller_port #(.EXTENDED_POLL_ACK(EXTENDED_ACK)) dut (
++        .CLK_50M(clk),.ENABLE(enable),.LLAPI_SYNC(1'b0),
++        .IO_LATCH_IN(host_latch & remote_latch),.IO_LATCH_OUT(host_latch),
++        .IO_DATA_IN(host_data & remote_data),.IO_DATA_OUT(host_data),
++        .LLAPI_EN(connected),.LLAPI_TYPE(kind),.LLAPI_MODES(modes),
++        .LLAPI_BUTTONS(buttons),.LLAPI_ANALOG(analog),
++        .LLAPI_VALID(valid),.LLAPI_UPDATE(update)
++    );
++    llapi_test_peer peer(clk,host_latch,host_data,remote_latch,remote_data);
++    integer checks=0,valid_updates=0;
++    integer before_updates;
++    time previous_done;
++    reg [103:0] fixture;
++    reg [31:0] last_buttons;
++    reg [71:0] last_analog;
++    reg [7:0] last_kind;
++    always @(negedge clk) if (valid && update) valid_updates=valid_updates+1;
++    task automatic ticks(input integer n);repeat(n)@(negedge clk);endtask
++    task automatic check(input logic condition,input string description);
++        checks=checks+1;
++        if(condition!==1'b1)$fatal(1,"ACK%0d: %s kind=%h valid=%b buttons=%h",EXTENDED_ACK,description,kind,valid,buttons);
++    endtask
++    function automatic [103:0] frame(input [7:0] id,input [23:0] b,input [7:0] hat);
++        frame={hat,64'h17365879aabbcdef,b,id};
++    endfunction
++    // Independent compass oracle, indexed only for valid whole-byte HATs.
++    function automatic [3:0] directions(input [7:0] hat);
++        case(hat)
++            0:directions=4'b1000; 1:directions=4'b1001;
++            2:directions=4'b0001; 3:directions=4'b0101;
++            4:directions=4'b0100; 5:directions=4'b0110;
++            6:directions=4'b0010; 7:directions=4'b1010;
++            default:directions=0;
++        endcase
++    endfunction
++    task automatic verify_report(input [103:0] value);
++        check(valid && kind===value[7:0],"complete report owns the correct identity");
++        check(buttons==={4'd0,directions(value[103:96]),value[31:8]},"all24buttons and strict HAT directions");
++        check(analog===value[103:32],"all72raw analog/HAT bits survive unchanged");
++        check(modes===0,"automatic mode/configuration commands stay disabled");
++    endtask
++    initial begin
++        ticks(8);
++        check(!valid && host_latch && host_data,"disabled engine releases pins and validity");
++        enable=1;
++        for(integer h=0;h<8;h=h+1)begin
++            fixture=frame(11,24'ha53412,h);
++            peer.exchange(fixture);verify_report(fixture);
++        end
++        fixture=frame(47,24'hfedcba,16);peer.exchange(fixture);verify_report(fixture);
++        fixture=frame(34,24'h123456,255);peer.exchange(fixture);verify_report(fixture);
++        previous_done=$time;
++        peer.prepare_status();
++        check(peer.last_poll_started-previous_done < 40000,"next poll begins promptly after the completed report");
++        // Split high runs must not accumulate into a false receive-start.
++        last_kind=kind;last_buttons=buttons;last_analog=analog;before_updates=valid_updates;
++        peer.release_latch=0;peer.release_data=0;ticks(100);
++        repeat(5)begin peer.release_data=1;ticks(4);peer.release_data=0;ticks(4);end
++        ticks(200);
++        check(valid_updates==before_updates && kind===last_kind && buttons===last_buttons && analog===last_analog,
++            "nonconsecutive DATA highs cannot publish or mutate a frame");
++        // A proper consecutive-high start after noise must still receive exact bytes.
++        fixture=frame(6,24'h09ab87,7);
++        peer.status_bytes_with_leadin(fixture,13,12);ticks(800);verify_report(fixture);
++        check(valid_updates==before_updates+1,"exactly one coherent frame published after valid start");
++        // A changed type byte without a complete payload must leave old data coherent.
++        last_kind=kind;last_buttons=buttons;last_analog=analog;before_updates=valid_updates;
++        peer.prepare_status();peer.status_bytes(frame(14,24'hffffff,0),2);ticks(100);
++        check(valid && kind===last_kind && buttons===last_buttons && analog===last_analog && valid_updates==before_updates,
++            "partial new identity never publishes mixed old/new data");
++        ticks(60000);
++        check(!valid && buttons===0,"receive watchdog releases stale inputs");
++        fixture=frame(1,24'h000101,2);peer.exchange(fixture);verify_report(fixture);
++        // ID0 is a rejected status in Enhanced1.2, even with pressed buttons.
++        peer.exchange(frame(0,24'hffffff,0));check(!valid,"ID0 falls back instead of claiming input ownership");
++        for(integer e=0;e<3;e=e+1)begin
++            fixture=frame(4,24'h000003,1);peer.exchange(fixture);verify_report(fixture);
++            peer.prepare_status();
++            peer.status_bytes(frame(e==0?8'hf1:e==1?8'hfe:8'hff,24'hffffff,0),1);ticks(800);
++            check(!valid && buttons===0,"protocol error status releases inputs");
++        end
++        // The first physical port permits an adapter's extended busy ACK.
++        peer.command(8'h00);ticks(152);
++        peer.release_latch=0;peer.release_data=0;ticks(400000);
++        check(host_latch && host_data,"host leaves lines released during adapter busy ACK");
++        peer.release_latch=1;peer.release_data=1;
++        if(EXTENDED_ACK)begin
++            peer.command(8'h01);ticks(600);
++            fixture=frame(43,24'h080000,15);peer.status_bytes(fixture,13);ticks(800);verify_report(fixture);
++        end else begin
++            ticks(20);check(!valid,"bounded ACK on second port times out rather than staying valid");
++            fixture=frame(43,24'h080000,15);peer.exchange(fixture);verify_report(fixture);
++        end
++        enable=0;ticks(5);
++        check(!valid && host_latch && host_data,"disable clears a held report and releases both pins");
++        enable=1;ticks(50);check(!valid,"reenable cannot replay a pre-disable report");
++        fixture=frame(11,24'h000001,8);peer.exchange(fixture);verify_report(fixture);
++        ticks(900000);check(!valid && buttons===0,"unanswered polling releases a held report");
++        $display("PASS Enhanced1.2 actual wire port ACK%0d: %0d assertions; %0d valid snapshots; HAT/noise/repoll/errors/truncation/watchdog/recovery/disable",EXTENDED_ACK,checks,valid_updates);
++        $finish;
++    end
++    initial begin #500000000;$fatal(1,"Enhanced1.2 wire test timeout");end
++endmodule
+diff --git a/llapi/tests/tb_snapshot_cdc.sv b/llapi/tests/tb_snapshot_cdc.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..705fbd2ffc65ec7495f62902211763411be3d71f
+--- /dev/null
++++ b/llapi/tests/tb_snapshot_cdc.sv
+@@ -0,0 +1,54 @@
++// SPDX-License-Identifier: MIT
++`timescale 1ns/1ps
++module tb_snapshot_cdc #(
++    parameter integer WIDTH = 41,
++    parameter integer DEST_HALF = 7
++);
++    reg src_clk=0, dst_clk=0, src_reset=1, dst_reset=1;
++    reg dst_run=1, src_valid=0, src_update=0;
++    reg [WIDTH-1:0] src_data=0;
++    wire dst_valid, dst_update;
++    wire [WIDTH-1:0] dst_data;
++    always #10 src_clk = !src_clk;
++    always #(DEST_HALF) if (dst_run) dst_clk = !dst_clk;
++    llapi_snapshot_cdc #(.WIDTH(WIDTH)) dut(.*);
++    integer updates=0, releases=0;
++    reg after_disconnect=0, saw_release=0;
++    reg [WIDTH-1:0] first_pattern, final_pattern;
++    always @(negedge dst_clk) begin
++        if (dst_update) begin
++            updates=updates+1;
++            if (!dst_valid) begin
++                if (dst_data !== 0) $fatal(1,"Invalid mailbox data was nonzero");
++                releases=releases+1;
++                if (after_disconnect) saw_release=1;
++            end else if (after_disconnect && dst_data === final_pattern && !saw_release)
++                $fatal(1,"Reconnect overtook pending release");
++        end
++    end
++    task automatic ticks(input integer n); repeat(n) @(negedge src_clk); endtask
++    task automatic sample(input [WIDTH-1:0] value);
++        src_data=value; src_valid=1; src_update=1; ticks(1); src_update=0;
++    endtask
++    initial begin
++        first_pattern={WIDTH{1'b1}};
++        final_pattern=first_pattern ^ ({{(WIDTH-1){1'b0}},1'b1} << (WIDTH-1));
++        if (WIDTH==1) final_pattern=0;
++        ticks(4); src_reset=0; dst_reset=0;
++        sample(first_pattern); ticks(30);
++        if (!dst_valid || dst_data !== first_pattern) $fatal(1,"Initial full-width capture failed");
++        dst_run=0;
++        sample(first_pattern);
++        ticks(2); src_valid=0; ticks(1);
++        after_disconnect=1;
++        sample(final_pattern); ticks(20);
++        dst_run=1; ticks(100);
++        if (!dst_valid || dst_data !== final_pattern || !saw_release)
++            $fatal(1,"Latest reconnect/clear barrier failed");
++        src_reset=1;dst_reset=1;ticks(4);
++        if (dst_valid || dst_data !== 0) $fatal(1,"Reset did not clear destination");
++        $display("PASS mailbox width=%0d half=%0d updates=%0d releases=%0d",WIDTH,DEST_HALF,updates,releases);
++        $finish;
++    end
++    initial begin #100000; $fatal(1,"Mailbox timeout"); end
++endmodule
+diff --git a/llapi/tests/tb_vectrex_decode.sv b/llapi/tests/tb_vectrex_decode.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..445c6a90b930fd01196c9ce5e03b665d3fb09ba0
+--- /dev/null
++++ b/llapi/tests/tb_vectrex_decode.sv
+@@ -0,0 +1,55 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++`timescale 1ps/1ps
++module tb_vectrex_decode;
++    reg [1:0] profile=1;
++    reg [7:0] controller_type=5;
++    reg [3:0] buttons=0,hat_directions=15;
++    reg [15:0] raw_axes=16'h8080;
++    wire supported;
++    wire [7:0] joy;
++    wire [15:0] analog_axes;
++    wire [7:0] x,y;
++    wire [3:0] native_buttons;
++    vectrex_llapi_decode dut(.*);
++    vectrex_native_routes_from_top route(
++        .status(128'd0),.llapi_user_out(7'h7f),
++        .joystick_0({8'd0,joy}),.joystick_1(16'd0),.joya_0(analog_axes),.joya_1(16'd0),
++        .user_out(),.pot_x_1(x),.pot_y_1(y),.pot_x_2(),.pot_y_2(),
++        .buttons_1(native_buttons),.buttons_2(),.voice(),.pause_button(),.view_button());
++    integer checks=0;
++    task automatic check(input bit condition,input string description);
++        checks=checks+1;
++        if(!condition)$fatal(1,"Vectrex decode: %s raw=%h out=%h pots=%h/%h",description,raw_axes,analog_axes,x,y);
++    endtask
++    initial begin
++        // All 256 raw values on BOTH axes; the expected pot_y follows the
++        // upstream one's-complement inversion and its exact-zero special case.
++        for(integer n=0;n<256;n=n+1)begin
++            raw_axes={8'(255-n),8'(n)};buttons=4'(n);#1;
++            check(supported && analog_axes===(raw_axes ^ 16'h8080),"unsigned-to-signed conversion on both bytes");
++            check(x===8'(n-128),"native X retains full 8-bit continuous value");
++            check(y===8'((255-n)==128 ? 0 : 127-(255-n)),"native Y inversion occurs once, with exact centre preserved");
++            check(joy[3:0]===0 && native_buttons===buttons,"analogue HAT cannot leak at centre; four native buttons preserve order");
++        end
++        raw_axes=16'h8080;buttons=0;#1;
++        check(x===0 && y===0,"both centred axes are zero despite a non-neutral HAT");
++        for(integer n=0;n<4;n=n+1)begin
++            buttons=4'b1<<n;#1;check(native_buttons===(4'b1<<n),"one-hot physical buttons1..4");
++        end
++        controller_type=54;#1;check(!supported && joy===0 && analog_axes===0,"native profile rejects another controller type");
++        profile=2;raw_axes=16'h00ff;buttons=9;#1;
++        check(supported && joy===8'h90 && analog_axes===16'h807f,"explicit raw analogue profile keeps axes and first four buttons");
++        profile=3;
++        for(integer n=0;n<16;n=n+1)begin
++            hat_directions=4'(n);raw_axes={8'(n),8'(255-n)};#1;
++            check(supported && joy==={4'h9,4'(n)} && analog_axes===0,"raw digital uses only strict-HAT directions");
++        end
++        for(integer p=0;p<4;p=p+1)begin
++            profile=2'(p);controller_type=0;#1;check(!supported,"ID0 cannot claim any profile");
++            controller_type=255;#1;check(!supported,"ID255 cannot claim any profile");
++        end
++        profile=0;controller_type=5;#1;check(!supported,"USB profile remains manual despite native identification");
++        $display("PASS Vectrex decode/native routes: %0d assertions; both full axes, Y polarity/centre, native buttons, manual raw profiles and invalid IDs",checks);
++        $finish;
++    end
++endmodule
+diff --git a/llapi/tests/tb_vectrex_serial_bridge.sv b/llapi/tests/tb_vectrex_serial_bridge.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..a1669cf63fdee3565c09b4674c4f63c0e3ce687e
+--- /dev/null
++++ b/llapi/tests/tb_vectrex_serial_bridge.sv
+@@ -0,0 +1,167 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++// Complete 13-byte wire reports through the unmodified engine/adapter, mailbox,
++// manual decoder and extracted production pot/pin/VecVoice/Pause/View routes.
++`timescale 1ps/1ps
++module tb_vectrex_serial_bridge #(parameter integer CORE_HALF_PS=20833);
++    reg clk_50=0,clk_sys=0,reset=1,osd_open=0,vblank=0,port2_voice=0;
++    always #10000 clk_50=!clk_50;
++    always #(CORE_HALF_PS) clk_sys=!clk_sys;
++    reg [1:0] profile_0=0,profile_1=0;
++    reg [15:0] usb_joy_0=16'ha35a,usb_joy_1=16'h5cc3;
++    reg [15:0] usb_axes_0=16'h1234,usb_axes_1=16'h9a87;
++    wire [15:0] joy_0,joy_1,axes_0,axes_1;
++    wire [1:0] connected,guide_connected;
++    wire [6:0] llapi_user_out,user_out,user_in;
++    wire p0_latch,p0_data,p1_latch,p1_data;
++    assign user_in=user_out & {1'b1,p1_data,p1_latch,2'b11,p0_data,p0_latch};
++    vectrex_llapi_bridge dut(.user_out(llapi_user_out),.*);
++    reg [127:0] status=0;
++    always @* begin
++        status=0;status[53:52]=profile_0;status[117:116]=profile_1;status[8]=port2_voice;
++    end
++    wire [7:0] pot_x_1,pot_y_1,pot_x_2,pot_y_2;
++    wire [3:0] buttons_1,buttons_2;
++    wire voice,pause_button,view_button;
++    vectrex_native_routes_from_top native_routes(.status(status),.llapi_user_out(llapi_user_out),
++        .joystick_0(joy_0),.joystick_1(joy_1),.joya_0(axes_0),.joya_1(axes_1),.*);
++    llapi_test_peer peer0(.clk(clk_50),.host_latch(user_out[0]),.host_data(user_out[1]),
++        .release_latch(p0_latch),.release_data(p0_data));
++    llapi_test_peer peer1(.clk(clk_50),.host_latch(user_out[4]),.host_data(user_out[5]),
++        .release_latch(p1_latch),.release_data(p1_data));
++
++    reg run0=0,run1=0,busy0=0,busy1=0;
++    reg [103:0] feed0=0,feed1=0,active0=0,active1=0;
++    integer revision0=0,revision1=0,active_revision0=0,active_revision1=0;
++    integer done_revision0=-1,done_revision1=-1,completed_reports=0,requested_reports=0;
++    integer checks=0,atomic_checks=0;
++    reg monitor=0,pending0=0,pending1=0;
++    reg [23:0] old0=0,old1=0,next0=0,next1=0;
++    reg [3:0] seen_connections=0;
++    initial forever begin
++        wait(run0);busy0=1;active0=feed0;active_revision0=revision0;
++        peer0.exchange(active0);busy0=0;done_revision0=active_revision0;
++        completed_reports=completed_reports+1;@(negedge clk_50);
++    end
++    initial forever begin
++        wait(run1);busy1=1;active1=feed1;active_revision1=revision1;
++        peer1.exchange(active1);busy1=0;done_revision1=active_revision1;
++        completed_reports=completed_reports+1;@(negedge clk_50);
++    end
++    function automatic [103:0] frame(input [7:0] id,input [3:0] keys,input [7:0] x,y,hat);
++        frame={hat,48'h17365879abcd,y,x,20'h54321,keys,id};
++    endfunction
++    task automatic ticks(input integer n);repeat(n)@(negedge clk_50);endtask
++    task automatic stop0;run0=0;wait(!busy0);endtask
++    task automatic stop1;run1=0;wait(!busy1);endtask
++    task automatic stop_both;fork stop0();stop1();join endtask
++    task automatic check(input bit condition,input string description);
++        checks=checks+1;
++        if(!condition)$fatal(1,"Vectrex serial: %s conn=%b joys=%h/%h axes=%h/%h guide=%b",description,connected,joy_0,joy_1,axes_0,axes_1,guide_connected);
++    endtask
++    task automatic bank(input [1:0] expected);
++        check(connected===expected,"expected independent player ownership");
++        if(!expected[0])check(joy_0===usb_joy_0 && axes_0===usb_axes_0,"P1 full native USB fallback");
++        else check({joy_0[7:0],axes_0}===old0,"P1 complete mapped report");
++        if(!expected[1])check(joy_1===usb_joy_1 && axes_1===usb_axes_1,"P2 full native USB fallback");
++        else check({joy_1[7:0],axes_1}===old1,"P2 complete mapped report");
++    endtask
++    always @(negedge clk_sys) if(monitor)begin
++        check(joy_0[15:8]===usb_joy_0[15:8] && joy_1[15:8]===usb_joy_1[15:8],"USB Pause/View and higher bits always survive");
++        if(connected[0])check({joy_0[7:0],axes_0}===old0 || (pending0 && {joy_0[7:0],axes_0}===next0),"P1 identity/buttons/X/Y/HAT are one old or new snapshot");
++        else check(joy_0===usb_joy_0 && axes_0===usb_axes_0,"P1 released state is exact USB");
++        if(connected[1])check({joy_1[7:0],axes_1}===old1 || (pending1 && {joy_1[7:0],axes_1}===next1),"P2 identity/buttons/X/Y/HAT are one old or new snapshot");
++        else check(joy_1===usb_joy_1 && axes_1===usb_axes_1,"P2 released state is exact USB");
++        check(user_out[3] && user_out[6],"unused USER_IO pins remain released");
++        check(pause_button===(usb_joy_0[8]|usb_joy_1[8]) && view_button===(usb_joy_0[9]|usb_joy_1[9]),"native Pause/View routes preserve original USB controls");
++        seen_connections[connected]=1;atomic_checks=atomic_checks+1;
++    end
++    task automatic report0(input [103:0] payload,input [23:0] wanted,input bit valid);
++        next0=wanted;pending0=1;feed0=payload;revision0=revision0+1;run0=1;
++        wait(done_revision0>=revision0);ticks(12);
++        check(connected[0]===valid,"P1 complete status reaches core");
++        if(valid)check({joy_0[7:0],axes_0}===wanted,"P1 exact both-axis result");
++        old0=valid?wanted:0;pending0=0;requested_reports=requested_reports+1;
++    endtask
++    task automatic report1(input [103:0] payload,input [23:0] wanted,input bit valid);
++        next1=wanted;pending1=1;feed1=payload;revision1=revision1+1;run1=1;
++        wait(done_revision1>=revision1);ticks(12);
++        check(connected[1]===valid,"P2 complete status reaches core");
++        if(valid)check({joy_1[7:0],axes_1}===wanted,"P2 exact both-axis result");
++        old1=valid?wanted:0;pending1=0;requested_reports=requested_reports+1;
++    endtask
++    initial begin
++        ticks(8);bank(0);check(user_out===7'h7f,"USB default releases every USER_IO pin");
++        reset=0;ticks(60);bank(0);
++        profile_0=1;profile_1=1;monitor=1;
++        fork
++            report0(frame(5,5,0,255,0),24'h507f80,1);
++            report1(frame(5,10,255,0,7),24'ha0807f,1);
++        join
++        bank(3);
++        check(pot_x_1===8'h80 && pot_y_1===8'h80 && pot_x_2===8'h7f && pot_y_2===8'h7f,"both players retain opposite analog endpoints and native Y polarity");
++        check(buttons_1===5 && buttons_2===10,"physical buttons1..4 reach native ports");
++        fork
++            report0(frame(5,9,129,127,4),24'h90ff01,1);
++            report1(frame(5,6,127,129,2),24'h6001ff,1);
++        join
++        bank(3);check(pot_y_1===0 && pot_y_2===8'hfe,"raw Y127/129 preserve native one's-complement semantics");
++        fork
++            report0(frame(5,0,128,128,0),24'h000000,1);
++            report1(frame(5,0,128,128,255),24'h000000,1);
++        join
++        bank(3);check(pot_x_1===0 && pot_y_1===0 && pot_x_2===0 && pot_y_2===0,"centred valid LLAPI owns input without USB/HAT leakage");
++        fork
++            report0(frame(54,5,1,254,16),0,0);
++            report1(frame(5,10,255,0,8),24'ha0807f,1);
++        join
++        bank(2);check(profile_0===1 && profile_1===1,"a different identity never changes manual profiles");
++        check(guide_connected===3,"Guide records reports even when native profile rejects a different pad");
++        monitor=0;profile_0=2;old0=24'h507e81;ticks(12);bank(3);monitor=1;
++        fork
++            report0(frame(54,3,200,40,255),24'h30a848,1);
++            report1(frame(5,12,50,220,16),24'hc05cb2,1);
++        join
++        bank(3);
++        monitor=0;profile_0=3;old0=24'h300000;ticks(12);bank(3);monitor=1;
++        report0(frame(22,10,0,255,3),24'ha50000,1);
++        bank(3);check(pot_x_1===8'h7f && pot_y_1===8'h80,"manual digital profile uses HAT only");
++        port2_voice=1;ticks(12);bank(1);check(voice,"native VecVoice selection reaches emulated core unchanged");
++        check(guide_connected===3,"VecVoice does not rewrite identification or profile choices");
++        port2_voice=0;ticks(12);bank(3);
++        usb_joy_0=16'h5a12;usb_joy_1=16'ha5ab;usb_axes_0=16'h91e2;usb_axes_1=16'h62d5;ticks(12);bank(3);
++
++        // Partial identity/buttons must not publish incomplete X/Y from a new report.
++        stop0();peer0.prepare_status();peer0.status_bytes(frame(5,15,0,0,0),2);
++        ticks(100);bank(3);ticks(60000);bank(2);
++        check(!guide_connected[0],"truncated report invalidation reaches Guide outside OSD");
++        report0(frame(22,1,0,255,255),24'h100000,1);bank(3);
++        stop0();ticks(900000);bank(2);old0=0;
++        report0(frame(22,2,255,0,16),24'h200000,1);bank(3);
++
++        stop_both();osd_open=1;ticks(8);bank(0);
++        check(user_out===7'h7f && guide_connected===3,"OSD releases pins and retains explicitly labelled last-seen reports");
++        ticks(100);check(guide_connected===3,"Guide snapshot remains while transport is paused");
++        old0=0;old1=0;osd_open=0;ticks(60);bank(0);
++        check(guide_connected===0,"old reports cannot regain validity after OSD release");
++        fork
++            report0(frame(22,4,0,255,8),24'h400000,1);
++            report1(frame(5,8,128,128,0),24'h800000,1);
++        join
++        bank(3);
++        stop_both();reset=1;ticks(8);bank(0);check(guide_connected===0,"framework reset clears Guide and input validity");
++        old0=0;old1=0;reset=0;ticks(60);bank(0);
++        fork
++            report0(frame(22,2,0,255,16),24'h200000,1);
++            report1(frame(5,1,1,254,8),24'h107e81,1);
++        join
++        bank(3);
++        stop0();profile_0=0;ticks(8);bank(2);check(user_out[1:0]===2'b11,"USB P1 does not drive its serial pins while P2 uses LLAPI");
++        old0=0;profile_0=1;ticks(60);bank(2);
++        report0(frame(5,3,64,192,8),24'h3040c0,1);bank(3);
++        stop_both();profile_0=0;profile_1=0;ticks(8);bank(0);check(user_out===7'h7f,"both USB profiles release entire physical port");
++        check(seen_connections===4'b1111 && requested_reports==18 && completed_reports>=requested_reports && atomic_checks>10000,"non-vacuous two-port/report/clock coverage");
++        $display("PASS Vectrex serial: half=%0dps, %0d requested changes, %0d complete reports, %0d assertions, %0d atomic checks; axes/2players/buttons/Y/USB/Pause/View/VecVoice/manual/Guide/truncation/timeout/reconnect/reset",CORE_HALF_PS,requested_reports,completed_reports,checks,atomic_checks);
++        $finish;
++    end
++    initial begin #300000000000;$fatal(1,"Vectrex serial fixture timeout");end
++endmodule
+diff --git a/llapi/tests/tb_vectrex_status.sv b/llapi/tests/tb_vectrex_status.sv
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7180ece77d486e4f7a7d374364f81458105f098
+--- /dev/null
++++ b/llapi/tests/tb_vectrex_status.sv
+@@ -0,0 +1,66 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++// Real native settings guard plus extracted, unchanged native reply composition.
++`timescale 1ns/1ps
++module tb_vectrex_status;
++    import vfb_control_pkg::*;
++    reg clk_sys=0;always #10 clk_sys=!clk_sys;
++    tri [35:0] ext_bus;
++    reg select_io=0,strobe=0;
++    reg [15:0] data_in=0;
++    reg [127:0] incoming=0;
++    wire [127:0] stored,status;
++    wire commit,echo,clear_settings,capture;
++    assign ext_bus[35]=0;
++    assign ext_bus[34]=select_io;
++    assign ext_bus[33]=strobe;
++    assign ext_bus[31:16]=data_in;
++    vectrex_status_guard guard(.clk_sys(clk_sys),.ext_bus(ext_bus),.incoming(incoming),
++        .reply_pending(1'b0),.reply_zero(1'b0),.stored(stored),.commit(commit),
++        .echo(echo),.clear_settings(clear_settings),.capture(capture));
++    reg [2:0] view_status=0,profile=0;
++    reg initialized=0;
++    reg [PROFILE_BITS-1:0] custom1_status=0,custom2_status=0;
++    vectrex_status_from_native_resolver resolver(.*);
++    integer checks=0;
++    reg [127:0] value,expected;
++    task automatic check(input bit condition,input string description);
++        checks=checks+1;
++        if(!condition)$fatal(1,"Vectrex status: %s stored=%032h resolved=%032h expected=%032h",description,stored,status,expected);
++    endtask
++    task automatic write_status(input [127:0] payload);
++        @(negedge clk_sys);select_io=1;strobe=1;data_in=16'h001e;
++        @(negedge clk_sys);strobe=0;
++        for(integer word=0;word<8;word=word+1)begin
++            @(negedge clk_sys);strobe=1;data_in=payload[word*16+:16];incoming[word*16+:16]=data_in;
++            @(negedge clk_sys);strobe=0;
++        end
++        @(negedge clk_sys);select_io=0;
++        repeat(2)@(negedge clk_sys);
++    endtask
++    initial begin
++        check(PROFILE_BITS==36 && CUSTOM_CAPACITY==38 && CUSTOM_INIT_BIT==15,
++              "manual allocation must not overlap a new upstream visual field");
++        for(integer n=0;n<16;n=n+1)begin
++            value=128'hfedcba98765432100123456789abcdef ^ (128'(n)*128'h11110000111100001111000011110000);
++            value[53:52]=2'(n);value[117:116]=2'(n/4);
++            write_status(value);
++            check(stored===value,"complete native eight-word settings writes preserve both input choices");
++            for(integer mode=0;mode<4;mode=mode+1)begin
++                initialized=mode[0];profile=3'(n+mode);view_status=3'(n^mode);
++                custom1_status=36'h123456789 ^ (36'(mode)<<20);
++                custom2_status=36'hfedcba987 ^ (36'(mode)<<12);
++                expected=value;
++                expected[65:63]=view_status;expected[14:12]=profile;expected[15]=initialized;
++                expected[51:16]=custom1_status;expected[115:80]=custom2_status;
++                #1;
++                check(status[53:0]===expected[53:0],"lower native Custom slot and manual P1 survive reply composition");
++                check(status[117:64]===expected[117:64],"upper native Custom slot and manual P2 survive reply composition");
++                check(status===expected,"all other settings and existing reset/voice/video/save bits preserved");
++                check(status[53:52]===2'(n) && status[117:116]===2'(n/4),"video profile edits do not choose input profiles");
++            end
++        end
++        $display("PASS Vectrex native status persistence: %0d assertions, all16 paired input profiles, both Custom banks, init/profile/view updates",checks);
++        $finish;
++    end
++    initial begin #20000;$fatal(1,"Vectrex status fixture timeout");end
++endmodule
+diff --git a/llapi/tests/test_cdc_constraints.tcl b/llapi/tests/test_cdc_constraints.tcl
+new file mode 100644
+index 0000000000000000000000000000000000000000..b8189778df6dc670afa6029f77be701dfe8a8635
+--- /dev/null
++++ b/llapi/tests/test_cdc_constraints.tcl
+@@ -0,0 +1,51 @@
++# SPDX-License-Identifier: GPL-2.0-or-later
++# Tcl inventory checks only; these stubs are not a Quartus fitted-netlist audit.
++set sdc [lindex $argv 0]
++set fixtures {}
++foreach port {0 1} {
++    set prefix [format {emu|vectrex_llapi_bridge:llapi_bridge|llapi_snapshot_cdc:port[%d].mailbox|} $port]
++    for {set bit 0} {$bit < 33} {incr bit} {lappend fixtures $prefix[format {holding[%d]} $bit]}
++    for {set bit 0} {$bit < 32} {incr bit} {lappend fixtures $prefix[format {dst_data[%d]} $bit]}
++    foreach leaf {dst_valid request_level captured_level arrived_meta arrived_sync returned_meta returned_sync} {
++        lappend fixtures $prefix$leaf
++    }
++}
++proc get_registers {patterns} {
++    set result {}
++    foreach name $::inventory {
++        foreach pattern $patterns {
++            if {[string match $pattern $name]} {lappend result $name;break}
++        }
++    }
++    return $result
++}
++proc foreach_in_collection {var collection body} {uplevel 1 [list foreach $var $collection $body]}
++proc get_register_info {item option} {
++    if {$option ne "-name"} {error "unsupported register query"}
++    return $item
++}
++proc set_net_delay {args} {
++    if {[llength $args]!=6 || [lindex $args 0] ne "-max" || [lindex $args 1]!=8.0
++        || [lindex $args 2] ne "-from" || [lindex $args 4] ne "-to"} {
++        error "unexpected physical bound"
++    }
++    lappend ::bounded [list [lindex $args 3] [lindex $args 5]]
++}
++proc run {label names wanted_failure} {
++    set ::inventory $names;set ::bounded {}
++    catch {namespace delete ::vectrex_llapi_cdc}
++    set failed [catch {source $::sdc} message]
++    if {$failed != $wanted_failure} {error "$label: unexpected result: $message"}
++    if {!$failed && ([llength $::bounded]!=70 || [llength [lsort -unique $::bounded]]!=70)} {
++        error "$label: incomplete or duplicate physical coverage"
++    }
++}
++run complete $fixtures 0
++run missing_data [lreplace $fixtures 13 13] 1
++run duplicate_register [concat $fixtures [list [lindex $fixtures 0]]] 1
++set alias [string map [list {holding[0]} holdingA0B] [lindex $fixtures 0]]
++run ambiguous_bracket_match [concat $fixtures [list $alias]] 1
++set missing_sync {}
++foreach name $fixtures {if {![string match {*arrived_sync} $name]} {lappend missing_sync $name}}
++run missing_same_clock_stage $missing_sync 1
++puts "PASS Vectrex CDC Tcl inventory:70uniquephysicalbounds;missing/duplicate/ambiguous/missing-sync-stage-reject"
+
+base-commit: 33a82999e2ffaede20e50693db469bf9b0f57705
