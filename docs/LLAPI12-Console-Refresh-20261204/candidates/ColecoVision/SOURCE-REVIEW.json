@@ -1,0 +1,162 @@
+{
+  "created_at": "2026-12-04T20:54:11.219673+00:00",
+  "source_commit": "cd352014545ebd51a855eface720d45e7bb0667d",
+  "source_tree": "b2ec01a5942c4f75e72c3c8b35e5af0e7782f7c0",
+  "branch": "feature/llapi12-upstream-refresh",
+  "parents": [
+    "01d9247c974dafd3d560962f8fb463d86b16430d",
+    "af4d36f3440a2b77f75944ad931f8f58622d12a6"
+  ],
+  "upstream_commit": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+  "llapi_parent_commit": "01d9247c974dafd3d560962f8fb463d86b16430d",
+  "both_required_ancestors_verified": true,
+  "working_tree_clean": true,
+  "latest_master_ref_verified": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+  "latest_master_check_date": "2026-12-04",
+  "latest_master_check_command": [
+    "git",
+    "ls-remote",
+    "--exit-code",
+    "--refs",
+    "https://github.com/MiSTer-devel/ColecoVision_MiSTer.git",
+    "refs/heads/master"
+  ],
+  "native_entries_unchanged": 128,
+  "native_entries_changed": [
+    "ColecoVision.sv",
+    "README.md",
+    "files.qip"
+  ],
+  "native_changes": {
+    "ColecoVision.sv": {
+      "upstream": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "3306e097e86368c5fdacbec51c888a4be2058eb1"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "9cdf76600d2054bcb916bee9bd790efb444c7829"
+      }
+    },
+    "README.md": {
+      "upstream": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "e376ff7d39f5b56ff0ae55385eacd49b888ba270"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "428a3719dbe7c8e6f6df8826723da410d930622e"
+      }
+    },
+    "files.qip": {
+      "upstream": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "c1560ba57ab9051134d20f88a366feb45be371a3"
+      },
+      "candidate": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "622ee5241e64a987cb791a806cc6d30d7242918b"
+      }
+    }
+  },
+  "native_equivalence_method": "Compare mode/type/Git object for every upstream tree entry. Every native entry except ColecoVision.sv,README.md,files.qip is identical, including QSF, all emulation/save-state/framework sources and historical upstream release images.",
+  "added_vs_upstream": [
+    ".github/workflows/llapi-controller-profiles.yml",
+    "llapi/CONTROLLER_PROFILES.md",
+    "llapi/HARDWARE-TEST.pt.md",
+    "llapi/UPSTREAM.json",
+    "llapi/build_candidate.py",
+    "llapi/rtl/llapi_controller_port.sv",
+    "llapi/rtl/llapi_protocol.sv",
+    "llapi/tests/extract_native_routes.py",
+    "llapi/tests/llapi_test_peer.sv",
+    "llapi/tests/run_tests.py",
+    "llapi/tests/tb_keyboard.sv",
+    "llapi/tests/tb_llapi12_port.sv",
+    "llapi/tests/tb_native_status.sv",
+    "llapi/tests/tb_profiles.sv",
+    "llapi/tests/tb_serial_bridge.sv",
+    "llapi/tests/tb_snapshot_cdc.sv",
+    "llapi/tests/test_build_gates.py",
+    "llapi/tests/test_cdc_constraints.tcl",
+    "llapi/tests/test_guide_menu.py",
+    "releases/ColecoVision_LLAPI_20241029.rbf",
+    "releases/ColecoVision_LLAPI_20241031.rbf",
+    "releases/ColecoVision_LLAPI_20241104.rbf",
+    "releases/ColecoVision_LLAPI_20250214.rbf",
+    "rtl/coleco_keypad_keyboard.sv",
+    "rtl/coleco_llapi_bridge.sv",
+    "rtl/coleco_llapi_profile.sv",
+    "rtl/llapi_cdc.sdc",
+    "rtl/llapi_snapshot_cdc.sv",
+    "sys/pll_q20.qip"
+  ],
+  "inherited_extra_q20_qip": "sys/pll_q20.qip is retained unchanged from the LLAPI parent; it is not evidence that upstream supports or that this candidate has been built with Quartus20. Build entrypoints are blocked.",
+  "patch": "ColecoVision-LLAPI12-Upstream-sources-only.patch",
+  "patch_sha256": "51cdf7bc5cef837307156d9e41ee3449cac2f9c92bccb1a5c59ad007facbea71",
+  "patch_bytes": 160147,
+  "patch_scope": "All source/documentation differences relative to exact upstream. Excludes only four unchanged inherited LLAPI release RBF additions; no compiled candidate binary exists.",
+  "excluded_inherited_release_entries": {
+    "releases/ColecoVision_LLAPI_20241029.rbf": {
+      "mode": "100644",
+      "type": "blob",
+      "object": "75479e05e70d2772557eff96c6610cd2eb82f0de"
+    },
+    "releases/ColecoVision_LLAPI_20241031.rbf": {
+      "mode": "100644",
+      "type": "blob",
+      "object": "bb29f17701d1486004c4d4ddf3ba2367fa29955b"
+    },
+    "releases/ColecoVision_LLAPI_20241104.rbf": {
+      "mode": "100644",
+      "type": "blob",
+      "object": "fa2f0daaabb00873cd8df166e7dfb7e29565637f"
+    },
+    "releases/ColecoVision_LLAPI_20250214.rbf": {
+      "mode": "100644",
+      "type": "blob",
+      "object": "04efb45f4a54f7df8230f67ba4c6788059c9c3a6"
+    }
+  },
+  "patch_reapplication": {
+    "method": "Isolated index read-tree of exact upstream, apply --cached --check/apply, write-tree, compare against candidate tree with precisely the excluded inherited RBF additions removed.",
+    "base_commit": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+    "reapplied_tree": "fd1ed1955e9ab07999d2a277e3a91558859330f1",
+    "expected_sources_tree": "fd1ed1955e9ab07999d2a277e3a91558859330f1",
+    "exact_sources_tree_match": true,
+    "all_nonexcluded_entries_match_source_commit": true,
+    "all_upstream_release_entries_preserved": true,
+    "source_worktree_unchanged": true
+  },
+  "validation": "validation/functional-final/VALIDATION.json",
+  "validation_sha256": "f6a53e0535ccbeaea4341a2d259817d7ae3d868dd1683c2ce0507cf584645c77",
+  "original_successful_report_directory": "validation/functional-guide",
+  "final_receipt_is_byte_identical_copy": true,
+  "functional_suites_passed": 13,
+  "validation_source_hashes_match_commit": true,
+  "blocked_build_validation": "BLOCKED-BUILD-VALIDATION.json",
+  "blocked_build_validation_sha256": "53255e027802b56119a75940eaa4528fcf883b9a4887cf8bb5357ae01fd97460",
+  "blocked_entrypoint_tests_passed": 2,
+  "blocked_entrypoint_hashes_match_commit": true,
+  "manual_profiles": "USB + eight existing named physical maps + explicit Generic raw; identity never selects a profile.",
+  "guide": "Both audited names/IDs, Other LLAPI, no report or USB; last report name retained before OSD pauses the link; eight native mask bits and official repeated H/h semantics.",
+  "main_parser_reference": "https://github.com/MiSTer-devel/Main_MiSTer/blob/5aed6c86986fb84eb2087ac7958750b94d952c8c/menu.cpp#L2251-L2259",
+  "native_declared_quartus": "17.0.2 Standard Edition",
+  "build_recipe_blocked": true,
+  "planned_binary_name": "ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "quartus_compiled": false,
+  "rbf_generated": false,
+  "timing_accepted": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "stable_accepted": false,
+  "publication": "not_performed",
+  "format_note": "Preserve native CRLF/whitespace and canonical protocol bytes. Scoped diff --check against upstream passes with cr-at-eol and the unchanged canonical protocol excluded."
+}

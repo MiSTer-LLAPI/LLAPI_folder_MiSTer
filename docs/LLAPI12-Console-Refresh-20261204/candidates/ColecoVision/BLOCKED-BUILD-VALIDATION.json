@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-04T20:52:42.464582+00:00",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "llapi/tests",
+    "-p",
+    "test_build_gates.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "passed_tests": 2,
+  "tests": [
+    "test_python_build_command_is_blocked_before_compiler_or_artifact",
+    "test_manual_workflow_cannot_run_the_old_compiler_recipe"
+  ],
+  "contract": "Both current entrypoints exit2 with BUILD BLOCKED; sentinel Quartus/Docker executables are not invoked and no RBF/build receipt is created.",
+  "sha256": {
+    "llapi/build_candidate.py": "eeddc1c4f9df15d278e777b12d0ff29a2580d7c621cb80c1d119d1cbcca8bccd",
+    ".github/workflows/llapi-controller-profiles.yml": "2da15fa3397372cd4aabc1ac136d5729b67c497cdc00e84be826ede9b0da1041",
+    "llapi/tests/test_build_gates.py": "954c2564ae0359d616a448c61081186425b9c59937abcfcc59d1e20940184c3d"
+  },
+  "quartus_compiled": false,
+  "rbf_generated": false
+}

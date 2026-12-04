@@ -1,0 +1,153 @@
+{
+  "accepted_for_functional_review": true,
+  "upstream_reference": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+  "llapi_parent": "01d9247c974dafd3d560962f8fb463d86b16430d",
+  "checked_at": "2026-12-04T20:47:49.696303+00:00",
+  "driver_version": "1.2",
+  "compiler": "/workspace/scratch/a7b2f860c4e3/tools/iverilog/bin/iverilog",
+  "runtime": "/workspace/scratch/a7b2f860c4e3/tools/iverilog/bin/vvp",
+  "tests": [
+    {
+      "case": "source_contracts",
+      "passed": true,
+      "result": "PASS canonical1.2/keyboard fixtures, upstream machine+save-state tail, HPS/storage/info, menu/status17..24, clocks/QSF/SDCs and single USER mux"
+    },
+    {
+      "case": "guide_menu",
+      "passed": true,
+      "result": "PASS Guide menu:121paired states/eightnames+IDs/Other/no-report/USB, official repeated H/h conditions, eight of16 native mask bits"
+    },
+    {
+      "case": "profiles",
+      "passed": true,
+      "result": "PASS profiles 4810 checks: 8manualmaps/all24buttons/allaxisvalues/all256IDs/all16selections/generic"
+    },
+    {
+      "case": "keyboard",
+      "passed": true,
+      "result": "PASS keyboard:24keys/press/release/bothplayers/extended/OSD/reset"
+    },
+    {
+      "case": "native_status",
+      "passed": true,
+      "result": "PASS native routes 2079 checks:2048status/layoutcases/fullUSBbit20/swap/keypad/8savestates/Fkeys/Shift/menu/OSD/reset"
+    },
+    {
+      "case": "mailbox_1_7",
+      "passed": true,
+      "result": "PASS mailbox width=1 half=7 updates=4 releases=1"
+    },
+    {
+      "case": "mailbox_48_7",
+      "passed": true,
+      "result": "PASS mailbox width=48 half=7 updates=4 releases=1"
+    },
+    {
+      "case": "mailbox_48_31",
+      "passed": true,
+      "result": "PASS mailbox width=48 half=31 updates=4 releases=1"
+    },
+    {
+      "case": "serial_bridge_11719",
+      "passed": true,
+      "result": "PASS serial half11719ps: 44 complete reports, 26666576 atomic checks; bothports/8manualmaps/raw/mismatch/USBbit20/native-save/Guide/timeout/partial/reset/OSD"
+    },
+    {
+      "case": "serial_bridge_31711",
+      "passed": true,
+      "result": "PASS serial half31711ps: 44 complete reports, 9854808 atomic checks; bothports/8manualmaps/raw/mismatch/USBbit20/native-save/Guide/timeout/partial/reset/OSD"
+    },
+    {
+      "case": "llapi12_port_ack0",
+      "passed": true,
+      "result": "PASS Enhanced1.2 actual wire port ACK0: 83 assertions; 17 valid snapshots; HAT/noise/repoll/errors/truncation/watchdog/recovery/disable"
+    },
+    {
+      "case": "llapi12_port_ack1",
+      "passed": true,
+      "result": "PASS Enhanced1.2 actual wire port ACK1: 82 assertions; 17 valid snapshots; HAT/noise/repoll/errors/truncation/watchdog/recovery/disable"
+    },
+    {
+      "case": "cdc_inventory",
+      "passed": true,
+      "result": "PASS CDC Tcl inventory:102uniquephysicalbounds;missing/duplicate/ambiguous/missing-sync-stage-reject"
+    }
+  ],
+  "quartus_compiled": false,
+  "rbf_generated": false,
+  "timing_accepted": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "stable_accepted": false,
+  "publication": "not_performed",
+  "native_source_guards": {
+    "upstream": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+    "llapi_parent": "01d9247c974dafd3d560962f8fb463d86b16430d",
+    "native_tail_sha256": "00d6887a8bb7ce7eb365a14239206af19a0f2323277cbc2bebeb4d360612061b",
+    "native_files_compared": [
+      "ColecoVision.qsf",
+      "ColecoVision.qpf",
+      "Coleco_savestates.sst",
+      "sys/emu_ports.vh",
+      "sys/hps_io.sv",
+      "sys/sys.qip",
+      "sys/sys.tcl",
+      "sys/sys_top.sdc",
+      "rtl/pll.v",
+      "rtl/pll/pll_0002.v",
+      "rtl/savestate.sv",
+      "rtl/savestate_keys.sv",
+      "rtl/cv_console.vhd",
+      "rtl/cv_ctrl.vhd"
+    ],
+    "canonical_files_compared": [
+      "llapi/rtl/llapi_protocol.sv",
+      "llapi/rtl/llapi_controller_port.sv",
+      "rtl/llapi_snapshot_cdc.sv",
+      "rtl/coleco_keypad_keyboard.sv",
+      "llapi/tests/llapi_test_peer.sv",
+      "llapi/tests/tb_llapi12_port.sv",
+      "llapi/tests/tb_snapshot_cdc.sv",
+      "llapi/tests/tb_keyboard.sv"
+    ],
+    "generated_sha256": "607de8a8b8c3b522e563f760b51d1b94b00ca501ecd4ecf706f48fe0d03d2ced"
+  },
+  "sources_sha256": {
+    "ColecoVision.qpf": "edc2c7aa60e6553c5aaf280b5f9268a2fd1e46df6f627ebf9cdf52df25a824e8",
+    "ColecoVision.qsf": "560bb3c8ea6b4783b9b7238ab4a07caba7695f0c698dbafa311becbb31bc19cb",
+    "ColecoVision.sv": "f041aee5cb0305b076eff615d9bd2f3bbbede478692f1ca69a9cfa445af31df4",
+    "Coleco_savestates.sst": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+    "files.qip": "4a376075db7723d095ee24a53d22bd0633950937e846ea64bd85e02ee879293d",
+    "llapi/UPSTREAM.json": "a4fa633494a97b063ac52c5f3683b8435312bcddaef1c8c721b51cfe1a89c1aa",
+    "llapi/rtl/llapi_controller_port.sv": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+    "llapi/rtl/llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "llapi/tests/extract_native_routes.py": "39c4018f33e3e20f9ce368ed3d9e3e77a259de1e37bc40772f09b5cad2817ae3",
+    "llapi/tests/llapi_test_peer.sv": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77",
+    "llapi/tests/run_tests.py": "7bc80c73cd389a44947c32546d8e86c6313c499271bdb822274c5f7c8fc08bfa",
+    "llapi/tests/tb_keyboard.sv": "462a663b48664108676af29460c3bd2d49ec0ba8c38403f633cbd272c73c160a",
+    "llapi/tests/tb_llapi12_port.sv": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3",
+    "llapi/tests/tb_native_status.sv": "fa3d94641584c0d3a59f7a37d6175ab4c9950451f0fa4b00420eafa9d6071a5f",
+    "llapi/tests/tb_profiles.sv": "8a4f8a1e5f1c429084c659b4709bb61ae4abd55d9694734c798432f16c7a6c07",
+    "llapi/tests/tb_serial_bridge.sv": "cc9f0e4e7c679b928202081ef1edc043b55d488b651cca526172992e7a30f85e",
+    "llapi/tests/tb_snapshot_cdc.sv": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400",
+    "llapi/tests/test_build_gates.py": "954c2564ae0359d616a448c61081186425b9c59937abcfcc59d1e20940184c3d",
+    "llapi/tests/test_cdc_constraints.tcl": "c0ce625025fc5f281ee0a22b603d7b6b976120b73ac6a210504755baea2226e1",
+    "llapi/tests/test_guide_menu.py": "7d7ded1fca50d56dcf612a87d5eb1420d8746f991adb53897a912a2bfbefceca",
+    "rtl/coleco_keypad_keyboard.sv": "ca2f34a2af287af14feb03a1e70c96352a4741f7f9307304b9214424871bbcd4",
+    "rtl/coleco_llapi_bridge.sv": "a0cbd6b46bcb586d88f08661621bd0abbf548914008ebaa75a7adce6f169f55d",
+    "rtl/coleco_llapi_profile.sv": "2610eea3db125ea4c67298d5bed65ef0c0b2696cc2f3687e7e76865265167097",
+    "rtl/cv_console.vhd": "f5f3aeccaacadc6fdf6d2563aec6447ca69a7867448220b7b04a641fe3a391b7",
+    "rtl/cv_ctrl.vhd": "15af9ade83b8bd67b466704a6e1dffe36a2fb180efadea99259a23eda3f87ce2",
+    "rtl/llapi_cdc.sdc": "d9d70dda44e05052076f0f0b95460c9a210d9ad9e2faa387af3b443534dab8a9",
+    "rtl/llapi_snapshot_cdc.sv": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27",
+    "rtl/pll.v": "a152006a759ae77bf543cffeb541972239d4734f0749d4a53033b70388eb5feb",
+    "rtl/pll/pll_0002.v": "a542de131ee482945f0fe7b8fa6fbb97f8f5c5caadac050318633c3f5d2c1b55",
+    "rtl/savestate.sv": "6ab895326e89c7276f70451de401e79d1147996419a071e173bbe065142dc910",
+    "rtl/savestate_keys.sv": "70536a7951e8907075f4d981d4f76c5787f55e13a8280e0cb4d2dcd2f326c327",
+    "sys/emu_ports.vh": "0b8f96815236ea4fcfec6fa3592b58f4c53f12094f31a26fd509709b503225e0",
+    "sys/hps_io.sv": "fc939385b3fdd920e70de93b37e4bbde2ed759bba4f7888bde67f577814e708f",
+    "sys/sys.qip": "246a7032e993b5e0591d22122921fd919e55dc49441fe6b2ee2b80e98fd40f84",
+    "sys/sys.tcl": "e9ab2b7c89b4347854810387550a65458aa3ec9de1bd26ad74328d73376f6a88",
+    "sys/sys_top.sdc": "0a5fa4015b82ad7ce38e56d1ae4aadea6209af59c5dd9eff56a11139cf16ce86"
+  }
+}

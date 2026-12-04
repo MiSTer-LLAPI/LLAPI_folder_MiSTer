@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-04T21:09:59Z",
+  "scope": "source_branch_and_draft_pull_request_only",
+  "repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+  "branch": "feature/llapi12-upstream-refresh",
+  "local_reviewed_commit": "cd352014545ebd51a855eface720d45e7bb0667d",
+  "published_commit": "4f95d7d00577f43ae6ff36de42c57f735cff897b",
+  "source_tree": "b2ec01a5942c4f75e72c3c8b35e5af0e7782f7c0",
+  "ordered_parents": [
+    "01d9247c974dafd3d560962f8fb463d86b16430d",
+    "af4d36f3440a2b77f75944ad931f8f58622d12a6"
+  ],
+  "commit_metadata_note": "The GitHub-created commit has different commit metadata from the reviewed local merge. The complete Git tree and ordered parents are identical.",
+  "source_url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/commit/4f95d7d00577f43ae6ff36de42c57f735cff897b",
+  "source_branch_url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/tree/feature/llapi12-upstream-refresh",
+  "pull_request": {
+    "number": 1,
+    "url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/pull/1",
+    "state": "open",
+    "draft": true,
+    "head_sha": "4f95d7d00577f43ae6ff36de42c57f735cff897b",
+    "base_ref": "master",
+    "base_sha": "3f78d7fa4ebdd8aafc83eb49d815721ca0615954",
+    "mergeable_when_checked": true,
+    "reviewers_requested": false,
+    "comments_posted": false
+  },
+  "latest_upstream_check": {
+    "repository": "MiSTer-devel/ColecoVision_MiSTer",
+    "ref": "refs/heads/master",
+    "sha": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+    "matches_merged_parent": true,
+    "checked_at": "2026-12-04T21:09:59Z"
+  },
+  "master_verification": {
+    "before": "3f78d7fa4ebdd8aafc83eb49d815721ca0615954",
+    "after": "3f78d7fa4ebdd8aafc83eb49d815721ca0615954",
+    "unchanged": true
+  },
+  "tree_verification": {
+    "method": "Read the remote recursive Git tree, reject truncation, and compare every non-tree path, mode, type and object SHA against git ls-tree -r of the clean reviewed local merge. Separately verify remote commit tree and ordered parents.",
+    "remote_tree": "b2ec01a5942c4f75e72c3c8b35e5af0e7782f7c0",
+    "local_tree": "b2ec01a5942c4f75e72c3c8b35e5af0e7782f7c0",
+    "remote_api_truncated": false,
+    "compared_leaf_entries": 160,
+    "all_paths_modes_types_objects_identical": true,
+    "ordered_parents_identical": true,
+    "local_working_tree_clean": true
+  },
+  "inherited_release_objects_reused": {
+    "releases/ColecoVision_LLAPI_20241029.rbf": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75479e05e70d2772557eff96c6610cd2eb82f0de"
+    },
+    "releases/ColecoVision_LLAPI_20241031.rbf": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb29f17701d1486004c4d4ddf3ba2367fa29955b"
+    },
+    "releases/ColecoVision_LLAPI_20241104.rbf": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa2f0daaabb00873cd8df166e7dfb7e29565637f"
+    },
+    "releases/ColecoVision_LLAPI_20250214.rbf": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04efb45f4a54f7df8230f67ba4c6788059c9c3a6"
+    }
+  },
+  "binary_publication": {
+    "new_binary_bytes_uploaded": false,
+    "candidate_rbf_generated": false,
+    "historical_objects_reused_by_sha": 4,
+    "note": "The four inherited LLAPI RBF blobs remain unchanged. No new candidate RBF was created or uploaded."
+  },
+  "preserved_receipts": {
+    "SOURCE-REVIEW.json": {
+      "bytes": 6904,
+      "sha256": "1ad6b2277611183aa243cc0a8e1b2b15c2312c1920565503208235063b9192c5"
+    },
+    "BLOCKED-BUILD-VALIDATION.json": {
+      "bytes": 968,
+      "sha256": "53255e027802b56119a75940eaa4528fcf883b9a4887cf8bb5357ae01fd97460"
+    },
+    "validation/functional-final/VALIDATION.json": {
+      "bytes": 7775,
+      "sha256": "f6a53e0535ccbeaea4341a2d259817d7ae3d868dd1683c2ce0507cf584645c77"
+    }
+  },
+  "receipt_provenance_note": "SOURCE-REVIEW.json and the functional/build-gate receipts are preserved byte for byte from before source publication. Their publication:not_performed field describes that original check. This separate receipt records the later source branch and draft PR publication; it does not change their validation scope.",
+  "validation_source_hashes_match_published_tree": true,
+  "blocked_build_gate_hashes_match_published_tree": true,
+  "functional_suites_passed": 13,
+  "blocked_entrypoint_tests_passed": 2,
+  "workflow_runs_observed_on_feature_branch": 0,
+  "workflow_dispatch_performed": false,
+  "quartus_compiled": false,
+  "rbf_generated": false,
+  "timing_accepted": false,
+  "physical_cdc_verified": false,
+  "hardware_tested": false,
+  "stable_accepted": false,
+  "update_all_changed": false,
+  "catalog_changed": false,
+  "planned_binary_name": "ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf",
+  "destination_if_a_future_build_is_reviewed": "_SNAC+LLAPI Enhanced/_Experimental"
+}
