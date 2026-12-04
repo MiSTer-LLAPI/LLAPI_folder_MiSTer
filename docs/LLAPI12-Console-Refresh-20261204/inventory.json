@@ -1,0 +1,1757 @@
+{
+  "schema_version": 1,
+  "language": "pt-PT",
+  "checked_date": "2026-12-04",
+  "purpose": "Migrar as consolas antigas para LLAPI1.2 e upstream atual, conservando trabalho existente e variantes; planear novas consolas conforme hardware disponível.",
+  "scope": {
+    "projects": 17,
+    "regular_variants": 20,
+    "count_rule": "Ficheiros RBF de consola diretamente em _LLAPI; exclui _Experimental e cores arcade",
+    "extra_regular_variants": [
+      "GBA Accuracy",
+      "N64 80MHz",
+      "Saturn Dual SDRAM"
+    ],
+    "new_console_candidates": 6,
+    "excluded_from_new_work": [
+      "computadores",
+      "arcade",
+      "GBA2P/Gameboy2P sem nova decisão de âmbito"
+    ]
+  },
+  "version_policy": {
+    "driver_target": "1.2",
+    "driver_upstream_independent": true,
+    "pre_build_upstream_recheck_required": true,
+    "pre_publication_upstream_recheck_required": true,
+    "recheck_note": "Estes SHAs são o resultado da auditoria de4deDezembro, não referências permanentes. Consultar novamente cada ramo pertinente antes de integrar, compilar e publicar; documentar todos os commits entretanto recebidos.",
+    "pin_manifest": [
+      "upstream repo/branch/SHA",
+      "fonte LLAPI e SHA",
+      "hash do driver",
+      "variante/QSF/ferramenta",
+      "resultado funcional/Quartus/timing/CDC/hardware",
+      "RBF SHA256 e destino de publicação"
+    ],
+    "variant_policy": "Conservar ramas Accuracy/Turbo/Single/Dual e rever também os commits exclusivos do ramo principal atual."
+  },
+  "canonical_transport": {
+    "version": "1.2",
+    "protocol_sha256": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "adapter_sha256": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+    "clock_hz": 50000000,
+    "report_buttons": 24,
+    "report_analog_hat_bits": 72,
+    "report_validity": "VALID/UPDATE e invalidação LINK_FAULT; snapshot coerente entre domínios",
+    "input_only_adapter": "COMMAND_INTERFACE=0: não implementa rumble por si",
+    "preserve": "USB, SNAC/link selecionáveis, OSD/reset/desconexão, opções explícitas de perfil; Guide informativo não muda o perfil emulado"
+  },
+  "sms_current_status": {
+    "repository": "MiSTer-LLAPI/SMS_MiSTer",
+    "branch": "feature/llapi12-upstream-refresh",
+    "remote_branch_created": true,
+    "branch_status_source": "confirmação do responsável da tarefa; nome também presente no checkout local",
+    "parents": [
+      "de92ad2b4a40391d41eacb5e0ce681fa9ef27e47",
+      "bb77fbd8deca57e384d276e0ddb0454ee0242d32"
+    ],
+    "functional_validation": {
+      "scope": "snapshot de base anterior à conclusão da revisão de integração; não é aprovação final",
+      "checked_at": "2026-12-04T19:41:58.013002+00:00",
+      "suites_total": 9,
+      "suites_passed": 9,
+      "cases": [
+        {
+          "case": "cdc_inventory",
+          "passed": true
+        },
+        {
+          "case": "llapi12_port_ack0",
+          "passed": true
+        },
+        {
+          "case": "llapi12_port_ack1",
+          "passed": true
+        },
+        {
+          "case": "mailbox_20_half31",
+          "passed": true
+        },
+        {
+          "case": "mailbox_20_half7",
+          "passed": true
+        },
+        {
+          "case": "sms_decode",
+          "passed": true
+        },
+        {
+          "case": "sms_serial_half31001",
+          "passed": true
+        },
+        {
+          "case": "sms_serial_half9311",
+          "passed": true
+        },
+        {
+          "case": "unchanged_contracts_and_pin_mux",
+          "passed": true
+        }
+      ],
+      "source_sha256": {
+        "llapi/rtl/llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+        "llapi/rtl/llapi_controller_port.sv": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+        "llapi/rtl/llapi_snapshot_cdc.sv": "8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27",
+        "llapi/rtl/sms_llapi_decode.sv": "5823ff71b30641fdaafcf530685bd925be3441fea59c895f4591e8758de009cd",
+        "llapi/rtl/sms_llapi_bridge.sv": "76ec147ebe9219ee7d1452aca4071ceaf7b3f16c8223845814c41e4d47828559",
+        "SMS.sv": "77a994b83c6e4762c5593cb072cb9e2fabacfb0a8afe724480e1eaa4517aa88a",
+        "files.qip": "ea09e7c5174a11beae18cef8f5ca1aa683b3f06f49b6228be5340dc9b9dc8146",
+        "llapi/constraints.sdc": "35b3c29feebff205b9fe3376846880754def533956d83ada1fa68a8c08facdb6",
+        "llapi/tests/llapi_test_peer.sv": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77",
+        "llapi/tests/run_tests.py": "df0e6714f95ec9430886ba136466e3b04b264eaadc0ab5c0b40dec1c98e564ac",
+        "llapi/tests/tb_llapi12_port.sv": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3",
+        "llapi/tests/tb_sms_decode.sv": "eccf15571fc8c18c29c4bc6a17118606482129982827d3fcea771889a02ab6c0",
+        "llapi/tests/tb_sms_serial_bridge.sv": "111937e85b570a874b438dab84bd8bbefd6688e2679ebb115c7fd748fc80feb8",
+        "llapi/tests/tb_snapshot_cdc.sv": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400",
+        "llapi/tests/test_cdc_constraints.tcl": "11d66288fb30e32d0c1a3a8ea6ab9211e22ea1a11b3a62eadca1d7ff482faa86"
+      },
+      "integration_review_status": "em curso; verificações adicionais de encaminhamento USB/periféricos e revisão das alterações pendentes",
+      "final_validation_complete": false
+    },
+    "quartus_compiled": false,
+    "timing_accepted": false,
+    "physical_cdc_verified": false,
+    "hardware_tested": false,
+    "new_rbf_generated": false,
+    "new_rbf_published": false,
+    "update_all_changed_by_this_refresh": false,
+    "next": "Concluir publicação e revisão da integração/testes/workflow, validar o commit publicado por CI; depois Quartus/timing/CDC físico e hardware, antes de preparar novo RBF experimental.",
+    "source_upload_status": "em curso: driver RTL e helpers publicados no feature; integração, testes e workflow ainda a enviar/rever",
+    "complete_source_published": false,
+    "initial_local_source_tree": "9144ab36b0b3078cbc5744ec78b52905e80a8426",
+    "initial_local_source_tree_note": "Snapshot inicial; não representa a revisão atual em curso.",
+    "source_publication": {
+      "driver_rtl_and_helpers_published": true,
+      "integration_tests_workflow_complete": false,
+      "draft_pr": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/3",
+      "observed_pr_head": "582a5ed3c0024e7f0775be51ba319727445355e2",
+      "basis": "estado comunicado pelo responsável da tarefa; draft PR confirmado via conector"
+    }
+  },
+  "projects": [
+    {
+      "project": "SMS",
+      "repository": "MiSTer-LLAPI/SMS_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/SMS_MiSTer",
+        "branch": "master",
+        "sha": "bb77fbd8deca57e384d276e0ddb0454ee0242d32",
+        "date": "2026-11-18T14:38:03+08:00",
+        "url": "https://github.com/MiSTer-devel/SMS_MiSTer/tree/bb77fbd8deca57e384d276e0ddb0454ee0242d32"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/SMS_MiSTer",
+        "branch": "master",
+        "sha": "de92ad2b4a40391d41eacb5e0ce681fa9ef27e47",
+        "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/tree/de92ad2b4a40391d41eacb5e0ce681fa9ef27e47"
+      },
+      "legacy_upstream_only_commits": 76,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/SMS_MiSTer",
+            "branch": "master",
+            "sha": "bb77fbd8deca57e384d276e0ddb0454ee0242d32",
+            "date": "2026-11-18T14:38:03+08:00",
+            "url": "https://github.com/MiSTer-devel/SMS_MiSTer/tree/bb77fbd8deca57e384d276e0ddb0454ee0242d32"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/SMS_MiSTer",
+            "branch": "master",
+            "sha": "de92ad2b4a40391d41eacb5e0ce681fa9ef27e47",
+            "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/tree/de92ad2b4a40391d41eacb5e0ce681fa9ef27e47"
+          },
+          "upstream_only_commits_from_legacy": 76,
+          "catalogue_path": "_LLAPI/SMS_LLAPI_20250215.rbf"
+        }
+      ],
+      "reusable_integrations": [],
+      "source_audit": "SMS_MiSTer/llapi/UPSTREAM.json",
+      "refresh_status": "fontes em publicação: driver RTL/helpers no feature; integração/testes/workflow em curso; 9 suites de base PASS, revisão de integração em curso, sem Quartus",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Piloto: quatro modos USER I/O explícitos; conservar SNAC, Gear2Gear, USB e ID22 SMS / IDs20–21 Mega Drive.",
+      "priority_group": 0,
+      "cable_families": [
+        {
+          "family": "SEGA DB9",
+          "cables": [
+            {
+              "product_id": 14506,
+              "url": "https://ultimatemister.com/product/hdmi-sega-atari-amiga-db9/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "MegaCD",
+      "repository": "MiSTer-LLAPI/MegaCD_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/MegaCD_MiSTer",
+        "branch": "master",
+        "sha": "a3a3da81d04b22533def34f26eb9d748be9d2d0c",
+        "date": "2026-07-30T22:26:47+08:00",
+        "url": "https://github.com/MiSTer-devel/MegaCD_MiSTer/tree/a3a3da81d04b22533def34f26eb9d748be9d2d0c"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/MegaCD_MiSTer",
+        "branch": "master",
+        "sha": "9ab86b1829721938e30cc1b9a448c43ae9881b7e",
+        "date": "2025-12-05T16:55:59Z",
+        "url": "https://github.com/MiSTer-LLAPI/MegaCD_MiSTer/tree/9ab86b1829721938e30cc1b9a448c43ae9881b7e"
+      },
+      "legacy_upstream_only_commits": 5,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/MegaCD_MiSTer",
+            "branch": "master",
+            "sha": "a3a3da81d04b22533def34f26eb9d748be9d2d0c",
+            "date": "2026-07-30T22:26:47+08:00",
+            "url": "https://github.com/MiSTer-devel/MegaCD_MiSTer/tree/a3a3da81d04b22533def34f26eb9d748be9d2d0c"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/MegaCD_MiSTer",
+            "branch": "master",
+            "sha": "9ab86b1829721938e30cc1b9a448c43ae9881b7e",
+            "date": "2025-12-05T16:55:59Z",
+            "url": "https://github.com/MiSTer-LLAPI/MegaCD_MiSTer/tree/9ab86b1829721938e30cc1b9a448c43ae9881b7e"
+          },
+          "upstream_only_commits_from_legacy": 5,
+          "catalogue_path": "_LLAPI/MegaCD_LLAPI_20251205.rbf"
+        }
+      ],
+      "reusable_integrations": [],
+      "source_audit": "audit_sega/audit-summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Port de baixo volume upstream; preservar CD, BRAM, áudio, reset e mapa Mega Drive 3/6 botões.",
+      "priority_group": 1,
+      "cable_families": [
+        {
+          "family": "SEGA DB9",
+          "cables": [
+            {
+              "product_id": 14506,
+              "url": "https://ultimatemister.com/product/hdmi-sega-atari-amiga-db9/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "TurboGrafx16",
+      "repository": "MiSTer-LLAPI/TurboGrafx16_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/TurboGrafx16_MiSTer",
+        "branch": "master",
+        "sha": "827d45f45799b8ab3a536510847f2108a92e81bd",
+        "date": "2026-07-10T00:11:30+08:00",
+        "url": "https://github.com/MiSTer-devel/TurboGrafx16_MiSTer/tree/827d45f45799b8ab3a536510847f2108a92e81bd"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/TurboGrafx16_MiSTer",
+        "branch": "master",
+        "sha": "28c46a2550f4268bc61d009af12a96b8f2955181",
+        "date": "2025-12-04T20:05:40Z",
+        "url": "https://github.com/MiSTer-LLAPI/TurboGrafx16_MiSTer/tree/28c46a2550f4268bc61d009af12a96b8f2955181"
+      },
+      "legacy_upstream_only_commits": 5,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/TurboGrafx16_MiSTer",
+            "branch": "master",
+            "sha": "827d45f45799b8ab3a536510847f2108a92e81bd",
+            "date": "2026-07-10T00:11:30+08:00",
+            "url": "https://github.com/MiSTer-devel/TurboGrafx16_MiSTer/tree/827d45f45799b8ab3a536510847f2108a92e81bd"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/TurboGrafx16_MiSTer",
+            "branch": "master",
+            "sha": "28c46a2550f4268bc61d009af12a96b8f2955181",
+            "date": "2025-12-04T20:05:40Z",
+            "url": "https://github.com/MiSTer-LLAPI/TurboGrafx16_MiSTer/tree/28c46a2550f4268bc61d009af12a96b8f2955181"
+          },
+          "upstream_only_commits_from_legacy": 5,
+          "catalogue_path": "_LLAPI/TurboGrafx16_LLAPI_20251204.rbf"
+        }
+      ],
+      "reusable_integrations": [],
+      "source_audit": "audit_sega/audit-summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Preservar modos 2/6 botões, remapeamento III, multitap e correção do caminho voltab.mif.",
+      "priority_group": 1,
+      "cable_families": [
+        {
+          "family": "PCE/TG16",
+          "cables": [
+            {
+              "product_id": 14086,
+              "url": "https://ultimatemister.com/product/hdmi-nec-pcengine/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            },
+            {
+              "product_id": 14507,
+              "url": "https://ultimatemister.com/product/hdmi-nec-turbografx-16/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "ColecoVision",
+      "repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/ColecoVision_MiSTer",
+        "branch": "master",
+        "sha": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+        "date": "2026-11-30T00:30:40Z",
+        "url": "https://github.com/MiSTer-devel/ColecoVision_MiSTer/tree/af4d36f3440a2b77f75944ad931f8f58622d12a6"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+        "branch": "master",
+        "sha": "3f78d7fa4ebdd8aafc83eb49d815721ca0615954",
+        "date": "2025-02-14T16:31:39Z",
+        "url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/tree/3f78d7fa4ebdd8aafc83eb49d815721ca0615954"
+      },
+      "legacy_upstream_only_commits": 4,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/ColecoVision_MiSTer",
+            "branch": "master",
+            "sha": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+            "date": "2026-11-30T00:30:40Z",
+            "url": "https://github.com/MiSTer-devel/ColecoVision_MiSTer/tree/af4d36f3440a2b77f75944ad931f8f58622d12a6"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+            "branch": "master",
+            "sha": "3f78d7fa4ebdd8aafc83eb49d815721ca0615954",
+            "date": "2025-02-14T16:31:39Z",
+            "url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/tree/3f78d7fa4ebdd8aafc83eb49d815721ca0615954"
+          },
+          "upstream_only_commits_from_legacy": 4,
+          "catalogue_path": "_LLAPI/ColecoVision_LLAPI_20250214.rbf"
+        }
+      ],
+      "reusable_integrations": [
+        {
+          "label": "experimental_llapi12",
+          "source": {
+            "repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+            "sha": "01d9247c974dafd3d560962f8fb463d86b16430d",
+            "url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/tree/01d9247c974dafd3d560962f8fb463d86b16430d"
+          },
+          "driver_state": "LLAPI 1.2",
+          "upstream_only_commits": 4,
+          "compare_url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/compare/af4d36f3440a2b77f75944ad931f8f58622d12a6...01d9247c974dafd3d560962f8fb463d86b16430d"
+        }
+      ],
+      "source_audit": "audit_driver/audit_summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Reutilizar perfis/CDC 1.2; integrar savestates de oito slots e teclado. Spinner SAC não está automaticamente implementado.",
+      "priority_group": 1,
+      "cable_families": [
+        {
+          "family": "Coleco DB9",
+          "cables": [
+            {
+              "product_id": 14506,
+              "url": "https://ultimatemister.com/product/hdmi-sega-atari-amiga-db9/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "Gameboy",
+      "repository": "MiSTer-LLAPI/Gameboy_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/Gameboy_MiSTer",
+        "branch": "master",
+        "sha": "f6796f3a021db61f804c3151678941ce4d74a3b9",
+        "date": "2026-09-21T16:09:07+08:00",
+        "url": "https://github.com/MiSTer-devel/Gameboy_MiSTer/tree/f6796f3a021db61f804c3151678941ce4d74a3b9"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/Gameboy_MiSTer",
+        "branch": "master",
+        "sha": "3cc0566c47fd971b05e21cf646846820a26fca54",
+        "date": "2025-12-04T22:34:02Z",
+        "url": "https://github.com/MiSTer-LLAPI/Gameboy_MiSTer/tree/3cc0566c47fd971b05e21cf646846820a26fca54"
+      },
+      "legacy_upstream_only_commits": 11,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/Gameboy_MiSTer",
+            "branch": "master",
+            "sha": "f6796f3a021db61f804c3151678941ce4d74a3b9",
+            "date": "2026-09-21T16:09:07+08:00",
+            "url": "https://github.com/MiSTer-devel/Gameboy_MiSTer/tree/f6796f3a021db61f804c3151678941ce4d74a3b9"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/Gameboy_MiSTer",
+            "branch": "master",
+            "sha": "3cc0566c47fd971b05e21cf646846820a26fca54",
+            "date": "2025-12-04T22:34:02Z",
+            "url": "https://github.com/MiSTer-LLAPI/Gameboy_MiSTer/tree/3cc0566c47fd971b05e21cf646846820a26fca54"
+          },
+          "upstream_only_commits_from_legacy": 11,
+          "catalogue_path": "_LLAPI/Gameboy_LLAPI_20251204.rbf"
+        }
+      ],
+      "reusable_integrations": [],
+      "source_audit": "audit_nintendo/report.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Preservar quatro jogadores, Workboy e teclado, Link, tilt e rumble USB; USER I/O exige revisão.",
+      "priority_group": 1,
+      "cable_families": [
+        {
+          "family": "Integrated handheld controls -> alternate pad",
+          "cables": [
+            {
+              "product_id": 14063,
+              "url": "https://ultimatemister.com/product/hdmi-nintendo-snes-sfc/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            },
+            {
+              "product_id": 14084,
+              "url": "https://ultimatemister.com/product/hdmi-playstation-cable/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando alternativo"
+        }
+      ]
+    },
+    {
+      "project": "GBA",
+      "repository": "MiSTer-LLAPI/GBA_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/GBA_MiSTer",
+        "branch": "master",
+        "sha": "93790a023395bbd90e5eaf4dfb2cb5910afd55f5",
+        "date": "2026-07-22T07:10:54+02:00",
+        "url": "https://github.com/MiSTer-devel/GBA_MiSTer/tree/93790a023395bbd90e5eaf4dfb2cb5910afd55f5"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/GBA_MiSTer",
+        "branch": "master",
+        "sha": "5b37c507cbfd0f4366024aaddd8637b8e2279683",
+        "date": "2025-12-05T14:49:35Z",
+        "url": "https://github.com/MiSTer-LLAPI/GBA_MiSTer/tree/5b37c507cbfd0f4366024aaddd8637b8e2279683"
+      },
+      "legacy_upstream_only_commits": 6,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/GBA_MiSTer",
+            "branch": "master",
+            "sha": "93790a023395bbd90e5eaf4dfb2cb5910afd55f5",
+            "date": "2026-07-22T07:10:54+02:00",
+            "url": "https://github.com/MiSTer-devel/GBA_MiSTer/tree/93790a023395bbd90e5eaf4dfb2cb5910afd55f5"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/GBA_MiSTer",
+            "branch": "master",
+            "sha": "5b37c507cbfd0f4366024aaddd8637b8e2279683",
+            "date": "2025-12-05T14:49:35Z",
+            "url": "https://github.com/MiSTer-LLAPI/GBA_MiSTer/tree/5b37c507cbfd0f4366024aaddd8637b8e2279683"
+          },
+          "upstream_only_commits_from_legacy": 6,
+          "catalogue_path": "_LLAPI/GBA_LLAPI_20251205.rbf"
+        },
+        {
+          "variant": "Accuracy",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/GBA_MiSTer",
+            "branch": "accuracy",
+            "sha": "3e347dedf5966041eb92a6b195ae22ee72110c6c",
+            "date": "2025-09-04T14:00:38+08:00",
+            "url": "https://github.com/MiSTer-devel/GBA_MiSTer/tree/3e347dedf5966041eb92a6b195ae22ee72110c6c"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/GBA_MiSTer",
+            "branch": "Accuracy_LLAPI",
+            "sha": "b30ab8fe7a4e43e51f0ec1fb348fc36961a8d116",
+            "date": "2025-12-05T09:02:52Z",
+            "url": "https://github.com/MiSTer-LLAPI/GBA_MiSTer/tree/b30ab8fe7a4e43e51f0ec1fb348fc36961a8d116"
+          },
+          "upstream_only_commits_from_legacy": 0,
+          "catalogue_path": "_LLAPI/GBA_accuracy_LLAPI_20251205.rbf"
+        }
+      ],
+      "reusable_integrations": [],
+      "source_audit": "audit_nintendo/report.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Conservar normal e Accuracy, tilt/rumble e atalhos. Accuracy contém o seu upstream de2025, mas há16 commits exclusivos no master atual.",
+      "priority_group": 1,
+      "cable_families": [
+        {
+          "family": "Integrated handheld controls -> alternate pad",
+          "cables": [
+            {
+              "product_id": 14063,
+              "url": "https://ultimatemister.com/product/hdmi-nintendo-snes-sfc/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            },
+            {
+              "product_id": 14084,
+              "url": "https://ultimatemister.com/product/hdmi-playstation-cable/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando alternativo"
+        }
+      ],
+      "variant_default_branch_review": [
+        {
+          "variant": "accuracy",
+          "default_upstream_sha": "93790a023395bbd90e5eaf4dfb2cb5910afd55f5",
+          "default_upstream_only_commits": 16,
+          "note_pt": "Avaliar e integrar atualizações compatíveis do ramo principal, preservando a variante; zero face ao ramo antigo não significa estar atualizado face ao ramo principal."
+        }
+      ]
+    },
+    {
+      "project": "MegaDrive",
+      "repository": "MiSTer-LLAPI/MegaDrive_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/MegaDrive_MiSTer",
+        "branch": "main",
+        "sha": "1b3f21f4dc958a3e133c40e1828ba531b87a56f9",
+        "date": "2026-11-24T14:05:16+08:00",
+        "url": "https://github.com/MiSTer-devel/MegaDrive_MiSTer/tree/1b3f21f4dc958a3e133c40e1828ba531b87a56f9"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/MegaDrive_MiSTer",
+        "branch": "main",
+        "sha": "9d00b8c6f5116e2425d65d2a3d06296270055f90",
+        "date": "2025-07-11T17:25:40+01:00",
+        "url": "https://github.com/MiSTer-LLAPI/MegaDrive_MiSTer/tree/9d00b8c6f5116e2425d65d2a3d06296270055f90"
+      },
+      "legacy_upstream_only_commits": 14,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/MegaDrive_MiSTer",
+            "branch": "main",
+            "sha": "1b3f21f4dc958a3e133c40e1828ba531b87a56f9",
+            "date": "2026-11-24T14:05:16+08:00",
+            "url": "https://github.com/MiSTer-devel/MegaDrive_MiSTer/tree/1b3f21f4dc958a3e133c40e1828ba531b87a56f9"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/MegaDrive_MiSTer",
+            "branch": "main",
+            "sha": "9d00b8c6f5116e2425d65d2a3d06296270055f90",
+            "date": "2025-07-11T17:25:40+01:00",
+            "url": "https://github.com/MiSTer-LLAPI/MegaDrive_MiSTer/tree/9d00b8c6f5116e2425d65d2a3d06296270055f90"
+          },
+          "upstream_only_commits_from_legacy": 14,
+          "catalogue_path": "_LLAPI/MegaDrive_LLAPI_20250711.rbf"
+        }
+      ],
+      "reusable_integrations": [],
+      "source_audit": "audit_sega/audit-summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Preservar mapa 3/6 botões, periféricos nativos e PLL/clocks novos.",
+      "priority_group": 2,
+      "cable_families": [
+        {
+          "family": "SEGA DB9",
+          "cables": [
+            {
+              "product_id": 14506,
+              "url": "https://ultimatemister.com/product/hdmi-sega-atari-amiga-db9/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "S32X",
+      "repository": "MiSTer-LLAPI/S32X_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/S32X_MiSTer",
+        "branch": "main",
+        "sha": "28ab9a4b5e6807d339f5996fe9acc069a0879989",
+        "date": "2026-11-20T20:16:52+08:00",
+        "url": "https://github.com/MiSTer-devel/S32X_MiSTer/tree/28ab9a4b5e6807d339f5996fe9acc069a0879989"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/S32X_MiSTer",
+        "branch": "main",
+        "sha": "d6fe3b43f82342112a9f94d0e30c35b6db353e5b",
+        "date": "2025-12-06T12:25:21Z",
+        "url": "https://github.com/MiSTer-LLAPI/S32X_MiSTer/tree/d6fe3b43f82342112a9f94d0e30c35b6db353e5b"
+      },
+      "legacy_upstream_only_commits": 20,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/S32X_MiSTer",
+            "branch": "main",
+            "sha": "28ab9a4b5e6807d339f5996fe9acc069a0879989",
+            "date": "2026-11-20T20:16:52+08:00",
+            "url": "https://github.com/MiSTer-devel/S32X_MiSTer/tree/28ab9a4b5e6807d339f5996fe9acc069a0879989"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/S32X_MiSTer",
+            "branch": "main",
+            "sha": "d6fe3b43f82342112a9f94d0e30c35b6db353e5b",
+            "date": "2025-12-06T12:25:21Z",
+            "url": "https://github.com/MiSTer-LLAPI/S32X_MiSTer/tree/d6fe3b43f82342112a9f94d0e30c35b6db353e5b"
+          },
+          "upstream_only_commits_from_legacy": 20,
+          "catalogue_path": "_LLAPI/S32X_LLAPI_20251206.rbf"
+        }
+      ],
+      "reusable_integrations": [],
+      "source_audit": "audit_sega/audit-summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Conservar DDRAM/SH2 e ROMs32MB; não reintroduzir alterações revertidas no upstream.",
+      "priority_group": 2,
+      "cable_families": [
+        {
+          "family": "SEGA DB9",
+          "cables": [
+            {
+              "product_id": 14506,
+              "url": "https://ultimatemister.com/product/hdmi-sega-atari-amiga-db9/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "SGB",
+      "repository": "MiSTer-LLAPI/SGB_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/SGB_MiSTer",
+        "branch": "main",
+        "sha": "128954b1756d47c592e162abf3d9e24c500ed374",
+        "date": "2026-08-02T11:57:18+02:00",
+        "url": "https://github.com/MiSTer-devel/SGB_MiSTer/tree/128954b1756d47c592e162abf3d9e24c500ed374"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/SGB_MiSTer",
+        "branch": "main",
+        "sha": "d910bf9ca634eb31aeae4bee7de739b002d629bd",
+        "date": "2025-02-09T17:04:22Z",
+        "url": "https://github.com/MiSTer-LLAPI/SGB_MiSTer/tree/d910bf9ca634eb31aeae4bee7de739b002d629bd"
+      },
+      "legacy_upstream_only_commits": 14,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/SGB_MiSTer",
+            "branch": "main",
+            "sha": "128954b1756d47c592e162abf3d9e24c500ed374",
+            "date": "2026-08-02T11:57:18+02:00",
+            "url": "https://github.com/MiSTer-devel/SGB_MiSTer/tree/128954b1756d47c592e162abf3d9e24c500ed374"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/SGB_MiSTer",
+            "branch": "main",
+            "sha": "d910bf9ca634eb31aeae4bee7de739b002d629bd",
+            "date": "2025-02-09T17:04:22Z",
+            "url": "https://github.com/MiSTer-LLAPI/SGB_MiSTer/tree/d910bf9ca634eb31aeae4bee7de739b002d629bd"
+          },
+          "upstream_only_commits_from_legacy": 14,
+          "catalogue_path": "_LLAPI/SGB_LLAPI_20250209.rbf"
+        }
+      ],
+      "reusable_integrations": [],
+      "source_audit": "audit_nintendo/report.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Preservar SNAC/GB Link, multitap e relógios GB/SNES.",
+      "priority_group": 2,
+      "cable_families": [
+        {
+          "family": "SNES",
+          "cables": [
+            {
+              "product_id": 14063,
+              "url": "https://ultimatemister.com/product/hdmi-nintendo-snes-sfc/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "NES",
+      "repository": "MiSTer-LLAPI/NES_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/NES_MiSTer",
+        "branch": "master",
+        "sha": "cf7fe6c394b9568896b903c62b38aa4ee58491f2",
+        "date": "2026-11-16T17:07:39+08:00",
+        "url": "https://github.com/MiSTer-devel/NES_MiSTer/tree/cf7fe6c394b9568896b903c62b38aa4ee58491f2"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/NES_MiSTer",
+        "branch": "master",
+        "sha": "153f7f5877cecd36643c9663056297cbc3d2131a",
+        "date": "2025-12-07T10:09:15Z",
+        "url": "https://github.com/MiSTer-LLAPI/NES_MiSTer/tree/153f7f5877cecd36643c9663056297cbc3d2131a"
+      },
+      "legacy_upstream_only_commits": 25,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/NES_MiSTer",
+            "branch": "master",
+            "sha": "cf7fe6c394b9568896b903c62b38aa4ee58491f2",
+            "date": "2026-11-16T17:07:39+08:00",
+            "url": "https://github.com/MiSTer-devel/NES_MiSTer/tree/cf7fe6c394b9568896b903c62b38aa4ee58491f2"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/NES_MiSTer",
+            "branch": "master",
+            "sha": "153f7f5877cecd36643c9663056297cbc3d2131a",
+            "date": "2025-12-07T10:09:15Z",
+            "url": "https://github.com/MiSTer-LLAPI/NES_MiSTer/tree/153f7f5877cecd36643c9663056297cbc3d2131a"
+          },
+          "upstream_only_commits_from_legacy": 25,
+          "catalogue_path": "_LLAPI/NES_LLAPI_20251206.rbf"
+        }
+      ],
+      "reusable_integrations": [
+        {
+          "label": "experimental",
+          "source": {
+            "repository": "MiSTer-LLAPI/NES_MiSTer",
+            "branch": "feature/llapi12-controller-profiles",
+            "sha": "75f6800023152d1d52ab9ae38adfca64ff403f2d",
+            "date": "2026-12-04T08:55:12Z",
+            "url": "https://github.com/MiSTer-LLAPI/NES_MiSTer/tree/75f6800023152d1d52ab9ae38adfca64ff403f2d"
+          },
+          "driver_state": "LLAPI 1.2",
+          "upstream_only_commits": 25
+        }
+      ],
+      "source_audit": "audit_nintendo/report.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Reutilizar perfis/CDC 1.2; regressão de Zapper e paddles antes de compilar.",
+      "priority_group": 2,
+      "cable_families": [
+        {
+          "family": "NES",
+          "cables": [
+            {
+              "product_id": 16012,
+              "url": "https://ultimatemister.com/product/hdmi-nintendo-nes/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "SNES",
+      "repository": "MiSTer-LLAPI/SNES_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/SNES_MiSTer",
+        "branch": "master",
+        "sha": "3ac236af3013a4c96bdaf11b5a917a117f25dff6",
+        "date": "2026-11-05T20:54:32+08:00",
+        "url": "https://github.com/MiSTer-devel/SNES_MiSTer/tree/3ac236af3013a4c96bdaf11b5a917a117f25dff6"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/SNES_MiSTer",
+        "branch": "master",
+        "sha": "a922e326af44459ce9e766fcdecda12f3f0a1939",
+        "date": "2025-12-04T18:38:24Z",
+        "url": "https://github.com/MiSTer-LLAPI/SNES_MiSTer/tree/a922e326af44459ce9e766fcdecda12f3f0a1939"
+      },
+      "legacy_upstream_only_commits": 60,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/SNES_MiSTer",
+            "branch": "master",
+            "sha": "3ac236af3013a4c96bdaf11b5a917a117f25dff6",
+            "date": "2026-11-05T20:54:32+08:00",
+            "url": "https://github.com/MiSTer-devel/SNES_MiSTer/tree/3ac236af3013a4c96bdaf11b5a917a117f25dff6"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/SNES_MiSTer",
+            "branch": "master",
+            "sha": "a922e326af44459ce9e766fcdecda12f3f0a1939",
+            "date": "2025-12-04T18:38:24Z",
+            "url": "https://github.com/MiSTer-LLAPI/SNES_MiSTer/tree/a922e326af44459ce9e766fcdecda12f3f0a1939"
+          },
+          "upstream_only_commits_from_legacy": 60,
+          "catalogue_path": "_LLAPI/SNES_LLAPI_20251204.rbf"
+        }
+      ],
+      "reusable_integrations": [
+        {
+          "label": "experimental",
+          "source": {
+            "repository": "MiSTer-LLAPI/SNES_MiSTer",
+            "branch": "feature/llapi12-controller-profiles",
+            "sha": "5ab70f6d6a86ef5614d9fa6147847639dc31c4d0",
+            "date": "2026-12-04T08:55:06Z",
+            "url": "https://github.com/MiSTer-LLAPI/SNES_MiSTer/tree/5ab70f6d6a86ef5614d9fa6147847639dc31c4d0"
+          },
+          "driver_state": "LLAPI 1.2",
+          "upstream_only_commits": 60
+        }
+      ],
+      "source_audit": "audit_nintendo/report.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Reutilizar perfis 1.2 e periférico SNES NTT de32bits; preservar mouse/multitap e todas as atualizações upstream.",
+      "priority_group": 3,
+      "cable_families": [
+        {
+          "family": "SNES",
+          "cables": [
+            {
+              "product_id": 14063,
+              "url": "https://ultimatemister.com/product/hdmi-nintendo-snes-sfc/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "AtariLynx",
+      "repository": "MiSTer-LLAPI/AtariLynx_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/AtariLynx_MiSTer",
+        "branch": "main",
+        "sha": "3708e457e413aa7a33f8bec8fcd79eba45ce4702",
+        "date": "2026-07-14T04:06:47Z",
+        "url": "https://github.com/MiSTer-devel/AtariLynx_MiSTer/tree/3708e457e413aa7a33f8bec8fcd79eba45ce4702"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/AtariLynx_MiSTer",
+        "branch": "main",
+        "sha": "3cff3fe990bfee057ff778891f950395cf4d0bd6",
+        "date": "2025-02-15T12:41:37Z",
+        "url": "https://github.com/MiSTer-LLAPI/AtariLynx_MiSTer/tree/3cff3fe990bfee057ff778891f950395cf4d0bd6"
+      },
+      "legacy_upstream_only_commits": 6,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/AtariLynx_MiSTer",
+            "branch": "main",
+            "sha": "3708e457e413aa7a33f8bec8fcd79eba45ce4702",
+            "date": "2026-07-14T04:06:47Z",
+            "url": "https://github.com/MiSTer-devel/AtariLynx_MiSTer/tree/3708e457e413aa7a33f8bec8fcd79eba45ce4702"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/AtariLynx_MiSTer",
+            "branch": "main",
+            "sha": "3cff3fe990bfee057ff778891f950395cf4d0bd6",
+            "date": "2025-02-15T12:41:37Z",
+            "url": "https://github.com/MiSTer-LLAPI/AtariLynx_MiSTer/tree/3cff3fe990bfee057ff778891f950395cf4d0bd6"
+          },
+          "upstream_only_commits_from_legacy": 6,
+          "catalogue_path": "_LLAPI/AtariLynx_LLAPI_20250215.rbf"
+        }
+      ],
+      "reusable_integrations": [],
+      "source_audit": "audit_driver/audit_summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "ComLynx novo ocupa USER_IO[0], em conflito com LLAPI; resolver seleção de função e preservar rotação.",
+      "priority_group": 3,
+      "cable_families": [
+        {
+          "family": "Integrated handheld controls -> alternate pad",
+          "cables": [
+            {
+              "product_id": 14063,
+              "url": "https://ultimatemister.com/product/hdmi-nintendo-snes-sfc/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            },
+            {
+              "product_id": 14084,
+              "url": "https://ultimatemister.com/product/hdmi-playstation-cable/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando alternativo"
+        }
+      ]
+    },
+    {
+      "project": "Atari7800",
+      "repository": "MiSTer-LLAPI/Atari7800_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/Atari7800_MiSTer",
+        "branch": "master",
+        "sha": "7bd1fde6a0c17afcbff4c6a22536432bd16d7a29",
+        "date": "2026-11-27T17:10:27Z",
+        "url": "https://github.com/MiSTer-devel/Atari7800_MiSTer/tree/7bd1fde6a0c17afcbff4c6a22536432bd16d7a29"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/Atari7800_MiSTer",
+        "branch": "master",
+        "sha": "d28695c4457242486f195028e81c8ff17fa5aa6a",
+        "date": "2025-02-09T15:36:30Z",
+        "url": "https://github.com/MiSTer-LLAPI/Atari7800_MiSTer/tree/d28695c4457242486f195028e81c8ff17fa5aa6a"
+      },
+      "legacy_upstream_only_commits": 84,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/Atari7800_MiSTer",
+            "branch": "master",
+            "sha": "7bd1fde6a0c17afcbff4c6a22536432bd16d7a29",
+            "date": "2026-11-27T17:10:27Z",
+            "url": "https://github.com/MiSTer-devel/Atari7800_MiSTer/tree/7bd1fde6a0c17afcbff4c6a22536432bd16d7a29"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/Atari7800_MiSTer",
+            "branch": "master",
+            "sha": "d28695c4457242486f195028e81c8ff17fa5aa6a",
+            "date": "2025-02-09T15:36:30Z",
+            "url": "https://github.com/MiSTer-LLAPI/Atari7800_MiSTer/tree/d28695c4457242486f195028e81c8ff17fa5aa6a"
+          },
+          "upstream_only_commits_from_legacy": 84,
+          "catalogue_path": "_LLAPI/Atari7800_LLAPI_20250209.rbf"
+        }
+      ],
+      "reusable_integrations": [
+        {
+          "label": "experimental_llapi12",
+          "source": {
+            "repository": "MiSTer-LLAPI/Atari7800_MiSTer",
+            "sha": "4d78ed9e2694b654391ef22dcf025c03ebeb7562",
+            "url": "https://github.com/MiSTer-LLAPI/Atari7800_MiSTer/tree/4d78ed9e2694b654391ef22dcf025c03ebeb7562"
+          },
+          "driver_state": "LLAPI 1.2",
+          "upstream_only_commits": 84,
+          "compare_url": "https://github.com/MiSTer-LLAPI/Atari7800_MiSTer/compare/7bd1fde6a0c17afcbff4c6a22536432bd16d7a29...4d78ed9e2694b654391ef22dcf025c03ebeb7562"
+        }
+      ],
+      "source_audit": "audit_driver/audit_summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Mudança upstream ampla de CPU/áudio/mappers/Maria; reintegrar perfis1.2 no core atual e testar paddles/keypad/ID0.",
+      "priority_group": 3,
+      "cable_families": [
+        {
+          "family": "Atari DB9",
+          "cables": [
+            {
+              "product_id": 14506,
+              "url": "https://ultimatemister.com/product/hdmi-sega-atari-amiga-db9/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "N64",
+      "repository": "MiSTer-LLAPI/N64_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/N64_MiSTer",
+        "branch": "main",
+        "sha": "5725381706e0710c1eb6d38b46f6675fc05a12ce",
+        "date": "2026-09-28T06:24:09+02:00",
+        "url": "https://github.com/MiSTer-devel/N64_MiSTer/tree/5725381706e0710c1eb6d38b46f6675fc05a12ce"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/N64_MiSTer",
+        "branch": "main",
+        "sha": "4123c3e4cb077effb039e246d6f7c31ee96c608c",
+        "date": "2025-12-07T13:40:53Z",
+        "url": "https://github.com/MiSTer-LLAPI/N64_MiSTer/tree/4123c3e4cb077effb039e246d6f7c31ee96c608c"
+      },
+      "legacy_upstream_only_commits": 15,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/N64_MiSTer",
+            "branch": "main",
+            "sha": "5725381706e0710c1eb6d38b46f6675fc05a12ce",
+            "date": "2026-09-28T06:24:09+02:00",
+            "url": "https://github.com/MiSTer-devel/N64_MiSTer/tree/5725381706e0710c1eb6d38b46f6675fc05a12ce"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/N64_MiSTer",
+            "branch": "main",
+            "sha": "4123c3e4cb077effb039e246d6f7c31ee96c608c",
+            "date": "2025-12-07T13:40:53Z",
+            "url": "https://github.com/MiSTer-LLAPI/N64_MiSTer/tree/4123c3e4cb077effb039e246d6f7c31ee96c608c"
+          },
+          "upstream_only_commits_from_legacy": 15,
+          "catalogue_path": "_LLAPI/N64_LLAPI_20251207.rbf"
+        },
+        {
+          "variant": "80MHz",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/N64_MiSTer",
+            "branch": "turbo",
+            "sha": "19811bf4e918bb8b92773fa6b281f86a1ca3357e",
+            "date": "2025-08-11T09:46:33+02:00",
+            "url": "https://github.com/MiSTer-devel/N64_MiSTer/tree/19811bf4e918bb8b92773fa6b281f86a1ca3357e"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/N64_MiSTer",
+            "branch": "turbo",
+            "sha": "571d85b3f635449eab5592a903251bda08dd3035",
+            "date": "2025-12-07T17:04:26Z",
+            "url": "https://github.com/MiSTer-LLAPI/N64_MiSTer/tree/571d85b3f635449eab5592a903251bda08dd3035"
+          },
+          "upstream_only_commits_from_legacy": 0,
+          "catalogue_path": "_LLAPI/N64_80MHz_LLAPI_20251207.rbf"
+        }
+      ],
+      "reusable_integrations": [
+        {
+          "label": "rumble_normal",
+          "source": {
+            "repository": "MiSTer-LLAPI/N64_MiSTer",
+            "branch": "feature/n64-llapi12-rumble",
+            "sha": "cf16882cd4bd52642d9c3320d3f62d615c254b2f",
+            "date": "2026-12-03T19:18:59Z",
+            "url": "https://github.com/MiSTer-LLAPI/N64_MiSTer/tree/cf16882cd4bd52642d9c3320d3f62d615c254b2f"
+          },
+          "driver_state": "LLAPI 1.2",
+          "upstream_only_commits": 15
+        },
+        {
+          "label": "rumble_turbo",
+          "source": {
+            "repository": "MiSTer-LLAPI/N64_MiSTer",
+            "branch": "feature/n64-turbo-llapi12-rumble",
+            "sha": "41a90ba1d386eb31d9ce291d3d96148e353765ca",
+            "date": "2026-12-03T19:19:41Z",
+            "url": "https://github.com/MiSTer-LLAPI/N64_MiSTer/tree/41a90ba1d386eb31d9ce291d3d96148e353765ca"
+          },
+          "driver_state": "LLAPI 1.2",
+          "upstream_only_commits": 0
+        }
+      ],
+      "source_audit": "audit_nintendo/report.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Reutilizar LLAPI1.2 + rumble normal/80MHz; preservar 64DD, analógicos, alocação4 jogadores e parada de rumble. Turbo tem26 commits main a avaliar.",
+      "priority_group": 3,
+      "cable_families": [
+        {
+          "family": "N64",
+          "cables": [
+            {
+              "product_id": 18450,
+              "url": "https://ultimatemister.com/product/hdmi-nintendo-n64/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ],
+      "variant_default_branch_review": [
+        {
+          "variant": "turbo",
+          "default_upstream_sha": "5725381706e0710c1eb6d38b46f6675fc05a12ce",
+          "default_upstream_only_commits": 26,
+          "note_pt": "Avaliar e integrar atualizações compatíveis do ramo principal, preservando a variante; zero face ao ramo antigo não significa estar atualizado face ao ramo principal."
+        },
+        {
+          "variant": "rumble_turbo",
+          "default_upstream_sha": "5725381706e0710c1eb6d38b46f6675fc05a12ce",
+          "default_upstream_only_commits": 26,
+          "note_pt": "Avaliar e integrar atualizações compatíveis do ramo principal, preservando a variante; zero face ao ramo antigo não significa estar atualizado face ao ramo principal."
+        }
+      ]
+    },
+    {
+      "project": "Saturn",
+      "repository": "MiSTer-LLAPI/Saturn_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/Saturn_MiSTer",
+        "branch": "main",
+        "sha": "964714a0655ca10321c735da2dfb7d828d9966e0",
+        "date": "2026-11-04T18:39:42+02:00",
+        "url": "https://github.com/MiSTer-devel/Saturn_MiSTer/tree/964714a0655ca10321c735da2dfb7d828d9966e0"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/Saturn_MiSTer",
+        "branch": "main",
+        "sha": "bd82d9ac2165c3a33acc0b643e94b477372465fc",
+        "date": "2026-10-28T15:12:36Z",
+        "url": "https://github.com/MiSTer-LLAPI/Saturn_MiSTer/tree/bd82d9ac2165c3a33acc0b643e94b477372465fc"
+      },
+      "legacy_upstream_only_commits": 59,
+      "regular_variants": [
+        {
+          "variant": "Single SDRAM",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/Saturn_MiSTer",
+            "branch": "main",
+            "sha": "964714a0655ca10321c735da2dfb7d828d9966e0",
+            "date": "2026-11-04T18:39:42+02:00",
+            "url": "https://github.com/MiSTer-devel/Saturn_MiSTer/tree/964714a0655ca10321c735da2dfb7d828d9966e0"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/Saturn_MiSTer",
+            "branch": "main",
+            "sha": "bd82d9ac2165c3a33acc0b643e94b477372465fc",
+            "date": "2026-10-28T15:12:36Z",
+            "url": "https://github.com/MiSTer-LLAPI/Saturn_MiSTer/tree/bd82d9ac2165c3a33acc0b643e94b477372465fc"
+          },
+          "upstream_only_commits_from_legacy": 59,
+          "catalogue_path": "_LLAPI/Saturn_LLAPI_20261028.rbf"
+        },
+        {
+          "variant": "Dual SDRAM",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/Saturn_MiSTer",
+            "branch": "main",
+            "sha": "964714a0655ca10321c735da2dfb7d828d9966e0",
+            "date": "2026-11-04T18:39:42+02:00",
+            "url": "https://github.com/MiSTer-devel/Saturn_MiSTer/tree/964714a0655ca10321c735da2dfb7d828d9966e0"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/Saturn_MiSTer",
+            "branch": "main",
+            "sha": "bd82d9ac2165c3a33acc0b643e94b477372465fc",
+            "date": "2026-10-28T15:12:36Z",
+            "url": "https://github.com/MiSTer-LLAPI/Saturn_MiSTer/tree/bd82d9ac2165c3a33acc0b643e94b477372465fc"
+          },
+          "upstream_only_commits_from_legacy": 59,
+          "catalogue_path": "_LLAPI/Saturn_DS_LLAPI_20261028.rbf"
+        }
+      ],
+      "reusable_integrations": [
+        {
+          "label": "outubro 2026",
+          "source": {
+            "repository": "MiSTer-LLAPI/Saturn_MiSTer",
+            "branch": "update-official-20261024",
+            "sha": "6c8abf6be366075eb8a999f3dcf38c1a90c5c53e",
+            "date": "2026-10-28T09:25:55Z",
+            "url": "https://github.com/MiSTer-LLAPI/Saturn_MiSTer/tree/6c8abf6be366075eb8a999f3dcf38c1a90c5c53e"
+          },
+          "driver_state": "legado; migrar preservando controlos 3D e gatilhos",
+          "upstream_only_commits": 5
+        }
+      ],
+      "source_audit": "audit_sega/audit-summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Partir de update-official-20261024, não do fonte default antigo; preservar gatilhos/3D, Single/Dual e exigência128MB. Fit/periféricos continuam limitados.",
+      "priority_group": 3,
+      "cable_families": [
+        {
+          "family": "Saturn",
+          "cables": [
+            {
+              "product_id": 14079,
+              "url": "https://ultimatemister.com/product/hdmi-sega-saturn/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "PSX",
+      "repository": "MiSTer-LLAPI/PSX_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/PSX_MiSTer",
+        "branch": "main",
+        "sha": "4708b476acc9d4e3049b52285fb48c8e79299bcc",
+        "date": "2026-11-23T21:30:41Z",
+        "url": "https://github.com/MiSTer-devel/PSX_MiSTer/tree/4708b476acc9d4e3049b52285fb48c8e79299bcc"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/PSX_MiSTer",
+        "branch": "main",
+        "sha": "1219f129ab1623363af8525baf4c1cfcb1006837",
+        "date": "2026-10-31T08:57:31Z",
+        "url": "https://github.com/MiSTer-LLAPI/PSX_MiSTer/tree/1219f129ab1623363af8525baf4c1cfcb1006837"
+      },
+      "legacy_upstream_only_commits": 84,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/PSX_MiSTer",
+            "branch": "main",
+            "sha": "4708b476acc9d4e3049b52285fb48c8e79299bcc",
+            "date": "2026-11-23T21:30:41Z",
+            "url": "https://github.com/MiSTer-devel/PSX_MiSTer/tree/4708b476acc9d4e3049b52285fb48c8e79299bcc"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/PSX_MiSTer",
+            "branch": "main",
+            "sha": "1219f129ab1623363af8525baf4c1cfcb1006837",
+            "date": "2026-10-31T08:57:31Z",
+            "url": "https://github.com/MiSTer-LLAPI/PSX_MiSTer/tree/1219f129ab1623363af8525baf4c1cfcb1006837"
+          },
+          "upstream_only_commits_from_legacy": 84,
+          "catalogue_path": "_LLAPI/PSX_LLAPI_20251206.rbf"
+        }
+      ],
+      "reusable_integrations": [
+        {
+          "label": "experimental_rumble_legacy_driver",
+          "source": {
+            "repository": "MiSTer-LLAPI/PSX_MiSTer",
+            "sha": "c16632f952811a60b66c6cbf1b54a23bd14bd112",
+            "url": "https://github.com/MiSTer-LLAPI/PSX_MiSTer/tree/c16632f952811a60b66c6cbf1b54a23bd14bd112"
+          },
+          "driver_state": "legado + rumble; ainda não Enhanced 1.2",
+          "upstream_only_commits": 11,
+          "compare_url": "https://github.com/MiSTer-LLAPI/PSX_MiSTer/compare/4708b476acc9d4e3049b52285fb48c8e79299bcc...c16632f952811a60b66c6cbf1b54a23bd14bd112"
+        }
+      ],
+      "source_audit": "audit_driver/audit_summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Partir da integração rumble c16632f9; migrar transporte com interface de saída para não perder rumble. Dual e Single Diagnostic conservam validações diferentes.",
+      "priority_group": 3,
+      "cable_families": [
+        {
+          "family": "PSX",
+          "cables": [
+            {
+              "product_id": 14084,
+              "url": "https://ultimatemister.com/product/hdmi-playstation-cable/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    },
+    {
+      "project": "NeoGeo",
+      "repository": "MiSTer-LLAPI/NeoGeo_MiSTer",
+      "upstream_audited": {
+        "repository": "MiSTer-devel/NeoGeo_MiSTer",
+        "branch": "master",
+        "sha": "ffaab14cd6cc8683bcf88b710cb7d52934f0ec68",
+        "date": "2026-09-01T15:22:11+08:00",
+        "url": "https://github.com/MiSTer-devel/NeoGeo_MiSTer/tree/ffaab14cd6cc8683bcf88b710cb7d52934f0ec68"
+      },
+      "legacy_audit_reference": {
+        "repository": "MiSTer-LLAPI/NeoGeo_MiSTer",
+        "branch": "master",
+        "sha": "cb73174807bfbeb64f10412b87c20b8114a9f7a5",
+        "date": "2025-12-06T15:18:38Z",
+        "url": "https://github.com/MiSTer-LLAPI/NeoGeo_MiSTer/tree/cb73174807bfbeb64f10412b87c20b8114a9f7a5"
+      },
+      "legacy_upstream_only_commits": 12,
+      "regular_variants": [
+        {
+          "variant": "normal",
+          "upstream_audited": {
+            "repository": "MiSTer-devel/NeoGeo_MiSTer",
+            "branch": "master",
+            "sha": "ffaab14cd6cc8683bcf88b710cb7d52934f0ec68",
+            "date": "2026-09-01T15:22:11+08:00",
+            "url": "https://github.com/MiSTer-devel/NeoGeo_MiSTer/tree/ffaab14cd6cc8683bcf88b710cb7d52934f0ec68"
+          },
+          "legacy_audit_reference": {
+            "repository": "MiSTer-LLAPI/NeoGeo_MiSTer",
+            "branch": "master",
+            "sha": "cb73174807bfbeb64f10412b87c20b8114a9f7a5",
+            "date": "2025-12-06T15:18:38Z",
+            "url": "https://github.com/MiSTer-LLAPI/NeoGeo_MiSTer/tree/cb73174807bfbeb64f10412b87c20b8114a9f7a5"
+          },
+          "upstream_only_commits_from_legacy": 12,
+          "catalogue_path": "_LLAPI/NeoGeo_LLAPI_20251206.rbf"
+        }
+      ],
+      "reusable_integrations": [
+        {
+          "label": "Enhanced + SNAC + Turbo",
+          "source": {
+            "repository": "MiSTer-LLAPI/NeoGeo_MiSTer",
+            "branch": "test-neogeo-turbo-llapi-1-2-snac-local",
+            "sha": "bdd19adae4355ed38e49578ba0b17581adda6e33",
+            "date": "2026-11-27T08:24:47Z",
+            "url": "https://github.com/MiSTer-LLAPI/NeoGeo_MiSTer/tree/bdd19adae4355ed38e49578ba0b17581adda6e33"
+          },
+          "driver_state": "Máquina de estados 1.2 revista; variante com wrapper/REPOLL/diagnóstico próprios",
+          "upstream_only_commits": 0
+        }
+      ],
+      "source_audit": "audit_sega/audit-summary.json",
+      "refresh_status": "auditado; migração ainda não implementada nesta ronda",
+      "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
+      "implementation_note_pt": "Reaproveitar Enhanced existente, que já contém upstream atual; verificar versão/documentação e ligação fonte-binário antes de qualquer novo port.",
+      "priority_group": 4,
+      "cable_families": [
+        {
+          "family": "NeoGeo",
+          "cables": [
+            {
+              "product_id": 14069,
+              "url": "https://ultimatemister.com/product/hdmi-neogeo-db15-cable/",
+              "catalogue_listing_confirmed": true,
+              "user_possession_confirmed": false,
+              "physical_stock": "a confirmar"
+            }
+          ],
+          "role": "comando da família original"
+        }
+      ]
+    }
+  ],
+  "additional_existing_experimentals": [
+    {
+      "project": "PSX",
+      "variants": [
+        {
+          "name": "Dual SDRAM normal",
+          "documented_timing": "PASS; setup+0.007ns",
+          "hardware": "pendente"
+        },
+        {
+          "name": "Single RAM Diagnostic",
+          "documented_timing": "FAIL; setup-0.523ns/hold-0.064ns",
+          "hardware": "pendente"
+        }
+      ],
+      "source_sha": "c16632f952811a60b66c6cbf1b54a23bd14bd112",
+      "driver": "legado+rumble, não Enhanced1.2",
+      "reference": "https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/blob/main/docs/PSX-LLAPI-Experimental/AVAILABLE-BUILDS.md",
+      "counted_in_regular20": false
+    },
+    {
+      "project": "NeoGeo",
+      "catalogue_path": "_SNAC+LLAPI Enhanced/_Console/NeoGeo_Turbo_20261127.rbf",
+      "source_binary_binding_reaudited": false,
+      "counted_in_regular20": false
+    }
+  ],
+  "hardware_policy": {
+    "catalogue_listing_is_possession": false,
+    "physical_stock_checked": false,
+    "user_confirmed": [
+      "cabo Vectrex disponível, explicitamente confirmado pelo utilizador"
+    ],
+    "snac_llapi_distinction": "SNAC liga sinais do comando diretamente ao core; LLAPI recebe relatórios através de adaptador Bliss-Box. Compatibilidade de um cabo num caminho não valida automaticamente o outro.",
+    "gpa_llapi_path": "comando -> cabo correspondente -> GPA -> Level Shifter LLAPI -> USER I/O -> core LLAPI",
+    "blisster_path": "comando -> cabo correspondente -> BlisSTer -> ligação LLAPI ao MiSTer",
+    "usb_triple_path": "Triple Daemon -> USB/HPS; não contabilizar como LLAPI",
+    "four_play_advanced": "LLAPI em modo1 jogador; manual exclui LLAPI em modo4 jogadores"
+  },
+  "new_console_candidates": [
+    {
+      "core": "Vectrex",
+      "priority": 1,
+      "upstream_audited": {
+        "repository": "MiSTer-devel/Vectrex_MiSTer",
+        "default_branch": "master",
+        "head": "33a82999e2ffaede20e50693db469bf9b0f57705",
+        "head_date": "2026-11-04T07:55:43Z",
+        "url": "https://github.com/MiSTer-devel/Vectrex_MiSTer/tree/33a82999e2ffaede20e50693db469bf9b0f57705"
+      },
+      "native_controller_class": "External original Vectrex controller: analogue X/Y joystick and four buttons, two players supported by core",
+      "native_cable": {
+        "product_id": 21226,
+        "title": "Vectrex Controller Cable (HDMI)",
+        "url": "https://ultimatemister.com/product/hdmi-vectrex-gce/",
+        "listed": true,
+        "physical_stock": "not_checked_or_confirmed"
+      },
+      "hardware_available": "User explicitly confirmed that the Vectrex cable is available; quantity and full test setup not supplied",
+      "controller_id": {
+        "value": 5,
+        "hex": "0x05",
+        "enum": "VEC",
+        "source": "https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit"
+      },
+      "proposal_status": "Propose as first new core; no core implementation or hardware testing in this audit",
+      "alternate_controller_route": "Analogue PlayStation controller through cable14084 is a separate possible profile; implementation and hardware tests required",
+      "requirements": [
+        "Use continuous analogue X/Y, not HAT-only directions",
+        "Translate raw adapter axis centre/range/polarity to upstream pot_x/pot_y semantics; verify physically",
+        "Preserve both players, USB fallback, Pause/View and P2 VecVoice choice",
+        "Current upstream README requires SDRAM >=32MB",
+        "Existing USER_IO is released; add one owner for LLAPI pins",
+        "Test reconnect, reset, OSD and calibration with available cable"
+      ],
+      "native_link_constraint": null,
+      "native_mapping": {
+        "buttons": "Physical 1/2/3/4 -> HID1/2/3/4 -> LLAPI_BUTTONS bits0/1/2/3, using default GPA mapping",
+        "axis_x": "LLAPI status byte4, LLAPI_ANALOG[7:0]",
+        "axis_y": "LLAPI status byte5, LLAPI_ANALOG[15:8]",
+        "sources": [
+          "https://cdn.shopify.com/s/files/1/0674/4742/3196/files/vec_480x480.png?v=1712172889",
+          "https://bliss-box.com/pages/manual_gpa",
+          "https://bliss-box.com/pages/integration"
+        ]
+      },
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+    },
+    {
+      "core": "Channel F",
+      "priority": 2,
+      "upstream_audited": {
+        "repository": "MiSTer-devel/ChannelF_MiSTer",
+        "default_branch": "master",
+        "head": "173e094ccc1864124e97bccfd54361ac44513dde",
+        "head_date": "2026-10-25T00:39:47Z",
+        "url": "https://github.com/MiSTer-devel/ChannelF_MiSTer/tree/173e094ccc1864124e97bccfd54361ac44513dde"
+      },
+      "native_controller_class": "External original joystick: four directions, Push, Pull, Turn CW/CCW; console panel Time/Mode/Hold/Start separate",
+      "native_cable": {
+        "listed_product_confirmed": false,
+        "physical_stock": "not_confirmed",
+        "status": "Exact cable/connector variant and wiring must be confirmed. No matching Channel F input-cable product identified in UltimateMiSTer searches. DB9 shape alone is not proof."
+      },
+      "hardware_available": "Not confirmed by user",
+      "controller_id": {
+        "enum_label_observed": "FAIRC",
+        "value": null,
+        "status": "Do not infer numeric value from flattened continuation table; verify before implementation"
+      },
+      "proposal_status": "Second native-controller candidate conditional on cable confirmation; alternate-pad implementation feasible independently",
+      "alternate_controller_route": "SNES or PlayStation pad through listed input cables14063/14084; map all four directions and four joystick actions; preserve access to console panel",
+      "requirements": [
+        "Identify tested native cable and exact controller model first for native support",
+        "Verify native ID and button report mapping",
+        "Keep console keys available via keyboard/USB or explicit alternate mapping",
+        "USER_IO is currently released"
+      ],
+      "native_link_constraint": "Bridge documentation listing planned Channel F output is unrelated to reading a Channel F controller",
+      "native_mapping": null,
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+    },
+    {
+      "core": "Odyssey2 / Videopac",
+      "priority": 3,
+      "upstream_audited": {
+        "repository": "MiSTer-devel/Odyssey2_MiSTer",
+        "default_branch": "master",
+        "head": "de6760ccc66f89d626263bd803d710a9c4d1a150",
+        "head_date": "2026-12-02T23:05:22Z",
+        "url": "https://github.com/MiSTer-devel/Odyssey2_MiSTer/tree/de6760ccc66f89d626263bd803d710a9c4d1a150"
+      },
+      "native_controller_class": "Original external joystick controls and console keyboard; wiring/attachment varies by model, not an ordinary universal DB9 assumption",
+      "native_cable": {
+        "listed_product_confirmed": false,
+        "physical_stock": "not_confirmed",
+        "status": "No Odyssey2 input-cable product or explicit native controller support identified in the checked UltimateMiSTer/Bliss-Box sources"
+      },
+      "hardware_available": "Not confirmed by user",
+      "controller_id": null,
+      "proposal_status": "Suitable shared-profile core using existing supported alternative controllers; native joystick route remains unconfirmed",
+      "alternate_controller_route": "SNES/PlayStation pads for movement/action; existing Jaguar/Coleco/Atari keypad profiles can provide numbers where mapped; native Odyssey2 keyboard remains separate",
+      "requirements": [
+        "Preserve full keyboard and system selection, Numstick, swap and savestates",
+        "Do not treat keypad digits as a complete substitute for console keyboard",
+        "USER_IO is currently released"
+      ],
+      "native_link_constraint": null,
+      "native_mapping": null,
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+    },
+    {
+      "core": "Pokemon Mini",
+      "priority": 4,
+      "upstream_audited": {
+        "repository": "MiSTer-devel/PokemonMini_MiSTer",
+        "default_branch": "main",
+        "head": "4c0baf3008f33b192a548d20a5d2995384020685",
+        "head_date": "2026-04-03T05:20:13Z",
+        "url": "https://github.com/MiSTer-devel/PokemonMini_MiSTer/tree/4c0baf3008f33b192a548d20a5d2995384020685"
+      },
+      "native_controller_class": "Handheld with integrated D-pad, A/B/C, shock sensor and power controls",
+      "native_cable": {
+        "listed_product_confirmed": false,
+        "physical_stock": "not_applicable_to_a_confirmed_native_external_controller",
+        "status": "No native detached controller/input-cable route verified; unrelated Pokemon RTC products are not controller cables"
+      },
+      "hardware_available": "Alternative pad/cable stock not confirmed by user",
+      "controller_id": null,
+      "proposal_status": "Good compact digital-input candidate with alternative controllers; no native controller cable promised",
+      "alternate_controller_route": "SNES/PlayStation pad through14063/14084; explicit mapping for C, simulated shock and power",
+      "requirements": [
+        "Preserve existing rumble output path",
+        "Read-only LLAPI port adapter does not implement outbound rumble by itself",
+        "USER_IO is currently released"
+      ],
+      "native_link_constraint": "IR/link functions are not a controller-cable route; upstream IR is absent",
+      "native_mapping": null,
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+    },
+    {
+      "core": "WonderSwan",
+      "priority": 5,
+      "upstream_audited": {
+        "repository": "MiSTer-devel/WonderSwan_MiSTer",
+        "default_branch": "main",
+        "head": "c964245dcc99e430c38bbdc39de6db840a691f75",
+        "head_date": "2026-10-13T14:11:21Z",
+        "url": "https://github.com/MiSTer-devel/WonderSwan_MiSTer/tree/c964245dcc99e430c38bbdc39de6db840a691f75"
+      },
+      "native_controller_class": "Handheld with integrated X/Y directional groups, A/B and Start; screen rotation changes use",
+      "native_cable": {
+        "listed_product_confirmed": false,
+        "physical_stock": "not_applicable_to_a_confirmed_native_external_controller",
+        "status": "No native detached controller/input-cable route verified"
+      },
+      "hardware_available": "Alternative pad/cable stock not confirmed by user",
+      "controller_id": null,
+      "proposal_status": "Alternative controller candidate after explicit pin ownership design",
+      "alternate_controller_route": "PlayStation pad with enough axes/buttons through14084; possible SNES mapping through14063 after defining both directional groups",
+      "requirements": [
+        "Arbitrate LLAPI and serial-link pin ownership",
+        "Preserve rotation, both directional groups and shortcut controls",
+        "Do not automatically change emulated input profile based on detection"
+      ],
+      "native_link_constraint": "Native serial link is console communication. Upstream SNAC link uses USER_OUT[1]/USER_IN[2], conflicting with LLAPI; HPS UART alternative exists",
+      "native_mapping": null,
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+    },
+    {
+      "core": "SuperVision",
+      "priority": 6,
+      "upstream_audited": {
+        "repository": "MiSTer-devel/SuperVision_MiSTer",
+        "default_branch": "master",
+        "head": "1f02b7b6250ba5f9571f61552f46b3ec5e692cbf",
+        "head_date": "2025-07-15T21:17:43Z",
+        "url": "https://github.com/MiSTer-devel/SuperVision_MiSTer/tree/1f02b7b6250ba5f9571f61552f46b3ec5e692cbf"
+      },
+      "native_controller_class": "Handheld with integrated D-pad, A/B, Start and Select",
+      "native_cable": {
+        "listed_product_confirmed": false,
+        "physical_stock": "not_applicable_to_a_confirmed_native_external_controller",
+        "status": "No native detached controller/input-cable route verified"
+      },
+      "hardware_available": "Alternative pad/cable stock not confirmed by user",
+      "controller_id": null,
+      "proposal_status": "Alternative controller candidate after link pin ownership design",
+      "alternate_controller_route": "SNES or PlayStation pad through14063/14084; simple digital mapping",
+      "requirements": [
+        "Arbitrate or explicitly select link vs LLAPI",
+        "Preserve USB and all native inputs"
+      ],
+      "native_link_constraint": "Upstream maps link data/direction to USER_IO[3:0]; a link cable is not a controller cable",
+      "native_mapping": null,
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+    }
+  ],
+  "execution_order": [
+    {
+      "stage": 0,
+      "items": [
+        "SMS"
+      ],
+      "reason": "Concluir o piloto atual e validar o fluxo antes de repetir."
+    },
+    {
+      "stage": 1,
+      "items": [
+        "MegaCD",
+        "TurboGrafx16",
+        "ColecoVision",
+        "Gameboy",
+        "GBA normal/Accuracy"
+      ],
+      "reason": "Menor volume ou integração1.2 reaproveitável; confirmar o material de ensaio de cada família."
+    },
+    {
+      "stage": 2,
+      "items": [
+        "MegaDrive",
+        "S32X",
+        "SGB",
+        "NES"
+      ],
+      "reason": "Mais mudanças de relógios/periféricos; preservar integração moderna e todos os modos nativos."
+    },
+    {
+      "stage": 3,
+      "items": [
+        "SNES NTT",
+        "AtariLynx",
+        "Atari7800",
+        "N64 normal/80MHz",
+        "Saturn Single/Dual",
+        "PSX rumble"
+      ],
+      "reason": "Analógicos, links, grandes atualizações ou margem FPGA/timing exigem validação dedicada."
+    },
+    {
+      "stage": "parallel_review",
+      "items": [
+        "NeoGeo Enhanced"
+      ],
+      "reason": "Já contém upstream auditado; confirmar versão e proveniência sem refazer port."
+    },
+    {
+      "stage": "new_console",
+      "items": [
+        "Vectrex primeiro",
+        "Channel F condicionado ao cabo",
+        "Odyssey2/Pokémon Mini/WonderSwan/SuperVision com comandos alternativos"
+      ],
+      "reason": "Priorizar hardware confirmado e funções que a ligação realmente fornece."
+    }
+  ],
+  "publication_policy": "Nenhum novo RBF publicado por esta ronda. Novos candidatos devem ser identificados como experimentais e LLAPI1.2 com manifest e estado real de validação; não substituir a linha estável nem apresentar RBF gerado como aprovação de timing/hardware. Preservar o nome SNES NTT para a variante correspondente.",
+  "primary_sources": {
+    "controller_enum": "https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit",
+    "gpa_manual": "https://bliss-box.com/pages/manual_gpa",
+    "llapi_report": "https://bliss-box.com/pages/integration",
+    "compatibility_table": "https://docs.google.com/spreadsheets/d/1oMFpFBTok4IsV2DBt48HlUafx2qMWoTxGjpKMFjfSDM/edit",
+    "default_global_mapping": "https://docs.google.com/spreadsheets/d/1Bk3j5kaKfV1tOfzCq3GLKFsff027RdmwOuSfBLM3Ims/edit",
+    "vectrex_mapping_image": "https://cdn.shopify.com/s/files/1/0674/4742/3196/files/vec_480x480.png?v=1712172889",
+    "vectrex_product": "https://ultimatemister.com/product/hdmi-vectrex-gce/",
+    "vectrex_official_support": "https://bliss-box.com/pages/VectrextoUSB",
+    "db9_official_support": "https://bliss-box.com/pages/retrotousb",
+    "firmware_changelog": "https://bliss-box.com/pages/downloads",
+    "official_console_list": "https://mister-devel.github.io/MkDocs_MiSTer/cores/console/",
+    "catalogue_wiki": "https://github.com/MiSTer-LLAPI/Updater_script_MiSTer/wiki",
+    "gpa_level_shifter": "https://ultimatemister.com/product/gamerpro-level-shifter/",
+    "triple_usb": "https://ultimatemister.com/product/ultimate-triple-core-sega-nes-snes/"
+  },
+  "evidence_snapshots": [
+    {
+      "snapshot_path": "audit_nintendo/report.json",
+      "sha256": "05beef62d38c101da85621c33c418d46deb3aa3a0720acffe175d3e2ea07b0c9"
+    },
+    {
+      "snapshot_path": "audit_sega/audit-summary.json",
+      "sha256": "98c13155e45aa373e60d8f5149f2bc119bcb40b07de6f685928360bda1557ef9"
+    },
+    {
+      "snapshot_path": "audit_driver/audit_summary.json",
+      "sha256": "712b9345ab34e61c744cbe43d17ecd0b4700e8e029ad037bbe77ff84485a18f1"
+    },
+    {
+      "snapshot_path": "audit_driver/cable-compatibility.json",
+      "sha256": "944ce34b7b2dc34b8ab5eb908e32817deb18e9b9e10e8ad9957721185017cee8"
+    },
+    {
+      "snapshot_path": "SMS-STATUS.json",
+      "sha256": "d76440db11622382dce8740fcbd3bc2d2abb19b9f52ea497d26d6052b1577ac8"
+    },
+    {
+      "snapshot_path": "SMS_MiSTer/llapi/UPSTREAM.json",
+      "sha256": "8932244a337a54124b246561af0492000c6a5ee79b8072a2107d02a62966b0c5"
+    },
+    {
+      "snapshot_path": "validation/SMS/functional-final/VALIDATION.json",
+      "sha256": "3f49a07bb15aa331078c5bc4a58bb1351a3c5f2bc18a0e197a6563ee0ea83f9e"
+    },
+    {
+      "snapshot_path": "controller_catalog_20261204/catalog-after.json",
+      "sha256": "a71420000e8c4433f6c6978fd2db9296e5ce805c1b408636e4d3e1cd4d0e89d4"
+    },
+    {
+      "snapshot_path": "validation/SMS/functional-final-v2/VALIDATION.json",
+      "sha256": "4374b0fdde2e46865562117ce6821c5c3261ad90fd927c540db26a0ab7a32047",
+      "scope": "9 suites de base PASS; revisão final ainda em curso"
+    }
+  ],
+  "documentation_publication": {
+    "repository": "MiSTer-LLAPI/LLAPI_folder_MiSTer",
+    "branch": "docs/llapi12-console-refresh-20261204",
+    "directory": "docs/LLAPI12-Console-Refresh-20261204",
+    "base_main_commit": "b699956320ded6c2061752d6ba15348889826cac",
+    "scope": "apenas README.pt.md e inventory.json; sem alterações a branches principais, binários ou base do updater"
+  }
+}
