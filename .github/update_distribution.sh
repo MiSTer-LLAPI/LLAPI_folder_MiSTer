@@ -851,6 +851,8 @@ JOTEGO_ENHANCED
         --archive .github/LLAPI12-Controller-Profiles-Experimental-20261204.zip \
         --sha256 3961500445820655dcf2423afebed31805d43f7b7d5f0748b973d9a51c29718c \
         --target "${1}" || exit 1
+    # Apply the requested SNES NTT menu names after predecessor verification.
+    python3 .github/controller_profiles_catalog.py --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
