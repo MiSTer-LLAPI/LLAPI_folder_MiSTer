@@ -15,6 +15,7 @@ from controller_profiles_experimental import (
 )
 import console_refresh_evidence as evidence
 import console_refresh_quartus_runner as quartus_runner
+import console_refresh_coleco as coleco
 
 PACKAGE = 'LLAPI12-Console-Refresh-Experimental'
 DOCS = PurePosixPath('docs/' + PACKAGE)
@@ -33,6 +34,7 @@ VALIDATORS = {
             'sms_serial_half31001', 'sms_serial_half9311', 'unchanged_contracts_and_pin_mux',
         },
     },
+    'ColecoVision': coleco.CONFIG,
 }
 ROLES = {
     'build_archive': 'build.zip', 'functional_archive': 'functional.zip',
@@ -54,6 +56,20 @@ OUTCOME_KEYS = (
 )
 PROVENANCE_KEYS = ('schema_version', 'upstream_repository', 'upstream_branch', 'upstream_commit',
                    'original_llapi_repository', 'original_llapi_commit')
+
+
+def outcome_keys(config):
+    return OUTCOME_KEYS + config.get('extra_outcome_keys', ())
+
+
+def verify_mirrors(config, hashes):
+    mirrors = config.get('mirrors', {
+        'llapi/build_helpers/evidence.py': evidence,
+        'llapi/build_helpers/quartus_runner.py': quartus_runner,
+    })
+    for name, module in mirrors.items():
+        require(hashes.get(name) == sha256(Path(module.__file__).read_bytes()),
+                'compiled helper differs from the reviewed distribution mirror: ' + name)
 
 
 def encode_json(value):
@@ -131,19 +147,19 @@ def verify_source(entry, files, build, config):
     require(hashes.get('llapi/rtl/llapi_protocol.sv') == LLAPI12_DRIVER_SHA256 and
             hashes.get('llapi/rtl/llapi_controller_port.sv') == ADAPTER_SHA256,
             'source does not select the canonical LLAPI 1.2 engine/adapter')
-    require(hashes.get('llapi/build_helpers/evidence.py') == sha256(Path(evidence.__file__).read_bytes()),
-            'compiled evidence parser differs from the reviewed distribution mirror')
-    require(hashes.get('llapi/build_helpers/quartus_runner.py') == sha256(Path(quartus_runner.__file__).read_bytes()),
-            'compiled Quartus runner differs from the reviewed distribution mirror')
+    verify_mirrors(config, hashes)
     return hashes, source
 
 
-def verify_jobs(entry, files):
+def verify_jobs(entry, files, config=None):
     run = json_bytes(files[entry['files']['run_api']])
     require(str(run.get('id')) == entry['run_id'] and run.get('head_sha') == entry['source_commit'] and
             str(run.get('run_attempt')) == entry['run_attempt'] and run.get('status') == 'completed' and
             run.get('repository', {}).get('full_name') == entry['repository'], 'run API identity/state mismatch')
     jobs = json_bytes(files[entry['files']['jobs_api']]).get('jobs', [])
+    if config is not None and config.get('validator') == 'coleco-build-v1':
+        coleco.verify_jobs(entry, run, jobs)
+        return
     validate = [job for job in jobs if job.get('name') == 'validate']
     compile_jobs = [job for job in jobs if job.get('name') == 'compile']
     require(len(validate) == len(compile_jobs) == 1, 'missing/ambiguous validation or compilation job')
@@ -157,6 +173,8 @@ def verify_jobs(entry, files):
 
 
 def verify_functional(config, entry, files, hashes):
+    if config.get('validator') == 'coleco-build-v1':
+        return coleco.verify_functional(entry, files, hashes)
     require('VALIDATION.json' in files, 'missing original functional validation')
     result = json_bytes(files['VALIDATION.json'])
     tests = result.get('tests', [])
@@ -182,25 +200,41 @@ def require_generated_rbf(build):
             'no generated RBF: this run is evidence only and cannot be installed')
 
 
-def verify_compiler(build, reports):
-    require(build.get('build_image') == build.get('expected_build_image') == quartus_runner.BUILD_IMAGE,
+def verify_compiler(build, reports, config=None):
+    runner = (config or {}).get('quartus_runner', quartus_runner)
+    require(build.get('build_image') == build.get('expected_build_image') == runner.BUILD_IMAGE,
             'compiler image is not the reviewed Quartus 17.0.2 image')
-    require(build.get('reported_build_image') in (None, quartus_runner.BUILD_IMAGE) and
+    require(build.get('reported_build_image') in (None, runner.BUILD_IMAGE) and
             build.get('image_pull_returncode') == 0 and build.get('version_returncode') == 0,
             'compiler image pull/version probe failed or reported another image')
-    calculated = quartus_runner.version_evidence(reports['quartus-version.log'].decode(errors='replace'))
+    calculated = runner.version_evidence(reports['quartus-version.log'].decode(errors='replace'))
     require(calculated['accepted'] is True and build.get('compiler_version_passed') is True and
             json_bytes(reports['COMPILER-VERSION.json']) == calculated == build.get('compiler_version'),
             'compiler version receipt differs from the original version log or native Quartus contract')
 
 
-def verify_declared_provenance(latest, source_bytes, source_hash):
+def verify_declared_provenance(latest, source_bytes, source_hash, config=None):
+    keys = (config or {}).get('provenance_keys', PROVENANCE_KEYS)
     declared = latest.get('declared_provenance', {})
     manifest = json_bytes(source_bytes)
     require(latest.get('manifest_sha256') == source_hash == sha256(source_bytes) and
-            set(declared) == set(PROVENANCE_KEYS) and
-            declared == {key: manifest.get(key) for key in PROVENANCE_KEYS},
+            set(declared) == set(keys) and
+            declared == {key: manifest.get(key) for key in keys},
             'upstream manifest source/provenance changed')
+
+
+def verify_latest_upstream(entry, latest):
+    require(latest.get('accepted') is True and
+            latest.get('observed_upstream_commit') == latest.get('reviewed_upstream_commit') == entry['upstream_commit'] and
+            latest.get('reviewed_legacy_commit') == entry['legacy_llapi_commit'] and
+            latest.get('upstream_repository') == entry['upstream_repository'], 'latest-upstream receipt mismatch')
+
+
+def combined_build_passed(build, config=None):
+    keys = ('latest_upstream_passed', 'compiler_version_passed', 'compile_success',
+            'five_category_timing_passed', 'multicorner_timing_passed', 'constraints_passed',
+            'synthesis_driver_verified') + (config or {}).get('extra_acceptance_gates', ())
+    return all(build[key] for key in keys) and not build['errors']
 
 
 def experimental_disposition(build, native, multi):
@@ -219,18 +253,19 @@ def experimental_disposition(build, native, multi):
     return 'diagnostic_timing_failed'
 
 
-def verify_build_reports(entry, reports, build):
+def verify_build_reports(entry, reports, build, config=None):
     """Reparse immutable native/multicorner reports; timing failure remains failure."""
+    parser_module = (config or {}).get('evidence', evidence)
     require_generated_rbf(build)
     require(build.get('latest_upstream_passed') is True and build.get('driver_verified') is True and
             build.get('upstream_sdc_preserved') is True, 'build provenance/driver preflight failed')
     require(build.get('changed_tracked_sources') == [], 'tracked source changed during compilation')
-    verify_compiler(build, reports)
+    if config is not None and config.get('validator') == 'coleco-build-v1':
+        require(build.get('functional_passed') is True, 'Coleco current-source functional gate did not pass')
+    verify_compiler(build, reports, config)
     latest = json_bytes(reports['UPSTREAM-LATEST.json'])
-    require(latest == build['latest_upstream'] and latest.get('accepted') is True and
-            latest.get('observed_upstream_commit') == latest.get('reviewed_upstream_commit') == entry['upstream_commit'] and
-            latest.get('reviewed_legacy_commit') == entry['legacy_llapi_commit'] and
-            latest.get('upstream_repository') == entry['upstream_repository'], 'latest-upstream receipt mismatch')
+    require(latest == build['latest_upstream'], 'latest-upstream receipt mismatch')
+    verify_latest_upstream(entry, latest)
     report_hashes = build['report_files_sha256']
     require(report_hashes and set(reports) == set(report_hashes) | {'BUILD.json', 'experimental/BUILD.json'},
             'original build archive is incomplete or contains unrecorded members')
@@ -250,11 +285,11 @@ def verify_build_reports(entry, reports, build):
     with tempfile.TemporaryDirectory(prefix='llapi-console-reports-') as temporary:
         root = Path(temporary)
         for label, phase, parser, kwargs in (
-            ('TIMING-native', 'compile', evidence.timing_evidence, {}),
-            ('TIMING-multicorner', 'multicorner', evidence.timing_evidence, {'multicorner': True}),
-            ('CONSTRAINTS-native', 'compile', evidence.constraints_evidence, {}),
-            ('CONSTRAINTS-multicorner', 'multicorner', evidence.constraints_evidence, {}),
-            ('SYNTHESIS', 'compile', evidence.synthesis_evidence, {}),
+            ('TIMING-native', 'compile', parser_module.timing_evidence, {}),
+            ('TIMING-multicorner', 'multicorner', parser_module.timing_evidence, {'multicorner': True}),
+            ('CONSTRAINTS-native', 'compile', parser_module.constraints_evidence, {}),
+            ('CONSTRAINTS-multicorner', 'multicorner', parser_module.constraints_evidence, {}),
+            ('SYNTHESIS', 'compile', parser_module.synthesis_evidence, {}),
         ):
             suffix = '.map.rpt' if label == 'SYNTHESIS' else '.sta.rpt'
             member = phase + '-reports/output_files/' + entry['revision'] + suffix
@@ -282,9 +317,7 @@ def verify_build_reports(entry, reports, build):
     require(build['multicorner_sta_success'] is (build.get('multicorner_sta_returncode') == 0),
             'multicorner command result mismatch')
     require(build['compile_success'] is (build.get('compile_returncode') == 0), 'compile command result mismatch')
-    passed = all(build[key] for key in ('latest_upstream_passed', 'compiler_version_passed', 'compile_success',
-                 'five_category_timing_passed', 'multicorner_timing_passed', 'constraints_passed',
-                 'synthesis_driver_verified')) and not build['errors']
+    passed = combined_build_passed(build, config)
     require(build['compile_and_timing_passed'] is passed, 'combined build acceptance was altered')
     require(json_bytes(reports['TIMING.json']) == {
         'accepted': native['accepted'] and build['multicorner_timing_passed'],
@@ -299,6 +332,8 @@ def verify_core(core, entry, files, date):
         require(entry.get(key) == config[key], 'unsupported core/variant identity: ' + key)
     for key in ('source_commit', 'source_tree', 'upstream_commit', 'legacy_llapi_commit'):
         require(re.fullmatch('[0-9a-f]{40}', entry.get(key, '')), 'invalid ' + key)
+    if core == 'ColecoVision':
+        coleco.verify_identity(entry)
     for key in ('run_id', 'run_attempt'):
         require(re.fullmatch('[1-9][0-9]*', entry.get(key, '')), 'invalid ' + key)
     paths = entry['files']
@@ -322,16 +357,20 @@ def verify_core(core, entry, files, date):
             build.get('upstream_repository') == entry['upstream_repository'] and
             build.get('upstream_commit') == entry['upstream_commit'] and
             build.get('legacy_llapi_commit') == entry['legacy_llapi_commit'], 'original source/driver identity mismatch')
-    require(entry['original_outcomes'] == {key: build.get(key) for key in OUTCOME_KEYS}, 'original outcome flags changed')
+    require(entry['original_outcomes'] == {key: build.get(key) for key in outcome_keys(config)}, 'original outcome flags changed')
     require(build.get('candidate_accepted') is False and build.get('stable_accepted') is False and
             build.get('physical_cdc_passed') is False and build.get('hardware_validation') == 'pending' and
             build.get('publication') == 'not_performed', 'experimental-only physical acceptance policy changed')
     hashes, source = verify_source(entry, files, build, config)
-    verify_jobs(entry, files)
+    verify_jobs(entry, files, config)
     verify_functional(config, entry, functional, hashes)
-    parsed = verify_build_reports(entry, reports, build)
+    if core == 'ColecoVision':
+        before = coleco.verify_build_binding(build, reports, functional, source)
+        verify_latest_upstream(entry, before)
+        verify_declared_provenance(before, source['llapi/UPSTREAM.json'], hashes.get('llapi/UPSTREAM.json'), config)
+    parsed = verify_build_reports(entry, reports, build, config)
     latest = build['latest_upstream']
-    verify_declared_provenance(latest, source['llapi/UPSTREAM.json'], hashes.get('llapi/UPSTREAM.json'))
+    verify_declared_provenance(latest, source['llapi/UPSTREAM.json'], hashes.get('llapi/UPSTREAM.json'), config)
     binary = build['generated_rbf']
     member = 'experimental/' + entry['revision'] + '.rbf'
     require(binary.get('archived_as') == member and binary.get('name') == entry['revision'] + '.rbf' and

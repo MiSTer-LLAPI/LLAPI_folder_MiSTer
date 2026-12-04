@@ -10,8 +10,8 @@ import tarfile
 from controller_profiles_experimental import json_bytes, require, sha256, zip_files
 from package_controller_profiles import build_zip
 from console_refresh_experimental import (
-    DESTINATION, MAX_ARCHIVE_BYTES, OUTCOME_KEYS, PACKAGE, ROLES, VALIDATORS,
-    encode_json, experimental_disposition, git_object, require_generated_rbf, source_tree_sha, validate_package, verify_core,
+    DESTINATION, MAX_ARCHIVE_BYTES, PACKAGE, ROLES, VALIDATORS,
+    encode_json, experimental_disposition, git_object, outcome_keys, require_generated_rbf, source_tree_sha, validate_package, verify_core,
 )
 
 
@@ -89,7 +89,7 @@ def prepare_core(core, given, date):
         run_id=str(build['run_id']), run_attempt=str(build['run_attempt']),
         artifact_ids={kind: given[kind + '_artifact_id'] for kind in ('build', 'functional')},
         files=paths, build_json_sha256=sha256(reports['BUILD.json']), excluded_source_paths=excluded,
-        original_outcomes={key: build.get(key) for key in OUTCOME_KEYS},
+        original_outcomes={key: build.get(key) for key in outcome_keys(config)},
         disposition=experimental_disposition(build, json_bytes(reports['TIMING-native.json']),
                                              json_bytes(reports['TIMING-multicorner.json'])),
         rbf={'member': generated['archived_as'], 'bytes': generated['bytes'], 'sha256': generated['sha256'],

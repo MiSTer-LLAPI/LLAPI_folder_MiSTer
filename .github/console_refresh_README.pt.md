@@ -23,13 +23,75 @@ A primeira tentativa, [run 47413861152](https://github.com/MiSTer-LLAPI/SMS_MiST
 
 O ficheiro `console_refresh_inputs_SMS.pending.json` continua a ser um template de preparação recusado pelo empacotador enquanto estiver incompleto. O manifest efetivo está dentro do pacote verificado.
 
+## ColecoVision — pacote verificado e contrato específico
+
+O empacotador também reconhece a receita Coleco publicada em
+[`1525e351`](https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/commit/1525e35196f2dfbcb25159abe736af930f2d9dd1),
+árvore `216bb0b1f717c5c880b0a194b15cfb3c6e6ceb73`. O nome do novo
+binário é `ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf`, distinto
+das entradas Coleco já existentes. O catálogo mantém o pacote SMS e acrescenta
+[LLAPI12-Console-Refresh-ColecoVision-Upstream-Experimental-20261204.zip](LLAPI12-Console-Refresh-ColecoVision-Upstream-Experimental-20261204.zip),
+com **2 038 306 bytes** e SHA256
+`9b05aaf2e6b339e55ef6a66bab40e16bb930515557b28cb15c1d1d3c841ed888`.
+
+| Evidência | Resultado |
+| --- | --- |
+| Upstream incorporado e verificado antes do build | [`af4d36f3440a2b77f75944ad931f8f58622d12a6`](https://github.com/MiSTer-devel/ColecoVision_MiSTer/commit/af4d36f3440a2b77f75944ad931f8f58622d12a6) |
+| GitHub Actions | [Run 47428811699](https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/actions/runs/47428811699), job de validação e compilação concluído com sucesso |
+| Funcional e helpers | 13 suítes funcionais, 35 hashes de fontes conferidos e 25 testes dos helpers PASS |
+| Ferramenta | Quartus 17.0.2 Build 602 Lite Edition, imagem e versão verificadas |
+| Constraints e síntese | SDC nativa e LLAPI OK nas duas análises; dois motores LLAPI sintetizados |
+| Pior setup nativo / multicorner | +0,495 ns / +0,435 ns; cinco categorias aprovadas, quatro cantos multicorner completos |
+| RBF | `ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf`, 2 856 988 bytes |
+| SHA256 do RBF | `658e1ee1cf0ad0b6eb3e07a7b916a4a7acf6ca9e985b3d22066df8058382890e` |
+| Estado | `timing_passed_hardware_pending`; validação física de CDC e hardware pendente |
+
+O pacote inclui as 143 fontes ativas e preserva no inventário os 27 RBFs
+históricos da árvore Git, sem os instalar. Os ZIPs funcional e de build
+permanecem idênticos aos originais de Actions. A instalação simulada dos
+pacotes SMS e Coleco adicionou 28 ficheiros sem colisões e preservou os
+ficheiros anteriores. Esta publicação experimental não altera os estados
+`candidate_accepted`, `stable_accepted` ou `physical_cdc_passed`.
+
+O contrato SMS mantém os mesmos mirrors, nomes, outcomes e dois jobs. Coleco
+tem uma política separada em `console_refresh_coleco.py`:
+
+- Exige o único job `validate-and-compile`, ligado ao mesmo commit, run e
+  attempt, com os passos de helpers, funcional e upstream concluídos com
+  sucesso e pela ordem prevista antes da compilação. Um passo ausente,
+  duplicado, omitido ou falhado é rejeitado.
+- Exige exatamente os 13 casos funcionais e o inventário de 35 fontes da
+  receita Coleco. A ausência dos campos específicos do schema SMS não é
+  interpretada como aprovação genérica de qualquer relatório.
+- Confere que o recibo funcional copiado dentro do ZIP de build é idêntico
+  ao recibo do ZIP funcional original e ao seu SHA256 em `BUILD.json`.
+  `functional_passed` participa na aceitação combinada; timing positivo não
+  compensa uma validação funcional falhada.
+- Preserva o contrato raw48, duas portas, 102 limites de 8 ns, o recibo de
+  upstream anterior ao pull e a alteração explícita de QSF Standard para
+  Lite. O QSF guardado antes e depois do build tem de coincidir com a fonte.
+- Verifica as seis chaves de proveniência Coleco e o hash de todo o manifest,
+  sem aceitar em seu lugar o schema de proveniência SMS.
+
+Os ficheiros `evidence.py`, `quartus_runner.py`, `functional.py` e
+`latest_upstream.py` em `console_refresh_coleco_helpers/` são cópias exatas
+dos helpers compilados na receita Coleco. As fontes do build têm de conter
+esses mesmos bytes. Não se executa código recebido dentro de um pacote:
+usam-se apenas os mirrors revistos que acompanham o instalador.
+
+Os percursos de arquivo, a verificação da árvore Git, os destinos permitidos
+e a proteção dos ficheiros existentes são comuns. Os relatórios originais
+continuam a determinar se o binário passou timing ou constitui apenas um
+diagnóstico com timing negativo. Nenhum contrato altera para verdadeiro os
+estados de aceitação física, de hardware ou estável.
+
 ## Destino e preservação do catálogo
 
 O destino público é **`_SNAC+LLAPI Enhanced/_Experimental`**, conforme pedido do utilizador. O updater monta temporariamente `_LLAPI Enhanced/_Experimental` e renomeia a pasta antes de gerar o índice. O novo instalador corre depois das renomeações SNES NTT e antes dessa mudança de pasta.
 
 Os pacotes só acrescentam ficheiros nesses destinos e na documentação própria. Uma entrada já existente com bytes diferentes é recusada antes de qualquer escrita. Uma repetição com os mesmos bytes é permitida. Os scripts e contratos dos pacotes anteriores permanecem intactos, incluindo os clássicos e os nomes **SNES NTT**.
 
-O nome desta entrada é `SMS_LLAPI12_Experimental_20261204.rbf`. Futuras consolas/variantes exigem uma entrada explícita em `VALIDATORS`, com o seu contrato de testes, relatórios e nome; acrescentar um nome ao manifest não ativa um core sem revisão.
+As entradas desta atualização são `SMS_LLAPI12_Experimental_20261204.rbf` e `ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf`. Futuras consolas/variantes exigem uma entrada explícita em `VALIDATORS`, com o seu contrato de testes, relatórios e nome; acrescentar um nome ao manifest não ativa um core sem revisão.
 
 ## Comprovativos necessários para selar um pacote
 
@@ -73,7 +135,7 @@ O recibo produzido contém o SHA256 real do pacote. Só então acrescentar a ent
 Verificar e instalar primeiro num diretório temporário. A instalação de todos os pacotes é validada antes de escrever ficheiros. Manter as limitações e os resultados originais no manifest e no resumo produzido.
 
 ```bash
-python3 .github/tests/test_console_refresh_experimental.py
+python3 -B -m unittest discover -s .github/tests -p 'test_console_refresh*.py' -v
 python3 .github/console_refresh_experimental.py verify \
   --catalog .github/console_refresh_packages.json
 ```

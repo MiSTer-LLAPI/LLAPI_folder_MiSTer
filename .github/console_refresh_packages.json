@@ -5,6 +5,10 @@
     {
       "archive": "LLAPI12-Console-Refresh-SMS-Experimental-20261204.zip",
       "sha256": "f409f28d111ef10398b00c53eb2574381837da824d01381f89eb45bf5eb7d290"
+    },
+    {
+      "archive": "LLAPI12-Console-Refresh-ColecoVision-Upstream-Experimental-20261204.zip",
+      "sha256": "9b05aaf2e6b339e55ef6a66bab40e16bb930515557b28cb15c1d1d3c841ed888"
     }
   ]
 }
