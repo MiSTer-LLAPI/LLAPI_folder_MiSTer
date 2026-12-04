@@ -2,13 +2,24 @@
 
 **Auditoria: 4 de dezembro de 2026. Âmbito: 17 projetos, 20 variantes regulares.** O objetivo é integrar o upstream atual de cada core e o transporte LLAPI 1.2, preservando perfis, periféricos e variantes existentes. [inventory.json](inventory.json) contém SHAs completos, ramos, URLs, cabos, proveniência e estado de validação.
 
-## Estado atual
+## Estado atual — 4 de dezembro, 20:00 UTC/Lisboa
 
-**SMS é o piloto em desenvolvimento, com fontes em publicação.** O driver RTL e os helpers já foram publicados no ramo `feature/llapi12-upstream-refresh`; a integração, os testes e o workflow estão a ser enviados e revistos. Existe o [draft PR #3](https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/3).
+**SMS é o piloto em desenvolvimento, com as fontes e o workflow publicados.** RTL, testes, helpers de build, documentação, `SMS.sv` e `files.qip` foram enviados e conferidos byte a byte pelo responsável da integração. O [merge 0b7a08a3](https://github.com/MiSTer-LLAPI/SMS_MiSTer/commit/0b7a08a3d9370e1b4ca01bcfdc0b1ec75abbed17) preserva o histórico LLAPI original; seguiram-se a remoção do driver legado sem uso e a limpeza das definições geradas antigas. O head observado do ramo `feature/llapi12-upstream-refresh` é [3385733f](https://github.com/MiSTer-LLAPI/SMS_MiSTer/commit/3385733fae6d6406d78c8324e7eee60ccb6a5d5e), que publica o workflow. O [draft PR #3](https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/3) permanece aberto.
 
-**Nove suites de base passaram** no snapshot das 19:41 UTC/Lisboa de 4 de dezembro. A revisão da integração continua em curso, incluindo verificações adicionais do encaminhamento USB/periféricos. Esse resultado de base não constitui aprovação final da revisão que está a ser publicada.
+**Nove suites de base passaram**, incluindo a correção que distingue Start do Mega Drive de Pause do SMS. Também passaram **2/2 verificações dirigidas ao encaminhamento dos periféricos nativos**, após a correção USB gun/paddle. São resultados funcionais comunicados pelo responsável da integração. No [run 47413861152](https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47413861152), o job `validate` está em execução e a compilação dependente ainda não começou, no snapshot das 20:00. O inventário conserva os hashes do snapshot de base e identifica o seu âmbito.
 
-**Ainda não houve compilação Quartus, aprovação de timing/CDC físico, teste em hardware, geração ou publicação de um novo RBF deste piloto. O Update All não foi atualizado por esta ronda.** Os RBFs experimentais já existentes pertencem ao trabalho anterior.
+**Neste snapshot ainda não houve compilação Quartus, aprovação de timing/CDC físico, teste em hardware, geração ou publicação de um novo RBF deste piloto. O Update All não foi atualizado por esta ronda.** Os RBFs experimentais já existentes pertencem ao trabalho anterior; consultar o run para o estado posterior.
+
+## Destino no Update All
+
+**Todos os novos builds desta migração e das novas consolas ficam em `_SNAC+LLAPI Enhanced`**, conforme a preferência explícita do utilizador. Os caminhos foram confirmados na [distribuição b6999563](https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/tree/b699956320ded6c2061752d6ba15348889826cac/_SNAC%2BLLAPI%20Enhanced).
+
+| Estado do build | Destino |
+| --- | --- |
+| Experimental, incluindo validação física pendente | `_SNAC+LLAPI Enhanced/_Experimental` |
+| Consola validada e aprovada para promoção | `_SNAC+LLAPI Enhanced/_Console` |
+
+Identificar **LLAPI12 e a variante** no ficheiro/manifest, incluindo 80MHz, Accuracy, Single/Dual SDRAM ou rumble quando aplicável. O padrão proposto é `{Core}[_Variante]_LLAPI12_Experimental_YYYYMMDD.rbf`; o manifest explicita também a variante normal. Manter **SNES NTT** no nome da variante NTT. Os clássicos em `_LLAPI` permanecem disponíveis; esta migração acrescenta os builds em Enhanced. Esta revisão publica apenas o plano: não adiciona RBFs nem altera a base do updater.
 
 ## Versão do driver e atualização do core são verificações separadas
 
@@ -22,7 +33,7 @@ As 20 variantes são os RBFs de consola diretamente em `_LLAPI`: 17 projetos mai
 
 | Projeto | Variantes regulares | Upstream auditado | Base de integração | Commits a rever |
 | --- | --- | --- | --- | --- |
-| SMS | normal | [bb77fbd8](https://github.com/MiSTer-devel/SMS_MiSTer/tree/bb77fbd8deca57e384d276e0ddb0454ee0242d32) | piloto local; integração dos 76 commits | 0 na base local auditada |
+| SMS | normal | [bb77fbd8](https://github.com/MiSTer-devel/SMS_MiSTer/tree/bb77fbd8deca57e384d276e0ddb0454ee0242d32) | piloto publicado; integração dos 76 commits | 0 na base auditada |
 | MegaCD | normal | [a3a3da81](https://github.com/MiSTer-devel/MegaCD_MiSTer/tree/a3a3da81d04b22533def34f26eb9d748be9d2d0c) | legado `9ab86b18` | 5 |
 | TurboGrafx16 | normal | [827d45f4](https://github.com/MiSTer-devel/TurboGrafx16_MiSTer/tree/827d45f45799b8ab3a536510847f2108a92e81bd) | legado `28c46a25` | 5 |
 | ColecoVision | normal | [af4d36f3](https://github.com/MiSTer-devel/ColecoVision_MiSTer/tree/af4d36f3440a2b77f75944ad931f8f58622d12a6) | perfis 1.2 `01d9247c` | 4 |
@@ -67,7 +78,7 @@ Reutilizar em especial:
 
 ## Prioridade das novas consolas
 
-**Vectrex é a primeira nova integração**, porque o cabo está confirmado e o comando é documentado. [VEC=5 na API](https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit); [botões físicos 1–4→HID1–4](https://cdn.shopify.com/s/files/1/0674/4742/3196/files/vec_480x480.png?v=1712172889). O [relatório LLAPI](https://bliss-box.com/pages/integration) transporta X/Y nos bytes 4/5. Usar analógico contínuo e verificar centro, escala/polaridade e dois jogadores; preservar P2 VecVoice. O upstream atual exige SDRAM ≥ 32 MB.
+**Vectrex é a primeira nova integração**, porque o cabo está confirmado e o comando é documentado. [VEC=5 na API](https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit); [botões físicos 1–4→HID1–4](https://cdn.shopify.com/s/files/1/0674/4742/3196/files/vec_480x480.png?v=1712172889). O [relatório LLAPI](https://bliss-box.com/pages/integration) transporta X/Y nos bytes 4/5. Usar analógico contínuo e verificar centro, escala/polaridade e quatro botões, primeiro numa porta e depois em duas quando existir um segundo conjunto de ensaio. Preservar P2 VecVoice. O [upstream auditado](https://github.com/MiSTer-devel/Vectrex_MiSTer/tree/33a82999e2ffaede20e50693db469bf9b0f57705) exige SDRAM ≥ 32 MB. A integração está em preparação isolada; não há build ou publicação deste novo port.
 
 | Candidato | Condição para avançar |
 | --- | --- |
@@ -81,10 +92,10 @@ Estes seis candidatos constam da [lista oficial de consolas](https://mister-deve
 
 ## Sequência e critérios
 
-1. **Concluir SMS**: terminar a publicação e revisão de integração/testes/workflow, validar o commit publicado por CI, depois build, timing/CDC físico e ensaio com cabo DB9/BlisSTer ou GPA. Preservar USB e os modos SNAC/Gear2Gear.
-2. **Migrações menores**: MegaCD, TurboGrafx16, Coleco e Gameboy/GBA, conforme material de ensaio disponível. Coleco reutiliza 1.2; GBA Accuracy mantém validação própria.
+1. **Concluir SMS**: acompanhar a validação CI do commit remoto, depois build, timing/CDC físico e ensaio com cabo DB9/BlisSTer ou GPA. Usar SMS ID22 e Mega Drive ID20/21 com o cabo DB9 documentado; verificar Pause/Start, USB, gun/paddle e os modos SNAC/Gear2Gear. Registar o modelo e firmware do adaptador usado.
+2. **Migrações menores**: Coleco (4 commits), MegaCD e TurboGrafx16 (5 cada), depois Gameboy/GBA, conforme material de ensaio disponível. Coleco reutiliza 1.2 e a família DB9; o cabo PCE/TG16 depende do conector do comando. GBA Accuracy mantém validação própria.
 3. **Integrações intermédias**: MegaDrive, 32X, SGB e NES; rever clocks e periféricos.
 4. **Validação dedicada**: SNES NTT, Lynx/ComLynx, Atari7800, N64 rumble/80MHz, Saturn Single/Dual e PSX rumble. Rever NeoGeo Enhanced em paralelo sem refazer o port.
 5. **Novos cores**: Vectrex primeiro; Channel F condicionado ao cabo; restantes com comandos alternativos explicitamente identificados.
 
-Em cada core, preservar snapshots coerentes, libertação de botões em reset/OSD/desconexão e um único proprietário de USER I/O. Guide informa o que está ligado; deteção não altera automaticamente a escolha de perfil emulado do utilizador. Os novos RBFs seguem para experimental identificados como LLAPI 1.2, com manifest e estado real de validação; a existência de um RBF não transforma uma falha de timing numa aprovação. Manter a designação **SNES NTT** para a variante correspondente.
+Em cada core, preservar snapshots coerentes, libertação de botões em reset/OSD/desconexão e um único proprietário de USER I/O. Guide informa o que está ligado; deteção não altera automaticamente a escolha de perfil emulado do utilizador. Registar no manifest adaptador/firmware, comando/cabo, variante, SHA upstream, testes, limitações e hash do RBF. Os novos RBFs experimentais seguem para **`_SNAC+LLAPI Enhanced/_Experimental`**, identificados como **LLAPI12**, com estado real de validação; a existência de um RBF não transforma uma falha de timing numa aprovação.

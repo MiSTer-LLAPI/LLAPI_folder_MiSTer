@@ -50,13 +50,13 @@
     "repository": "MiSTer-LLAPI/SMS_MiSTer",
     "branch": "feature/llapi12-upstream-refresh",
     "remote_branch_created": true,
-    "branch_status_source": "confirmação do responsável da tarefa; nome também presente no checkout local",
+    "branch_status_source": "head e draft PR confirmados via conector; publicação e conferência de bytes comunicadas pelo responsável da integração",
     "parents": [
       "de92ad2b4a40391d41eacb5e0ce681fa9ef27e47",
       "bb77fbd8deca57e384d276e0ddb0454ee0242d32"
     ],
     "functional_validation": {
-      "scope": "snapshot de base anterior à conclusão da revisão de integração; não é aprovação final",
+      "scope": "9 suites de base PASS; hashes abaixo pertencem ao snapshot de base. 2/2 verificações dirigidas de encaminhamento nativo PASS após guard USB gun/paddle; resultados funcionais não aprovam Quartus/timing/hardware.",
       "checked_at": "2026-12-04T19:41:58.013002+00:00",
       "suites_total": 9,
       "suites_passed": 9,
@@ -115,8 +115,18 @@
         "llapi/tests/tb_snapshot_cdc.sv": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400",
         "llapi/tests/test_cdc_constraints.tcl": "11d66288fb30e32d0c1a3a8ea6ab9211e22ea1a11b3a62eadca1d7ff482faa86"
       },
-      "integration_review_status": "em curso; verificações adicionais de encaminhamento USB/periféricos e revisão das alterações pendentes",
-      "final_validation_complete": false
+      "integration_review_status": "Correções MD Start versus SMS Pause e encaminhamento USB gun/paddle concluídas; validação CI do commit remoto em execução.",
+      "final_validation_complete": false,
+      "targeted_native_routing": {
+        "total": 2,
+        "passed": 2,
+        "basis": "Resultado comunicado pelo responsável da integração após a correção USB gun/paddle; não reinterpretar como aprovação física."
+      },
+      "base_corrections": [
+        "Start Mega Drive não aciona Pause SMS",
+        "Encaminhamento correto dos pares USB gun/paddle"
+      ],
+      "remote_commit_ci_verified": false
     },
     "quartus_compiled": false,
     "timing_accepted": false,
@@ -125,17 +135,58 @@
     "new_rbf_generated": false,
     "new_rbf_published": false,
     "update_all_changed_by_this_refresh": false,
-    "next": "Concluir publicação e revisão da integração/testes/workflow, validar o commit publicado por CI; depois Quartus/timing/CDC físico e hardware, antes de preparar novo RBF experimental.",
-    "source_upload_status": "em curso: driver RTL e helpers publicados no feature; integração, testes e workflow ainda a enviar/rever",
-    "complete_source_published": false,
+    "next": "Concluir validação CI no run 47413861152; depois Quartus/timing/CDC físico e hardware, antes de preparar RBF LLAPI12 em _SNAC+LLAPI Enhanced/_Experimental.",
+    "source_upload_status": "RTL, testes, helpers, documentação, SMS.sv e files.qip publicados e conferidos; histórico LLAPI preservado por merge; workflow publicado no commit 3385733f",
+    "complete_source_published": true,
     "initial_local_source_tree": "9144ab36b0b3078cbc5744ec78b52905e80a8426",
     "initial_local_source_tree_note": "Snapshot inicial; não representa a revisão atual em curso.",
     "source_publication": {
       "driver_rtl_and_helpers_published": true,
-      "integration_tests_workflow_complete": false,
+      "integration_tests_workflow_complete": true,
       "draft_pr": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/pull/3",
-      "observed_pr_head": "582a5ed3c0024e7f0775be51ba319727445355e2",
-      "basis": "estado comunicado pelo responsável da tarefa; draft PR confirmado via conector"
+      "observed_pr_head": "3385733fae6d6406d78c8324e7eee60ccb6a5d5e",
+      "basis": "Estado de publicação e conferência de bytes comunicado pelo responsável da integração; commits, workflow e run no head 3385733f confirmados via conector.",
+      "integration_and_tests_published": true,
+      "documentation_published": true,
+      "top_and_qip_published": true,
+      "byte_verification": "Fontes publicadas conferidas byte a byte pelo responsável da integração; estado não equivale a aprovação Quartus.",
+      "workflow_published": true,
+      "legacy_history_merge": "0b7a08a3d9370e1b4ca01bcfdc0b1ec75abbed17",
+      "legacy_history_merge_url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/commit/0b7a08a3d9370e1b4ca01bcfdc0b1ec75abbed17",
+      "observed_head_url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/commit/3385733fae6d6406d78c8324e7eee60ccb6a5d5e",
+      "observed_head_change": "Build and verify the complete SMS upstream refresh with LLAPI 1.2",
+      "workflow_path": ".github/workflows/llapi12-upstream-refresh.yml",
+      "workflow_blob": "c4a5c6db4e79fa0f10d3c8732e4bbdccb3a109b1",
+      "workflow_url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/blob/3385733fae6d6406d78c8324e7eee60ccb6a5d5e/.github/workflows/llapi12-upstream-refresh.yml",
+      "cleanup_commits": [
+        "22d0d3d7ee3b2cd892d17a895432b212ffde2cbe",
+        "6ffd6608898e733702eef35604df6e1827e15a6e"
+      ]
+    },
+    "published_feature_head": "3385733fae6d6406d78c8324e7eee60ccb6a5d5e",
+    "published_legacy_history_merge": "0b7a08a3d9370e1b4ca01bcfdc0b1ec75abbed17",
+    "planned_distribution": {
+      "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+      "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+      "driver_label": "LLAPI12",
+      "preserve_existing_classic": true,
+      "status": "destino planeado; não constitui publicação de novo RBF"
+    },
+    "status_snapshot_at": "2026-12-04T20:00:17Z",
+    "ci_run": {
+      "id": 47413861152,
+      "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47413861152",
+      "head_sha": "3385733fae6d6406d78c8324e7eee60ccb6a5d5e",
+      "status": "in_progress",
+      "conclusion": null,
+      "checked_at": "2026-12-04T20:00:17Z",
+      "validate_job": {
+        "id": 145324285223,
+        "status": "in_progress",
+        "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/actions/runs/47413861152/job/145324285223"
+      },
+      "quartus_compile_started": false,
+      "snapshot_note": "Consultar o run para o estado posterior; um run iniciado não equivale a validação ou compilação aprovada."
     }
   },
   "projects": [
@@ -173,12 +224,13 @@
             "url": "https://github.com/MiSTer-LLAPI/SMS_MiSTer/tree/de92ad2b4a40391d41eacb5e0ce681fa9ef27e47"
           },
           "upstream_only_commits_from_legacy": 76,
-          "catalogue_path": "_LLAPI/SMS_LLAPI_20250215.rbf"
+          "catalogue_path": "_LLAPI/SMS_LLAPI_20250215.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [],
       "source_audit": "SMS_MiSTer/llapi/UPSTREAM.json",
-      "refresh_status": "fontes em publicação: driver RTL/helpers no feature; integração/testes/workflow em curso; 9 suites de base PASS, revisão de integração em curso, sem Quartus",
+      "refresh_status": "fontes/testes/helpers/documentação/workflow publicados; merge LLAPI 0b7a08a3 preservado, head 3385733f; 9 suites de base PASS + 2/2 dirigidas; CI validate em execução às 20:00 UTC; Quartus/hardware pendentes; sem novo RBF",
       "binary_source_binding": "Não deduzido do nome/data do RBF antigo",
       "implementation_note_pt": "Piloto: quatro modos USER I/O explícitos; conservar SNAC, Gear2Gear, USB e ID22 SMS / IDs20–21 Mega Drive.",
       "priority_group": 0,
@@ -196,7 +248,15 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      },
+      "published_feature_head": "3385733fae6d6406d78c8324e7eee60ccb6a5d5e"
     },
     {
       "project": "MegaCD",
@@ -234,7 +294,8 @@
             "url": "https://github.com/MiSTer-LLAPI/MegaCD_MiSTer/tree/9ab86b1829721938e30cc1b9a448c43ae9881b7e"
           },
           "upstream_only_commits_from_legacy": 5,
-          "catalogue_path": "_LLAPI/MegaCD_LLAPI_20251205.rbf"
+          "catalogue_path": "_LLAPI/MegaCD_LLAPI_20251205.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [],
@@ -257,7 +318,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "TurboGrafx16",
@@ -295,7 +363,8 @@
             "url": "https://github.com/MiSTer-LLAPI/TurboGrafx16_MiSTer/tree/28c46a2550f4268bc61d009af12a96b8f2955181"
           },
           "upstream_only_commits_from_legacy": 5,
-          "catalogue_path": "_LLAPI/TurboGrafx16_LLAPI_20251204.rbf"
+          "catalogue_path": "_LLAPI/TurboGrafx16_LLAPI_20251204.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [],
@@ -325,7 +394,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "ColecoVision",
@@ -363,7 +439,8 @@
             "url": "https://github.com/MiSTer-LLAPI/ColecoVision_MiSTer/tree/3f78d7fa4ebdd8aafc83eb49d815721ca0615954"
           },
           "upstream_only_commits_from_legacy": 4,
-          "catalogue_path": "_LLAPI/ColecoVision_LLAPI_20250214.rbf"
+          "catalogue_path": "_LLAPI/ColecoVision_LLAPI_20250214.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [
@@ -398,7 +475,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "Gameboy",
@@ -436,7 +520,8 @@
             "url": "https://github.com/MiSTer-LLAPI/Gameboy_MiSTer/tree/3cc0566c47fd971b05e21cf646846820a26fca54"
           },
           "upstream_only_commits_from_legacy": 11,
-          "catalogue_path": "_LLAPI/Gameboy_LLAPI_20251204.rbf"
+          "catalogue_path": "_LLAPI/Gameboy_LLAPI_20251204.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [],
@@ -466,7 +551,14 @@
           ],
           "role": "comando alternativo"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "GBA",
@@ -504,7 +596,8 @@
             "url": "https://github.com/MiSTer-LLAPI/GBA_MiSTer/tree/5b37c507cbfd0f4366024aaddd8637b8e2279683"
           },
           "upstream_only_commits_from_legacy": 6,
-          "catalogue_path": "_LLAPI/GBA_LLAPI_20251205.rbf"
+          "catalogue_path": "_LLAPI/GBA_LLAPI_20251205.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         },
         {
           "variant": "Accuracy",
@@ -523,7 +616,8 @@
             "url": "https://github.com/MiSTer-LLAPI/GBA_MiSTer/tree/b30ab8fe7a4e43e51f0ec1fb348fc36961a8d116"
           },
           "upstream_only_commits_from_legacy": 0,
-          "catalogue_path": "_LLAPI/GBA_accuracy_LLAPI_20251205.rbf"
+          "catalogue_path": "_LLAPI/GBA_accuracy_LLAPI_20251205.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [],
@@ -561,7 +655,14 @@
           "default_upstream_only_commits": 16,
           "note_pt": "Avaliar e integrar atualizações compatíveis do ramo principal, preservando a variante; zero face ao ramo antigo não significa estar atualizado face ao ramo principal."
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "MegaDrive",
@@ -599,7 +700,8 @@
             "url": "https://github.com/MiSTer-LLAPI/MegaDrive_MiSTer/tree/9d00b8c6f5116e2425d65d2a3d06296270055f90"
           },
           "upstream_only_commits_from_legacy": 14,
-          "catalogue_path": "_LLAPI/MegaDrive_LLAPI_20250711.rbf"
+          "catalogue_path": "_LLAPI/MegaDrive_LLAPI_20250711.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [],
@@ -622,7 +724,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "S32X",
@@ -660,7 +769,8 @@
             "url": "https://github.com/MiSTer-LLAPI/S32X_MiSTer/tree/d6fe3b43f82342112a9f94d0e30c35b6db353e5b"
           },
           "upstream_only_commits_from_legacy": 20,
-          "catalogue_path": "_LLAPI/S32X_LLAPI_20251206.rbf"
+          "catalogue_path": "_LLAPI/S32X_LLAPI_20251206.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [],
@@ -683,7 +793,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "SGB",
@@ -721,7 +838,8 @@
             "url": "https://github.com/MiSTer-LLAPI/SGB_MiSTer/tree/d910bf9ca634eb31aeae4bee7de739b002d629bd"
           },
           "upstream_only_commits_from_legacy": 14,
-          "catalogue_path": "_LLAPI/SGB_LLAPI_20250209.rbf"
+          "catalogue_path": "_LLAPI/SGB_LLAPI_20250209.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [],
@@ -744,7 +862,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "NES",
@@ -782,7 +907,8 @@
             "url": "https://github.com/MiSTer-LLAPI/NES_MiSTer/tree/153f7f5877cecd36643c9663056297cbc3d2131a"
           },
           "upstream_only_commits_from_legacy": 25,
-          "catalogue_path": "_LLAPI/NES_LLAPI_20251206.rbf"
+          "catalogue_path": "_LLAPI/NES_LLAPI_20251206.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [
@@ -818,7 +944,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "SNES",
@@ -856,7 +989,8 @@
             "url": "https://github.com/MiSTer-LLAPI/SNES_MiSTer/tree/a922e326af44459ce9e766fcdecda12f3f0a1939"
           },
           "upstream_only_commits_from_legacy": 60,
-          "catalogue_path": "_LLAPI/SNES_LLAPI_20251204.rbf"
+          "catalogue_path": "_LLAPI/SNES_LLAPI_20251204.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [
@@ -892,7 +1026,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "AtariLynx",
@@ -930,7 +1071,8 @@
             "url": "https://github.com/MiSTer-LLAPI/AtariLynx_MiSTer/tree/3cff3fe990bfee057ff778891f950395cf4d0bd6"
           },
           "upstream_only_commits_from_legacy": 6,
-          "catalogue_path": "_LLAPI/AtariLynx_LLAPI_20250215.rbf"
+          "catalogue_path": "_LLAPI/AtariLynx_LLAPI_20250215.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [],
@@ -960,7 +1102,14 @@
           ],
           "role": "comando alternativo"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "Atari7800",
@@ -998,7 +1147,8 @@
             "url": "https://github.com/MiSTer-LLAPI/Atari7800_MiSTer/tree/d28695c4457242486f195028e81c8ff17fa5aa6a"
           },
           "upstream_only_commits_from_legacy": 84,
-          "catalogue_path": "_LLAPI/Atari7800_LLAPI_20250209.rbf"
+          "catalogue_path": "_LLAPI/Atari7800_LLAPI_20250209.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [
@@ -1033,7 +1183,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "N64",
@@ -1071,7 +1228,8 @@
             "url": "https://github.com/MiSTer-LLAPI/N64_MiSTer/tree/4123c3e4cb077effb039e246d6f7c31ee96c608c"
           },
           "upstream_only_commits_from_legacy": 15,
-          "catalogue_path": "_LLAPI/N64_LLAPI_20251207.rbf"
+          "catalogue_path": "_LLAPI/N64_LLAPI_20251207.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         },
         {
           "variant": "80MHz",
@@ -1090,7 +1248,8 @@
             "url": "https://github.com/MiSTer-LLAPI/N64_MiSTer/tree/571d85b3f635449eab5592a903251bda08dd3035"
           },
           "upstream_only_commits_from_legacy": 0,
-          "catalogue_path": "_LLAPI/N64_80MHz_LLAPI_20251207.rbf"
+          "catalogue_path": "_LLAPI/N64_80MHz_LLAPI_20251207.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [
@@ -1152,7 +1311,14 @@
           "default_upstream_only_commits": 26,
           "note_pt": "Avaliar e integrar atualizações compatíveis do ramo principal, preservando a variante; zero face ao ramo antigo não significa estar atualizado face ao ramo principal."
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "Saturn",
@@ -1190,7 +1356,8 @@
             "url": "https://github.com/MiSTer-LLAPI/Saturn_MiSTer/tree/bd82d9ac2165c3a33acc0b643e94b477372465fc"
           },
           "upstream_only_commits_from_legacy": 59,
-          "catalogue_path": "_LLAPI/Saturn_LLAPI_20261028.rbf"
+          "catalogue_path": "_LLAPI/Saturn_LLAPI_20261028.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         },
         {
           "variant": "Dual SDRAM",
@@ -1209,7 +1376,8 @@
             "url": "https://github.com/MiSTer-LLAPI/Saturn_MiSTer/tree/bd82d9ac2165c3a33acc0b643e94b477372465fc"
           },
           "upstream_only_commits_from_legacy": 59,
-          "catalogue_path": "_LLAPI/Saturn_DS_LLAPI_20261028.rbf"
+          "catalogue_path": "_LLAPI/Saturn_DS_LLAPI_20261028.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [
@@ -1245,7 +1413,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "PSX",
@@ -1283,7 +1458,8 @@
             "url": "https://github.com/MiSTer-LLAPI/PSX_MiSTer/tree/1219f129ab1623363af8525baf4c1cfcb1006837"
           },
           "upstream_only_commits_from_legacy": 84,
-          "catalogue_path": "_LLAPI/PSX_LLAPI_20251206.rbf"
+          "catalogue_path": "_LLAPI/PSX_LLAPI_20251206.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [
@@ -1318,7 +1494,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "NeoGeo",
@@ -1356,7 +1539,8 @@
             "url": "https://github.com/MiSTer-LLAPI/NeoGeo_MiSTer/tree/cb73174807bfbeb64f10412b87c20b8114a9f7a5"
           },
           "upstream_only_commits_from_legacy": 12,
-          "catalogue_path": "_LLAPI/NeoGeo_LLAPI_20251206.rbf"
+          "catalogue_path": "_LLAPI/NeoGeo_LLAPI_20251206.rbf",
+          "refresh_destination": "_SNAC+LLAPI Enhanced/_Experimental"
         }
       ],
       "reusable_integrations": [
@@ -1392,7 +1576,14 @@
           ],
           "role": "comando da família original"
         }
-      ]
+      ],
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     }
   ],
   "additional_existing_experimentals": [
@@ -1413,13 +1604,27 @@
       "source_sha": "c16632f952811a60b66c6cbf1b54a23bd14bd112",
       "driver": "legado+rumble, não Enhanced1.2",
       "reference": "https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/blob/main/docs/PSX-LLAPI-Experimental/AVAILABLE-BUILDS.md",
-      "counted_in_regular20": false
+      "counted_in_regular20": false,
+      "future_refresh_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "project": "NeoGeo",
       "catalogue_path": "_SNAC+LLAPI Enhanced/_Console/NeoGeo_Turbo_20261127.rbf",
       "source_binary_binding_reaudited": false,
-      "counted_in_regular20": false
+      "counted_in_regular20": false,
+      "future_refresh_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     }
   ],
   "hardware_policy": {
@@ -1432,7 +1637,24 @@
     "gpa_llapi_path": "comando -> cabo correspondente -> GPA -> Level Shifter LLAPI -> USER I/O -> core LLAPI",
     "blisster_path": "comando -> cabo correspondente -> BlisSTer -> ligação LLAPI ao MiSTer",
     "usb_triple_path": "Triple Daemon -> USB/HPS; não contabilizar como LLAPI",
-    "four_play_advanced": "LLAPI em modo1 jogador; manual exclui LLAPI em modo4 jogadores"
+    "four_play_advanced": "LLAPI em modo1 jogador; manual exclui LLAPI em modo4 jogadores",
+    "suggested_test_manifest_fields": [
+      "adaptador e modelo",
+      "versão de firmware",
+      "comando e modelo",
+      "cabo e conector",
+      "portas/jogadores ensaiados",
+      "variante do core",
+      "SHA upstream",
+      "resultados e limitações",
+      "hash do RBF"
+    ],
+    "suggestions_pt": [
+      "Reutilizar a família DB9 documentada para o piloto SMS e, quando existir material de ensaio, MegaDrive/MegaCD/32X/Coleco/Atari. Confirmar cada comando e perfil; o conector por si só não prova compatibilidade.",
+      "Vectrex é a primeira nova integração: cabo confirmado pelo utilizador, analógicos X/Y contínuos e quatro botões. Testar centro, extremos, polaridade, OSD, reset e reconexão antes de anunciar validação física.",
+      "Channel F fica condicionado à confirmação do cabo/modelo, ID e mapa completo. O suporte de firmware documentado não confirma que o cabo está disponível.",
+      "Portáteis com controlos integrados podem usar perfis alternativos SNES/PSX. Em WonderSwan, cobrir os dois grupos direcionais e rotação; não tratar cabos link como cabos de comando."
+    ]
   },
   "new_console_candidates": [
     {
@@ -1460,7 +1682,7 @@
         "enum": "VEC",
         "source": "https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit"
       },
-      "proposal_status": "Propose as first new core; no core implementation or hardware testing in this audit",
+      "proposal_status": "Primeira nova integração; preparação isolada autorizada em curso por outro responsável. Sem build, publicação de RBF ou ensaio físico neste snapshot.",
       "alternate_controller_route": "Analogue PlayStation controller through cable14084 is a separate possible profile; implementation and hardware tests required",
       "requirements": [
         "Use continuous analogue X/Y, not HAT-only directions",
@@ -1479,9 +1701,21 @@
           "https://cdn.shopify.com/s/files/1/0674/4742/3196/files/vec_480x480.png?v=1712172889",
           "https://bliss-box.com/pages/manual_gpa",
           "https://bliss-box.com/pages/integration"
-        ]
+        ],
+        "axis_centre_convention": "Raw 0x80 corresponde a zero signed nos ports LLAPI originais PSX/N64/Saturn; centro, escala e polaridade físicos Vectrex continuam por medir."
       },
-      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed.",
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      },
+      "test_hardware_order": [
+        "Primeiro uma porta com o cabo confirmado pelo utilizador",
+        "Segundo jogador quando existir um segundo conjunto completo de ensaio; não assumir quantidade de comandos/cabos"
+      ]
     },
     {
       "core": "Channel F",
@@ -1515,7 +1749,14 @@
       ],
       "native_link_constraint": "Bridge documentation listing planned Channel F output is unrelated to reading a Channel F controller",
       "native_mapping": null,
-      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed.",
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "core": "Odyssey2 / Videopac",
@@ -1544,7 +1785,14 @@
       ],
       "native_link_constraint": null,
       "native_mapping": null,
-      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed.",
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "core": "Pokemon Mini",
@@ -1573,7 +1821,14 @@
       ],
       "native_link_constraint": "IR/link functions are not a controller-cable route; upstream IR is absent",
       "native_mapping": null,
-      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed.",
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "core": "WonderSwan",
@@ -1602,7 +1857,14 @@
       ],
       "native_link_constraint": "Native serial link is console communication. Upstream SNAC link uses USER_OUT[1]/USER_IN[2], conflicting with LLAPI; HPS UART alternative exists",
       "native_mapping": null,
-      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed.",
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     },
     {
       "core": "SuperVision",
@@ -1630,7 +1892,14 @@
       ],
       "native_link_constraint": "Upstream maps link data/direction to USER_IO[3:0]; a link cable is not a controller cable",
       "native_mapping": null,
-      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed."
+      "publication_absence_scope": "No entry in current LLAPI distribution catalogue; no same-name public MiSTer-LLAPI repository; no LLAPI path in current upstream tree. Not a claim that no third-party fork ever existed.",
+      "planned_distribution": {
+        "experimental": "_SNAC+LLAPI Enhanced/_Experimental",
+        "after_validation": "_SNAC+LLAPI Enhanced/_Console",
+        "driver_label": "LLAPI12",
+        "preserve_existing_classic": true,
+        "status": "destino planeado; não constitui publicação de novo RBF"
+      }
     }
   ],
   "execution_order": [
@@ -1639,18 +1908,18 @@
       "items": [
         "SMS"
       ],
-      "reason": "Concluir o piloto atual e validar o fluxo antes de repetir."
+      "reason": "Concluir CI/build/validação do piloto SMS antes de repetir o fluxo. Fontes e workflow publicados; validar SMS ID22 e MD3/6 IDs20/21 com cabo DB9 documentado."
     },
     {
       "stage": 1,
       "items": [
+        "ColecoVision",
         "MegaCD",
         "TurboGrafx16",
-        "ColecoVision",
         "Gameboy",
         "GBA normal/Accuracy"
       ],
-      "reason": "Menor volume ou integração1.2 reaproveitável; confirmar o material de ensaio de cada família."
+      "reason": "Coleco tem 4 commits upstream e integração 1.2 reaproveitável; MegaCD/TurboGrafx16 têm 5 cada. Escolher em função do material disponível e manter ensaios específicos por variante."
     },
     {
       "stage": 2,
@@ -1691,7 +1960,7 @@
       "reason": "Priorizar hardware confirmado e funções que a ligação realmente fornece."
     }
   ],
-  "publication_policy": "Nenhum novo RBF publicado por esta ronda. Novos candidatos devem ser identificados como experimentais e LLAPI1.2 com manifest e estado real de validação; não substituir a linha estável nem apresentar RBF gerado como aprovação de timing/hardware. Preservar o nome SNES NTT para a variante correspondente.",
+  "publication_policy": "Todos os builds desta migração e das novas consolas devem entrar em _SNAC+LLAPI Enhanced/_Experimental enquanto experimentais ou com validação física pendente, identificados LLAPI12 e com variante/manifest. Após validação e aprovação podem ser promovidos a _SNAC+LLAPI Enhanced/_Console. Preservar os clássicos em _LLAPI e a designação SNES NTT. Esta revisão só publica documentação; nenhum novo RBF ou base do updater é alterado. Um RBF gerado não prova timing ou hardware aprovado.",
   "primary_sources": {
     "controller_enum": "https://docs.google.com/document/d/12XpxrmKYx_jgfEPyw-O2zex1kTQZZ-NSBdLO2RQPRzM/edit",
     "gpa_manual": "https://bliss-box.com/pages/manual_gpa",
@@ -1706,7 +1975,8 @@
     "official_console_list": "https://mister-devel.github.io/MkDocs_MiSTer/cores/console/",
     "catalogue_wiki": "https://github.com/MiSTer-LLAPI/Updater_script_MiSTer/wiki",
     "gpa_level_shifter": "https://ultimatemister.com/product/gamerpro-level-shifter/",
-    "triple_usb": "https://ultimatemister.com/product/ultimate-triple-core-sega-nes-snes/"
+    "triple_usb": "https://ultimatemister.com/product/ultimate-triple-core-sega-nes-snes/",
+    "enhanced_distribution_snapshot": "https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/tree/b699956320ded6c2061752d6ba15348889826cac/_SNAC%2BLLAPI%20Enhanced"
   },
   "evidence_snapshots": [
     {
@@ -1752,6 +2022,30 @@
     "branch": "docs/llapi12-console-refresh-20261204",
     "directory": "docs/LLAPI12-Console-Refresh-20261204",
     "base_main_commit": "b699956320ded6c2061752d6ba15348889826cac",
-    "scope": "apenas README.pt.md e inventory.json; sem alterações a branches principais, binários ou base do updater"
+    "scope": "apenas README.pt.md e inventory.json; sem alterações a branches principais, binários ou base do updater",
+    "revision_note": "Regista preferência explícita Enhanced para todos os builds futuros e o estado de fontes SMS publicadas, sem alterar binários ou base do updater."
+  },
+  "distribution_policy": {
+    "user_instruction": "Todos os novos updates e novas consolas devem ficar na pasta Enhanced do Update All.",
+    "root": "_SNAC+LLAPI Enhanced",
+    "experimental_destination": "_SNAC+LLAPI Enhanced/_Experimental",
+    "validated_console_destination": "_SNAC+LLAPI Enhanced/_Console",
+    "pending_physical_validation_destination": "_SNAC+LLAPI Enhanced/_Experimental",
+    "promotion_requires": "Validação documentada de build, timing/CDC e hardware; aprovação de promoção dentro de Enhanced.",
+    "preserve_classic_directory": "_LLAPI",
+    "overwrite_classics": false,
+    "artifact_pattern": "{Core}[_Variante]_LLAPI12_Experimental_YYYYMMDD.rbf",
+    "variant_manifest_required": true,
+    "retain_variant_name": "SNES NTT",
+    "path_verification": {
+      "repository": "MiSTer-LLAPI/LLAPI_folder_MiSTer",
+      "ref": "main",
+      "commit": "b699956320ded6c2061752d6ba15348889826cac",
+      "url": "https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/tree/b699956320ded6c2061752d6ba15348889826cac/_SNAC%2BLLAPI%20Enhanced",
+      "checked_date": "2026-12-04",
+      "experimental_tree": "3011cf261f4c712615c96675223e1bedc69355cb",
+      "console_tree": "cf65755e43c7f275454b1f91a380945ddf5c75ff"
+    },
+    "current_update_changes": "Apenas documentação; nenhum RBF ou alteração da base do updater nesta revisão."
   }
 }
