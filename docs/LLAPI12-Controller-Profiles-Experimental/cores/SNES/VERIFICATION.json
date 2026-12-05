@@ -1,0 +1,135 @@
+{
+  "source_commit": "5ab70f6d6a86ef5614d9fa6147847639dc31c4d0",
+  "source_tree": "da9a89edf9ba248a46c6dc6c70c6a5e15a9d82e3",
+  "run_id": "47301782918",
+  "run_attempt": "1",
+  "build_json_sha256": "d908416937a8b484581bebdea126c06488d30a20c5fbbcf02db6b7f9da7dd36c",
+  "source_hashes_verified": 283,
+  "source_verification_mode": "working_tree",
+  "report_hashes_verified": 45,
+  "original_reports_verified": 11,
+  "compiled_settings_changes": [
+    {
+      "path": "SNES.qsf",
+      "source_sha256": "ba776a3ce69c2d0c522cb632d522faf4db0758cf40ee6fa16038316083b1f168",
+      "compiled_sha256": "269270378feca641a70055fc2f734e67cb44e848d330f1b1bb6c0edabc318c44",
+      "diff": [
+        "--- source_before\n",
+        "+++ compiled_setting\n",
+        "@@ -13,7 +13,7 @@\n",
+        " set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top",
+        " set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top",
+        " ",
+        "-set_global_assignment -name LAST_QUARTUS_VERSION \"17.0.2 Lite Edition\"",
+        "+set_global_assignment -name LAST_QUARTUS_VERSION \"20.1.1 Lite Edition\"",
+        " ",
+        " set_global_assignment -name GENERATE_RBF_FILE ON",
+        " set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files"
+      ]
+    }
+  ],
+  "build_outcomes": {
+    "compile_returncode": 0,
+    "compile_success": true,
+    "rbf_generated": true,
+    "five_category_timing_passed": false,
+    "physical_cdc_passed": false,
+    "compile_and_timing_passed": false,
+    "candidate_accepted": false,
+    "stable_accepted": false,
+    "physical_cdc_status": "pending_full_path_all_corner_analysis",
+    "hardware_validation": "pending",
+    "runtime_clock_modes_sta": "pending"
+  },
+  "compiler_error_lines": [],
+  "ignored_preservation_warnings": [],
+  "mailbox_router_duplicate_rows": [],
+  "original_timing_result": {
+    "accepted": false,
+    "report": "/core/llapi-reports/build/original-reports/output_files/SNES.sta.rpt",
+    "required_categories": [
+      "hold",
+      "minimum pulse width",
+      "recovery",
+      "removal",
+      "setup"
+    ],
+    "report_sha256": "9aaf9032ef98f8353af27cafa5b2c460d895eead34adb2706acc3286f751d593",
+    "all_reported_rows": [
+      [
+        "setup",
+        0.034
+      ],
+      [
+        "hold",
+        -0.125
+      ],
+      [
+        "recovery",
+        3.691
+      ],
+      [
+        "removal",
+        0.71
+      ],
+      [
+        "minimum pulse width",
+        1.122
+      ]
+    ],
+    "worst_slack_ns": {
+      "hold": -0.125,
+      "minimum pulse width": 1.122,
+      "recovery": 3.691,
+      "removal": 0.71,
+      "setup": 0.034
+    }
+  },
+  "original_sta_slack_rows": [
+    [
+      "setup",
+      "0.034"
+    ],
+    [
+      "hold",
+      "-0.125"
+    ],
+    [
+      "recovery",
+      "3.691"
+    ],
+    [
+      "removal",
+      "0.710"
+    ],
+    [
+      "minimum pulse width",
+      "1.122"
+    ]
+  ],
+  "original_sta_sha256": "9aaf9032ef98f8353af27cafa5b2c460d895eead34adb2706acc3286f751d593",
+  "compiled_driver_evidence": {
+    "driver_version": "1.2",
+    "engine_path": "llapi/rtl/llapi_protocol.sv",
+    "engine_sha256": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "wrapper_path": "llapi/rtl/llapi_controller_port.sv",
+    "wrapper_sha256": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+    "map_report_path": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/SNES/build-47301782918/original-reports/output_files/SNES.map.rpt",
+    "map_report_sha256": "2cc928743f64ca63dbbc852e00a99ac5d8e426baaef96855310aa47fa6a4dc07",
+    "used_in_netlist_rows": {
+      "llapi/rtl/llapi_protocol.sv": "; llapi/rtl/llapi_protocol.sv                                        ; yes             ; User SystemVerilog HDL File                                ; /core/llapi/rtl/llapi_protocol.sv                                                          ;             ;",
+      "llapi/rtl/llapi_controller_port.sv": "; llapi/rtl/llapi_controller_port.sv                                 ; yes             ; User SystemVerilog HDL File                                ; /core/llapi/rtl/llapi_controller_port.sv                                                   ;             ;"
+    },
+    "transport_hierarchy_paths": [
+      "|sys_top|emu:emu|snes_llapi_bridge:llapi_bridge|llapi_controller_port:port[0].driver|LLAPI_Enhanced:protocol",
+      "|sys_top|emu:emu|snes_llapi_bridge:llapi_bridge|llapi_controller_port:port[1].driver|LLAPI_Enhanced:protocol"
+    ],
+    "legacy_driver_absent": true
+  },
+  "rbf": {
+    "name": "SNES.rbf",
+    "bytes": 4461804,
+    "sha256": "d2c67d199150f87fed30f1131437f64d7495f5507bcd6fb67749e022a6114dce",
+    "path": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/SNES/build-47301782918/experimental/SNES.rbf"
+  }
+}

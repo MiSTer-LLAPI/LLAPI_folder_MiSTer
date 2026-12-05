@@ -1,0 +1,85 @@
+Info (10281): Verilog HDL Declaration information at pll_cfg_hdmi.v(91): object "LOCKED" differs only in case from object "locked" in the same scope File: /n64/sys/pll_cfg/pll_cfg_hdmi.v Line: 91
+Info (10281): Verilog HDL Declaration information at altera_pll_reconfig_core.v(112): object "LOCKED" differs only in case from object "locked" in the same scope File: /n64/sys/pll_cfg/altera_pll_reconfig_core.v Line: 112
+Info (10281): Verilog HDL Declaration information at altera_pll_reconfig_core.v(1901): object "dps_done" differs only in case from object "DPS_DONE" in the same scope File: /n64/sys/pll_cfg/altera_pll_reconfig_core.v Line: 1901
+Info (10281): Verilog HDL Declaration information at altera_pll_reconfig_core.v(1893): object "dps_changed" differs only in case from object "DPS_CHANGED" in the same scope File: /n64/sys/pll_cfg/altera_pll_reconfig_core.v Line: 1893
+Info (12021): Found 6 design units, including 6 entities, in source file sys/pll_cfg/altera_pll_reconfig_core.v
+Info (10281): Verilog HDL Declaration information at sys_top.v(128): object "SD_CD" differs only in case from object "sd_cd" in the same scope File: /n64/sys/sys_top.v Line: 128
+Info (10281): Verilog HDL Declaration information at sys_top.v(93): object "BTN_USER" differs only in case from object "btn_user" in the same scope File: /n64/sys/sys_top.v Line: 93
+Info (10281): Verilog HDL Declaration information at sys_top.v(94): object "BTN_OSD" differs only in case from object "btn_osd" in the same scope File: /n64/sys/sys_top.v Line: 94
+Info (10281): Verilog HDL Declaration information at sys_top.v(324): object "ARX" differs only in case from object "arx" in the same scope File: /n64/sys/sys_top.v Line: 324
+Info (10281): Verilog HDL Declaration information at sys_top.v(324): object "ARY" differs only in case from object "ary" in the same scope File: /n64/sys/sys_top.v Line: 324
+Info (10281): Verilog HDL Declaration information at sys_top.v(38): object "HDMI_TX_CLK" differs only in case from object "hdmi_tx_clk" in the same scope File: /n64/sys/sys_top.v Line: 38
+Info (10281): Verilog HDL Declaration information at sys_top.v(1315): object "vga_tx_clk" differs only in case from object "VGA_TX_CLK" in the same scope File: /n64/sys/sys_top.v Line: 1315
+Info (10281): Verilog HDL Declaration information at sys_top.v(75): object "VGA_HS" differs only in case from object "vga_hs" in the same scope File: /n64/sys/sys_top.v Line: 75
+Info (10281): Verilog HDL Declaration information at sys_top.v(76): object "VGA_VS" differs only in case from object "vga_vs" in the same scope File: /n64/sys/sys_top.v Line: 76
+Info (10281): Verilog HDL Declaration information at sys_top.v(72): object "VGA_R" differs only in case from object "vga_r" in the same scope File: /n64/sys/sys_top.v Line: 72
+Info (10281): Verilog HDL Declaration information at sys_top.v(73): object "VGA_G" differs only in case from object "vga_g" in the same scope File: /n64/sys/sys_top.v Line: 73
+Info (10281): Verilog HDL Declaration information at sys_top.v(74): object "VGA_B" differs only in case from object "vga_b" in the same scope File: /n64/sys/sys_top.v Line: 74
+Info (10281): Verilog HDL Declaration information at sys_top.v(80): object "AUDIO_L" differs only in case from object "audio_l" in the same scope File: /n64/sys/sys_top.v Line: 80
+Info (10281): Verilog HDL Declaration information at sys_top.v(81): object "AUDIO_R" differs only in case from object "audio_r" in the same scope File: /n64/sys/sys_top.v Line: 81
+Info (10281): Verilog HDL Declaration information at sys_top.v(90): object "LED_USER" differs only in case from object "led_user" in the same scope File: /n64/sys/sys_top.v Line: 90
+Info (10281): Verilog HDL Declaration information at sys_top.v(92): object "LED_POWER" differs only in case from object "led_power" in the same scope File: /n64/sys/sys_top.v Line: 92
+Info (10281): Verilog HDL Declaration information at sys_top.v(818): object "FB_EN" differs only in case from object "fb_en" in the same scope File: /n64/sys/sys_top.v Line: 818
+Info (10281): Verilog HDL Declaration information at sys_top.v(819): object "FB_FMT" differs only in case from object "fb_fmt" in the same scope File: /n64/sys/sys_top.v Line: 819
+Info (10281): Verilog HDL Declaration information at sys_top.v(820): object "FB_WIDTH" differs only in case from object "fb_width" in the same scope File: /n64/sys/sys_top.v Line: 820
+Info (10281): Verilog HDL Declaration information at sys_top.v(821): object "FB_HEIGHT" differs only in case from object "fb_height" in the same scope File: /n64/sys/sys_top.v Line: 821
+Info (10281): Verilog HDL Declaration information at sys_top.v(822): object "FB_BASE" differs only in case from object "fb_base" in the same scope File: /n64/sys/sys_top.v Line: 822
+Info (10281): Verilog HDL Declaration information at sys_top.v(823): object "FB_STRIDE" differs only in case from object "fb_stride" in the same scope File: /n64/sys/sys_top.v Line: 823
+Info (10281): Verilog HDL Declaration information at hq2x.sv(304): object "A" differs only in case from object "a" in the same scope File: /n64/sys/hq2x.sv Line: 304
+Info (10281): Verilog HDL Declaration information at hq2x.sv(305): object "B" differs only in case from object "b" in the same scope File: /n64/sys/hq2x.sv Line: 305
+Info (10281): Verilog HDL Declaration information at hq2x.sv(306): object "D" differs only in case from object "d" in the same scope File: /n64/sys/hq2x.sv Line: 306
+Info (10281): Verilog HDL Declaration information at hq2x.sv(303): object "E" differs only in case from object "e" in the same scope File: /n64/sys/hq2x.sv Line: 303
+Info (10281): Verilog HDL Declaration information at hq2x.sv(308): object "H" differs only in case from object "h" in the same scope File: /n64/sys/hq2x.sv Line: 308
+Info (10281): Verilog HDL Declaration information at hq2x.sv(307): object "F" differs only in case from object "f" in the same scope File: /n64/sys/hq2x.sv Line: 307
+Info (10281): Verilog HDL Declaration information at scandoubler.v(26): object "hq2x" differs only in case from object "Hq2x" in the same scope File: /n64/sys/scandoubler.v Line: 26
+Warning (10720): Verilog HDL or VHDL warning at sys/video_mixer.sv(17): MESSAGE_ON or MESSAGE_OFF directive cannot process the non-HDL message ID 12161. File: /n64/sys/video_mixer.sv Line: 17
+Info (10281): Verilog HDL Declaration information at video_freak.sv(33): object "SCALE" differs only in case from object "scale" in the same scope File: /n64/sys/video_freak.sv Line: 33
+Warning (10268): Verilog HDL information at video_freak.sv(173): always construct contains both blocking and non-blocking assignments File: /n64/sys/video_freak.sv Line: 173
+Info (10281): Verilog HDL Declaration information at arcade_video.v(31): object "clk_video" differs only in case from object "CLK_VIDEO" in the same scope File: /n64/sys/arcade_video.v Line: 31
+Info (10281): Verilog HDL Declaration information at arcade_video.v(185): object "FB_EN" differs only in case from object "fb_en" in the same scope File: /n64/sys/arcade_video.v Line: 185
+Info (10281): Verilog HDL Declaration information at yc_out.sv(72): object "C" differs only in case from object "c" in the same scope File: /n64/sys/yc_out.sv Line: 72
+Warning (10273): Verilog HDL warning at sdram.sv(152): extended using "x" or "z" File: /n64/rtl/sdram.sv Line: 152
+Info (10281): Verilog HDL Declaration information at N64.sv(102): object "BUTTONS" differs only in case from object "buttons" in the same scope File: /n64/N64.sv Line: 102
+Info (10281): Verilog HDL Declaration information at pll_cfg_small.v(98): object "LOCKED" differs only in case from object "locked" in the same scope File: /n64/rtl/pll_cfg_small.v Line: 98
+Info (10281): Verilog HDL Declaration information at pll_cfg_small.v(1154): object "dps_done" differs only in case from object "DPS_DONE" in the same scope File: /n64/rtl/pll_cfg_small.v Line: 1154
+Info (10281): Verilog HDL Declaration information at pll_cfg_small.v(1146): object "dps_changed" differs only in case from object "DPS_CHANGED" in the same scope File: /n64/rtl/pll_cfg_small.v Line: 1146
+Info (10281): Verilog HDL Declaration information at llapi_enhanced.sv(115): object "ENABLE" differs only in case from object "enable" in the same scope File: /n64/rtl/llapi_enhanced.sv Line: 115
+Warning (10034): Output port "lvds_clk" at altera_pll.v(320) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_pll.v Line: 320
+Warning (10034): Output port "loaden" at altera_pll.v(321) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_pll.v Line: 321
+Warning (10034): Output port "extclk_out" at altera_pll.v(322) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_pll.v Line: 322
+Warning (10034): Output port "extclk" at altera_cyclonev_pll.v(632) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_cyclonev_pll.v Line: 632
+Warning (10034): Output port "clkout[0]" at altera_cyclonev_pll.v(637) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_cyclonev_pll.v Line: 637
+Warning (10034): Output port "loaden" at altera_cyclonev_pll.v(641) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_cyclonev_pll.v Line: 641
+Warning (10034): Output port "lvdsclk" at altera_cyclonev_pll.v(642) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_cyclonev_pll.v Line: 642
+Warning (10034): Output port "lvds_clk" at altera_pll.v(320) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_pll.v Line: 320
+Warning (10034): Output port "loaden" at altera_pll.v(321) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_pll.v Line: 321
+Warning (10034): Output port "extclk_out" at altera_pll.v(322) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_pll.v Line: 322
+Warning (10034): Output port "extclk" at altera_cyclonev_pll.v(632) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_cyclonev_pll.v Line: 632
+Warning (10034): Output port "clkout[0]" at altera_cyclonev_pll.v(637) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_cyclonev_pll.v Line: 637
+Warning (10034): Output port "loaden" at altera_cyclonev_pll.v(641) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_cyclonev_pll.v Line: 641
+Warning (10034): Output port "lvdsclk" at altera_cyclonev_pll.v(642) has no driver File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_cyclonev_pll.v Line: 642
+Warning (12030): Port "extclk" on the entity instantiation of "cyclonev_pll" is connected to a signal of width 1. The formal width of the signal in the module is 2.  The extra bits will be left dangling without any fan-out logic. File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_pll.v Line: 2224
+Warning (12030): Port "extclk" on the entity instantiation of "cyclonev_pll" is connected to a signal of width 1. The formal width of the signal in the module is 2.  The extra bits will be left dangling without any fan-out logic. File: /opt/intelFPGA_lite/20.1/quartus/libraries/megafunctions/altera_pll.v Line: 2224
+Warning (12161): Node "emu:emu|hps_io:hps_io|gamma_bus[21]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 112
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[9]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[8]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[7]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[6]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[5]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[4]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[3]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[32]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[2]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[1]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[15]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[14]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[13]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[12]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[11]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[10]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[0]" is stuck at GND because node is in wire loop and does not have a source File: /n64/sys/hps_io.sv Line: 170
+Warning (276027): Inferred dual-clock RAM node "shadowmask:HDMI_shadowmask|mask_lut_rtl_0" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.
+Warning (276027): Inferred dual-clock RAM node "ascal:ascal|o_dpram_rtl_0" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.
+Warning (276027): Inferred dual-clock RAM node "ascal:ascal|o_h_poly_mem_rtl_0" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.
+Warning (276027): Inferred dual-clock RAM node "ascal:ascal|o_v_poly_mem_rtl_0" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.
+Warning (276027): Inferred dual-clock RAM node "ascal:ascal|o_a_poly_mem_rtl_0" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.

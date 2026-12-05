@@ -1,0 +1,119 @@
+{
+  "date": "20261205",
+  "files": {
+    "binary/LLAPI_Tool_20261205.rbf": {
+      "bytes": 2913136,
+      "sha256": "c46510fdc6055c4bf40db40c27db2e9233c520c296a3e51bffab9103a926e346"
+    },
+    "documents/README.md": {
+      "bytes": 617,
+      "sha256": "f8951b9a223821efa11ec93f731aa87b056f603cac5280938e86647ca8cf93f4"
+    },
+    "evidence/compile.log": {
+      "bytes": 176443,
+      "sha256": "1df489de19e1104ecdc815864fc2f80756994bcdd72192d43cb4a3f7359550ed"
+    },
+    "evidence/quartus-version.txt": {
+      "bytes": 132,
+      "sha256": "c4bd6527040c8b36197a40f734f436967a44722493c6ea43e2c19f833a75860c"
+    },
+    "evidence/reports/LLAPITest.asm.rpt": {
+      "bytes": 4359,
+      "sha256": "d640a884119dad97c83ef6b62b827912453403e6dbb2f28bd78cdf5d00d875a6"
+    },
+    "evidence/reports/LLAPITest.done": {
+      "bytes": 25,
+      "sha256": "e7bb0d25c1195965f6977ed9ac43d3a05a919c724386c8418a26320ad7f734b0"
+    },
+    "evidence/reports/LLAPITest.fit.rpt": {
+      "bytes": 3529383,
+      "sha256": "f789dab84f01f512dbc7da2e22e4a731c9970b35d7d7cb0e2fdd24b07e0960e3"
+    },
+    "evidence/reports/LLAPITest.fit.smsg": {
+      "bytes": 1016,
+      "sha256": "36b0afd4b615db389246885177313c435fc81fadbe97bce7bfa1aade4846b82b"
+    },
+    "evidence/reports/LLAPITest.fit.summary": {
+      "bytes": 675,
+      "sha256": "ad23b576dc770c8cefefe2c7d606fa084d0ea164793a6f8f33aef239e0ff6a5c"
+    },
+    "evidence/reports/LLAPITest.flow.rpt": {
+      "bytes": 13496,
+      "sha256": "a977773089bcd5764829b4bf7be8b6216a5395983c64c4bc3cf5bded21dfebba"
+    },
+    "evidence/reports/LLAPITest.map.rpt": {
+      "bytes": 1953133,
+      "sha256": "85d1459fe6d863a744b1c35845e24e26752c77b936dbd506c0ca2f9117ff5f39"
+    },
+    "evidence/reports/LLAPITest.map.smsg": {
+      "bytes": 14970,
+      "sha256": "f1abf3091bee4ed5055dff943f940e2f21e2fe96cb265dfa2df91f2e879ca5fa"
+    },
+    "evidence/reports/LLAPITest.map.summary": {
+      "bytes": 513,
+      "sha256": "bf84f6bb52078574b3ac694c270b625269643783407aad34da161b17d6f4d93a"
+    },
+    "evidence/reports/LLAPITest.pin": {
+      "bytes": 79538,
+      "sha256": "4bbdf7ddcdb05f2022c6e57c2dd3307481355cc78e39c2e7751871c92d0bd7d4"
+    },
+    "evidence/reports/LLAPITest.sta.rpt": {
+      "bytes": 809096,
+      "sha256": "65dc7e072bc7e257015d6d878c63cec1dd4dad8bf64eb7f4071e0ffd70d5a083"
+    },
+    "evidence/reports/LLAPITest.sta.summary": {
+      "bytes": 16370,
+      "sha256": "1d4738de79762888e45e38db2506f4e7f35a16c81c9ba24ba07b101e8b396a9d"
+    },
+    "evidence/simulation/diagnostic.log": {
+      "bytes": 1542,
+      "sha256": "73f84a3718597bd95b67ff3fd96ded0d627ab5c9980de862513fdf330523ff1e"
+    },
+    "evidence/simulation/enhanced-regression.log": {
+      "bytes": 7301,
+      "sha256": "9bcff9f1393f45294991ee34f9021c10e5929e3182b9ecdbce9fe0be7735f29d"
+    },
+    "evidence/simulation/validation.json": {
+      "bytes": 749,
+      "sha256": "b17b8c8722640b19adbdb7653db590ed3e1525c330cd1e6e4cdd489fca2c8f63"
+    },
+    "evidence/source_identity.json": {
+      "bytes": 882,
+      "sha256": "338a3467eb012bd243efbb13f5aceb7c6aab88390bdb25374ad604d79aefb582"
+    },
+    "evidence/timing-summary.json": {
+      "bytes": 4201,
+      "sha256": "14f10aa7c29257e73a850cffb9d20d9ccd1e15b7b5d437545a2697e61293e8d9"
+    },
+    "evidence/timing.log": {
+      "bytes": 280853,
+      "sha256": "4fee7c1ea161bbfa22056859c4d3ad3863e60072fcfa8dcabad78e6ff34e8616"
+    },
+    "licenses/DRIVER_LICENSE": {
+      "bytes": 1078,
+      "sha256": "4446ac6a1801c7c4f50fd29b00454ef0ab65cdf69c2c9cd4baa59bc78feed9f1"
+    },
+    "licenses/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "licenses/MISTER_LICENSE": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "licenses/NOTICE.md": {
+      "bytes": 5425,
+      "sha256": "42bf66fc6f35081899a38c7c5cb139c4b9a71550772f0ca4a2fcfceea4aaa795"
+    },
+    "source/LLAPITest-sources.tar.gz": {
+      "bytes": 247725,
+      "sha256": "894db5cb49940cdf1632d69f90487a0e856dbc4433b8ea21f93e6bbff67223ee"
+    }
+  },
+  "hardware_validation": "pending",
+  "menu_name": "LLAPI_Tool_20261205.rbf",
+  "project": "LLAPI Tool",
+  "schema_version": 1,
+  "source_commit": "b3dfc1b914d9a515296af793c69cbbd5b0108ed3",
+  "source_repository": "MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced"
+}

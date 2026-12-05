@@ -1,0 +1,20 @@
+{
+  "id": 15934461736,
+  "node_id": "MDg6QXJ0aWZhY3QxNTkzNDQ2MTczNg==",
+  "name": "GX4000-LLAPI12-native-regression-evidence",
+  "size_in_bytes": 13174,
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/GX4000_MiSTer/actions/artifacts/15934461736",
+  "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/GX4000_MiSTer/actions/artifacts/15934461736/zip",
+  "expired": false,
+  "digest": "sha256:e4d4531b33e2db06e3b89f2a8d2cfed60f3928b4041dd90924a5abcb72c7887a",
+  "created_at": "2026-12-05T13:22:58Z",
+  "updated_at": "2026-12-05T13:22:58Z",
+  "expires_at": "2027-03-05T12:54:13Z",
+  "workflow_run": {
+    "id": 47522102254,
+    "repository_id": 1484080941,
+    "head_repository_id": 1484080941,
+    "head_branch": "feature/llapi12-upstream-20261205",
+    "head_sha": "f379c20de4630031ba55635d766306dd2891df76"
+  }
+}

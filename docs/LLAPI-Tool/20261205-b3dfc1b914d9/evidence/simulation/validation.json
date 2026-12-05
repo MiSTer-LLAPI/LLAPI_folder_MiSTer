@@ -1,0 +1,18 @@
+{
+  "tested_local_commit": "124818d9b813c9af9bcc1363b97b592fd3740a10",
+  "published_source_commit": "b3dfc1b914d9a515296af793c69cbbd5b0108ed3",
+  "identical_source_tree": "93272debb3c87d2a9dc9df1a7c3fe4d22cf3fc3b",
+  "diagnostic_process_exit": 0,
+  "enhanced_process_exit": 0,
+  "logs": {
+    "diagnostic.log": {
+      "sha256": "73f84a3718597bd95b67ff3fd96ded0d627ab5c9980de862513fdf330523ff1e",
+      "pass_lines": 15
+    },
+    "enhanced-regression.log": {
+      "sha256": "9bcff9f1393f45294991ee34f9021c10e5929e3182b9ecdbce9fe0be7735f29d",
+      "pass_lines": 59
+    }
+  },
+  "note": "Tests executed locally on the identical Git tree before publication; terminal processes completed with exit 0. Physical hardware validation remains pending."
+}

@@ -1,0 +1,77 @@
+{
+  "reviewed_at": "2026-12-03T11:04:57.979527+00:00",
+  "source_commit": "243a28de9dd2d75f96528f3336bac78291ad2e0d",
+  "source_tree": "d545e5ea7ed228800e6d3fe30f962ee45f4cef27",
+  "run_id": 47082542982,
+  "single": {
+    "source_hashes_verified": 281,
+    "report_hashes_verified": 117,
+    "precompile_settings_verified": 44,
+    "postcompile_settings_verified": 46,
+    "original_zip_entries_verified": 119,
+    "original_nonbinary_files_verified": 118,
+    "rbf_verified": true,
+    "compiled_rbf": {
+      "name": "Jaguar_LLAPI_Single.rbf",
+      "bytes": 4423500,
+      "sha256": "b37c31c76856f17f3875fad2829f04d2a85b2fb414977eeef57b95e3737aa337"
+    },
+    "zip_sha256": "1e9c0bccbf794f314c4ee1192698100c1922d7269727b39df7cb3994c1598252",
+    "api_digest_verified": true,
+    "worst_slack_ns_independently_parsed": {
+      "setup": -11.687,
+      "hold": 0.24,
+      "recovery": 2.007,
+      "removal": 0.73,
+      "minimum pulse width": 0.427
+    },
+    "cdc": {
+      "accepted": false,
+      "failure": "Jaguar LLAPI CDC gate: no explicit clock-uncertainty point for 0/request->request_meta",
+      "total_data_paths": 0,
+      "max_data_path_delay_ns": null
+    },
+    "candidate_accepted": false
+  },
+  "dual": {
+    "source_hashes_verified": 281,
+    "report_hashes_verified": 117,
+    "precompile_settings_verified": 44,
+    "postcompile_settings_verified": 46,
+    "original_zip_entries_verified": 119,
+    "original_nonbinary_files_verified": 118,
+    "rbf_verified": true,
+    "compiled_rbf": {
+      "name": "Jaguar_LLAPI.rbf",
+      "bytes": 3953388,
+      "sha256": "41756d946ee3e35c437bff1e137ce7fb48157e4c952446a8367a91f1ef335db8"
+    },
+    "zip_sha256": "79584cff07bc6f533a9e9dcaeed69d8ab8340bd0243f04b048737c3d4f1ffd72",
+    "api_digest_verified": true,
+    "worst_slack_ns_independently_parsed": {
+      "setup": -11.025,
+      "hold": 0.218,
+      "recovery": 1.419,
+      "removal": 0.907,
+      "minimum pulse width": 0.427
+    },
+    "cdc": {
+      "accepted": false,
+      "failure": "Jaguar LLAPI CDC gate: no explicit clock-uncertainty point for 0/request->request_meta",
+      "total_data_paths": 0,
+      "max_data_path_delay_ns": null
+    },
+    "candidate_accepted": false
+  },
+  "cdc_fixture": {
+    "api_digest_verified": true,
+    "zip_sha256": "d5d887983fa855688b4d8b06ba1dfef53ffa68f8528f2e6f3af1b285f1a021b0",
+    "source_hashes_verified": 13,
+    "corners": 8,
+    "data_paths_per_corner": 50,
+    "data_measurements": 400,
+    "max_data_path_delay_ns": 2.29,
+    "scope": "isolated fitted fixture only",
+    "full_jaguar_compiled": false
+  }
+}
