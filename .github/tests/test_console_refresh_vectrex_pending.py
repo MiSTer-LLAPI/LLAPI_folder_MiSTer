@@ -1,4 +1,4 @@
-"""Synthetic rejection fixtures for an inactive recipe; no FPGA outcome claims."""
+"""Synthetic Vectrex rejection fixtures; FPGA outcomes require original artifacts."""
 from copy import deepcopy
 from contextlib import contextmanager
 from pathlib import Path
@@ -158,22 +158,24 @@ def timing_fixture(multicorner):
     return text
 
 
-class VectrexPendingContractChecks(unittest.TestCase):
-    def test_inactive_catalog_and_handoff_cannot_create_package(self):
-        self.assertNotIn('Vectrex', installer.VALIDATORS)
-        self.assertNotIn(CONFIG['validator'], installer.SPECIAL_VALIDATORS)
-        self.assertEqual(vectrex.REVIEWED_PUBLICATIONS, {})
+class VectrexContractChecks(unittest.TestCase):
+    def test_reviewed_registration_does_not_complete_an_empty_handoff(self):
+        self.assertIs(installer.VALIDATORS['Vectrex'], CONFIG)
+        self.assertIs(installer.SPECIAL_VALIDATORS[CONFIG['validator']], vectrex)
+        self.assertEqual(vectrex.REVIEWED_PUBLICATIONS,
+                         {vectrex.SOURCE_COMMIT: vectrex.PUBLICATION_IDENTITY})
         handoff = installer.json_bytes((Path(__file__).resolve().parents[1] /
                                        'console_refresh_inputs_Vectrex.pending.json').read_bytes())
         given = handoff['cores']['Vectrex']
         self.assertIs(given['ready_for_experimental_handoff'], False)
         self.assertNotIn('rbf', given)
-        self.assertFalse(any(key.endswith('_artifact_id') for key in given))
-        with self.assertRaisesRegex(ValueError, 'unsupported/empty'):
+        self.assertEqual({key: given[key] for key in ('build_artifact_id', 'functional_artifact_id',
+                                                    'upstream_artifact_id')},
+                         {'build_artifact_id': 15926344186, 'functional_artifact_id': 15926926800,
+                          'upstream_artifact_id': 15926812169})
+        with self.assertRaisesRegex(ValueError, 'handoff is pending'):
             packager.make_package(handoff)
-        with mock.patch.dict(installer.VALIDATORS, {'Vectrex': CONFIG}):
-            with self.assertRaisesRegex(ValueError, 'handoff is pending'):
-                packager.make_package(handoff)
+        self.assertNotIn('GX4000', installer.VALIDATORS)
 
     def test_exact_source_tree_run_and_absent_legacy_parent_are_required(self):
         with observed_identity_fixture():
@@ -181,7 +183,7 @@ class VectrexPendingContractChecks(unittest.TestCase):
             for field in ('source_commit', 'source_tree', 'upstream_commit', 'legacy_llapi_commit',
                           'reviewed_source_candidate', 'run_id', 'run_attempt'):
                 changed = dict(ENTRY, **{field: '0' * 40})
-                with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'reviewed pending recipe'):
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'reviewed recipe'):
                     vectrex.verify_identity(changed)
             missing = dict(ENTRY); del missing['legacy_llapi_commit']
             with self.assertRaises(ValueError):
@@ -356,8 +358,7 @@ class VectrexPendingContractChecks(unittest.TestCase):
 
     def test_completed_identity_alone_cannot_approve_original_artifacts(self):
         run, job = jobs_fixture()
-        self.assertEqual(vectrex.REVIEWED_PUBLICATIONS, {})
-        with observed_identity_fixture():
+        with observed_identity_fixture(), mock.patch.dict(vectrex.REVIEWED_PUBLICATIONS, {}, clear=True):
             with self.assertRaisesRegex(ValueError, 'original-artifact publication acceptance is pending'):
                 vectrex.verify_jobs(ENTRY, run, [job])
             with mock.patch.dict(vectrex.REVIEWED_PUBLICATIONS, {
