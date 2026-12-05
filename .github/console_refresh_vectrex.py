@@ -1,10 +1,12 @@
-"""Inactive Vectrex distribution contract for the single seed-3 retry.
+"""Inactive Vectrex contract for the proved modular hacc candidate on seed 2.
 
 This module is deliberately absent from VALIDATORS and the package catalog.
-The source/run identity below was observed in the original APIs. Its complete
-original artifacts and timing acceptance are still pending. The empty reviewed
-publication table rejects packaging even if a run is later marked successful.
+The source/tree bind the reviewed hacc candidate. Observed run identity does
+not approve its original artifacts or timing. The empty publication table
+rejects packaging even if a run is later marked successful.
 """
+import re
+
 from controller_profiles_experimental import json_bytes, require, sha256
 from console_refresh_vectrex_helpers import evidence, functional, latest_upstream, native, quartus_runner
 from console_refresh_default_on import (
@@ -12,12 +14,12 @@ from console_refresh_default_on import (
     verify_settings_and_upstream, verify_single_job,
 )
 
-REVIEWED_LOCAL_SOURCE_COMMIT = '92e4f50fd8f36b5ff1f8988aee0a560a28a39891'
-SOURCE_COMMIT = '8bfa127fb07f80fa771fc6241d175114c44d41b8'
-SOURCE_TREE = '93845304e15355205b941a04fb7419a5a1b72b74'
-RUN_ID = '47498487154'
+REVIEWED_LOCAL_SOURCE_COMMIT = '299d6a33a40abe8803d79ddf6be2278ad25cb649'
+SOURCE_COMMIT = '1c6f95dd0c83c9d7f04e769d5f9d7a0ab103fadd'
+SOURCE_TREE = '171450b722bbb1f77cbeda16ac8996a1ba636363'
+RUN_ID = '47503534298'
 RUN_ATTEMPT = '1'
-JOB_ID = 145606910937
+JOB_ID = 145622639370
 WORKFLOW_ID = 441475646
 WORKFLOW_PATH = '.github/workflows/llapi-experimental.yml'
 SOURCE_BRANCH = 'feature/llapi12-default-on'
@@ -36,7 +38,14 @@ PLACEMENT_RETRY = {
     'previous_run_id': 47494118393,
     'bounded_retry_count': 1, 'automatic_seed_sweep': False,
     'rtl_clocks_sdc_and_acceptance_thresholds_changed': False,
-    'result': 'pending_new_build',
+    'result': 'failed_timing',
+    'measured_source_commit': '8bfa127fb07f80fa771fc6241d175114c44d41b8',
+    'measured_source_tree': '93845304e15355205b941a04fb7419a5a1b72b74',
+    'measured_run_id': 47498487154,
+    'measured_build_artifact_id': 15924922020,
+    'measured_build_archive_sha256': 'b2400994029f78ceb6ed54e5f536388d2a98a026ddebe5f2a5b9d9cafcebe03e',
+    'measured_multicorner_report_sha256': '34a8e2df892a732e671573d995807577893749f351783324a0f3c9a84ca102b7',
+    'timing_accepted': False, 'rbf_accepted': False,
 }
 
 FUNCTIONAL_SOURCES = frozenset(functional.FIXED_SOURCES) | {
@@ -49,7 +58,8 @@ FUNCTIONAL_SOURCES = frozenset(functional.FIXED_SOURCES) | {
     'llapi/constraints.sdc', 'llapi/rtl/llapi_controller_port.sv',
     'llapi/rtl/llapi_protocol.sv', 'llapi/rtl/llapi_snapshot_cdc.sv',
     'llapi/rtl/vectrex_llapi_bridge.sv', 'llapi/rtl/vectrex_llapi_decode.sv',
-    'llapi/tests/check_ascal_vcounter.py', 'llapi/tests/extract_native_routes.py',
+    'llapi/tests/check_ascal_vcounter.py', 'llapi/tests/check_ascal_hacc.py',
+    'llapi/tests/extract_native_routes.py',
     'llapi/tests/llapi_test_peer.sv', 'llapi/tests/run_tests.py',
     'llapi/tests/tb_llapi12_port.sv', 'llapi/tests/tb_snapshot_cdc.sv',
     'llapi/tests/tb_vectrex_decode.sv', 'llapi/tests/tb_vectrex_serial_bridge.sv',
@@ -73,14 +83,14 @@ PREREQUISITE_STEPS = (
 COMPILE_STEP = 'Compile Vectrex and retain original and multicorner evidence'
 CDC_BOUNDS = {'mailbox_data_bits': 32, 'ports': 2, 'expected_bounds': 70, 'bound_ns': 8.0}
 MAILBOX_SHA256 = '8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27'
-QSF_CHANGE = 'Only fitter SEED 1 to 3; all other upstream 17.0.2 Lite Edition QSF bytes required'
-NATIVE_CHANGE = ('sys/ascal.vhd: o_vcpt_pre3+1>=o_vtotal becomes '
-                 'o_vcpt_pre3>=o_vtotal-1; all other bytes unchanged')
-NATIVE_EQUIVALENCE = ('All 16777216 uint12 count/total predicate pairs; '
-                      'no clocked-state or priority change')
+QSF_CHANGE = 'Only fitter SEED 1 to 2; all other upstream 17.0.2 Lite Edition QSF bytes required'
+NATIVE_CHANGE = ('sys/ascal.vhd: equivalent vertical counter guard and sCOPY ELSE '
+                 'modular hacc RHS reassociation; all other bytes unchanged')
+NATIVE_EQUIVALENCE = ('All 16777216 uint12 counter predicates and a complete finite integer '
+                      'proof covering 481036337152 hacc input triples; no clocked-state or priority change')
 
-# Hashes of these exact files in official upstream 33a82999, before either
-# explicitly reviewed transformation. This also binds original line endings.
+# Hashes of these exact files in official upstream 33a82999, before the
+# explicitly reviewed substitutions. This also binds original line endings.
 UPSTREAM_NATIVE_SHA256 = {
     'Vectrex.qsf': '76644dfc3e24cee4be204d548300f4e9b67576bb03709a94c7a42d0017cad8c4',
     'Vectrex.sdc': 'effffda5416231dc84275e5a49c3116de85e928fefdb8b5d1b367a9c5160fdf5',
@@ -90,7 +100,7 @@ UPSTREAM_NATIVE_SHA256 = {
 CONFIG = {
     'repository': 'MiSTer-LLAPI/Vectrex_MiSTer', 'revision': 'Vectrex',
     'upstream_repository': latest_upstream.UPSTREAM_REPOSITORY, 'variant': 'normal',
-    'validator': 'vectrex-seed3-build-v1', 'menu_prefix': 'Vectrex_LLAPI12',
+    'validator': 'vectrex-hacc-seed2-build-v2', 'menu_prefix': 'Vectrex_LLAPI12',
     'source_gitlinks': {}, 'functional_cases': frozenset(functional.REQUIRED_CASES),
     'no_legacy_llapi_parent': True,
     'source_reference_fields': ('reviewed_source_candidate',),
@@ -121,6 +131,10 @@ CONFIG = {
 
 
 def verify_identity(entry):
+    require(isinstance(SOURCE_COMMIT, str) and re.fullmatch('[0-9a-f]{40}', SOURCE_COMMIT) and
+            all(isinstance(value, str) and re.fullmatch('[1-9][0-9]*', value)
+                for value in (RUN_ID, RUN_ATTEMPT)) and type(JOB_ID) is int and JOB_ID > 0,
+            'Vectrex observed remote source/run identity is pending')
     require(entry.get('source_commit') == SOURCE_COMMIT and entry.get('source_tree') == SOURCE_TREE and
             entry.get('upstream_commit') == latest_upstream.UPSTREAM_SHA and
             'legacy_llapi_commit' in entry and entry['legacy_llapi_commit'] is None and
@@ -139,7 +153,7 @@ def verify_jobs(entry, run, jobs):
     verify_single_job(entry, run, jobs, PREREQUISITE_STEPS, COMPILE_STEP, 'Vectrex')
     require(jobs[0].get('id') == JOB_ID, 'Vectrex job differs from the reviewed run attempt')
     require(REVIEWED_PUBLICATIONS.get(SOURCE_COMMIT) == PUBLICATION_IDENTITY,
-            'Vectrex seed-3 original-artifact publication acceptance is pending')
+            'Vectrex hacc/seed-2 original-artifact publication acceptance is pending')
 
 
 def verify_functional(entry, files, hashes):
@@ -166,19 +180,22 @@ def verify_latest_upstream(entry, latest):
 def verify_native_source(source):
     scaler = source['sys/ascal.vhd']
     require(scaler.count(native.ASCAL_REVIEWED_GUARD) == 1 and
-            native.ASCAL_ORIGINAL_GUARD not in scaler,
-            'Vectrex scaler must contain the unique reviewed comparison')
-    upstream_scaler = scaler.replace(native.ASCAL_REVIEWED_GUARD, native.ASCAL_ORIGINAL_GUARD, 1)
+            native.ASCAL_ORIGINAL_GUARD not in scaler and
+            scaler.count(native.ASCAL_REVIEWED_HACC) == 1 and
+            native.ASCAL_ORIGINAL_HACC not in scaler,
+            'Vectrex scaler must contain the two unique reviewed substitutions')
+    upstream_scaler = scaler.replace(native.ASCAL_REVIEWED_GUARD, native.ASCAL_ORIGINAL_GUARD, 1).replace(
+        native.ASCAL_REVIEWED_HACC, native.ASCAL_ORIGINAL_HACC, 1)
     require(sha256(upstream_scaler) == UPSTREAM_NATIVE_SHA256['sys/ascal.vhd'] and
             native.reviewed_ascal_source(upstream_scaler) == scaler,
-            'Vectrex native scaler differs beyond the one equivalent comparison')
+            'Vectrex native scaler differs beyond the two equivalent substitutions')
     qsf = source['Vectrex.qsf']
     seed1 = b'set_global_assignment -name SEED 1\r\n'
-    seed3 = b'set_global_assignment -name SEED 3\r\n'
-    require(qsf.count(seed3) == 1 and seed1 not in qsf and
+    seed2 = b'set_global_assignment -name SEED 2\r\n'
+    require(qsf.count(seed2) == 1 and seed1 not in qsf and
             qsf.count(b'LAST_QUARTUS_VERSION "17.0.2 Lite Edition"') == 1 and
-            sha256(qsf.replace(seed3, seed1, 1)) == UPSTREAM_NATIVE_SHA256['Vectrex.qsf'],
-            'Vectrex native QSF differs beyond the reviewed seed 1 to 3')
+            sha256(qsf.replace(seed2, seed1, 1)) == UPSTREAM_NATIVE_SHA256['Vectrex.qsf'],
+            'Vectrex native QSF differs beyond the reviewed seed 1 to 2')
     require(all(sha256(source[name]) == UPSTREAM_NATIVE_SHA256[name]
                 for name in ('Vectrex.sdc', 'sys/sys_top.sdc')),
             'Vectrex native SDC bytes were changed')
@@ -193,7 +210,7 @@ def verify_build_binding(build, reports, functional_files, source):
             build.get('reviewed_source_candidate') == latest_upstream.REVIEWED_SOURCE_CANDIDATE and
             build.get('reviewed_candidate_role') == HISTORICAL_CANDIDATE_ROLE and
             build.get('reviewed_qsf_change') == QSF_CHANGE and
-            type(build.get('placement_seed')) is int and build['placement_seed'] == 3 and
+            type(build.get('placement_seed')) is int and build['placement_seed'] == 2 and
             build.get('reviewed_native_change') == NATIVE_CHANGE and
             build.get('native_change_equivalence') == NATIVE_EQUIVALENCE,
             'Vectrex default-on/QSF/seed/raw32/native-equivalence contract changed')
@@ -205,7 +222,8 @@ def verify_build_binding(build, reports, functional_files, source):
     retry = manifest.get('placement_retry', {})
     require(isinstance(retry, dict) and all(type(retry.get(key)) is type(value) and
             retry[key] == value for key, value in PLACEMENT_RETRY.items()),
-            'Vectrex manifest does not bind the single seed-3 retry to the measured seed-2 source/run')
+            'Vectrex manifest does not preserve the measured seed-3 failure and its seed-2 predecessor')
+    native.reviewed_logic_manifest(manifest)
     require(manifest.get('default_llapi_enabled') is True and manifest.get('osd_banner') == OSD_BANNER and
             b'"-,LLAPI 1.2 - Default On;"' in source['Vectrex.sv'],
             'Vectrex default-on OSD/source declaration changed')

@@ -15,8 +15,8 @@ from console_refresh_default_on import (
     verify_settings_and_upstream, verify_single_job,
 )
 
-REVIEWED_LOCAL_SOURCE_COMMIT = 'daa9979be21fb12f9530ea8238830554061b2226'
-REVIEWED_SOURCE_TREE = 'cd6543fd23fe331ac084f709180eeae0a421635a'
+REVIEWED_LOCAL_SOURCE_COMMIT = '4c88ff050e3db5260ab1dcdbecb9cf1e03b10977'
+REVIEWED_SOURCE_TREE = '222455596e4f29af7c4eb9e1826b28ba6c75512b'
 PREVIOUS_CANDIDATE_COMMIT = '1c7d8ec49873ad02b9bd1f782fcb75c3a1d05c2e'
 PREVIOUS_UPSTREAM_COMMIT = '065d7ec13320e4a2ef0f8f8147179a0d6fa5600f'
 SOURCE_BRANCH = 'feature/llapi12-upstream-20261205'
@@ -82,10 +82,10 @@ INTEGRATION_SHA256 = {
     'Amstrad.sv': '8e7ef61d2607cd851c6d199cb21254ad2d8339ce897e1e54d17bb018cca783ed',
     'files.qip': '9bdf184f7f6856fe729a4635e2a838b6ab46e3f41c87e9303aef58d3273fc96a',
     'llapi/UPSTREAM.json': '5bb3c6c8874b8cc4e444b2a585225044e8d2d82f57c0709bda01404125db587c',
-    '.github/workflows/build.yml': '45c3b681a480c3af3e26c309069a3872b7ab6ead26de9b72053808bd7a7cec86',
+    '.github/workflows/build.yml': 'ab911e15c0eab8400194cf371bd21c00e3c3406da7b24c1a60c13b314c4beb72',
     '.github/workflows/gx4000-llapi12.yml': '43be688f5e4bd95b6147641d0ca2fa7ae76ee4f17abb7e73b4cc7476eca69ecd',
     'scripts/ci/check-public-tree.py': 'b1bea00d819f7204ed43c55e5eb7b041c699331d681dc68b801c2b32de2f4f12',
-    'llapi/tests/extract_native_routes.py': '0c599f4c1e483f2e9e79db52b2a5c4a72c63dde4ef5b99a4d0c951090df309ff',
+    'llapi/tests/extract_native_routes.py': 'edf175aae76275dd5b2eb69e6b5de659ce58bc164c0cbe0b36d0c44b6338be38',
 }
 ANCESTRY_ROLES = {
     'upstream_ancestry_api': latest_upstream.UPSTREAM_SHA,
