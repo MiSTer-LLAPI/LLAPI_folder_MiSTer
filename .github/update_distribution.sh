@@ -775,6 +775,12 @@ JOTEGO_ENHANCED
     python3 .github/console_refresh_experimental.py install \
         --catalog .github/console_refresh_packages.json \
         --target "${1}" || exit 1
+    # LLAPI Tool retains its compiled source, licenses and original passing
+    # multicorner evidence. Install before the Enhanced directory rename.
+    python3 .github/llapi_tool_package.py install \
+        --archive .github/LLAPI-Tool-20261205.zip \
+        --sha256-file .github/LLAPI-Tool-20261205.zip.sha256 \
+        --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
