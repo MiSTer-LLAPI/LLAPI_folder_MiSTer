@@ -122,6 +122,276 @@ class ToolPackageTests(unittest.TestCase):
                     destination.writestr(member, data)
         Path(str(self.archive)+'.sha256').write_text(sha(self.archive.read_bytes())+'  '+self.archive.name+'\n')
 
+    def read_sources(self):
+        path = self.artifacts / 'LLAPITest-sources.tar.gz'
+        with tarfile.open(fileobj=io.BytesIO(path.read_bytes())) as archive:
+            return {member.name.split('/', 1)[1]: archive.extractfile(member).read()
+                    for member in archive}
+
+    def write_sources(self, sources):
+        sources = dict(sources)
+        sources['source_hashes.json'] = encoded({name: sha(payload) for name, payload in sources.items()
+                                                if name != 'source_hashes.json'})
+        (self.artifacts / 'LLAPITest-sources.tar.gz').write_bytes(tar_bytes(sources))
+
+    def configure_experimental(self):
+        sources = self.read_sources()
+        (self.artifacts / self.build['rbf']).unlink()
+        self.source = 'b' * 40
+        self.binary = b'SYNTHETIC 1.3 RBF TEST BYTES; NEVER A RELEASE\n'
+        self.driver_v13 = b'SYNTHETIC 1.3 DRIVER; NEVER A RELEASE\n'
+        self.legacy_driver = b'SYNTHETIC LEGACY DRIVER; NEVER A RELEASE\n'
+        patcher = mock.patch.object(pkg, 'LEGACY_DRIVER_SHA256', sha(self.legacy_driver))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.build.update(source_commit=self.source,
+                          rbf='LLAPITest_' + self.source[:12] + '.rbf',
+                          rbf_sha256=sha(self.binary),
+                          enhanced_v13_driver_sha256=sha(self.driver_v13),
+                          legacy_driver_sha256=sha(self.legacy_driver),
+                          driver_versions=['legacy-josh', '1.2', '1.3-experimental'])
+        (self.artifacts / self.build['rbf']).write_bytes(self.binary)
+        (self.artifacts / 'source_identity.json').write_bytes(encoded(self.build))
+        sources[pkg.V13_DRIVER_SOURCE] = self.driver_v13
+        sources[pkg.LEGACY_DRIVER_SOURCE] = self.legacy_driver
+        for name in pkg.FIRMWARE_SOURCES:
+            sources[name] = ('SYNTHETIC COMPANION FIXTURE; NEVER A RELEASE: ' + name + '\n').encode()
+        for constant, source in (
+            ('FIRMWARE_SHA256', 'firmware/package/3.0.034.1.hex'),
+            ('PROGRAMMER_SHA256', 'firmware/package/blisSTer_flash'),
+            ('UPDATER_SOURCE_SHA256', 'firmware/reference/upstream-source.tar.gz'),
+        ):
+            patcher = mock.patch.object(pkg, constant, sha(sources[source]))
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        sources['firmware/PROVENANCE.json'] = encoded({
+            'repository': 'https://github.com/MiSTer-LLAPI/blisSTer_flash',
+            'commit': pkg.UPDATER_COMMIT,
+            'source_archive': {'path': 'reference/upstream-source.tar.gz',
+                               'sha256': pkg.UPDATER_SOURCE_SHA256}})
+        sources['source_identity.json'] = encoded(self.build)
+        self.write_sources(sources)
+        self.archive = self.root / 'LLAPI-Tool-13-Experimental-20261205.zip'
+        self.args.archive = self.archive
+        self.args.source = self.source
+        self.args.channel = pkg.EXPERIMENTAL_CHANNEL
+
+    def test_reference_and_experimental_install_in_either_order(self):
+        self.package()
+        reference_archive = self.archive
+        reference_binary = self.binary
+        reference_bytes = reference_archive.read_bytes()
+        reference_manifest, _ = pkg.load_archive(reference_archive, Path(str(reference_archive) + '.sha256'))
+        self.assertEqual(reference_manifest['schema_version'], 1)
+        self.assertNotIn('channel', reference_manifest)
+        self.configure_experimental()
+        self.package()
+        experimental_manifest, _ = pkg.load_archive(self.archive, Path(str(self.archive) + '.sha256'))
+        self.assertEqual(experimental_manifest['schema_version'], 2)
+        self.assertEqual(experimental_manifest['channel'], 'llapi13_experimental')
+        for index, order in enumerate(((reference_archive, self.archive), (self.archive, reference_archive))):
+            with self.subTest(order=[path.name for path in order]):
+                target = self.root / ('install-order-' + str(index))
+                utilities = target / pkg.STAGING
+                utilities.mkdir(parents=True)
+                old_reference = utilities / 'LLAPI_Tool_20261204.rbf'
+                old_reference.write_bytes(b'old reference')
+                old_experiment = utilities / 'LLAPI_Tool_13_Experimental_20261204.rbf'
+                old_experiment.write_bytes(b'old experiment')
+                other = utilities / 'Other_Utility.rbf'
+                other.write_bytes(b'unrelated utility')
+                with redirect_stdout(io.StringIO()):
+                    for archive in order + order:
+                        pkg.install(SimpleNamespace(archive=archive, sha256_file=Path(str(archive) + '.sha256'),
+                                                    target=target, check_only=False))
+                self.assertEqual((utilities / 'LLAPI_Tool_20261205.rbf').read_bytes(), reference_binary)
+                self.assertEqual((utilities / 'LLAPI_Tool_13_Experimental_20261205.rbf').read_bytes(), self.binary)
+                self.assertFalse(old_reference.exists())
+                self.assertFalse(old_experiment.exists())
+                self.assertEqual(other.read_bytes(), b'unrelated utility')
+                self.assertTrue((target / pkg.documentation_path(reference_manifest) / 'MANIFEST.json').is_file())
+                self.assertTrue((target / pkg.documentation_path(experimental_manifest) / 'MANIFEST.json').is_file())
+        self.assertEqual(reference_archive.read_bytes(), reference_bytes)
+
+    def test_experimental_receipts_require_all_three_preserved_drivers(self):
+        self.configure_experimental()
+        original_sources = self.read_sources()
+        for changed, source_changes, message in (
+            ({'driver_versions': ['legacy-josh', '1.3-experimental']}, {}, 'retain Legacy, 1.2 and 1.3'),
+            ({'enhanced_v13_driver_sha256': None}, {}, '1.3 driver differs'),
+            ({'enhanced_v13_driver_sha256': '0' * 64}, {}, '1.3 driver differs'),
+            ({}, {pkg.V13_DRIVER_SOURCE: None}, '1.3 driver differs'),
+            ({}, {pkg.V13_DRIVER_SOURCE: b'changed 1.3 driver'}, '1.3 driver differs'),
+            ({'legacy_driver_sha256': '0' * 64}, {}, 'Legacy driver differs'),
+            ({}, {pkg.LEGACY_DRIVER_SOURCE: None}, 'Legacy driver differs'),
+            ({}, {pkg.LEGACY_DRIVER_SOURCE: b'changed legacy driver'}, 'Legacy driver differs'),
+        ):
+            with self.subTest(changed=changed, sources=source_changes):
+                receipt = dict(self.build, **changed)
+                sources = dict(original_sources, **{'source_identity.json': encoded(receipt)})
+                for name, value in source_changes.items():
+                    if value is None:
+                        sources.pop(name)
+                    else:
+                        sources[name] = value
+                self.write_sources(sources)
+                (self.artifacts / 'source_identity.json').write_bytes(encoded(receipt))
+                with self.assertRaisesRegex(ValueError, message):
+                    self.package()
+                self.assertFalse(self.archive.exists())
+                self.assertFalse(Path(str(self.archive) + '.sha256').exists())
+
+    def test_experimental_build_cannot_replace_reference_channel(self):
+        self.configure_experimental()
+        self.args.channel = pkg.DEFAULT_CHANNEL
+        with self.assertRaisesRegex(ValueError, 'requires the separate experimental channel'):
+            self.package()
+        self.assertFalse(self.archive.exists())
+
+    def test_experimental_channel_and_menu_paths_are_strict(self):
+        self.configure_experimental()
+        self.package()
+        original = self.archive.read_bytes()
+        for update in ({'channel': '../escape'}, {'channel': ['llapi13_experimental']},
+                       {'channel': 'llapi12'}, {'schema_version': 1}, {'schema_version': True},
+                       {'menu_name': 'LLAPI_Tool_20261205.rbf'},
+                       {'menu_name': '../LLAPI_Tool_13_Experimental_20261205.rbf'}):
+            with self.subTest(update=update):
+                self.archive.write_bytes(original)
+                self.rewrite_zip(lambda entries: [
+                    (member, encoded(dict(json.loads(data), **update))
+                     if member.filename == 'MANIFEST.json' else data) for member, data in entries])
+                with self.assertRaises(ValueError):
+                    self.install()
+                self.assertFalse(self.target.exists())
+
+    def test_experimental_conflict_and_downgrade_leave_reference_untouched(self):
+        self.configure_experimental()
+        self.package()
+        utilities = self.target / pkg.STAGING
+        utilities.mkdir(parents=True)
+        reference = utilities / 'LLAPI_Tool_20261206.rbf'
+        reference.write_bytes(b'reviewed reference must survive')
+        conflict = utilities / 'LLAPI_Tool_13_Experimental_20261205.rbf'
+        conflict.write_bytes(b'different reviewed experiment')
+        with self.assertRaisesRegex(ValueError, 'Different release content'):
+            self.install()
+        self.assertEqual(conflict.read_bytes(), b'different reviewed experiment')
+        self.assertEqual(reference.read_bytes(), b'reviewed reference must survive')
+        self.assertFalse((self.target / 'docs').exists())
+        conflict.unlink()
+        newer = utilities / 'LLAPI_Tool_13_Experimental_20261206.rbf'
+        newer.write_bytes(b'newer reviewed experiment')
+        with self.assertRaisesRegex(ValueError, 'unsafe/older utility replacement'):
+            self.install()
+        self.assertEqual(newer.read_bytes(), b'newer reviewed experiment')
+        self.assertEqual(reference.read_bytes(), b'reviewed reference must survive')
+        self.assertFalse((self.target / 'docs').exists())
+
+    def test_experimental_manual_zip_preserves_reference_files_and_metadata(self):
+        self.package()
+        reference_zip = self.sd_package()
+        with ZipFile(reference_zip) as archive:
+            reference = {name: archive.read(name) for name in archive.namelist()}
+        self.configure_experimental()
+        self.package()
+        output = self.root / 'LLAPI_Tool_13_Experimental_MiSTer_20261205.zip'
+        self.sd_package(output)
+        with ZipFile(output) as archive:
+            experiment = {name: archive.read(name) for name in archive.namelist()}
+        self.assertTrue(set(reference).isdisjoint(experiment))
+        manifest_name = 'LLAPI_Tool_13_Experimental_MANIFEST.json'
+        manifest = json.loads(experiment[manifest_name])
+        self.assertEqual(manifest['channel'], 'llapi13_experimental')
+        self.assertEqual(manifest['schema_version'], 2)
+        self.assertEqual(set(manifest['files']), set(experiment) - {manifest_name})
+        for name, value in manifest['files'].items():
+            self.assertEqual(value, {'bytes': len(experiment[name]), 'sha256': sha(experiment[name])})
+        self.assertEqual(experiment[manifest['rbf_path']], self.binary)
+        readme = experiment['LLAPI_Tool_13_Experimental_README.txt'].decode()
+        self.assertIn('Keep LLAPI_Tool_YYYYMMDD.rbf', readme)
+        self.assertIn('older LLAPI_Tool_13_Experimental_YYYYMMDD.rbf', readme)
+        companion = json.loads(experiment['LLAPITool/Firmware/manifest.json'])
+        self.assertEqual(companion['default_mode'], 'check-only')
+        self.assertEqual(companion['supported_core_names'], ['LLAPI Tool', 'BlisSTerUpdater'])
+        self.assertEqual(companion['source_commit'], self.source)
+        self.assertEqual(companion['files'][manifest['rbf_path']], sha(self.binary))
+        for name, digest in companion['files'].items():
+            self.assertEqual(sha(experiment[name]), digest)
+        for index, order in enumerate(((reference_zip, output), (output, reference_zip))):
+            target = self.root / ('manual-order-' + str(index))
+            for path in order:
+                with ZipFile(path) as archive:
+                    archive.extractall(target)
+            for name, payload in {**reference, **experiment}.items():
+                self.assertEqual((target / name).read_bytes(), payload)
+
+    def test_experimental_firmware_pins_and_provenance_cannot_be_substituted(self):
+        self.configure_experimental()
+        original_sources = self.read_sources()
+        for name, payload, message in (
+            ('firmware/package/3.0.034.1.hex', b'other firmware', 'firmware/programmer pins differ'),
+            ('firmware/package/blisSTer_flash', b'other programmer', 'firmware/programmer pins differ'),
+            ('firmware/reference/upstream-source.tar.gz', b'other sources', 'source provenance differs'),
+            ('firmware/PROVENANCE.json', encoded({'commit': 'c' * 40}), 'source provenance differs'),
+        ):
+            with self.subTest(name=name):
+                sources = dict(original_sources, **{name: payload})
+                self.write_sources(sources)
+                with self.assertRaisesRegex(ValueError, message):
+                    self.package()
+                self.assertFalse(self.archive.exists())
+
+    def test_runtime_tamper_cannot_hide_behind_updated_outer_hashes(self):
+        self.configure_experimental()
+        self.package()
+        def tamper(entries):
+            runtime_name = 'runtime/Scripts/llapi_tool_firmware_install.sh'
+            payload = b'changed helper launcher'
+            changed = []
+            for member, data in entries:
+                if member.filename == runtime_name:
+                    data = payload
+                elif member.filename == 'MANIFEST.json':
+                    manifest = json.loads(data)
+                    manifest['files'][runtime_name] = {'bytes': len(payload), 'sha256': sha(payload)}
+                    data = encoded(manifest)
+                changed.append((member, data))
+            return changed
+        self.rewrite_zip(tamper)
+        with self.assertRaisesRegex(ValueError, 'Firmware runtime differs'):
+            self.install()
+        self.assertFalse(self.target.exists())
+
+    def test_managed_companion_upgrade_preserves_reference_and_user_edits_are_rejected(self):
+        self.configure_experimental()
+        self.package()
+        self.install()
+        reference = self.target / pkg.STAGING / 'LLAPI_Tool_20261205.rbf'
+        reference.write_bytes(b'preserved original 1.2 RBF')
+        sources = self.read_sources()
+        helper_source = 'firmware/host/blisster_updater.py'
+        old_helper = sources[helper_source]
+        new_helper = old_helper + b'new reviewed test helper revision\n'
+        sources[helper_source] = new_helper
+        self.write_sources(sources)
+        self.args.date = '20261206'
+        self.archive = self.root / 'LLAPI-Tool-13-Experimental-20261206.zip'
+        self.args.archive = self.archive
+        self.package()
+        helper = self.target / pkg.FIRMWARE_SOURCES[helper_source]
+        helper.write_bytes(b'user-edited helper')
+        with self.assertRaisesRegex(ValueError, 'runtime was edited'):
+            self.install()
+        self.assertEqual(helper.read_bytes(), b'user-edited helper')
+        self.assertFalse((self.target / pkg.STAGING / 'LLAPI_Tool_13_Experimental_20261206.rbf').exists())
+        helper.write_bytes(old_helper)
+        self.install()
+        self.assertEqual(helper.read_bytes(), new_helper)
+        self.assertEqual(reference.read_bytes(), b'preserved original 1.2 RBF')
+        self.assertFalse((self.target / pkg.STAGING / 'LLAPI_Tool_13_Experimental_20261205.rbf').exists())
+        self.assertTrue((self.target / pkg.STAGING / 'LLAPI_Tool_13_Experimental_20261206.rbf').exists())
+
     def test_install_idempotence_upgrade_and_exact_final_location(self):
         self.package()
         utilities = self.target / pkg.STAGING
