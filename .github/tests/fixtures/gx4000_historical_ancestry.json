@@ -1,0 +1,159 @@
+{
+  "fixture_note": "Real historical GitHub compare, reduced to the fields read by the validator. It is not evidence for the pending refreshed source.",
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/GX4000_MiSTer/compare/065d7ec13320e4a2ef0f8f8147179a0d6fa5600f...1c7d8ec49873ad02b9bd1f782fcb75c3a1d05c2e",
+  "status": "ahead",
+  "ahead_by": 11,
+  "behind_by": 0,
+  "total_commits": 11,
+  "base_commit": {
+    "sha": "065d7ec13320e4a2ef0f8f8147179a0d6fa5600f"
+  },
+  "merge_base_commit": {
+    "sha": "065d7ec13320e4a2ef0f8f8147179a0d6fa5600f"
+  },
+  "commits": [
+    {
+      "sha": "da3e616108fd6c43daaec6ee59b75177b156459a",
+      "commit": {
+        "tree": {
+          "sha": "b450df2bd86b77dbc4d2c6e56322c59c10f827ce"
+        }
+      },
+      "parents": [
+        {
+          "sha": "065d7ec13320e4a2ef0f8f8147179a0d6fa5600f"
+        }
+      ]
+    },
+    {
+      "sha": "c9c1fdee7333b22c26621b90f0e34c50dd59fa11",
+      "commit": {
+        "tree": {
+          "sha": "fef9f19a4d91601eb73b3b8afb77a808e091fc66"
+        }
+      },
+      "parents": [
+        {
+          "sha": "da3e616108fd6c43daaec6ee59b75177b156459a"
+        }
+      ]
+    },
+    {
+      "sha": "a68e049d72a1a620e612cd553d4d6f52c2ad14c5",
+      "commit": {
+        "tree": {
+          "sha": "107e104bc2daea69ef278958c028717a99e82848"
+        }
+      },
+      "parents": [
+        {
+          "sha": "c9c1fdee7333b22c26621b90f0e34c50dd59fa11"
+        }
+      ]
+    },
+    {
+      "sha": "57f4e5a5a98efb1454de5f28a9fe35a5ee4ef01c",
+      "commit": {
+        "tree": {
+          "sha": "0a254fe6f9cc8b427058af13406fd055507c5a10"
+        }
+      },
+      "parents": [
+        {
+          "sha": "a68e049d72a1a620e612cd553d4d6f52c2ad14c5"
+        }
+      ]
+    },
+    {
+      "sha": "8246ca9de759f4bfd637f6549be654ec6848a119",
+      "commit": {
+        "tree": {
+          "sha": "b9c51fe620744fb072a250001a382cd269238f5d"
+        }
+      },
+      "parents": [
+        {
+          "sha": "57f4e5a5a98efb1454de5f28a9fe35a5ee4ef01c"
+        }
+      ]
+    },
+    {
+      "sha": "06f86bd067048eed0bb342e47b951cc5d7c88fee",
+      "commit": {
+        "tree": {
+          "sha": "74552a3dd302f2fa89020b82be5a708dc93b6cae"
+        }
+      },
+      "parents": [
+        {
+          "sha": "8246ca9de759f4bfd637f6549be654ec6848a119"
+        }
+      ]
+    },
+    {
+      "sha": "df521dd58da58fec5cab3d25b72d89e6bf3c57da",
+      "commit": {
+        "tree": {
+          "sha": "76424c7c93857c8f75a5d1bd77ae771458180e7c"
+        }
+      },
+      "parents": [
+        {
+          "sha": "06f86bd067048eed0bb342e47b951cc5d7c88fee"
+        }
+      ]
+    },
+    {
+      "sha": "611984ee6742caaa0b3fc1ed177e5bfe925ae03a",
+      "commit": {
+        "tree": {
+          "sha": "7c9c17556fabd0860108f013f0e5becfe64c7eed"
+        }
+      },
+      "parents": [
+        {
+          "sha": "df521dd58da58fec5cab3d25b72d89e6bf3c57da"
+        }
+      ]
+    },
+    {
+      "sha": "daf0ce7ddf4fc83a1810dc1d5519ea11044371bd",
+      "commit": {
+        "tree": {
+          "sha": "83a77939da4333f194e91e5ed505d7b8487989ab"
+        }
+      },
+      "parents": [
+        {
+          "sha": "611984ee6742caaa0b3fc1ed177e5bfe925ae03a"
+        }
+      ]
+    },
+    {
+      "sha": "8ea3463cb73acf553b61590f3cfe4135daea49e8",
+      "commit": {
+        "tree": {
+          "sha": "24b7c047ecc38df7146058dcaa3de69a0fc9d1d2"
+        }
+      },
+      "parents": [
+        {
+          "sha": "daf0ce7ddf4fc83a1810dc1d5519ea11044371bd"
+        }
+      ]
+    },
+    {
+      "sha": "1c7d8ec49873ad02b9bd1f782fcb75c3a1d05c2e",
+      "commit": {
+        "tree": {
+          "sha": "8898b4af5c789e09b269a136b59530af289a6c8c"
+        }
+      },
+      "parents": [
+        {
+          "sha": "8ea3463cb73acf553b61590f3cfe4135daea49e8"
+        }
+      ]
+    }
+  ]
+}
