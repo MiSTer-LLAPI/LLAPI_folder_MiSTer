@@ -32,6 +32,8 @@ jobs:
 
     - name: Update LLAPI Folder
       run: ./.github/update_distribution.sh .
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
 
     - name: Commit LLAPI Folder
       run: |
