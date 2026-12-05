@@ -10,6 +10,7 @@ REQUIRED_CASES = {
     "source_contracts", "guide_menu", "decode", "native_routes",
     "mailbox_15_half7", "mailbox_15_half31", "port_ack0", "port_ack1",
     "serial_half7813", "serial_half31001", "cdc_inventory",
+    "video_luma_equivalence", "ascal_vcounter_equivalence",
 }
 FIXED_SOURCES = {
     ".github/workflows/build.yml", ".github/workflows/gx4000-llapi12.yml",
@@ -19,6 +20,8 @@ FIXED_SOURCES = {
     "llapi/rtl/llapi_protocol.sv", "llapi/rtl/llapi_controller_port.sv",
     "llapi/rtl/llapi_snapshot_cdc.sv", "llapi/rtl/gx4000_llapi_bridge.sv",
     "llapi/rtl/gx4000_llapi_decode.sv", "rtl/joydb.sv",
+    "rtl/amstrad_video_color.sv", "rtl/color_mix.sv", "sys/ascal.vhd",
+    "llapi/build_helpers/native.py",
     "rtl/plus/plus_load_model.v", "rtl/plus/plus_menu_capability_mask.v",
     "rtl/pll.v", "rtl/pll/pll_0002.v", "sys/hps_io.sv", "sys/emu_ports.vh",
     "sys/sys.qip", "sys/sys.tcl", "sys/sys_top.sdc", "sim/TESTS.md",

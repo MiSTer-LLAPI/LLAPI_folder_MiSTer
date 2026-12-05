@@ -1,4 +1,4 @@
-"""Inactive GX4000 refresh checks; synthetic fixtures cannot publish a package."""
+"""Pinned GX4000 refresh checks; synthetic fixtures cannot publish a package."""
 from copy import deepcopy
 from pathlib import Path
 import json
@@ -15,6 +15,10 @@ import package_console_refresh as packager
 
 ENTRY = {'upstream_commit': gx.latest_upstream.UPSTREAM_SHA, 'legacy_llapi_commit': None}
 PYTHON_FIXTURE = '/usr/bin/python3'
+SYNTHETIC_PUBLICATION_IDENTITY = {
+    'source_commit': 'f' * 40, 'source_tree': gx.REVIEWED_SOURCE_TREE,
+    'run_id': '12345', 'run_attempt': '1', 'workflow_id': 67890, 'job_id': 123456,
+}
 
 
 def functional_fixture():
@@ -80,15 +84,21 @@ def source_fixture():
                   b'.status_menumask(status_menumask)\n// native machine pipeline\n')
     upstream = {name: ('synthetic native: ' + name + '\n').encode() for name in gx.UPSTREAM_NATIVE_SHA256}
     upstream['Amstrad.sv'] = native_top
-    upstream['Amstrad.qsf'] = b'LAST_QUARTUS_VERSION "17.0.2 Standard Edition"\r\nSEED 2\r\n'
+    upstream['Amstrad.qsf'] = (b'LAST_QUARTUS_VERSION "17.0.2 Standard Edition"\r\n'
+                               b'set_global_assignment -name SEED 1\r\n')
+    upstream['rtl/amstrad_video_color.sv'] = b'// synthetic native colour\n' + gx.native.COLOR_ORIGINAL_LUMA + b'\n'
+    upstream['sys/ascal.vhd'] = b'-- synthetic native scaler\n' + gx.native.ASCAL_ORIGINAL_GUARD + b'\n'
     source = dict(upstream)
+    source['rtl/amstrad_video_color.sv'] = gx.native.reviewed_color_source(upstream['rtl/amstrad_video_color.sv'])
+    source['sys/ascal.vhd'] = gx.native.reviewed_ascal_source(upstream['sys/ascal.vhd'])
     top = native_top.replace(b"assign USER_OUT = '1;", b"assign USER_OUT = llapi_selected ? llapi_user_out : 7'h7f;")
     top = top.replace(b'.joystick_0(joy1_usb)', b'.joystick_0(joy1_host)').replace(b'.joystick_1(joy2_usb)', b'.joystick_1(joy2_host)')
     top = top.replace(b'.status_menumask(status_menumask)', b'.status_menumask(native_status_menumask)')
     for block in ('banner', 'menu', 'declarations', 'bridge'):
         top += ('// LLAPI12 BEGIN ' + block + '\n// synthetic addition\n// LLAPI12 END ' + block + '\n').encode()
     source['Amstrad.sv'] = top
-    source['Amstrad.qsf'] = upstream['Amstrad.qsf'].replace(b'Standard Edition', b'Lite Edition')
+    source['Amstrad.qsf'] = (upstream['Amstrad.qsf'].replace(b'Standard Edition', b'Lite Edition')
+                             .replace(b'SEED 1\r\n', b'SEED 2\r\n'))
     for name in gx.INTEGRATION_SHA256:
         source.setdefault(name, ('synthetic integration: ' + name + '\n').encode())
     manifest = {
@@ -101,6 +111,8 @@ def source_fixture():
         'guide_menu_mask_bits': {'port_1': [10, 11, 13], 'port_2': [0, 14, 15]},
         'native_plus_display_status_field': [58, 56], 'llapi_menu_pages': [7, 8],
         'physical_button_order_verified': False, 'default_on': True, 'guide_identity_changes_profile': False,
+        'placement_seed': 2, 'placement_retry': deepcopy(gx.PLACEMENT_RETRY),
+        'logic_timing_candidate': deepcopy(gx.native.LOGIC_TIMING_CANDIDATE),
     }
     source['llapi/UPSTREAM.json'] = installer.encode_json(manifest)
     source[gx.LAUNCHER_SOURCE] = gx.LAUNCHER_TEMPLATE
@@ -120,13 +132,16 @@ def binding_fixture():
     build = {
         'core': 'GX4000', 'functional_passed': True,
         'functional_evidence': {'accepted': True, 'mismatched_sources': [], 'receipt_sha256': installer.sha256(original),
-            'archived_as': 'functional/VALIDATION.json', 'passed_cases': 11,
+            'archived_as': 'functional/VALIDATION.json', 'passed_cases': 13,
             'verified_source_files': len(gx.FUNCTIONAL_SOURCES), 'required_cases': sorted(gx.functional.REQUIRED_CASES)},
         'cdc_scoped_net_bounds': deepcopy(gx.CDC_BOUNDS), 'default_on': True, 'osd_banner': gx.OSD_BANNER,
         'controller_profile_selection': 'manual', 'guide_identity_changes_profile': False,
         'native_controller_button_order_verified': False,
         'fork_compatibility': 'incomplete upstream; this controller port does not resolve it',
         'reviewed_source_candidate': 'new GX4000 port on selected experimental fork', 'reviewed_qsf_change': gx.QSF_CHANGE,
+        'placement_seed': 2, 'placement_retry_from_seed': 1,
+        'placement_retry_diagnostic_run_id': gx.PLACEMENT_RETRY['diagnostic_native_pr_run_id'],
+        'logic_timing_candidate': deepcopy(gx.native.LOGIC_TIMING_CANDIDATE),
         'native_regressions_passed': True, 'compile_success': True, 'five_category_timing_passed': True,
         'multicorner_timing_passed': True, 'compile_and_timing_passed': True,
         'destination': gx.DESTINATION, 'distribution_filename_prefix': gx.CONFIG['menu_prefix'],
@@ -146,24 +161,119 @@ def timing_fixture(multicorner):
     return text
 
 
-class GX4000UpstreamPendingChecks(unittest.TestCase):
-    def test_publication_metadata_and_catalog_remain_pending(self):
-        self.assertEqual(gx.REVIEWED_PUBLICATIONS, {})
-        self.assertNotIn('GX4000', installer.VALIDATORS)
-        self.assertNotIn(gx.CONFIG['validator'], installer.SPECIAL_VALIDATORS)
+class GX4000UpstreamContractChecks(unittest.TestCase):
+    def test_reviewed_registration_keeps_an_incomplete_handoff_disabled(self):
+        self.assertEqual(gx.REVIEWED_PUBLICATIONS, {gx.SOURCE_COMMIT: gx.PUBLICATION_IDENTITY})
+        self.assertIs(installer.VALIDATORS['GX4000'], gx.CONFIG)
+        self.assertIs(installer.SPECIAL_VALIDATORS[gx.CONFIG['validator']], gx)
         directory = Path(__file__).resolve().parents[1]
         handoff = json.loads((directory / 'console_refresh_inputs_GX4000.upstream.pending.json').read_text())
         given = handoff['cores']['GX4000']
         self.assertIs(given['ready_for_experimental_handoff'], False)
-        self.assertIsNone(given['published_source_commit']); self.assertIsNone(given['published_run_id'])
-        self.assertNotIn('rbf', given); self.assertFalse(any(k.endswith('_artifact_id') for k in given))
-        self.assertNotIn('GX4000', (directory / 'console_refresh_packages.json').read_text())
-        with self.assertRaisesRegex(ValueError, 'unsupported/empty'): packager.make_package(handoff)
-        with mock.patch.dict(installer.VALIDATORS, {'GX4000': gx.CONFIG}):
-            with self.assertRaisesRegex(ValueError, 'handoff is pending'): packager.make_package(handoff)
-        for source in (None, gx.REVIEWED_LOCAL_SOURCE_COMMIT, gx.PREVIOUS_CANDIDATE_COMMIT):
+        for field in ('source_commit', 'run_id', 'run_attempt', 'workflow_id', 'job_id'):
+            self.assertEqual(given['published_' + field], gx.OBSERVED_PUBLICATION_IDENTITY[field])
+        self.assertEqual(given['failed_parent_publication'], gx.FAILED_PARENT_PUBLICATION_IDENTITY)
+        self.assertEqual(given['prepared_local_source_commit'], gx.REVIEWED_LOCAL_SOURCE_COMMIT)
+        self.assertEqual(given['reviewed_source_tree'], gx.REVIEWED_SOURCE_TREE)
+        self.assertEqual(given['logic_timing_candidate'], gx.native.LOGIC_TIMING_CANDIDATE)
+        self.assertEqual(given['published_python_executable'], '/usr/bin/python3')
+        self.assertIs(given['current_latest'], False)
+        self.assertEqual(given['current_upstream_head'], 'c35123770dce84742f628c3f91260860098c8e2d')
+        self.assertEqual(given['previous_seed2_native_pr'], {
+            'source_commit': 'bf4de1c222c1254f6faaf8394dd958cb0f3b7ed5',
+            'run_id': '47506917049', 'conclusion': 'success', 'validates_this_source': False,
+        })
+        for field in ('original_artifacts_audited', 'quartus_compiled', 'rbf_generated', 'timing_accepted'):
+            self.assertIs(given[field], True)
+        for field in ('physical_cdc_verified', 'hardware_tested', 'stable_accepted'):
+            self.assertIs(given[field], False)
+        self.assertNotIn('rbf', given)
+        self.assertEqual({role: given[role + '_artifact_id'] for role in installer.artifact_kinds(gx.CONFIG)},
+                         {'build': 15934476794, 'functional': 15934726343,
+                          'upstream': 15934746496, 'native': 15934461736})
+        packages = json.loads((directory / 'console_refresh_packages.json').read_text())['packages']
+        self.assertEqual([item for item in packages if 'GX4000' in item['archive']], [{
+            'archive': 'LLAPI12-Console-Refresh-GX4000-Experimental-20261205.zip',
+            'sha256': 'aef176024bf86e4dd72858aeb7356370a3d464990201dc50a85e22e465081a37',
+        }])
+        with self.assertRaisesRegex(ValueError, 'handoff is pending'): packager.make_package(handoff)
+        for source in (None, gx.REVIEWED_LOCAL_SOURCE_COMMIT, gx.PREVIOUS_CANDIDATE_COMMIT,
+                       '4f227679cda0b27670e0531387d144200280d723',
+                       gx.FAILED_PARENT_PUBLICATION_IDENTITY['source_commit']):
             with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'pending or unreviewed'):
                 gx.verify_identity(dict(ENTRY, source_commit=source))
+
+        entry = dict(ENTRY, source_commit=gx.SOURCE_COMMIT, source_tree=gx.REVIEWED_SOURCE_TREE,
+                     run_id='47522102254', run_attempt='1')
+        gx.verify_identity(entry)
+        for field in ('source_tree', 'upstream_commit', 'legacy_llapi_commit', 'run_id', 'run_attempt'):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                gx.verify_identity(dict(entry, **{field: 'unreviewed'}))
+
+    def test_observed_merge_ancestry_rejects_the_failed_parent_and_pr_binary(self):
+        data = json.loads((Path(__file__).parent / 'fixtures/gx4000_seed2_ancestry.json').read_text())
+        self.assertEqual(data['source_commit'], gx.OBSERVED_PUBLICATION_IDENTITY['source_commit'])
+        self.assertEqual(data['source_tree'], gx.REVIEWED_SOURCE_TREE)
+        self.assertNotEqual(data['source_tree'], gx.FAILED_PARENT_PUBLICATION_IDENTITY['source_tree'])
+        self.assertEqual(data['source_parents'], [gx.FAILED_PARENT_PUBLICATION_IDENTITY['source_commit'],
+                                                '4f227679cda0b27670e0531387d144200280d723'])
+        self.assertEqual(set(data['comparisons']), set(gx.ANCESTRY_ROLES))
+        for role, ancestor in gx.ANCESTRY_ROLES.items():
+            comparison = data['comparisons'][role]
+            gx.verify_ancestor_compare(comparison, ancestor, data['source_commit'], data['source_tree'])
+            with self.assertRaisesRegex(ValueError, 'exact reviewed source/tree'):
+                gx.verify_ancestor_compare(comparison, ancestor, data['source_commit'], gx.FAILED_PARENT_PUBLICATION_IDENTITY['source_tree'])
+            for action in ('truncated', 'video_pr_head', 'failed_parent', 'wrong_tree', 'missing_chain'):
+                changed = deepcopy(comparison)
+                if action == 'truncated': changed['commits'].pop(0)
+                if action == 'video_pr_head': changed['commits'][-1]['sha'] = '4f227679cda0b27670e0531387d144200280d723'
+                if action == 'failed_parent':
+                    changed['commits'][-1]['sha'] = gx.FAILED_PARENT_PUBLICATION_IDENTITY['source_commit']
+                    changed['commits'][-1]['commit']['tree']['sha'] = gx.FAILED_PARENT_PUBLICATION_IDENTITY['source_tree']
+                if action == 'wrong_tree': changed['commits'][-1]['commit']['tree']['sha'] = '222455596e4f29af7c4eb9e1826b28ba6c75512b'
+                if action == 'missing_chain': changed['commits'][-1]['parents'] = []
+                with self.subTest(role=role, action=action), self.assertRaises(ValueError):
+                    gx.verify_ancestor_compare(changed, ancestor, data['source_commit'], data['source_tree'])
+        self.assertEqual(gx.REVIEWED_PUBLICATIONS, {gx.SOURCE_COMMIT: gx.PUBLICATION_IDENTITY})
+
+    def test_future_publication_requires_completed_dedicated_push_and_matching_job(self):
+        # A temporary synthetic acceptance table tests rejection gates only.
+        # These job/step results are not observations from the real compiler run.
+        observed = SYNTHETIC_PUBLICATION_IDENTITY
+        entry = dict(ENTRY, **{key: observed[key] for key in ('source_commit', 'source_tree', 'run_id', 'run_attempt')})
+        pin = {key: observed[key] for key in gx.PUBLICATION_FIELDS if key != 'python_executable'}
+        pin['python_executable'] = PYTHON_FIXTURE
+        run = {'id': int(entry['run_id']), 'run_attempt': 1, 'event': 'push', 'head_branch': gx.SOURCE_BRANCH,
+               'path': gx.WORKFLOW_PATH, 'workflow_id': observed['workflow_id'],
+               'head_commit': {'tree_id': gx.REVIEWED_SOURCE_TREE}, 'head_sha': entry['source_commit'],
+               'status': 'completed', 'conclusion': 'success'}
+        jobs = [{'id': observed['job_id'], 'name': 'validate-and-compile', 'status': 'completed',
+                 'conclusion': 'success', 'run_id': int(entry['run_id']), 'run_attempt': 1,
+                 'head_sha': entry['source_commit'],
+                 'steps': [{'name': name, 'number': index, 'status': 'completed', 'conclusion': 'success'}
+                           for index, name in enumerate((*gx.PREREQUISITE_STEPS, gx.COMPILE_STEP), 1)]}]
+        with mock.patch.dict(gx.REVIEWED_PUBLICATIONS, {entry['source_commit']: pin}, clear=True):
+            gx.verify_jobs(entry, run, jobs)
+            for action in ('manual_dispatch', 'pull_request', 'head', 'tree', 'branch', 'workflow',
+                           'attempt', 'job', 'in_progress', 'cancelled', 'failed', 'native_step',
+                           'compile_step', 'step_order'):
+                r, j = deepcopy(run), deepcopy(jobs)
+                if action == 'manual_dispatch': r['event'] = 'workflow_dispatch'
+                if action == 'pull_request': r['event'] = 'pull_request'
+                if action == 'head': r['head_sha'] = 'bf4de1c222c1254f6faaf8394dd958cb0f3b7ed5'
+                if action == 'tree': r['head_commit']['tree_id'] = '0' * 40
+                if action == 'branch': r['head_branch'] = 'feature/llapi12-merge-ready-20261205'
+                if action == 'workflow': r['workflow_id'] += 1
+                if action == 'attempt': j[0]['run_attempt'] += 1
+                if action == 'job': j[0]['id'] += 1
+                if action == 'in_progress': j[0]['status'] = 'in_progress'
+                if action == 'cancelled': j[0]['conclusion'] = 'cancelled'
+                if action == 'failed': r['conclusion'] = j[0]['conclusion'] = 'failure'
+                if action == 'native_step': j[0]['steps'][-2]['conclusion'] = 'failure'
+                if action == 'compile_step': j[0]['steps'][-1]['conclusion'] = 'failure'
+                if action == 'step_order': j[0]['steps'][-1]['number'] = 1
+                with self.subTest(action=action), self.assertRaises(ValueError): gx.verify_jobs(entry, r, j)
+        self.assertEqual(gx.REVIEWED_PUBLICATIONS, {gx.SOURCE_COMMIT: gx.PUBLICATION_IDENTITY})
 
     def test_actual_historical_compare_demonstrates_transitive_ancestry_only(self):
         data = json.loads((Path(__file__).parent / 'fixtures/gx4000_historical_ancestry.json').read_text())
@@ -187,8 +297,8 @@ class GX4000UpstreamPendingChecks(unittest.TestCase):
 
     def test_functional_receipt_requires_complete_current_inputs_and_no_physical_claims(self):
         receipt, hashes = functional_fixture()
-        self.assertEqual(len(gx.functional.REQUIRED_CASES), 11)
-        self.assertEqual(len(gx.FUNCTIONAL_SOURCES), 43)
+        self.assertEqual(len(gx.functional.REQUIRED_CASES), 13)
+        self.assertEqual(len(gx.FUNCTIONAL_SOURCES), 50)
         gx.verify_functional(ENTRY, {'VALIDATION.json': installer.encode_json(receipt)}, hashes)
         for action in ('missing_case', 'duplicate', 'failed', 'missing_source', 'extra_source', 'old_upstream', 'default_off', 'physical', 'mailbox'):
             bad, supplied = deepcopy(receipt), dict(hashes)
@@ -219,10 +329,38 @@ class GX4000UpstreamPendingChecks(unittest.TestCase):
             if action == 'naive_time': bad['checked_at'] = '2026-12-05T07:28:02'
             with self.subTest(action=action), self.assertRaises(ValueError): gx.verify_latest_upstream(ENTRY, bad)
 
-    def test_native_receipt_binds_six_benches_plus_llapi_and_all_original_logs(self):
+    def test_video_timing_proofs_and_their_exact_sources_are_mandatory(self):
+        receipt, hashes = functional_fixture()
+        cases = {'video_luma_equivalence', 'ascal_vcounter_equivalence'}
+        sources = {
+            'rtl/amstrad_video_color.sv', 'rtl/color_mix.sv', 'sys/ascal.vhd',
+            'llapi/build_helpers/native.py', 'llapi/tests/check_ascal_vcounter.py',
+            'llapi/tests/check_video_luma.py', 'llapi/tests/tb_video_luma_equivalence.sv',
+        }
+        self.assertTrue(cases <= gx.functional.REQUIRED_CASES)
+        self.assertTrue(sources <= gx.FUNCTIONAL_SOURCES)
+        for case in sorted(cases):
+            for action in ('missing', 'failed'):
+                bad = deepcopy(receipt)
+                if action == 'missing': bad['tests'] = [test for test in bad['tests'] if test['case'] != case]
+                if action == 'failed':
+                    next(test for test in bad['tests'] if test['case'] == case)['passed'] = False
+                with self.subTest(case=case, action=action), self.assertRaises(ValueError):
+                    gx.verify_functional(ENTRY, {'VALIDATION.json': installer.encode_json(bad)}, hashes)
+        for path in sorted(sources):
+            bad = deepcopy(receipt); bad['sources_sha256'].pop(path)
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                gx.verify_functional(ENTRY, {'VALIDATION.json': installer.encode_json(bad)}, hashes)
+
+    def test_native_receipt_binds_eight_benches_plus_llapi_and_all_original_logs(self):
         receipt, files, hashes = native_fixture()
         self.assertIn('sim/plus run/classic_rom_loader_tests', gx.native.REQUIRED_BENCHES)
-        self.assertEqual(len(gx.native.REQUIRED_BENCHES), 7)
+        self.assertEqual(gx.native.REQUIRED_BENCHES, {
+            'sim video-color-test', 'sim video-output-test', 'sim video-presentation-test',
+            'sim ssm-dt-trace-test', 'sim b18-save-admission-test',
+            'sim/plus run/rom_loader_route_tests', 'sim/plus run/rom_presence_tests',
+            'sim/plus run/classic_rom_loader_tests', 'llapi/tests functional-test',
+        })
         self.assertEqual(gx.verify_native_receipt(ENTRY, files, hashes, PYTHON_FIXTURE), receipt)
         for action in ('missing', 'reordered', 'failed', 'bool_returncode', 'log', 'log_hash', 'pin', 'source', 'compiled_source', 'bench', 'extra_bench', 'physical', 'python', 'extra_log'):
             r, f, h = native_fixture()
@@ -267,25 +405,101 @@ class GX4000UpstreamPendingChecks(unittest.TestCase):
             if action == 'selection': b['native_evidence']['selected_benches'] = []
             with self.subTest(action=action), self.assertRaises(ValueError): gx.verify_native_binding(b, r, original, receipt)
 
-    def test_native_source_only_allows_the_reviewed_top_and_qsf_transformations(self):
+    def test_native_source_only_allows_the_reviewed_top_qsf_and_video_transformations(self):
         source, natives, integration = source_fixture()
         with mock.patch.dict(gx.UPSTREAM_NATIVE_SHA256, natives, clear=True), mock.patch.dict(gx.INTEGRATION_SHA256, integration, clear=True):
             gx.verify_reviewed_source(source)
             for path in ('Amstrad.sdc', 'sys/sys_top.sdc', 'rtl/plus/plus_load_model.v', 'Amstrad.qsf',
                          'scripts/ci/install-verilator.sh', '.github/workflows/build.yml',
-                         'llapi/tests/extract_native_routes.py'):
+                         'llapi/tests/extract_native_routes.py', 'llapi/build_candidate.py',
+                         'rtl/amstrad_video_color.sv', 'rtl/color_mix.sv', 'sys/ascal.vhd'):
                 bad = dict(source); bad[path] += b'changed'
                 with self.subTest(path=path), self.assertRaises(ValueError): gx.verify_reviewed_source(bad)
             bad = dict(source); bad['Amstrad.sv'] += b'new native state\n'
             with mock.patch.dict(gx.INTEGRATION_SHA256, {'Amstrad.sv': installer.sha256(bad['Amstrad.sv'])}):
                 with self.assertRaisesRegex(ValueError, 'native top'): gx.verify_reviewed_source(bad)
 
+    def test_native_video_guard_rejects_reverted_extra_or_modified_logic(self):
+        source, natives, integration = source_fixture()
+        substitutions = (
+            ('rtl/amstrad_video_color.sv', gx.native.reviewed_color_luma(), gx.native.COLOR_ORIGINAL_LUMA),
+            ('sys/ascal.vhd', gx.native.ASCAL_REVIEWED_GUARD, gx.native.ASCAL_ORIGINAL_GUARD),
+        )
+        with mock.patch.dict(gx.UPSTREAM_NATIVE_SHA256, natives, clear=True), mock.patch.dict(gx.INTEGRATION_SHA256, integration, clear=True):
+            for path, reviewed, original in substitutions:
+                for action in ('reverted', 'extra', 'duplicated', 'changed'):
+                    bad = dict(source)
+                    if action == 'reverted': bad[path] = bad[path].replace(reviewed, original)
+                    if action == 'extra': bad[path] += b'new native state\n'
+                    if action == 'duplicated': bad[path] += reviewed
+                    if action == 'changed':
+                        replacement = reviewed.replace(b"16'd1003", b"16'd1004") if path.endswith('.sv') else reviewed.replace(b'-1', b'-2')
+                        self.assertNotEqual(reviewed, replacement)
+                        bad[path] = bad[path].replace(reviewed, replacement)
+                    # Check the transformation itself, independently of the
+                    # separate reviewed-byte pin exercised above.
+                    with mock.patch.dict(gx.INTEGRATION_SHA256, {path: installer.sha256(bad[path])}):
+                        with self.subTest(path=path, action=action), self.assertRaisesRegex(ValueError, 'exact reviewed equivalent substitution'):
+                            gx.verify_reviewed_source(bad)
+
+    def test_video_timing_provenance_requires_the_exact_failed_parent_and_scope(self):
+        build, reports, functional_files, source, natives, integration = binding_fixture()
+        mutations = {
+            'parent_source_commit': '0' * 40, 'parent_source_tree': '0' * 40,
+            'parent_run_id': '47506917049', 'parent_timing_accepted': True,
+            'placement_seed': True, 'parent_native_setup_slack_ns': 0.1,
+            'clocks_sdc_latency_and_priorities_changed': True,
+            'automatic_seed_sweep': True, 'result': 'timing_passed',
+        }
+        with mock.patch.dict(gx.UPSTREAM_NATIVE_SHA256, natives, clear=True), mock.patch.dict(gx.INTEGRATION_SHA256, integration, clear=True):
+            for key, value in list(mutations.items()) + [('unexpected', True), ('missing', None)]:
+                bad, altered_build = dict(source), deepcopy(build)
+                manifest = json.loads(bad['llapi/UPSTREAM.json'])
+                if key == 'missing':
+                    manifest.pop('logic_timing_candidate')
+                    altered_build.pop('logic_timing_candidate')
+                else:
+                    manifest['logic_timing_candidate'][key] = value
+                    altered_build['logic_timing_candidate'][key] = value
+                bad['llapi/UPSTREAM.json'] = installer.encode_json(manifest)
+                with mock.patch.dict(gx.INTEGRATION_SHA256, {'llapi/UPSTREAM.json': installer.sha256(bad['llapi/UPSTREAM.json'])}):
+                    with self.subTest(key=key, evidence='source'), self.assertRaisesRegex(ValueError, 'exact reviewed video timing candidate'):
+                        gx.verify_reviewed_source(bad)
+                with self.subTest(key=key, evidence='build'), self.assertRaisesRegex(ValueError, 'exact reviewed video timing candidate'):
+                    gx.verify_build_binding(altered_build, reports, functional_files, source)
+
+    def test_seed2_source_guard_rejects_other_seeds_extra_options_and_newlines(self):
+        source, natives, integration = source_fixture()
+        with mock.patch.dict(gx.UPSTREAM_NATIVE_SHA256, natives, clear=True), mock.patch.dict(gx.INTEGRATION_SHA256, integration, clear=True):
+            gx.verify_reviewed_source(source)
+            for action in ('seed0', 'seed1', 'seed3', 'seed42', 'missing', 'duplicate', 'effort', 'newlines'):
+                bad = dict(source)
+                if action.startswith('seed'):
+                    bad['Amstrad.qsf'] = bad['Amstrad.qsf'].replace(b'SEED 2\r\n', ('SEED ' + action[4:] + '\r\n').encode())
+                if action == 'missing': bad['Amstrad.qsf'] = bad['Amstrad.qsf'].replace(b'set_global_assignment -name SEED 2\r\n', b'')
+                if action == 'duplicate': bad['Amstrad.qsf'] += b'set_global_assignment -name SEED 2\r\n'
+                if action == 'effort': bad['Amstrad.qsf'] += b'set_global_assignment -name FITTER_EFFORT STANDARD FIT\r\n'
+                if action == 'newlines': bad['Amstrad.qsf'] = bad['Amstrad.qsf'].replace(b'\r\n', b'\n')
+                with self.subTest(action=action), self.assertRaises(ValueError): gx.verify_reviewed_source(bad)
+            for action in ('seed', 'retry_seed', 'diagnostic_run', 'diagnostic_passed', 'build_id_override'):
+                bad = dict(source); manifest = json.loads(bad['llapi/UPSTREAM.json'])
+                if action == 'seed': manifest['placement_seed'] = 1
+                if action == 'retry_seed': manifest['placement_retry']['from_seed'] = 0
+                if action == 'diagnostic_run': manifest['placement_retry']['diagnostic_native_pr_run_id'] = '0'
+                if action == 'diagnostic_passed': manifest['placement_retry']['diagnostic_timing_accepted'] = True
+                if action == 'build_id_override': manifest['placement_retry']['generated_build_id'] = 'overridden'
+                bad['llapi/UPSTREAM.json'] = installer.encode_json(manifest)
+                with mock.patch.dict(gx.INTEGRATION_SHA256, {'llapi/UPSTREAM.json': installer.sha256(bad['llapi/UPSTREAM.json'])}):
+                    with self.subTest(action=action), self.assertRaisesRegex(ValueError, 'seed-2 retry provenance'):
+                        gx.verify_reviewed_source(bad)
+
     def test_build_rejects_stale_receipts_physical_claims_and_failed_timing(self):
         build, reports, functional, source, natives, integration = binding_fixture()
         with mock.patch.dict(gx.UPSTREAM_NATIVE_SHA256, natives, clear=True), mock.patch.dict(gx.INTEGRATION_SHA256, integration, clear=True):
             self.assertEqual(gx.verify_build_binding(build, reports, functional, source), latest_fixture())
             for action in ('functional_copy', 'source_count', 'before_pull', 'compiled_sdc', 'default_off', 'buttons_verified',
-                           'native_failed', 'native_timing', 'corner_timing', 'combined_timing', 'launcher_model'):
+                           'native_failed', 'native_timing', 'corner_timing', 'combined_timing', 'launcher_model',
+                           'seed', 'bool_seed', 'retry_seed', 'diagnostic_run'):
                 b, r = deepcopy(build), dict(reports)
                 if action == 'functional_copy': r['functional/VALIDATION.json'] += b'\n'
                 if action == 'source_count': b['functional_evidence']['verified_source_files'] -= 1
@@ -298,6 +512,10 @@ class GX4000UpstreamPendingChecks(unittest.TestCase):
                 if action == 'corner_timing': b['multicorner_timing_passed'] = False
                 if action == 'combined_timing': b['compile_and_timing_passed'] = False
                 if action == 'launcher_model': b['launcher_model'] = 'CPC'
+                if action == 'seed': b['placement_seed'] = 1
+                if action == 'bool_seed': b['placement_seed'] = True
+                if action == 'retry_seed': b['placement_retry_from_seed'] = 2
+                if action == 'diagnostic_run': b['placement_retry_diagnostic_run_id'] = '47506917049'
                 with self.subTest(action=action), self.assertRaises(ValueError): gx.verify_build_binding(b, r, functional, source)
 
     def test_launcher_changes_only_the_dated_rbf_target(self):
@@ -351,9 +569,9 @@ class GX4000UpstreamPendingChecks(unittest.TestCase):
     def test_five_mirrors_are_pinned_to_the_reviewed_latest_source(self):
         expected = {
             'llapi/build_helpers/evidence.py': '9a3d2c3ee4560130fa1aac3cf348595ae375f43c365f8d114cf7cc3cdd7de7ef',
-            'llapi/build_helpers/functional.py': '0249154ac37de7023c4b26d48633567ec50f9e2f458b4ca96eb3512fa2d20d90',
+            'llapi/build_helpers/functional.py': 'a6506285e570e5817b42b1a2bb752e7139b7eda6275dfe080ea39fd94e8a5f91',
             'llapi/build_helpers/latest_upstream.py': 'b3f9722eac1439b49547cd8ae40cc58cec81b0f78d4857ba88578b8a5e40e718',
-            'llapi/build_helpers/native.py': '430d2ea6cf58fc1b83cbb9f030c91173614e1eed4cf8ae2a47cfecca1436ba42',
+            'llapi/build_helpers/native.py': '0f5de8bea03d80f6d78a2b83c4ced13f2c852e51ab8ba9b77fdc03361a44b959',
             'llapi/build_helpers/quartus_runner.py': 'c4d22f784abe6cb19c93f3907d97d96d1f0137a0293280b18a196d773c1eb57e',
         }
         self.assertEqual(set(gx.CONFIG['mirrors']), set(expected))

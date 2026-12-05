@@ -175,7 +175,6 @@ class VectrexContractChecks(unittest.TestCase):
                           'upstream_artifact_id': 15926812169})
         with self.assertRaisesRegex(ValueError, 'handoff is pending'):
             packager.make_package(handoff)
-        self.assertNotIn('GX4000', installer.VALIDATORS)
 
     def test_exact_source_tree_run_and_absent_legacy_parent_are_required(self):
         with observed_identity_fixture():

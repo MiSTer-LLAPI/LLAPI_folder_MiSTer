@@ -1,8 +1,9 @@
-"""Inactive GX4000 refresh contract; published commit/run pins are still pending.
+"""Reviewed GX4000 experimental build, pinned to its actual merged source.
 
-The local source/tree below identify reviewed preparation only. No source SHA,
-run, artifact or RBF is inferred from them. An empty REVIEWED_PUBLICATIONS table
-rejects every package until the actual remote commit and original run are reviewed.
+Only the audited final source/run is admitted. The four original Actions ZIPs,
+native regressions and complete timing reports remain mandatory. Later upstream
+changes are documented separately; this build is not declared the current head,
+hardware validated or stable. Both earlier failed builds remain diagnostics.
 """
 from datetime import datetime
 from pathlib import PurePosixPath
@@ -15,17 +16,34 @@ from console_refresh_default_on import (
     verify_settings_and_upstream, verify_single_job,
 )
 
-REVIEWED_LOCAL_SOURCE_COMMIT = '4c88ff050e3db5260ab1dcdbecb9cf1e03b10977'
-REVIEWED_SOURCE_TREE = '222455596e4f29af7c4eb9e1826b28ba6c75512b'
+REVIEWED_LOCAL_SOURCE_COMMIT = '70c6761df5628f49b314d56e8d30f52aee837839'
+REVIEWED_SOURCE_TREE = 'ccf2fda765d3790d829057f2b32ced82d01aa136'
 PREVIOUS_CANDIDATE_COMMIT = '1c7d8ec49873ad02b9bd1f782fcb75c3a1d05c2e'
 PREVIOUS_UPSTREAM_COMMIT = '065d7ec13320e4a2ef0f8f8147179a0d6fa5600f'
 SOURCE_BRANCH = 'feature/llapi12-upstream-20261205'
 WORKFLOW_PATH = '.github/workflows/gx4000-llapi12.yml'
+OBSERVED_PUBLICATION_IDENTITY = {
+    'source_commit': 'f379c20de4630031ba55635d766306dd2891df76',
+    'source_tree': REVIEWED_SOURCE_TREE, 'run_id': '47522102254', 'run_attempt': '1',
+    'workflow_id': 441491886, 'job_id': 145680513048,
+}
+FAILED_PARENT_PUBLICATION_IDENTITY = {
+    'source_commit': '7140587f8688b03800cbd0b02aae3ab9565671c6',
+    'source_tree': 'ef0b40af354302d79a8ad198efcf02d881076436',
+    'run_id': '47514361114', 'run_attempt': '1',
+    'workflow_id': 441491886, 'job_id': 145656470495,
+    'conclusion': 'failure',
+}
 
-# Add only an actually reviewed remote SHA as a key. Each value must contain
-# source_tree, run_id, run_attempt, workflow_id, job_id and python_executable.
-# No local commit or synthetic test fixture is an accepted publication.
-REVIEWED_PUBLICATIONS = {}
+# The native Python path and all IDs were read from this final run's originals.
+# No local commit, PR binary or earlier failed build is an accepted publication.
+SOURCE_COMMIT = 'f379c20de4630031ba55635d766306dd2891df76'
+PUBLICATION_IDENTITY = {
+    'source_tree': REVIEWED_SOURCE_TREE, 'run_id': '47522102254', 'run_attempt': '1',
+    'workflow_id': 441491886, 'job_id': 145680513048,
+    'python_executable': '/usr/bin/python3',
+}
+REVIEWED_PUBLICATIONS = {SOURCE_COMMIT: PUBLICATION_IDENTITY}
 PUBLICATION_FIELDS = frozenset({
     'source_tree', 'run_id', 'run_attempt', 'workflow_id', 'job_id', 'python_executable',
 })
@@ -36,6 +54,8 @@ FUNCTIONAL_SOURCES = frozenset(functional.FIXED_SOURCES) | {
     'llapi/tests/tb_gx4000_serial_bridge.sv', 'llapi/tests/tb_llapi12_port.sv',
     'llapi/tests/tb_snapshot_cdc.sv', 'llapi/tests/test_cdc_constraints.tcl',
     'llapi/tests/test_guide_menu.py',
+    'llapi/tests/check_ascal_vcounter.py', 'llapi/tests/check_video_luma.py',
+    'llapi/tests/tb_video_luma_equivalence.sv',
 }
 PROVENANCE_KEYS = ('schema_version', 'upstream_repository', 'upstream_branch', 'upstream_commit',
                    'driver_version', 'llapi_parent_commit')
@@ -46,6 +66,8 @@ OUTCOME_KEYS = (
     'fork_compatibility', 'default_on', 'osd_banner', 'controller_profile_selection',
     'guide_identity_changes_profile', 'distribution_filename_prefix', 'destination',
     'launcher_path', 'launcher_sha256', 'launcher_model', 'direct_rbf_machine_default',
+    'placement_seed', 'placement_retry_from_seed', 'placement_retry_diagnostic_run_id',
+    'logic_timing_candidate',
 )
 PREREQUISITE_STEPS = (
     'Verify build evidence rejection gates',
@@ -56,8 +78,19 @@ PREREQUISITE_STEPS = (
 COMPILE_STEP = 'Compile native Amstrad project as the GX4000 experimental candidate'
 CDC_BOUNDS = {'mailbox_data_bits': 15, 'ports': 2, 'expected_bounds': 36, 'bound_ns': 8.0}
 MAILBOX_SHA256 = '8ea0b26b738940fc15382c4b032257bb2400003644f874b7f04abd80d9361c27'
-QSF_CHANGE = ('Only LAST_QUARTUS_VERSION: 17.0.2 Standard Edition to '
-              '17.0.2 Lite Edition; all other native bytes preserved')
+QSF_CHANGE = ('Only LAST_QUARTUS_VERSION Standard-to-Lite and one explicit '
+              'SEED 1-to-2 retry; all other QSF bytes preserved')
+PLACEMENT_RETRY = {
+    'from_seed': 1,
+    'kind': 'single explicit placement retry; no seed sweep',
+    'diagnostic_native_pr_run_id': '47503337170',
+    'diagnostic_source_head': 'aed8b0d8f93e18de1e6d0f01b89a860c9b132217',
+    'diagnostic_compiled_merge_commit': '63182948a3835514c8a7c45aa5863091699f347d',
+    'diagnostic_setup_slack_ns': -0.097,
+    'diagnostic_timing_accepted': False,
+    'rtl_clocks_and_sdc_unchanged': True,
+    'generated_build_id': 'normal date and exact compiled commit; no override',
+}
 LAUNCHER_SOURCE = 'llapi/GX4000_LLAPI12_Experimental.mgl'
 LAUNCHER_SOURCE_SHA256 = '8850a72373d455cd0b046f9f2be69006bbf8d5f2f2a6ec8c81df698e6af56cba'
 LAUNCHER_TEMPLATE = (
@@ -77,15 +110,26 @@ UPSTREAM_NATIVE_SHA256 = {
     'scripts/ci/install-verilator.sh': 'dad48cd1b2265c79da2bec90ed6db7eedd1df13302b1acdf0e1d8471d7dcc71d',
     'sim/select_tests.py': 'c3a973fa0f7866cb38822af158d76bcab266407a0084926ae00269afbb0a3302',
     'sim/plus/cartridge_test_image.h': '69f9496a82bc7e2eedf4ed7e60261e9f43b5bda45a596f240291562571dc9f7e',
+    'rtl/amstrad_video_color.sv': '0378e0c45aad240684f84b5600bddbf7dc4c5107b4328d0d8fbe93dff283a17f',
+    'rtl/color_mix.sv': '6b39c0297642b5b9285bd90c012f2aaddf1aa6d0a85376302194ff8e129584fd',
+    'sys/ascal.vhd': '3f74c7b52d749cf523b11cbd06a9269f831ad86967ee983b4a0d1f5792b645f6',
 }
 INTEGRATION_SHA256 = {
     'Amstrad.sv': '8e7ef61d2607cd851c6d199cb21254ad2d8339ce897e1e54d17bb018cca783ed',
     'files.qip': '9bdf184f7f6856fe729a4635e2a838b6ab46e3f41c87e9303aef58d3273fc96a',
-    'llapi/UPSTREAM.json': '5bb3c6c8874b8cc4e444b2a585225044e8d2d82f57c0709bda01404125db587c',
+    'llapi/UPSTREAM.json': '24145a41cd6e82998b3872b5abd8f90a4aff8503a3afdf7606e41afa227075db',
+    'llapi/build_candidate.py': 'c8f8717c165bf17fbcb330d2dbf93f09212d888446b160f13fb9951faf3a1b3d',
     '.github/workflows/build.yml': 'ab911e15c0eab8400194cf371bd21c00e3c3406da7b24c1a60c13b314c4beb72',
     '.github/workflows/gx4000-llapi12.yml': '43be688f5e4bd95b6147641d0ca2fa7ae76ee4f17abb7e73b4cc7476eca69ecd',
-    'scripts/ci/check-public-tree.py': 'b1bea00d819f7204ed43c55e5eb7b041c699331d681dc68b801c2b32de2f4f12',
-    'llapi/tests/extract_native_routes.py': 'edf175aae76275dd5b2eb69e6b5de659ce58bc164c0cbe0b36d0c44b6338be38',
+    'scripts/ci/check-public-tree.py': '0afa4d836cc4ad80680017e08cbbcba50b224428bfb5115af4b1952b7f1552df',
+    'llapi/tests/extract_native_routes.py': '8141ae7eb27ce41a61aa778ab9fe8a40e7666a5f8f459e571091f794ff4bbd94',
+    'llapi/tests/run_tests.py': '42d43f15ebba571d2a7c053a8ee32129314c6e9799492d96be6e0713b6ebd476',
+    'llapi/tests/check_ascal_vcounter.py': 'cce1079e13bbd0d2787281623baf049c56dde002aa90c70423f2452b6734e44d',
+    'llapi/tests/check_video_luma.py': '095ebc069287a2ecf0f2a0d606928cd99343b4d696675b94d883bcf5d56e00a7',
+    'llapi/tests/tb_video_luma_equivalence.sv': 'bb170177e076a0f547b504aa2748edb74b5c9dc1eb62cdb166817d40c3b7adb1',
+    'sim/TESTS.md': '2fc05b91819116a46973a451252167a7fdedf6c48df40cfc17a538002b919285',
+    'rtl/amstrad_video_color.sv': '6bf13cd36d65f238f5e257ecbf527ac76850660edd43fc51eadf9915484a0725',
+    'sys/ascal.vhd': 'ba64dbf466bc15063197f1a6a7dd975428043d053505c9db92b5e8e91bbf1f9a',
 }
 ANCESTRY_ROLES = {
     'upstream_ancestry_api': latest_upstream.UPSTREAM_SHA,
@@ -118,8 +162,22 @@ CONFIG = {
         'llapi/build_helpers/native.py': native,
     },
     'usage_notes': (
-        'Abrir o MGL fornecido: seleciona Hardware → Plus model → GX4000. '
-        'Abrir diretamente o RBF conserva o modelo CPC nativo.',
+        'Este pacote fixa a revisão upstream `665977e7cb7304fe68ea62bdd758af6640b48573`, '
+        'confirmada pela última verificação CI em 2026-12-05 às 13:02:43 UTC. '
+        'Durante a compilação, o fork avançou três commits até '
+        '`c35123770dce84742f628c3f91260860098c8e2d`; estes commits não estão incluídos. '
+        'As correções posteriores abrangem cartuchos CRO válidos com preenchimento ou tamanho ímpar, '
+        'limites de contentores malformados e avisos OSD, e ficam para uma atualização seguinte. '
+        'A observação pós-build mantém `current_latest=false`; os recibos CI originais não foram alterados.',
+        'Abrir GX4000_LLAPI12_Experimental_20261205.mgl: aplica Hardware → Plus model → GX4000 '
+        'depois da configuração guardada, durante o arranque com reset. '
+        'Abrir diretamente o RBF usa a configuração guardada; sem configuração, Plus model fica Off/CPC.',
+        'O MGL e o RBF aparecem como itens selecionáveis distintos. Na apresentação normal do Main, '
+        'o MGL conserva a data no nome e o RBF não; selecionar explicitamente o MGL para iniciar como GX4000.',
+        'O lançador mantém games/Amstrad para os jogos e usa a identidade de configuração '
+        'GX4000_LLAPI12_Experimental, sem a data. O nome físico do CFG pode incluir o sufixo de versão do core.',
+        'A semântica do lançador foi revista no Main oficial 6e943e565776eef92f198bf2d60fae41c66c1cf7, '
+        'sem exigir um fork. A versão instalada e o comportamento em hardware permanecem por verificar.',
         'LLAPI 1.2 ativo por defeito, com «LLAPI 1.2 - Default On» no OSD. '
         'Perfis manuais em LLAPI Inputs (página 7); Guide informativo na página 8, sem alterar a seleção.',
         'A compatibilidade CPC/Plus/GX4000 do fork permanece incompleta. '
@@ -243,7 +301,7 @@ def verify_reviewed_source(source):
     require(all(sha256(source.get(name, b'')) == digest for name, digest in INTEGRATION_SHA256.items()),
             'GX4000 integration differs from the reviewed top/manifest/workflow/public-policy bytes')
     native_files = {name: digest for name, digest in UPSTREAM_NATIVE_SHA256.items()
-                    if name not in ('Amstrad.sv', 'Amstrad.qsf')}
+                    if name not in ('Amstrad.sv', 'Amstrad.qsf', 'rtl/amstrad_video_color.sv', 'sys/ascal.vhd')}
     require(all(sha256(source.get(name, b'')) == digest for name, digest in native_files.items()),
             'GX4000 native SDC, capability/model routing, simulator pin or test index changed')
     top = source['Amstrad.sv'].decode()
@@ -262,11 +320,25 @@ def verify_reviewed_source(source):
     require(sha256(top.encode()) == UPSTREAM_NATIVE_SHA256['Amstrad.sv'],
             'GX4000 native top changed outside the reviewed LLAPI blocks/routes')
     qsf = source['Amstrad.qsf']
-    old, new = b'LAST_QUARTUS_VERSION "17.0.2 Standard Edition"', b'LAST_QUARTUS_VERSION "17.0.2 Lite Edition"'
-    require(qsf.count(new) == 1 and old not in qsf and
-            sha256(qsf.replace(new, old, 1)) == UPSTREAM_NATIVE_SHA256['Amstrad.qsf'],
-            'GX4000 QSF differs beyond the reviewed compiler edition declaration')
+    for before, after in (
+        (b'LAST_QUARTUS_VERSION "17.0.2 Standard Edition"', b'LAST_QUARTUS_VERSION "17.0.2 Lite Edition"'),
+        (b'set_global_assignment -name SEED 1\r\n', b'set_global_assignment -name SEED 2\r\n'),
+    ):
+        require(qsf.count(after) == 1 and before not in qsf,
+                'GX4000 QSF must contain the exact reviewed Lite declaration and single seed-2 assignment')
+        qsf = qsf.replace(after, before, 1)
+    require(sha256(qsf) == UPSTREAM_NATIVE_SHA256['Amstrad.qsf'],
+            'GX4000 QSF differs beyond the reviewed Lite declaration and single seed-1-to-2 retry')
+    for path, reviewed, original in (
+        ('rtl/amstrad_video_color.sv', native.reviewed_color_luma(), native.COLOR_ORIGINAL_LUMA),
+        ('sys/ascal.vhd', native.ASCAL_REVIEWED_GUARD, native.ASCAL_ORIGINAL_GUARD),
+    ):
+        data = source[path]
+        require(data.count(reviewed) == 1 and original not in data and
+                sha256(data.replace(reviewed, original, 1)) == UPSTREAM_NATIVE_SHA256[path],
+                'GX4000 native video differs beyond the exact reviewed equivalent substitution: ' + path)
     manifest = json_bytes(source['llapi/UPSTREAM.json'])
+    native.reviewed_logic_manifest(manifest)
     expected = {
         'upstream_commit': latest_upstream.UPSTREAM_SHA, 'source_repository': CONFIG['repository'],
         'source_branch': SOURCE_BRANCH, 'previous_candidate_commit': PREVIOUS_CANDIDATE_COMMIT,
@@ -279,11 +351,17 @@ def verify_reviewed_source(source):
             manifest.get('physical_button_order_verified') is False and manifest.get('default_on') is True and
             manifest.get('guide_identity_changes_profile') is False,
             'GX4000 upstream retention/profile/Guide/native-display declaration changed')
+    retry = manifest.get('placement_retry')
+    require(type(manifest.get('placement_seed')) is int and manifest['placement_seed'] == 2 and
+            isinstance(retry, dict) and set(retry) == set(PLACEMENT_RETRY) and
+            all(type(retry[key]) is type(value) and retry[key] == value for key, value in PLACEMENT_RETRY.items()),
+            'GX4000 seed-2 retry provenance differs from the measured seed-1 diagnostic')
 
 
 def verify_build_binding(build, reports, functional_files, source):
     verify_functional_binding(build, reports, functional_files,
                               functional.REQUIRED_CASES, FUNCTIONAL_SOURCES, 'GX4000')
+    native.reviewed_logic_manifest(build)
     require(build.get('core') == 'GX4000' and build.get('cdc_scoped_net_bounds') == CDC_BOUNDS and
             build.get('default_on') is True and build.get('osd_banner') == OSD_BANNER and
             build.get('controller_profile_selection') == 'manual' and build.get('guide_identity_changes_profile') is False and
@@ -291,6 +369,9 @@ def verify_build_binding(build, reports, functional_files, source):
             build.get('fork_compatibility') == 'incomplete upstream; this controller port does not resolve it' and
             build.get('reviewed_source_candidate') == 'new GX4000 port on selected experimental fork' and
             build.get('reviewed_qsf_change') == QSF_CHANGE and
+            type(build.get('placement_seed')) is int and build['placement_seed'] == 2 and
+            type(build.get('placement_retry_from_seed')) is int and build['placement_retry_from_seed'] == 1 and
+            build.get('placement_retry_diagnostic_run_id') == PLACEMENT_RETRY['diagnostic_native_pr_run_id'] and
             all(build.get(key) is True for key in ('native_regressions_passed', 'compile_success',
                 'five_category_timing_passed', 'multicorner_timing_passed', 'compile_and_timing_passed')),
             'GX4000 default-on/native/raw15/QSF or positive-timing contract changed')
@@ -345,9 +426,9 @@ def verify_native_receipt(entry, files, hashes, python_executable):
             match = re.match(r'\s+(\S+)\s+(\S+)\s+', line)
             if match:
                 selected.append(' '.join(match.groups()))
-    require(receipt.get('selected_benches') == selected and len(selected) == len(native.REQUIRED_BENCHES) == 7 and
+    require(receipt.get('selected_benches') == selected and len(selected) == len(native.REQUIRED_BENCHES) == 9 and
             set(selected) == native.REQUIRED_BENCHES,
-            'GX4000 native regression selection must retain all six native benches and the LLAPI suite exactly')
+            'GX4000 native regression selection must retain all eight native benches and the LLAPI suite exactly')
     require(isinstance(hashes, dict) and FUNCTIONAL_SOURCES <= hashes.keys() and
             receipt.get('sources_sha256') == {name: hashes[name] for name in FUNCTIONAL_SOURCES},
             'GX4000 native regressions tested other source bytes')

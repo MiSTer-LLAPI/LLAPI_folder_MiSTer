@@ -202,7 +202,73 @@ reconfigurações de relógio durante execução permanecem por validar.
 O template `console_refresh_inputs_Vectrex.pending.json` regista os IDs e os
 resultados observados, mas mantém os caminhos locais vazios e
 `ready_for_experimental_handoff: false`. O manifest efetivo está dentro do
-pacote selado. O GX4000 continua fora do registo ativo e do catálogo.
+pacote selado. O template GX4000 conserva o mesmo bloqueio para caminhos locais incompletos.
+
+## GX4000 — build revisto e lançador MGL
+
+O catálogo inclui o pacote experimental GX4000 da fonte
+[`f379c20de4630031ba55635d766306dd2891df76`](https://github.com/MiSTer-LLAPI/GX4000_MiSTer/commit/f379c20de4630031ba55635d766306dd2891df76),
+árvore `ccf2fda765d3790d829057f2b32ced82d01aa136`, compilada pela
+[execução automática 47522102254](https://github.com/MiSTer-LLAPI/GX4000_MiSTer/actions/runs/47522102254),
+job `145680513048`. Os quatro ZIPs originais, recibos API, 427 fontes e modos,
+13 casos funcionais sobre 50 hashes e nove testes nativos rápidos foram
+verificados. As duas substituições combinacionais de vídeo passaram as provas
+de equivalência e os testes lentos locais relevantes; clocks, restrições,
+seed 2 e política normal de BUILD_ID foram preservados.
+
+O RBF tem **3 245 368 bytes** e SHA256
+`f60ce43db35ec22c7071d8cee177b7710b4b9c8847a1a6611be0cd9c72e80a3b`.
+As cinco categorias passaram no relatório nativo e nos quatro cantos. Os
+piores slacks originais, em nanossegundos, são:
+
+| Categoria | Nativo | Multicorner |
+| --- | ---: | ---: |
+| Setup | 0,648 | 0,435 |
+| Hold | 0,241 | 0,103 |
+| Recovery | 4,645 | 4,645 |
+| Removal | 0,956 | 0,396 |
+| Minimum pulse width | 0,976 | 0,976 |
+
+A release fixa upstream `665977e7cb7304fe68ea62bdd758af6640b48573`, confirmado
+pela última verificação CI às **13:02:43 UTC de 2026-12-05**. Durante a
+compilação foram publicados [três commits até `c3512377`](https://github.com/renaudguerin/Amstrad_MiSTer/compare/665977e7cb7304fe68ea62bdd758af6640b48573...c35123770dce84742f628c3f91260860098c8e2d),
+que não estão incluídos: abrangem cartuchos CRO válidos com preenchimento ou
+tamanho ímpar, limites de contentores malformados e avisos OSD. Estas correções
+ficam para uma atualização seguinte. A observação pós-build conserva
+`current_latest=false`; os checks CI históricos e os seus originais não foram
+alterados nem apresentados como confirmação do HEAD atual.
+
+A compilação anterior `47514361114`, fonte `7140587f`, mantém-se rejeitada.
+A validação física de CDC, hardware e ordem dos botões continua pendente;
+este pacote não é declarado estável. O template de handoff mantém
+`ready_for_experimental_handoff: false` até receber os caminhos locais completos.
+
+### Abrir o GX4000 pelo MGL
+
+Abrir **`GX4000_LLAPI12_Experimental_20261205.mgl`** para iniciar como GX4000.
+O lançador aplica **Hardware → Plus model → GX4000** depois de carregar a
+configuração guardada, durante o arranque com reset. O RBF direto usa a
+configuração guardada para esse lançamento; sem configuração, o modelo Plus
+fica **Off/CPC**. Abrir o RBF não aplica a opção do MGL.
+
+Os dois ficheiros ficam selecionáveis no menu. Na apresentação normal do
+Main, o MGL aparece como `GX4000_LLAPI12_Experimental_20261205`; o RBF
+aparece como `GX4000_LLAPI12_Experimental`, com a data tratada separadamente.
+Mapeamentos de nomes personalizados podem alterar esta apresentação.
+
+Os jogos continuam em **`games/Amstrad`**. O MGL usa a identidade própria de
+configuração **`GX4000_LLAPI12_Experimental`**, sem data; o nome físico do
+CFG pode incluir o sufixo de versão do core. O atributo `same_dir="1"`
+conserva a pasta de jogos nativa e não torna relativo o caminho do RBF.
+
+Este comportamento foi revisto no **Main oficial
+`6e943e565776eef92f198bf2d60fae41c66c1cf7`**, sem necessidade de um fork:
+[leitura do MGL e aplicação de opções](https://github.com/MiSTer-devel/Main_MiSTer/blob/6e943e565776eef92f198bf2d60fae41c66c1cf7/support/arcade/mra_loader.cpp),
+[configuração, pasta de jogos e reset](https://github.com/MiSTer-devel/Main_MiSTer/blob/6e943e565776eef92f198bf2d60fae41c66c1cf7/user_io.cpp)
+e [nomes apresentados pelo seletor](https://github.com/MiSTer-devel/Main_MiSTer/blob/6e943e565776eef92f198bf2d60fae41c66c1cf7/file_io.cpp).
+A versão de Main instalada na MiSTer e o resultado em hardware não foram
+verificados. O lançador distribuído só acrescenta a data ao alvo RBF; o
+modelo e a identidade de configuração da fonte original permanecem intactos.
 
 ## Destino e preservação do catálogo
 

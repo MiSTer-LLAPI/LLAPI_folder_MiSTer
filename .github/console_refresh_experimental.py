@@ -18,6 +18,7 @@ import console_refresh_quartus_runner as quartus_runner
 import console_refresh_coleco as coleco
 import console_refresh_astrocade as astrocade
 import console_refresh_vectrex as vectrex
+import console_refresh_gx4000_upstream as gx4000
 import console_refresh_release as release_transport
 
 PACKAGE = 'LLAPI12-Console-Refresh-Experimental'
@@ -40,10 +41,12 @@ VALIDATORS = {
     'ColecoVision': coleco.CONFIG,
     'Astrocade': astrocade.CONFIG,
     'Vectrex': vectrex.CONFIG,
+    'GX4000': gx4000.CONFIG,
 }
 SPECIAL_VALIDATORS = {
     'coleco-build-v1': coleco, 'astrocade-build-v1': astrocade,
     'vectrex-hacc-seed2-build-v2': vectrex,
+    'gx4000-upstream-build-v2': gx4000,
 }
 ROLES = {
     'build_archive': 'build.zip', 'functional_archive': 'functional.zip',

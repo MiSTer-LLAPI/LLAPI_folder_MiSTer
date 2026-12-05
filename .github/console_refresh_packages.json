@@ -26,6 +26,10 @@
         "release_id": 470209121,
         "asset_id": 836165272
       }
+    },
+    {
+      "archive": "LLAPI12-Console-Refresh-GX4000-Experimental-20261205.zip",
+      "sha256": "aef176024bf86e4dd72858aeb7356370a3d464990201dc50a85e22e465081a37"
     }
   ]
 }
