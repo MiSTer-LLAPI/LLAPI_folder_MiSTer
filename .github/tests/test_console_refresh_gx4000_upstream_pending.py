@@ -271,7 +271,9 @@ class GX4000UpstreamPendingChecks(unittest.TestCase):
         source, natives, integration = source_fixture()
         with mock.patch.dict(gx.UPSTREAM_NATIVE_SHA256, natives, clear=True), mock.patch.dict(gx.INTEGRATION_SHA256, integration, clear=True):
             gx.verify_reviewed_source(source)
-            for path in ('Amstrad.sdc', 'sys/sys_top.sdc', 'rtl/plus/plus_load_model.v', 'Amstrad.qsf', 'scripts/ci/install-verilator.sh'):
+            for path in ('Amstrad.sdc', 'sys/sys_top.sdc', 'rtl/plus/plus_load_model.v', 'Amstrad.qsf',
+                         'scripts/ci/install-verilator.sh', '.github/workflows/build.yml',
+                         'llapi/tests/extract_native_routes.py'):
                 bad = dict(source); bad[path] += b'changed'
                 with self.subTest(path=path), self.assertRaises(ValueError): gx.verify_reviewed_source(bad)
             bad = dict(source); bad['Amstrad.sv'] += b'new native state\n'
