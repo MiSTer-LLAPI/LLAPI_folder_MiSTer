@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "package": "LLAPI12-Console-Refresh-Experimental",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "date": "20261205",
+  "cores": {
+    "GX4000": {
+      "ready_for_experimental_handoff": false,
+      "prepared_local_source_commit": "daa9979be21fb12f9530ea8238830554061b2226",
+      "reviewed_source_tree": "cd6543fd23fe331ac084f709180eeae0a421635a",
+      "reviewed_upstream_commit": "665977e7cb7304fe68ea62bdd758af6640b48573",
+      "retained_candidate_ancestor": "1c7d8ec49873ad02b9bd1f782fcb75c3a1d05c2e",
+      "source_directory": null,
+      "published_source_commit": null,
+      "published_run_id": null,
+      "pending": "Review the final remote source/tree and original push-run identity, both complete ancestry comparisons, original build/functional/native/upstream archives and API receipts, and passing native/multicorner timing before activation. Local receipt checks are not a distributable build.",
+      "observed_native_ci_source_commit": "af0ed7ee779b889956b96c87097a8ce3aed3fa88",
+      "observed_native_pr_run_id": "47499110746"
+    }
+  }
+}

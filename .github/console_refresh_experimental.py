@@ -391,6 +391,8 @@ def verify_core(core, entry, files, date, extra_payloads=None):
             build.get('physical_cdc_passed') is False and build.get('hardware_validation') == 'pending' and
             build.get('publication') == 'not_performed', 'experimental-only physical acceptance policy changed')
     hashes, source = verify_source(entry, files, build, config)
+    if policy is not None and hasattr(policy, 'verify_source_ancestry'):
+        policy.verify_source_ancestry(entry, files)
     verify_jobs(entry, files, config)
     verify_functional(config, entry, functional, hashes)
     if policy is not None:

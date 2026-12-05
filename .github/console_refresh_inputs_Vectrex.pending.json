@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "package": "LLAPI12-Console-Refresh-Experimental",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "date": "20261205",
+  "cores": {
+    "Vectrex": {
+      "ready_for_experimental_handoff": false,
+      "expected_source_commit": "8bfa127fb07f80fa771fc6241d175114c44d41b8",
+      "expected_source_tree": "93845304e15355205b941a04fb7419a5a1b72b74",
+      "expected_run_id": "47498487154",
+      "expected_run_attempt": "1",
+      "expected_job_id": 145606910937,
+      "expected_workflow_id": 441475646,
+      "source_directory": null,
+      "source_commit_api": null,
+      "source_tree_api": null,
+      "placement_seed": 3,
+      "previous_failed_run_id": "47494118393",
+      "original_artifacts_audited": false,
+      "quartus_compiled": false,
+      "rbf_generated": false,
+      "timing_accepted": false,
+      "physical_cdc_verified": false,
+      "hardware_tested": false,
+      "stable_accepted": false,
+      "pending": "Exact published source/tree and push-run identity observed. Original completed build, functional and upstream artifacts, API digests and all five timing categories remain unreviewed. Publication table and handoff remain disabled; the failed seed-2 evidence is retained separately."
+    }
+  }
+}
