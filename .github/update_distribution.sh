@@ -133,27 +133,6 @@ PYCODE
 }
 
 
-# Experimental Amiga LLAPI only; SNAC variants withdrawn from this catalogue.
-install_amiga_experimental() {
-    local TARGET_DIR="${1}" TMP_AMIGA
-    local RELEASE_URL="https://github.com/MiSTer-LLAPI/Minimig-AGA_MiSTer/releases/download/amiga-llapi-snac-20261029-accepted"
-    local ASSET="Amiga_LLAPI-2P_20261029_experimental.rbf"
-    TMP_AMIGA="$(mktemp -d)"
-    curl -fsSL "${RELEASE_URL}/${ASSET}" -o "${TMP_AMIGA}/${ASSET}"
-    printf '%s\n' '4a98b08637a0b38552b08359df7a31ad2d61e8ad4e9e09c5b2160148303debdb  Amiga_LLAPI-2P_20261029_experimental.rbf' | (cd "${TMP_AMIGA}" && sha256sum -c -)
-    local MENU_NAME="Amiga_LLAPI-2P_20261029.rbf"
-    copy_file "${TMP_AMIGA}/${ASSET}" "${TARGET_DIR}/_LLAPI/_Experimental/${MENU_NAME}"
-    mkdir -p "${TARGET_DIR}/docs/Amiga-LLAPI-Experimental"
-    cat > "${TARGET_DIR}/docs/Amiga-LLAPI-Experimental/AVAILABLE-BUILDS.md" <<'DOC'
-# Amiga LLAPI 2P — experimental
-The MiSTer menu filename is Amiga_LLAPI-2P_20261029.rbf. The published release asset keeps its original experimental suffix. The SNAC variants have been withdrawn at the maintainer's request.
-Uses the official MiSTer Main. Compilation and timing passed; hardware testing is pending. USER is dedicated to LLAPI, so physical floppy / MT32-pi are disabled in this RBF. Virtual ADF/HDF remain available. For USER MIDI/floppy peripherals use the official Amiga core.
-Source: https://github.com/MiSTer-LLAPI/Minimig-AGA_MiSTer/tree/f48ad51a2305130e01aff89804ac248eeb43eeae
-Original authors and licenses are preserved. No Kickstart or game data is included.
-DOC
-    rm -rf "${TMP_AMIGA}"
-}
-
 # Final 1944 controller release, promoted by maintainer on 31 October 2026.
 install_1944_llapi_snac_pilot() {
     local TARGET_DIR="${1}" TMP_PILOT
@@ -194,65 +173,6 @@ p.write_bytes(d.replace(old,new,1))
 PYCODE
     copy_file "${TMP_PILOT}/1944-LLAPI-Test.mra" "${TARGET_DIR}/_LLAPI/_Arcade/1944-LLAPI.mra"
     rm -rf "${TMP_PILOT}"
-}
-
-# Experimental PSX: only explicitly accepted hardware variants are listed here.
-install_psx_experimental() {
-    local TARGET_DIR="${1}" TMP_PSX
-    local RELEASE_URL="https://github.com/MiSTer-LLAPI/PSX_MiSTer/releases/download/v2026.10.31-llapi-rumble-normal-dual-experimental"
-    local ASSET="PSX_LLAPI_normal_dual_20261031_seed3_experimental.rbf"
-    TMP_PSX="$(mktemp -d)"
-    curl -fsSL "${RELEASE_URL}/${ASSET}" -o "${TMP_PSX}/${ASSET}"
-    curl -fsSL "${RELEASE_URL}/TIMING.json" -o "${TMP_PSX}/TIMING.json"
-    printf '%s\n' 'b434654eb4f9b76ee1f60de0b6a2bc477475c425b310809e2c5ed71129b6b79d  PSX_LLAPI_normal_dual_20261031_seed3_experimental.rbf' | (cd "${TMP_PSX}" && sha256sum -c -)
-    python3 - "${TMP_PSX}/TIMING.json" <<'PYCODE'
-import json,math,sys
-d=json.load(open(sys.argv[1]))
-required={'setup','hold','recovery','removal','minimum pulse width'}
-assert d['accepted'] and required.issubset(d['worst_slack_ns'])
-assert all(math.isfinite(v) and v>=0 for v in d['worst_slack_ns'].values())
-PYCODE
-    local MENU_NAME="PSX_LLAPI_DS_20261031.rbf"
-    copy_file "${TMP_PSX}/${ASSET}" "${TARGET_DIR}/_LLAPI/_Experimental/${MENU_NAME}"
-    mkdir -p "${TARGET_DIR}/docs/PSX-LLAPI-Experimental"
-    cat > "${TARGET_DIR}/docs/PSX-LLAPI-Experimental/AVAILABLE-BUILDS.md" <<'DOC'
-# PSX LLAPI rumble — experimental
-This build requires Dual SDRAM hardware and uses normal CPU speed. Do not use it on Single SDRAM hardware. The MiSTer menu filename is PSX_LLAPI_DS; DS means Dual SDRAM, matching the Saturn naming convention.
-Rumble is OFF by default (OSD LLAPI rumble test). Combined finite jolts only; independent motor intensity is not supported. OSD disconnects LLAPI; effect expiry depends on adapter firmware. Physical testing remains pending.
-Quartus compilation and five timing categories passed. Setup margin is only +0.007 ns.
-Compiled source: c16632f952811a60b66c6cbf1b54a23bd14bd112 plus ONLY the attached QSF SEED 2 to 3 patch. No RTL/clocks/SDC/features changed.
-Release, source, patch, license, checksums and reports: https://github.com/MiSTer-LLAPI/PSX_MiSTer/releases/tag/v2026.10.31-llapi-rumble-normal-dual-experimental
-Except for the explicitly documented Single RAM Diagnostic below, other variants require compilation and all timing checks to pass. No BIOS or game data is included.
-DOC
-    rm -rf "${TMP_PSX}"
-}
-
-# Explicit maintainer exception: this exact Single RAM artifact is diagnostic only.
-install_psx_single_diagnostic() {
-    local TARGET_DIR="${1}" TMP_SINGLE
-    local RELEASE_URL="https://github.com/MiSTer-LLAPI/PSX_MiSTer/releases/download/v2026.10.31-llapi-rumble-single-diagnostic"
-    local ASSET="PSX_LLAPI_SingleRAM_Diagnostic_20261031.rbf"
-    TMP_SINGLE="$(mktemp -d)"
-    curl -fsSL "${RELEASE_URL}/${ASSET}" -o "${TMP_SINGLE}/${ASSET}"
-    curl -fsSL "${RELEASE_URL}/TIMING.json" -o "${TMP_SINGLE}/TIMING.json"
-    printf '%s\n' '1a5c267777018b33cc2134f710fc028ee2b670794c63c88b06fbe06141ee6e85  PSX_LLAPI_SingleRAM_Diagnostic_20261031.rbf' | (cd "${TMP_SINGLE}" && sha256sum -c -)
-    python3 - "${TMP_SINGLE}/TIMING.json" <<'PYCODE'
-import json,sys
-d=json.load(open(sys.argv[1]))
-assert d['accepted'] is False
-assert d['worst_slack_ns']=={'setup':-0.523,'hold':-0.064,'recovery':3.783,'removal':1.081,'minimum pulse width':1.122}
-PYCODE
-    copy_file "${TMP_SINGLE}/${ASSET}" "${TARGET_DIR}/_LLAPI/_Experimental/${ASSET}"
-    mkdir -p "${TARGET_DIR}/docs/PSX-LLAPI-Experimental"
-    cp "${TMP_SINGLE}/TIMING.json" "${TARGET_DIR}/docs/PSX-LLAPI-Experimental/SingleRAM-Diagnostic-TIMING.json"
-    cat >> "${TARGET_DIR}/docs/PSX-LLAPI-Experimental/AVAILABLE-BUILDS.md" <<'DOC'
-
-## Single RAM Diagnostic — explicit timing exception
-PSX_LLAPI_SingleRAM_Diagnostic_20261031.rbf uses normal CPU speed and Single SDRAM hardware. Compilation and fitting completed, but timing FAILED: setup -0.523 ns and hold -0.064 ns. TIMING.json remains accepted=false. This exact artifact is included by explicit maintainer authorization for diagnosis only; it is not stable or timing-approved. Use disposable memory cards/saves and keep backups. Hardware validation is pending. Rumble defaults OFF; finite combined jolts only, no independent motor control.
-Source is c16632f952811a60b66c6cbf1b54a23bd14bd112 plus ONLY QSF SEED 2->3 and packing LOW->HIGH. Exact compiled source, patch, license, reports and checksums: https://github.com/MiSTer-LLAPI/PSX_MiSTer/releases/tag/v2026.10.31-llapi-rumble-single-diagnostic
-This is existing LLAPI rumble integration, not the new Enhanced driver. Stable PSX and the accepted Dual SDRAM build are preserved. No 2x CPU artifact is included.
-DOC
-    rm -rf "${TMP_SINGLE}"
 }
 
 # Explicit maintainer exception (2026-12-03): both compiled Jaguar profile-3
@@ -573,9 +493,6 @@ PYCODE
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]] ; then
     update_distribution "${1}" ""
     install_1943_llapi_snac_pilot "${1}"
-    install_amiga_experimental "${1}"
-    install_psx_experimental "${1}"
-    install_psx_single_diagnostic "${1}"
     install_jaguar_experimental "${1}"
     install_1943_enhanced "${1}"
     install_contra_enhanced "${1}"
