@@ -17,6 +17,8 @@ import console_refresh_evidence as evidence
 import console_refresh_quartus_runner as quartus_runner
 import console_refresh_coleco as coleco
 import console_refresh_astrocade as astrocade
+import console_refresh_vectrex as vectrex
+import console_refresh_release as release_transport
 
 PACKAGE = 'LLAPI12-Console-Refresh-Experimental'
 DOCS = PurePosixPath('docs/' + PACKAGE)
@@ -37,8 +39,12 @@ VALIDATORS = {
     },
     'ColecoVision': coleco.CONFIG,
     'Astrocade': astrocade.CONFIG,
+    'Vectrex': vectrex.CONFIG,
 }
-SPECIAL_VALIDATORS = {'coleco-build-v1': coleco, 'astrocade-build-v1': astrocade}
+SPECIAL_VALIDATORS = {
+    'coleco-build-v1': coleco, 'astrocade-build-v1': astrocade,
+    'vectrex-hacc-seed2-build-v2': vectrex,
+}
 ROLES = {
     'build_archive': 'build.zip', 'functional_archive': 'functional.zip',
     'build_api': 'build-api.json', 'functional_api': 'functional-api.json',
@@ -391,6 +397,8 @@ def verify_core(core, entry, files, date, extra_payloads=None):
             build.get('physical_cdc_passed') is False and build.get('hardware_validation') == 'pending' and
             build.get('publication') == 'not_performed', 'experimental-only physical acceptance policy changed')
     hashes, source = verify_source(entry, files, build, config)
+    if policy is not None and hasattr(policy, 'verify_source_ancestry'):
+        policy.verify_source_ancestry(entry, files)
     verify_jobs(entry, files, config)
     verify_functional(config, entry, functional, hashes)
     if policy is not None:
@@ -433,8 +441,13 @@ def verify_core(core, entry, files, date, extra_payloads=None):
     return reports[member], summary
 
 
-def validate_package(data, expected_sha256):
-    require(len(data) < MAX_ARCHIVE_BYTES, 'package exceeds the 25 MB repository-upload limit')
+def package_limit(transport):
+    require(transport in ('local', release_transport.TRANSPORT), 'unsupported console package transport')
+    return MAX_ARCHIVE_BYTES if transport == 'local' else release_transport.MAX_ARCHIVE_BYTES
+
+
+def validate_package(data, expected_sha256, transport='local'):
+    require(len(data) < package_limit(transport), 'package exceeds its reviewed ' + transport + ' transport limit')
     require(re.fullmatch('[0-9a-f]{64}', expected_sha256 or '') and sha256(data) == expected_sha256,
             'package SHA256 does not match the pinned catalog')
     files = zip_files(data)
@@ -445,6 +458,10 @@ def validate_package(data, expected_sha256):
             manifest.get('hardware_validation') == 'pending', 'unsupported console package identity/destination')
     require(re.fullmatch('[0-9]{8}', manifest.get('date', '')), 'invalid package date')
     require(manifest.get('cores') and set(manifest['cores']).issubset(VALIDATORS), 'unsupported/empty core list')
+    require(manifest.get('transport', 'local') == transport,
+            'package transport differs from its manifest')
+    if transport == release_transport.TRANSPORT:
+        require(set(manifest['cores']) == {'Vectrex'}, 'Release transport is reviewed only for this Vectrex bundle')
     require('README.pt.md' in files and set(manifest['files']) == set(files) - {'MANIFEST.json'}, 'outer package inventory mismatch')
     for path, record in manifest['files'].items():
         require(set(record) == {'bytes', 'sha256'} and type(record['bytes']) is int and
@@ -511,7 +528,14 @@ def package_inputs(catalog):
         require(len(path.parts) == 1 and path.suffix == '.zip' and str(path) not in seen,
                 'invalid/duplicate console package filename')
         seen.add(str(path))
-        yield (catalog.parent / str(path)).read_bytes(), item['sha256']
+        transport = item.get('transport', 'local')
+        package_limit(transport)
+        if transport == 'local':
+            require(set(item) == {'archive', 'sha256'}, 'unknown local console package fields')
+            data = (catalog.parent / str(path)).read_bytes()
+        else:
+            data = release_transport.download_package(item)
+        yield data, item['sha256'], transport
 
 
 def main():
@@ -521,12 +545,16 @@ def main():
     source.add_argument('--archive', type=Path)
     source.add_argument('--catalog', type=Path)
     parser.add_argument('--sha256')
+    parser.add_argument('--transport', choices=('local', release_transport.TRANSPORT))
     parser.add_argument('--target', type=Path)
     args = parser.parse_args()
-    packages = package_inputs(args.catalog) if args.catalog else [(args.archive.read_bytes(), args.sha256)]
+    require(args.catalog is None or args.transport is None,
+            '--transport is only valid with --archive; catalog records select their own transport')
+    packages = package_inputs(args.catalog) if args.catalog else [
+        (args.archive.read_bytes(), args.sha256, args.transport or 'local')]
     payloads, summaries = {}, []
-    for data, digest in packages:
-        _, additions, cores = validate_package(data, digest)
+    for data, digest, transport in packages:
+        _, additions, cores = validate_package(data, digest, transport)
         for path, content in additions.items():
             require(path not in payloads or payloads[path] == content, 'conflicting console packages')
             payloads[path] = content
