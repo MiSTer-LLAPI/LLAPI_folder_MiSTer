@@ -9,6 +9,10 @@
     {
       "archive": "LLAPI12-Console-Refresh-ColecoVision-Upstream-Experimental-20261204.zip",
       "sha256": "9b05aaf2e6b339e55ef6a66bab40e16bb930515557b28cb15c1d1d3c841ed888"
+    },
+    {
+      "archive": "LLAPI12-Console-Refresh-Astrocade-Experimental-20261205.zip",
+      "sha256": "a79af1abed3dfe0623e006cf58b2002c008917c7068a6c0eb16a6b81e0a5dee2"
     }
   ]
 }

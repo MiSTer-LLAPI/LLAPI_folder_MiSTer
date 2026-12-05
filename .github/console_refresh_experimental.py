@@ -16,6 +16,7 @@ from controller_profiles_experimental import (
 import console_refresh_evidence as evidence
 import console_refresh_quartus_runner as quartus_runner
 import console_refresh_coleco as coleco
+import console_refresh_astrocade as astrocade
 
 PACKAGE = 'LLAPI12-Console-Refresh-Experimental'
 DOCS = PurePosixPath('docs/' + PACKAGE)
@@ -35,7 +36,9 @@ VALIDATORS = {
         },
     },
     'ColecoVision': coleco.CONFIG,
+    'Astrocade': astrocade.CONFIG,
 }
+SPECIAL_VALIDATORS = {'coleco-build-v1': coleco, 'astrocade-build-v1': astrocade}
 ROLES = {
     'build_archive': 'build.zip', 'functional_archive': 'functional.zip',
     'build_api': 'build-api.json', 'functional_api': 'functional-api.json',
@@ -60,6 +63,14 @@ PROVENANCE_KEYS = ('schema_version', 'upstream_repository', 'upstream_branch', '
 
 def outcome_keys(config):
     return OUTCOME_KEYS + config.get('extra_outcome_keys', ())
+
+
+def evidence_roles(config):
+    return {**ROLES, **config.get('extra_roles', {})}
+
+
+def artifact_kinds(config):
+    return ('build', 'functional') + config.get('extra_artifacts', ())
 
 
 def verify_mirrors(config, hashes):
@@ -157,8 +168,9 @@ def verify_jobs(entry, files, config=None):
             str(run.get('run_attempt')) == entry['run_attempt'] and run.get('status') == 'completed' and
             run.get('repository', {}).get('full_name') == entry['repository'], 'run API identity/state mismatch')
     jobs = json_bytes(files[entry['files']['jobs_api']]).get('jobs', [])
-    if config is not None and config.get('validator') == 'coleco-build-v1':
-        coleco.verify_jobs(entry, run, jobs)
+    policy = SPECIAL_VALIDATORS.get((config or {}).get('validator'))
+    if policy is not None:
+        policy.verify_jobs(entry, run, jobs)
         return
     validate = [job for job in jobs if job.get('name') == 'validate']
     compile_jobs = [job for job in jobs if job.get('name') == 'compile']
@@ -173,8 +185,9 @@ def verify_jobs(entry, files, config=None):
 
 
 def verify_functional(config, entry, files, hashes):
-    if config.get('validator') == 'coleco-build-v1':
-        return coleco.verify_functional(entry, files, hashes)
+    policy = SPECIAL_VALIDATORS.get(config.get('validator'))
+    if policy is not None:
+        return policy.verify_functional(entry, files, hashes)
     require('VALIDATION.json' in files, 'missing original functional validation')
     result = json_bytes(files['VALIDATION.json'])
     tests = result.get('tests', [])
@@ -223,7 +236,10 @@ def verify_declared_provenance(latest, source_bytes, source_hash, config=None):
             'upstream manifest source/provenance changed')
 
 
-def verify_latest_upstream(entry, latest):
+def verify_latest_upstream(entry, latest, config=None):
+    policy = SPECIAL_VALIDATORS.get((config or {}).get('validator'))
+    if policy is not None and hasattr(policy, 'verify_latest_upstream'):
+        return policy.verify_latest_upstream(entry, latest)
     require(latest.get('accepted') is True and
             latest.get('observed_upstream_commit') == latest.get('reviewed_upstream_commit') == entry['upstream_commit'] and
             latest.get('reviewed_legacy_commit') == entry['legacy_llapi_commit'] and
@@ -260,12 +276,12 @@ def verify_build_reports(entry, reports, build, config=None):
     require(build.get('latest_upstream_passed') is True and build.get('driver_verified') is True and
             build.get('upstream_sdc_preserved') is True, 'build provenance/driver preflight failed')
     require(build.get('changed_tracked_sources') == [], 'tracked source changed during compilation')
-    if config is not None and config.get('validator') == 'coleco-build-v1':
-        require(build.get('functional_passed') is True, 'Coleco current-source functional gate did not pass')
+    for key in (config or {}).get('extra_acceptance_gates', ()):
+        require(build.get(key) is True, 'required current-source build gate did not pass: ' + key)
     verify_compiler(build, reports, config)
     latest = json_bytes(reports['UPSTREAM-LATEST.json'])
     require(latest == build['latest_upstream'], 'latest-upstream receipt mismatch')
-    verify_latest_upstream(entry, latest)
+    verify_latest_upstream(entry, latest, config)
     report_hashes = build['report_files_sha256']
     require(report_hashes and set(reports) == set(report_hashes) | {'BUILD.json', 'experimental/BUILD.json'},
             'original build archive is incomplete or contains unrecorded members')
@@ -325,24 +341,35 @@ def verify_build_reports(entry, reports, build, config=None):
     return parsed
 
 
-def verify_core(core, entry, files, date):
+def verify_core(core, entry, files, date, extra_payloads=None):
     require(core in VALIDATORS, 'console validator has not been reviewed: ' + core)
     config = VALIDATORS[core]
     for key in ('repository', 'revision', 'upstream_repository', 'variant', 'validator'):
         require(entry.get(key) == config[key], 'unsupported core/variant identity: ' + key)
-    for key in ('source_commit', 'source_tree', 'upstream_commit', 'legacy_llapi_commit'):
+    for key in ('source_commit', 'source_tree', 'upstream_commit'):
         require(re.fullmatch('[0-9a-f]{40}', entry.get(key, '')), 'invalid ' + key)
-    if core == 'ColecoVision':
-        coleco.verify_identity(entry)
+    if config.get('no_legacy_llapi_parent'):
+        require('legacy_llapi_commit' in entry and entry['legacy_llapi_commit'] is None,
+                'new controller port must retain its explicit absent legacy parent')
+    else:
+        require(re.fullmatch('[0-9a-f]{40}', entry.get('legacy_llapi_commit', '')),
+                'invalid legacy_llapi_commit')
+    policy = SPECIAL_VALIDATORS.get(config.get('validator'))
+    if policy is not None:
+        policy.verify_identity(entry)
     for key in ('run_id', 'run_attempt'):
         require(re.fullmatch('[1-9][0-9]*', entry.get(key, '')), 'invalid ' + key)
     paths = entry['files']
-    require(set(paths) == set(ROLES), 'missing/unknown console evidence role')
-    for role, filename in ROLES.items():
+    roles = evidence_roles(config)
+    require(set(paths) == set(roles), 'missing/unknown console evidence role')
+    for role, filename in roles.items():
         require(paths[role] == 'cores/' + core + '/' + filename and paths[role] in files,
                 'missing/unsafe console evidence path')
     reports = verify_artifact(files[paths['build_archive']], files[paths['build_api']], entry['artifact_ids']['build'], entry)
     functional = verify_artifact(files[paths['functional_archive']], files[paths['functional_api']], entry['artifact_ids']['functional'], entry)
+    extras = {kind: verify_artifact(files[paths[kind + '_archive']], files[paths[kind + '_api']],
+                                   entry['artifact_ids'][kind], entry)
+              for kind in config.get('extra_artifacts', ())}
     build = json_bytes(reports['BUILD.json'])
     require_generated_rbf(build)
     require(sha256(reports['BUILD.json']) == entry['build_json_sha256'], 'original BUILD receipt hash mismatch')
@@ -357,6 +384,8 @@ def verify_core(core, entry, files, date):
             build.get('upstream_repository') == entry['upstream_repository'] and
             build.get('upstream_commit') == entry['upstream_commit'] and
             build.get('legacy_llapi_commit') == entry['legacy_llapi_commit'], 'original source/driver identity mismatch')
+    for key in config.get('source_reference_fields', ()):
+        require(key in build and build[key] == entry.get(key), 'original source reference mismatch: ' + key)
     require(entry['original_outcomes'] == {key: build.get(key) for key in outcome_keys(config)}, 'original outcome flags changed')
     require(build.get('candidate_accepted') is False and build.get('stable_accepted') is False and
             build.get('physical_cdc_passed') is False and build.get('hardware_validation') == 'pending' and
@@ -364,10 +393,16 @@ def verify_core(core, entry, files, date):
     hashes, source = verify_source(entry, files, build, config)
     verify_jobs(entry, files, config)
     verify_functional(config, entry, functional, hashes)
-    if core == 'ColecoVision':
-        before = coleco.verify_build_binding(build, reports, functional, source)
-        verify_latest_upstream(entry, before)
+    if policy is not None:
+        before = policy.verify_build_binding(build, reports, functional, source)
+        verify_latest_upstream(entry, before, config)
         verify_declared_provenance(before, source['llapi/UPSTREAM.json'], hashes.get('llapi/UPSTREAM.json'), config)
+    if 'upstream' in extras:
+        upstream = json_bytes(extras['upstream']['UPSTREAM-LATEST.json'])
+        verify_latest_upstream(entry, upstream, config)
+        verify_declared_provenance(upstream, source['llapi/UPSTREAM.json'], hashes.get('llapi/UPSTREAM.json'), config)
+    if policy is not None and hasattr(policy, 'verify_extra_artifacts'):
+        policy.verify_extra_artifacts(entry, extras, build, reports, functional, source, hashes)
     parsed = verify_build_reports(entry, reports, build, config)
     latest = build['latest_upstream']
     verify_declared_provenance(latest, source['llapi/UPSTREAM.json'], hashes.get('llapi/UPSTREAM.json'), config)
@@ -390,6 +425,11 @@ def verify_core(core, entry, files, date):
                'source_files_verified': len(source), 'source_git_tree_verified': True,
                'unexpanded_alternate_target_gitlinks': config.get('source_gitlinks', {}),
                'original_actions_archives_preserved': True, 'limitations': build['limitations']}
+    if policy is not None and hasattr(policy, 'additional_payloads'):
+        additions, launcher = policy.additional_payloads(entry, source, date)
+        summary['launcher'] = launcher
+        if extra_payloads is not None:
+            extra_payloads.update(additions)
     return reports[member], summary
 
 
@@ -415,8 +455,13 @@ def validate_package(data, expected_sha256):
     payloads = {docs / path: value for path, value in files.items()}
     summaries = []
     for core, entry in manifest['cores'].items():
-        rbf, summary = verify_core(core, entry, files, manifest['date'])
+        extra_payloads = {}
+        rbf, summary = verify_core(core, entry, files, manifest['date'], extra_payloads)
         payloads[PurePosixPath(STAGING_DESTINATION) / summary['rbf']['menu_name']] = rbf
+        for name, content in extra_payloads.items():
+            require(len(relative_path(name).parts) == 1 and name.endswith('.mgl'),
+                    'additional console payload is not an allowed launcher filename')
+            payloads[PurePosixPath(STAGING_DESTINATION) / name] = content
         payloads[docs / 'cores' / core / 'VERIFIED-SUMMARY.json'] = encode_json(summary)
         summaries.append(summary)
     return manifest, payloads, summaries

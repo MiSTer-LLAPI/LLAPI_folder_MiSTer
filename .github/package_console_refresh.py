@@ -11,7 +11,8 @@ from controller_profiles_experimental import json_bytes, require, sha256, zip_fi
 from package_controller_profiles import build_zip
 from console_refresh_experimental import (
     DESTINATION, MAX_ARCHIVE_BYTES, PACKAGE, ROLES, VALIDATORS,
-    encode_json, experimental_disposition, git_object, outcome_keys, require_generated_rbf, source_tree_sha, validate_package, verify_core,
+    SPECIAL_VALIDATORS, artifact_kinds, evidence_roles, encode_json, experimental_disposition,
+    git_object, outcome_keys, require_generated_rbf, source_tree_sha, validate_package, verify_core,
 )
 
 
@@ -66,7 +67,7 @@ def prepare_core(core, given, date):
     config = VALIDATORS[core]
     files, paths = {}, {}
     generated_roles = {'source_archive', 'source_inventory'}
-    for role, filename in ROLES.items():
+    for role, filename in evidence_roles(config).items():
         destination = 'cores/' + core + '/' + filename
         paths[role] = destination
         if role not in generated_roles:
@@ -87,7 +88,7 @@ def prepare_core(core, given, date):
         source_commit=build['source_commit'], source_tree=build['source_tree'],
         upstream_commit=build['upstream_commit'], legacy_llapi_commit=build['legacy_llapi_commit'],
         run_id=str(build['run_id']), run_attempt=str(build['run_attempt']),
-        artifact_ids={kind: given[kind + '_artifact_id'] for kind in ('build', 'functional')},
+        artifact_ids={kind: given[kind + '_artifact_id'] for kind in artifact_kinds(config)},
         files=paths, build_json_sha256=sha256(reports['BUILD.json']), excluded_source_paths=excluded,
         original_outcomes={key: build.get(key) for key in outcome_keys(config)},
         disposition=experimental_disposition(build, json_bytes(reports['TIMING-native.json']),
@@ -95,6 +96,12 @@ def prepare_core(core, given, date):
         rbf={'member': generated['archived_as'], 'bytes': generated['bytes'], 'sha256': generated['sha256'],
              'menu_name': config['menu_prefix'] + '_Experimental_' + date + '.rbf'},
     )
+    for key in config.get('source_reference_fields', ()):
+        require(key in build, 'missing original source reference: ' + key)
+        entry[key] = build[key]
+    policy = SPECIAL_VALIDATORS.get(config.get('validator'))
+    if policy is not None and hasattr(policy, 'prepare_launcher'):
+        entry['launcher'] = policy.prepare_launcher(entry, date)
     _, summary = verify_core(core, entry, files, date)
     return entry, files, summary
 
@@ -118,6 +125,11 @@ def make_package(inputs):
         rows.append('| ' + core + ' | ' + entry['variant'] + ' | ' + timing + ' | [' + entry['source_commit'][:8] +
                     '](https://github.com/' + entry['repository'] + '/commit/' + entry['source_commit'] + ') | [' +
                     entry['run_id'] + '](https://github.com/' + entry['repository'] + '/actions/runs/' + entry['run_id'] + ') |')
+    usage = []
+    for core in entries:
+        notes = VALIDATORS[core].get('usage_notes', ())
+        if notes:
+            usage.append('## ' + core + '\n\n' + '\n\n'.join(notes))
     files['README.pt.md'] = ('# Consolas LLAPI 1.2 — builds experimentais\n\n'
         'Destino: `' + DESTINATION + '`. Os clássicos e os builds anteriores permanecem disponíveis.\n\n'
         '| Core | Variante | Compilação e timing | Fonte | Run |\n| --- | --- | --- | --- | --- |\n' +
@@ -125,7 +137,8 @@ def make_package(inputs):
         '**Validação física de CDC e hardware pendente. Nenhum build deste pacote é declarado estável.** '
         'Os resultados de timing são os originais; um RBF gerado não representa aprovação de timing. '
         'Os ZIPs Actions, comprovativos API e fontes são preservados sem alterar os resultados. '
-        'O manifest fixa SHA do core/upstream, variante, ferramenta, artefactos, hashes e limitações.\n').encode()
+        'O manifest fixa SHA do core/upstream, variante, ferramenta, artefactos, hashes e limitações.\n' +
+        ('\n' + '\n\n'.join(usage) + '\n' if usage else '')).encode()
     manifest = {'schema_version': 1, 'package': PACKAGE, 'date': date, 'destination': DESTINATION,
                 'driver_version': '1.2', 'stable_accepted': False, 'hardware_validation': 'pending',
                 'cores': entries, 'files': {name: {'bytes': len(data), 'sha256': sha256(data)}

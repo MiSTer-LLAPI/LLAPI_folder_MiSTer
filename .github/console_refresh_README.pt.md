@@ -85,13 +85,75 @@ continuam a determinar se o binário passou timing ou constitui apenas um
 diagnóstico com timing negativo. Nenhum contrato altera para verdadeiro os
 estados de aceitação física, de hardware ou estável.
 
+## Astrocade — LLAPI ativo por defeito, pacote de 5 de dezembro
+
+O catálogo acrescenta
+[LLAPI12-Console-Refresh-Astrocade-Experimental-20261205.zip](LLAPI12-Console-Refresh-Astrocade-Experimental-20261205.zip),
+com **1 858 011 bytes** e SHA256
+`a79af1abed3dfe0623e006cf58b2002c008917c7068a6c0eb16a6b81e0a5dee2`.
+O pacote usa o build seed 2 concluído em 4 de dezembro; a data de 5 de dezembro
+identifica a publicação. O upstream oficial foi novamente consultado em
+5 de dezembro e continua no commit incorporado abaixo.
+
+| Evidência | Resultado |
+| --- | --- |
+| Fonte compilada | [`8eb049ed4a7aebf7331dc04c85e9e5c8906ca1d0`](https://github.com/MiSTer-LLAPI/Astrocade_MiSTer/commit/8eb049ed4a7aebf7331dc04c85e9e5c8906ca1d0), árvore `925912d68d968edb0b9796133fadfd133cab98f8` |
+| Upstream oficial incorporado | [`5173e5078933769095813ce8edb7fd2f574755cf`](https://github.com/MiSTer-devel/Astrocade_MiSTer/commit/5173e5078933769095813ce8edb7fd2f574755cf) |
+| GitHub Actions | [Run 47446201549](https://github.com/MiSTer-LLAPI/Astrocade_MiSTer/actions/runs/47446201549), seed 2, concluído com sucesso |
+| Funcional | 12 casos aprovados; 105 hashes de fontes conferidos pelo gate do build |
+| Ferramenta | Quartus 17.0.2 Build 602 Lite Edition, imagem e versão verificadas |
+| Constraints e síntese | SDC nativa preservada; 66 limites LLAPI de 8 ns para duas portas; dois motores LLAPI sintetizados |
+| RBF | `Astrocade_LLAPI12_Experimental_20261205.rbf`, 2 787 132 bytes |
+| SHA256 do RBF | `2fe364f7159c775fa2c31b4b39aada6132c7ee40267a559ec1f78ce3ced9e946` |
+| Estado | `timing_passed_hardware_pending`; CDC físico completo e hardware pendentes |
+
+Os relatórios originais foram novamente interpretados durante o empacotamento.
+As cinco categorias passaram, incluindo os quatro cantos da análise
+multicorner. As margens mínimas são:
+
+| Categoria | STA nativo | STA multicorner |
+| --- | ---: | ---: |
+| Setup | +0,807 ns | +0,685 ns |
+| Hold | +0,210 ns | +0,102 ns |
+| Recovery | +3,543 ns | +3,543 ns |
+| Removal | +0,694 ns | +0,257 ns |
+| Minimum pulse width | +1,091 ns | +1,091 ns |
+
+Com uma configuração nova, as duas portas selecionam **Bally LLAPI** e o
+OSD mostra **LLAPI 1.2 - Default On**. Existem perfis manuais Bally LLAPI,
+Analog raw LLAPI, Digital raw LLAPI e USB. As configurações guardadas
+continuam a ser respeitadas. O perfil Bally usa ID 42, gatilho e direções,
+e preserva os 256 valores do byte do dial. O mapeamento foi confrontado com
+o [DeviceBuddy](https://github.com/ulao/DeviceBuddy/tree/ebebde02951e61784d5d69d52e54f45d07fdb6ca),
+incluindo `controllers/bally.layout` e a tabela de identidades. A direção,
+o alcance e a calibração do dial no comando físico continuam por testar.
+Os perfis raw têm exclusões explícitas de identidades e não representam
+compatibilidade universal.
+
+O novo contrato `astrocade-build-v1` conserva separadamente a referência
+LLAPI Coleco `1525e35196f2dfbcb25159abe736af930f2d9dd1`; esta não é um
+antepassado Git Astrocade. `legacy_llapi_commit` é explicitamente nulo
+apenas nesta receita revista. Os ZIPs Actions de build, funcional e
+consulta upstream são preservados sem recompressão interna. Os digests,
+IDs, run/attempt, árvore Git completa e 119 ficheiros de fontes incluídos
+são verificados; os 12 RBFs históricos permanecem no inventário sem serem
+instalados. Os helpers revistos do Astrocade são cópias exatas dos usados
+no build. Os contratos SMS e Coleco continuam separados.
+
+A tentativa seed 1 permanece documentada como reprovada por hold negativo.
+Apenas o RBF seed 2 acima integra este pacote. A publicação experimental
+não transforma os estados `candidate_accepted`, `stable_accepted` ou
+`physical_cdc_passed` em aprovação. A análise estática cobre os relógios
+ajustados neste build; não demonstra todas as reconfigurações de relógio
+durante execução nem substitui testes com comandos, adaptadores e jogos.
+
 ## Destino e preservação do catálogo
 
 O destino público é **`_SNAC+LLAPI Enhanced/_Experimental`**, conforme pedido do utilizador. O updater monta temporariamente `_LLAPI Enhanced/_Experimental` e renomeia a pasta antes de gerar o índice. O novo instalador corre depois das renomeações SNES NTT e antes dessa mudança de pasta.
 
 Os pacotes só acrescentam ficheiros nesses destinos e na documentação própria. Uma entrada já existente com bytes diferentes é recusada antes de qualquer escrita. Uma repetição com os mesmos bytes é permitida. Os scripts e contratos dos pacotes anteriores permanecem intactos, incluindo os clássicos e os nomes **SNES NTT**.
 
-As entradas desta atualização são `SMS_LLAPI12_Experimental_20261204.rbf` e `ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf`. Futuras consolas/variantes exigem uma entrada explícita em `VALIDATORS`, com o seu contrato de testes, relatórios e nome; acrescentar um nome ao manifest não ativa um core sem revisão.
+As entradas desta atualização são `SMS_LLAPI12_Experimental_20261204.rbf`, `ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf` e `Astrocade_LLAPI12_Experimental_20261205.rbf`. Futuras consolas/variantes exigem uma entrada explícita em `VALIDATORS`, com o seu contrato de testes, relatórios e nome; acrescentar um nome ao manifest não ativa um core sem revisão.
 
 ## Comprovativos necessários para selar um pacote
 
