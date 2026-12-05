@@ -147,13 +147,70 @@ não transforma os estados `candidate_accepted`, `stable_accepted` ou
 ajustados neste build; não demonstra todas as reconfigurações de relógio
 durante execução nem substitui testes com comandos, adaptadores e jogos.
 
+## Vectrex — pacote completo em pré-release
+
+O pacote [LLAPI12-Console-Refresh-Vectrex-Experimental-20261205.zip](https://github.com/MiSTer-LLAPI/Vectrex_MiSTer/releases/download/llapi12-experimental-20261205/LLAPI12-Console-Refresh-Vectrex-Experimental-20261205.zip)
+é distribuído como asset de uma **pré-release** no repositório do core,
+ligada ao commit compilado. Tem **31 094 863 bytes** e SHA256
+`04337001b0d75976b19f1a557c676cbc8e021cb373e71d1e26545fa025b8774d`.
+O arquivo conserva o ZIP de overlays upstream, pelo que ultrapassa o limite
+do upload de ficheiros no repositório. Os pacotes locais anteriores mantêm
+o seu percurso e limite de 25 000 000 bytes.
+
+| Evidência | Resultado |
+| --- | --- |
+| Fonte compilada | [`1c6f95dd0c83c9d7f04e769d5f9d7a0ab103fadd`](https://github.com/MiSTer-LLAPI/Vectrex_MiSTer/commit/1c6f95dd0c83c9d7f04e769d5f9d7a0ab103fadd), árvore `171450b722bbb1f77cbeda16ac8996a1ba636363` |
+| Upstream oficial incorporado | [`33a82999e2ffaede20e50693db469bf9b0f57705`](https://github.com/MiSTer-devel/Vectrex_MiSTer/commit/33a82999e2ffaede20e50693db469bf9b0f57705) |
+| GitHub Actions | [Run 47503534298](https://github.com/MiSTer-LLAPI/Vectrex_MiSTer/actions/runs/47503534298), attempt 1, job `145622639370`, concluído com sucesso |
+| Funcional | 12 casos aprovados e 47 hashes de inputs conferidos |
+| Ferramenta | Quartus 17.0.2 Build 602 Lite Edition, imagem e versão fixadas |
+| Constraints e síntese | SDC nativa preservada; 70 limites LLAPI de 8 ns para duas portas; dois motores LLAPI sintetizados |
+| RBF | `Vectrex_LLAPI12_Experimental_20261205.rbf`, 4 565 188 bytes |
+| SHA256 do RBF | `780d032ac84abb79cf40ba560e898b0fd526d2c5887170555efbfe88945477be` |
+| Estado | `timing_passed_hardware_pending`; CDC físico e hardware pendentes |
+
+| Margem mínima | STA nativo | STA multicorner |
+| --- | ---: | ---: |
+| Setup | +0,098 ns | +0,098 ns |
+| Hold | +0,199 ns | +0,100 ns |
+| Recovery | +3,584 ns | +3,584 ns |
+| Removal | +0,711 ns | +0,262 ns |
+| Minimum pulse width | +1,000 ns | +1,000 ns |
+
+As cinco categorias passaram nos quatro cenários multicorner. O build usa
+seed 2 e duas transformações equivalentes verificadas no scaler: a comparação
+do contador vertical e o cálculo modular horizontal. As provas cobrem
+16 777 216 comparações uint12 e 481 036 337 152 combinações de inputs do
+cálculo modular, preservando estados, prioridade e latência. As tentativas
+anteriores reprovadas permanecem documentadas; apenas o run aprovado acima
+é aceite por esta receita.
+
+O pacote preserva os três ZIPs Actions originais, os recibos API e os
+209 ficheiros de fontes/recursos, incluindo `overlays/overlays.zip` com os
+seus 24 353 729 bytes originais. O inventário conserva os hashes, modos e
+blobs dos 228 ficheiros da árvore completa; os 19 RBFs históricos de
+`releases/` permanecem no inventário, conforme a regra dos pacotes anteriores.
+
+LLAPI 1.2 está ativo por defeito e o OSD mostra **LLAPI 1.2 - Default On**.
+Cada porta permite selecionar Vectrex LLAPI, USB, Analog raw LLAPI ou
+Digital raw LLAPI. O Guide apresenta a presença do último report; o perfil
+continua a ser escolhido manualmente. A seleção VecVoice conserva o caminho
+nativo da segunda porta. Comandos, adaptadores, CDC físico e todas as
+reconfigurações de relógio durante execução permanecem por validar.
+`candidate_accepted`, `stable_accepted` e `physical_cdc_passed` continuam falsos.
+
+O template `console_refresh_inputs_Vectrex.pending.json` regista os IDs e os
+resultados observados, mas mantém os caminhos locais vazios e
+`ready_for_experimental_handoff: false`. O manifest efetivo está dentro do
+pacote selado. O GX4000 continua fora do registo ativo e do catálogo.
+
 ## Destino e preservação do catálogo
 
 O destino público é **`_SNAC+LLAPI Enhanced/_Experimental`**, conforme pedido do utilizador. O updater monta temporariamente `_LLAPI Enhanced/_Experimental` e renomeia a pasta antes de gerar o índice. O novo instalador corre depois das renomeações SNES NTT e antes dessa mudança de pasta.
 
 Os pacotes só acrescentam ficheiros nesses destinos e na documentação própria. Uma entrada já existente com bytes diferentes é recusada antes de qualquer escrita. Uma repetição com os mesmos bytes é permitida. Os scripts e contratos dos pacotes anteriores permanecem intactos, incluindo os clássicos e os nomes **SNES NTT**.
 
-As entradas desta atualização são `SMS_LLAPI12_Experimental_20261204.rbf`, `ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf` e `Astrocade_LLAPI12_Experimental_20261205.rbf`. Futuras consolas/variantes exigem uma entrada explícita em `VALIDATORS`, com o seu contrato de testes, relatórios e nome; acrescentar um nome ao manifest não ativa um core sem revisão.
+As entradas desta atualização são `SMS_LLAPI12_Experimental_20261204.rbf`, `ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf`, `Astrocade_LLAPI12_Experimental_20261205.rbf` e `Vectrex_LLAPI12_Experimental_20261205.rbf`. Futuras consolas/variantes exigem uma entrada explícita em `VALIDATORS`, com o seu contrato de testes, relatórios e nome; acrescentar um nome ao manifest não ativa um core sem revisão.
 
 ## Comprovativos necessários para selar um pacote
 
@@ -208,4 +265,39 @@ Usar preferencialmente o mesmo percurso dos pacotes existentes: upload do ZIP em
 
 Conjunto de alterações desta integração: `console_refresh_experimental.py`, `console_refresh_evidence.py`, `console_refresh_quartus_runner.py`, `package_console_refresh.py`, `console_refresh_packages.json`, `console_refresh_inputs_SMS.pending.json`, `console_refresh_README.pt.md`, `tests/test_console_refresh_experimental.py`, o hook em `update_distribution.sh` e o ZIP real. Os pacotes antigos não são substituídos.
 
-Se um pacote individual ultrapassar 25 MB, manter os ZIPs originais e preparar uma rota de asset de GitHub Release com SHA256 fixado e transferência verificada. Essa rota não está ativa nesta preparação; não cortar relatórios nem recomprimir os artefactos originais para contornar o limite.
+### Transporte Release revisto para o Vectrex
+
+O transporte `github-release` é explícito no manifest e no catálogo. Está
+limitado a 40 000 000 bytes e à identidade revista do pacote Vectrex acima,
+no repositório `MiSTer-LLAPI/Vectrex_MiSTer`, tag
+`llapi12-experimental-20261205`, resolvido para o commit compilado `1c6f95dd`.
+O catálogo fixa os IDs reais de release e asset, o tamanho e o SHA256; os
+mesmos bytes/tamanho estão fixados no módulo de transporte revisto.
+
+Antes de transferir o arquivo, o instalador consulta os endpoints públicos
+GitHub da release, do asset e do tag. Exige uma pré-release publicada,
+asset `uploaded`, IDs/nome/tamanho/digest/URL exatos, associação do asset à
+release e resolução do tag para a fonte compilada. Os IDs não são tratados
+como uma garantia de que o GitHub tornou a release imutável: cada consulta
+volta a conferir a identidade e os bytes esperados.
+
+A transferência começa em HTTPS no repositório revisto e só permite os
+redirecionamentos necessários para os CDN GitHub explícitos. As respostas
+API têm um limite próprio; o download para no tamanho fixado mais um byte,
+rejeitando respostas truncadas ou maiores. A verificação completa de fonte,
+artefactos, testes e timing continua obrigatória. Nenhum pacote é instalado
+antes de todos os pacotes do catálogo serem transferidos e verificados.
+
+Para verificar uma cópia local deste asset, selecionar o transporte
+explicitamente; sem a opção, mantém-se o limite local de 25 MB:
+
+```bash
+python3 .github/console_refresh_experimental.py verify \
+  --archive /caminho/LLAPI12-Console-Refresh-Vectrex-Experimental-20261205.zip \
+  --sha256 04337001b0d75976b19f1a557c676cbc8e021cb373e71d1e26545fa025b8774d \
+  --transport github-release
+```
+
+O empacotador aceita a mesma opção `--transport github-release`. Apenas
+este bundle Vectrex foi revisto para esse percurso. Nenhum ZIP original,
+relatório ou recurso upstream é removido para reduzir o tamanho.

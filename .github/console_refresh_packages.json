@@ -13,6 +13,19 @@
     {
       "archive": "LLAPI12-Console-Refresh-Astrocade-Experimental-20261205.zip",
       "sha256": "a79af1abed3dfe0623e006cf58b2002c008917c7068a6c0eb16a6b81e0a5dee2"
+    },
+    {
+      "archive": "LLAPI12-Console-Refresh-Vectrex-Experimental-20261205.zip",
+      "sha256": "04337001b0d75976b19f1a557c676cbc8e021cb373e71d1e26545fa025b8774d",
+      "bytes": 31094863,
+      "transport": "github-release",
+      "release": {
+        "repository": "MiSTer-LLAPI/Vectrex_MiSTer",
+        "tag": "llapi12-experimental-20261205",
+        "source_commit": "1c6f95dd0c83c9d7f04e769d5f9d7a0ab103fadd",
+        "release_id": 470209121,
+        "asset_id": 836165272
+      }
     }
   ]
 }

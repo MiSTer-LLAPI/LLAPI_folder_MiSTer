@@ -1,9 +1,7 @@
-"""Inactive Vectrex contract for the proved modular hacc candidate on seed 2.
+"""Reviewed Vectrex experimental contract for the proved hacc change on seed 2.
 
-This module is deliberately absent from VALIDATORS and the package catalog.
-The source/tree bind the reviewed hacc candidate. Observed run identity does
-not approve its original artifacts or timing. The empty publication table
-rejects packaging even if a run is later marked successful.
+Only the exact source/run whose original artifacts passed review is accepted.
+Physical CDC, hardware validation and stable acceptance remain pending.
 """
 import re
 
@@ -28,9 +26,15 @@ PUBLICATION_IDENTITY = {
     'source_tree': SOURCE_TREE, 'run_id': RUN_ID, 'run_attempt': RUN_ATTEMPT,
     'workflow_id': WORKFLOW_ID, 'job_id': JOB_ID,
 }
-# Populate only after reviewing all original artifacts for this exact source/run.
-# Observing an in-progress run does not approve any publication.
-REVIEWED_PUBLICATIONS = {}
+# The original build, functional and upstream ZIPs for this source/run were
+# reviewed together; the sealed catalog package fixes all original bytes.
+REVIEWED_PUBLICATIONS = {
+    '1c6f95dd0c83c9d7f04e769d5f9d7a0ab103fadd': {
+        'source_tree': '171450b722bbb1f77cbeda16ac8996a1ba636363',
+        'run_id': '47503534298', 'run_attempt': '1',
+        'workflow_id': 441475646, 'job_id': 145622639370,
+    },
+}
 PLACEMENT_RETRY = {
     'seed': 3, 'previous_seed': 2,
     'previous_source_commit': 'ee6722a878ad74eaae170a1fe2ac9c934a24c14d',
@@ -105,7 +109,7 @@ CONFIG = {
     'no_legacy_llapi_parent': True,
     'source_reference_fields': ('reviewed_source_candidate',),
     'provenance_keys': PROVENANCE_KEYS, 'extra_outcome_keys': OUTCOME_KEYS,
-    # This pending recipe only accepts a timing-passed package. The generic
+    # This reviewed recipe only accepts a timing-passed package. The generic
     # installer's diagnostic branch cannot silently admit another failed retry.
     'extra_acceptance_gates': (
         'functional_passed', 'five_category_timing_passed', 'multicorner_timing_passed',
@@ -122,6 +126,9 @@ CONFIG = {
     },
     'usage_notes': (
         'LLAPI 1.2 ativo por defeito, com a indicação «LLAPI 1.2 - Default On» no OSD.',
+        'Build com seed 2 e duas transformações equivalentes verificadas no scaler: '
+        'comparação do contador vertical e cálculo modular horizontal. '
+        'Os 12 casos funcionais e as cinco categorias de timing nativo/multicorner passaram.',
         'Cada porta permite selecionar Vectrex LLAPI, USB, Analog raw LLAPI ou Digital raw LLAPI. '
         'O Guide apresenta a presença do último report; não altera o perfil manual.',
         'A seleção VecVoice conserva o caminho nativo da segunda porta. '
@@ -140,7 +147,7 @@ def verify_identity(entry):
             'legacy_llapi_commit' in entry and entry['legacy_llapi_commit'] is None and
             entry.get('reviewed_source_candidate') == latest_upstream.REVIEWED_SOURCE_CANDIDATE and
             entry.get('run_id') == RUN_ID and entry.get('run_attempt') == RUN_ATTEMPT,
-            'Vectrex source/tree/upstream/run differs from the reviewed pending recipe')
+            'Vectrex source/tree/upstream/run differs from the reviewed recipe')
 
 
 def verify_jobs(entry, run, jobs):
@@ -217,7 +224,7 @@ def verify_build_binding(build, reports, functional_files, source):
     require(all(build.get(key) is True for key in (
                 'compile_success', 'five_category_timing_passed', 'multicorner_timing_passed',
                 'compile_and_timing_passed')),
-            'Vectrex pending distribution requires measured passing compilation and all five timing categories')
+            'Vectrex distribution requires measured passing compilation and all five timing categories')
     manifest = json_bytes(source['llapi/UPSTREAM.json'])
     retry = manifest.get('placement_retry', {})
     require(isinstance(retry, dict) and all(type(retry.get(key)) is type(value) and

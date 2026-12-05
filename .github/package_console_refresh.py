@@ -13,6 +13,7 @@ from console_refresh_experimental import (
     DESTINATION, MAX_ARCHIVE_BYTES, PACKAGE, ROLES, VALIDATORS,
     SPECIAL_VALIDATORS, artifact_kinds, evidence_roles, encode_json, experimental_disposition,
     git_object, outcome_keys, require_generated_rbf, source_tree_sha, validate_package, verify_core,
+    package_limit, release_transport,
 )
 
 
@@ -106,7 +107,8 @@ def prepare_core(core, given, date):
     return entry, files, summary
 
 
-def make_package(inputs):
+def make_package(inputs, transport='local'):
+    limit = package_limit(transport)
     require(inputs.get('schema_version') == 1 and inputs.get('package') == PACKAGE and
             inputs.get('destination') == DESTINATION, 'unsupported console handoff identity/destination')
     date = inputs['date']
@@ -143,14 +145,18 @@ def make_package(inputs):
                 'driver_version': '1.2', 'stable_accepted': False, 'hardware_validation': 'pending',
                 'cores': entries, 'files': {name: {'bytes': len(data), 'sha256': sha256(data)}
                                           for name, data in files.items()}}
+    if transport == release_transport.TRANSPORT:
+        require(set(entries) == {'Vectrex'}, 'Release transport is reviewed only for this Vectrex bundle')
+        manifest['transport'] = transport
     files['MANIFEST.json'] = encode_json(manifest)
     data = build_zip(files, date)
-    require(len(data) < MAX_ARCHIVE_BYTES, 'package exceeds 25 MB; retain original evidence and use a reviewed release-asset route')
-    _, payloads, summaries = validate_package(data, sha256(data))
+    require(len(data) < limit, 'package exceeds its reviewed transport limit; preserve all original evidence')
+    _, payloads, summaries = validate_package(data, sha256(data), transport)
     return data, {'schema_version': 1, 'archive_bytes': len(data), 'archive_sha256': sha256(data),
                   'destination': DESTINATION, 'files_to_install': len(payloads), 'cores': summaries,
                   'original_actions_archives_unmodified': True, 'source_git_tree_verified': True,
-                  'stable_accepted': False, 'hardware_validation': 'pending'}
+                  'stable_accepted': False, 'hardware_validation': 'pending',
+                  'transport': transport, 'archive_limit_bytes': limit}
 
 
 def main():
@@ -158,8 +164,9 @@ def main():
     parser.add_argument('--inputs', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--receipt', type=Path, required=True)
+    parser.add_argument('--transport', choices=('local', release_transport.TRANSPORT), default='local')
     args = parser.parse_args()
-    data, receipt = make_package(json_bytes(args.inputs.read_bytes()))
+    data, receipt = make_package(json_bytes(args.inputs.read_bytes()), args.transport)
     # Refuse to replace an earlier sealed archive or receipt with different bytes.
     for path, content in ((args.output, data), (args.receipt, encode_json(receipt))):
         require(not path.exists() or path.read_bytes() == content, 'refusing to overwrite sealed package/receipt')
