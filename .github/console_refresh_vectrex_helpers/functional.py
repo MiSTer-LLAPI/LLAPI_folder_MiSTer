@@ -10,7 +10,7 @@ REQUIRED_CASES = {
     "vectrex_decode", "vectrex_status", "mailbox_32_half7", "mailbox_32_half31",
     "llapi12_port_ack0", "llapi12_port_ack1", "vectrex_serial_half20833",
     "vectrex_serial_half31711", "cdc_inventory", "source_contracts",
-    "ascal_vcounter_equivalence",
+    "ascal_vcounter_equivalence", "ascal_hacc_equivalence",
 }
 FIXED_SOURCES = {
     "Vectrex.qpf", "Vectrex.qsf", "Vectrex.sv", "Vectrex.sdc", "files.qip",
