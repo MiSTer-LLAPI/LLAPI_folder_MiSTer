@@ -1,4 +1,5 @@
 """Bounded public GitHub Release transport for explicitly reviewed console bundles."""
+import os
 import re
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -63,6 +64,12 @@ def read_bounded(url, maximum, *, exact_bytes=None, download=False):
         'Accept-Encoding': 'identity', 'User-Agent': 'LLAPI-Console-Refresh/1.0',
         'X-GitHub-Api-Version': '2022-11-28',
     })
+    # The exact HTTPS API prefix was checked above, and metadata redirects
+    # are refused. Never attach credentials to public Release/CDN downloads.
+    if not download:
+        token = os.environ.get('GITHUB_TOKEN')
+        if token:
+            request.add_unredirected_header('Authorization', 'Bearer ' + token)
     with build_opener(handler).open(request, timeout=30) as response:
         require(response.status == 200, 'GitHub response was not a completed download')
         final_url = response.geturl()
