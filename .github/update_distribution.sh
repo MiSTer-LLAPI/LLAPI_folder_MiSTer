@@ -814,6 +814,7 @@ for name, digest in manifest.items():
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(package.read(member))
 JOTEGO22
+    python3 .github/organize_enhanced_arcade.py "${1}" || exit 1
 fi
 
 
