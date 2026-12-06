@@ -28,7 +28,7 @@
     <year>1991</year>
     <manufacturer>Konami</manufacturer>
     <players>2</players>
-    <rbf>jtsimson_vendetta_llapi10</rbf>
+    <rbf>jtsimson_llapi21</rbf>
     <joystick>8</joystick>
     <region>World</region>
     <rom index="0" zip="vendetta2pw.zip|vendetta.zip" md5="None" address="0x30000000" asm_md5="efcdab9beee0a62b01e3444e0780b58f">

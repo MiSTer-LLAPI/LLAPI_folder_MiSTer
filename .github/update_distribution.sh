@@ -796,6 +796,14 @@ JOTEGO_ENHANCED
         exit 1
     fi
     mv -- "${1}/_LLAPI Enhanced" "${1}/_SNAC+LLAPI Enhanced" || exit 1
+    python3 - "${1}" <<'JOTEGO22'
+from pathlib import Path
+import hashlib, sys, zipfile
+archive = Path('.github/Jotego-2.2-rollout.zip')
+assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'd0b64103f4127736e7202f6a3accc4ad2a26647e5cfa63c2b1076cbf6644f834'
+with zipfile.ZipFile(archive) as package:
+    package.extractall(Path(sys.argv[1]))
+JOTEGO22
 fi
 
 
