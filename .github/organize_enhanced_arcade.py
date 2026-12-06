@@ -14,7 +14,7 @@ SYSTEMS = {
     "_CPS2": "jtcps2 jt1944",
     "_Konami Twin16": "jttwin16",
     "_Sega-Outrun": "jtoutrun",
-    "_Sega-System-16": "jts16 jts16b jtaltbeast jtgoldnaxe",
+    "_Sega-System-16": "jts16 jts16b jts16b_multi jtaltbeast jtgoldnaxe",
     "_Sega-System-18": "jts18",
     "_Sega-System-32": "s32_ga2",
     "_Sega-X Board": "jtshanon",
