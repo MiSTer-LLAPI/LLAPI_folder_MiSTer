@@ -775,11 +775,20 @@ JOTEGO_ENHANCED
     python3 .github/console_refresh_experimental.py install \
         --catalog .github/console_refresh_packages.json \
         --target "${1}" || exit 1
+    # Reconstruct the exact qualified ZIPs from small transport chunks.
+    # This never unpacks or executes firmware/runtime contents.
+    python3 .github/assemble_llapi_tool_assets.py --root . || exit 1
     # LLAPI Tool retains its compiled source, licenses and original passing
     # multicorner evidence. Install before the Enhanced directory rename.
     python3 .github/llapi_tool_package.py install \
         --archive .github/LLAPI-Tool-20261205.zip \
         --sha256-file .github/LLAPI-Tool-20261205.zip.sha256 \
+        --target "${1}" || exit 1
+    # Keep the original Legacy/1.2 reference and add the separate 1.3 experiment
+    # with its verified offline firmware companion. No service is started here.
+    python3 .github/llapi_tool_package.py install \
+        --archive .github/LLAPI-Tool-13-Experimental-20261205.zip \
+        --sha256-file .github/LLAPI-Tool-13-Experimental-20261205.zip.sha256 \
         --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
