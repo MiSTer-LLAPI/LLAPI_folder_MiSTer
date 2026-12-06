@@ -28,7 +28,7 @@
     <year>1993</year>
     <manufacturer>Capcom</manufacturer>
     <players>2</players>
-    <rbf>jtpunish_llapi10</rbf>
+    <rbf>jtcps15_llapi21</rbf>
     <joystick>8</joystick>
     <region>World</region>
     <rom index="0" zip="punisher.zip|qsound.zip" md5="None" address="0x30000000" asm_md5="197124519e08f02d61afec66dbbb7d0a">

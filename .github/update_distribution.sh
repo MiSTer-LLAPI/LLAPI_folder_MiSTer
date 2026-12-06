@@ -797,12 +797,22 @@ JOTEGO_ENHANCED
     fi
     mv -- "${1}/_LLAPI Enhanced" "${1}/_SNAC+LLAPI Enhanced" || exit 1
     python3 - "${1}" <<'JOTEGO22'
-from pathlib import Path
-import hashlib, sys, zipfile
-archive = Path('.github/Jotego-2.2-rollout.zip')
-assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'd0b64103f4127736e7202f6a3accc4ad2a26647e5cfa63c2b1076cbf6644f834'
-with zipfile.ZipFile(archive) as package:
-    package.extractall(Path(sys.argv[1]))
+from pathlib import Path, PurePosixPath
+import hashlib, json, sys, zipfile
+
+support = Path('.github')
+target = Path(sys.argv[1])
+manifest = json.loads((support / 'Jotego-2.2-rollout.json').read_text())
+for name, digest in manifest.items():
+    archive = support / name
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() == digest, archive
+    with zipfile.ZipFile(archive) as package:
+        for member in package.namelist():
+            relative = PurePosixPath(member)
+            assert relative.parts[0] == '_SNAC+LLAPI Enhanced' and '..' not in relative.parts
+            output = target.joinpath(*relative.parts)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(package.read(member))
 JOTEGO22
 fi
 
