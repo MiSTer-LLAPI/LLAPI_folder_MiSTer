@@ -796,6 +796,30 @@ JOTEGO_ENHANCED
         exit 1
     fi
     mv -- "${1}/_LLAPI Enhanced" "${1}/_SNAC+LLAPI Enhanced" || exit 1
+    python3 - "${1}" <<'JOTEGO22' || exit 1
+from pathlib import Path, PurePosixPath
+import hashlib, json, sys, zipfile
+
+support = Path('.github')
+target = Path(sys.argv[1])
+manifest = json.loads((support / 'Jotego-2.2-rollout.json').read_text())
+if 'CPS1-2.2-1941-Carrier-Air-Wing.zip' in manifest:
+    for legacy in ('1941 Counter Attack.mra', 'Carrier Air Wing.mra'):
+        (target / '_SNAC+LLAPI Enhanced' / '_Arcade' / legacy).unlink(missing_ok=True)
+if 'Contra-Enhanced-2.2.zip' in manifest:
+    (target / '_SNAC+LLAPI Enhanced' / '_Arcade' / 'Contra.mra').unlink(missing_ok=True)
+for name, digest in manifest.items():
+    archive = support / name
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() == digest, archive
+    with zipfile.ZipFile(archive) as package:
+        for member in package.namelist():
+            relative = PurePosixPath(member)
+            assert relative.parts[0] == '_SNAC+LLAPI Enhanced' and '..' not in relative.parts
+            output = target.joinpath(*relative.parts)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(package.read(member))
+JOTEGO22
+    python3 .github/organize_enhanced_arcade.py "${1}" || exit 1
 fi
 
 
