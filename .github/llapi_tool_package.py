@@ -23,7 +23,35 @@ import tempfile
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
 DRIVER_SHA256 = "b03acafd0f92f50ce86f5c838a8c5bf5f6a4474bab43e2cb3181b28a9aadaf02"
+LEGACY_DRIVER_SHA256 = "2406eaefbb70e9b03e830ceafca8411b0c466545cce79f5979837eb50865ab10"
 TEMPLATE_COMMIT = "d6324f239f43d3b357ddcd82326e10533e32af6e"
+DEFAULT_CHANNEL = "llapi12"
+EXPERIMENTAL_CHANNEL = "llapi13_experimental"
+CHANNEL_PREFIXES = {
+    DEFAULT_CHANNEL: "LLAPI_Tool",
+    EXPERIMENTAL_CHANNEL: "LLAPI_Tool_13_Experimental",
+}
+V13_DRIVER_SOURCE = "rtl/llapi_enhanced_v13.sv"
+LEGACY_DRIVER_SOURCE = "rtl/llapi_legacy_josh.sv"
+V13_DRIVER_VERSIONS = ["legacy-josh", "1.2", "1.3-experimental"]
+FIRMWARE_SHA256 = "9b1069c149c2712a9e0aa020e58f7626224ff352f0e0df49b705a9a84d660a34"
+PROGRAMMER_SHA256 = "98260024c821b3fe7a08188c9edbe0013b88c52c5f8b39508485f3a9ac4c8b3d"
+UPDATER_COMMIT = "dc186e4a736ef28dc7af6c59814260fc1d6555ed"
+UPDATER_SOURCE_SHA256 = "710b16b4ee6b9a749b02ca384577d4653cabeb924ee6f4e63631ec4e62a2c943"
+FIRMWARE_ROOT = PurePosixPath("LLAPITool/Firmware")
+FIRMWARE_MANIFEST = str(FIRMWARE_ROOT / "manifest.json")
+FIRMWARE_SOURCES = {
+    "firmware/host/blisster_updater.py": "LLAPITool/Firmware/host/blisster_updater.py",
+    "firmware/install/install.py": "LLAPITool/Firmware/install.py",
+    "firmware/install/start.sh": "LLAPITool/Firmware/start.sh",
+    "firmware/install/llapi_tool_firmware_install.sh": "Scripts/llapi_tool_firmware_install.sh",
+    **{"firmware/" + name: str(FIRMWARE_ROOT / name) for name in (
+        "package/3.0.034.1.hex", "package/blisSTer_flash",
+        "README.md", "NOTICE.md", "LICENSE", "PROVENANCE.json",
+        "reference/FIRMWARE-3.0.034.1.md", "reference/PROTOCOL.md",
+        "reference/NOTICE.md", "reference/UPSTREAM_LICENSE.txt", "reference/upstream-source.tar.gz",
+    )},
+}
 MAX_PACKAGE_BYTES = 512 * 1024 * 1024
 MAX_SOURCE_BYTES = 256 * 1024 * 1024
 STAGING = PurePosixPath("_LLAPI Enhanced/_Utilities")
@@ -83,6 +111,64 @@ def valid_date(value):
     return value
 
 
+def channel_prefix(channel):
+    require(isinstance(channel, str) and channel in CHANNEL_PREFIXES,
+            "Unsupported LLAPI Tool channel")
+    return CHANNEL_PREFIXES[channel]
+
+
+def package_channel(manifest):
+    require(isinstance(manifest, dict), "Invalid package manifest schema")
+    schema = manifest.get("schema_version")
+    require(type(schema) is int and schema in (1, 2), "Unsupported package schema")
+    fields = {"schema_version", "project", "source_repository", "source_commit", "date",
+              "menu_name", "hardware_validation", "files"}
+    if schema == 2:
+        fields.add("channel")
+    require(set(manifest) == fields, "Invalid package manifest schema")
+    # Schema 1 and all of its paths remain the published 1.2 reference format.
+    # Schema 2 is deliberately limited to the separately named 1.3 experiment.
+    channel = DEFAULT_CHANNEL if schema == 1 else manifest["channel"]
+    require(schema == 1 or channel == EXPERIMENTAL_CHANNEL,
+            "Unsupported LLAPI Tool channel")
+    channel_prefix(channel)
+    return channel
+
+
+def documentation_path(manifest):
+    channel = package_channel(manifest)
+    root = DOCS if channel == DEFAULT_CHANNEL else DOCS / channel
+    return root / (manifest["date"] + "-" + manifest["source_commit"][:12])
+
+
+def firmware_runtime(manifest, sources, binary):
+    """Derive install bytes only from the compiled clean source archive."""
+    require(set(FIRMWARE_SOURCES) <= sources.keys(), "Incomplete firmware companion source bundle")
+    require(digest(sources["firmware/package/3.0.034.1.hex"]) == FIRMWARE_SHA256
+            and digest(sources["firmware/package/blisSTer_flash"]) == PROGRAMMER_SHA256,
+            "Historical firmware/programmer pins differ")
+    provenance = decode(sources["firmware/PROVENANCE.json"])
+    require(provenance.get("repository") == "https://github.com/MiSTer-LLAPI/blisSTer_flash"
+            and provenance.get("commit") == UPDATER_COMMIT
+            and provenance.get("source_archive") == {
+                "path": "reference/upstream-source.tar.gz", "sha256": UPDATER_SOURCE_SHA256}
+            and digest(sources["firmware/reference/upstream-source.tar.gz"]) == UPDATER_SOURCE_SHA256,
+            "Original firmware-updater source provenance differs")
+    runtime = {name: sources[source] for source, name in FIRMWARE_SOURCES.items()}
+    rbf_path = str(FINAL / manifest["menu_name"])
+    bundle = {
+        "schema_version": 1, "project": "LLAPI Tool Firmware",
+        "source_commit": manifest["source_commit"], "timing_accepted": True,
+        "hardware_validated": False, "firmware_hardware_validated": False,
+        "default_mode": "check-only", "target_firmware": "3.0.034.1",
+        "supported_core_names": ["LLAPI Tool", "BlisSTerUpdater"], "rbf_path": rbf_path,
+        "files": {name: digest(payload) for name, payload in runtime.items()},
+    }
+    bundle["files"][rbf_path] = digest(binary)
+    runtime[FIRMWARE_MANIFEST] = json_bytes(bundle)
+    return runtime
+
+
 def source_files(payload):
     files = {}
     seen = set()
@@ -112,11 +198,7 @@ def source_files(payload):
 
 
 def verify(manifest, files):
-    require(isinstance(manifest, dict) and set(manifest) == {
-        "schema_version", "project", "source_repository", "source_commit", "date",
-        "menu_name", "hardware_validation", "files"}, "Invalid package manifest schema")
-    require(type(manifest["schema_version"]) is int and manifest["schema_version"] == 1,
-            "Unsupported package schema")
+    channel = package_channel(manifest)
     require(manifest["project"] == "LLAPI Tool" and manifest["hardware_validation"] == "pending",
             "Package cannot claim physical validation")
     require(isinstance(manifest["source_repository"], str) and
@@ -125,7 +207,7 @@ def verify(manifest, files):
     require(isinstance(manifest["source_commit"], str) and
             re.fullmatch(r"[0-9a-f]{40}", manifest["source_commit"]), "Invalid source commit")
     valid_date(manifest["date"])
-    require(manifest["menu_name"] == "LLAPI_Tool_" + manifest["date"] + ".rbf",
+    require(manifest["menu_name"] == channel_prefix(channel) + "_" + manifest["date"] + ".rbf",
             "Unexpected utility filename")
     require(isinstance(manifest["files"], dict) and set(manifest["files"]) == set(files),
             "Archive files differ from manifest")
@@ -135,7 +217,10 @@ def verify(manifest, files):
         path = relative(name)
         require(name.casefold() not in seen, "Case-colliding archive member")
         seen.add(name.casefold())
-        require(path.parts[0] in {"binary", "evidence", "source", "licenses", "documents"},
+        allowed_roots = {"binary", "evidence", "source", "licenses", "documents"}
+        if channel == EXPERIMENTAL_CHANNEL:
+            allowed_roots.add("runtime")
+        require(path.parts[0] in allowed_roots,
                 "Unexpected package member: " + name)
         spec = manifest["files"][name]
         require(isinstance(spec, dict) and set(spec) == {"bytes", "sha256"}
@@ -176,6 +261,25 @@ def verify(manifest, files):
     sources = source_files(files[SOURCE_ARCHIVE])
     require(sources["source_identity.json"] == files[BUILD_RECEIPT],
             "Staged sources belong to another build")
+    if channel == EXPERIMENTAL_CHANNEL:
+        require(build.get("driver_versions") == V13_DRIVER_VERSIONS,
+                "Experimental package must retain Legacy, 1.2 and 1.3 driver versions")
+        v13_hash = build.get("enhanced_v13_driver_sha256")
+        require(isinstance(v13_hash, str) and re.fullmatch(r"[0-9a-f]{64}", v13_hash)
+                and V13_DRIVER_SOURCE in sources
+                and v13_hash == digest(sources[V13_DRIVER_SOURCE]),
+                "Experimental 1.3 driver differs from its build receipt")
+        require(build.get("legacy_driver_sha256") == LEGACY_DRIVER_SHA256
+                and LEGACY_DRIVER_SOURCE in sources
+                and digest(sources[LEGACY_DRIVER_SOURCE]) == LEGACY_DRIVER_SHA256,
+                "Legacy driver differs from the preserved reference")
+        runtime = {name.removeprefix("runtime/"): payload for name, payload in files.items()
+                   if name.startswith("runtime/")}
+        require(runtime == firmware_runtime(manifest, sources, files[rbf_name]),
+                "Firmware runtime differs from the compiled source and pinned package")
+    else:
+        require("enhanced_v13_driver_sha256" not in build and V13_DRIVER_SOURCE not in sources,
+                "A 1.3 build requires the separate experimental channel")
     for name in LICENSES:
         require(files.get("licenses/" + name) == sources[name] and sources[name],
                 "License/notice differs from compiled source: " + name)
@@ -205,6 +309,8 @@ def package(args):
     require(not args.archive.exists() and not Path(str(args.archive) + ".sha256").exists(),
             "Preserve the existing package/checksum; choose a fresh output")
     valid_date(args.date)
+    channel = getattr(args, "channel", DEFAULT_CHANNEL)
+    prefix = channel_prefix(channel)
     raw = {}
     for path in sorted(artifacts.rglob("*")):
         require(not path.is_symlink(), "Symlink in build artifacts")
@@ -217,7 +323,7 @@ def package(args):
     rbf = str(relative(build["rbf"]))
     require("/" not in rbf and {name for name in raw if name.lower().endswith(".rbf")} == {rbf},
             "Stale or extra RBF in artifact directory")
-    menu_name = "LLAPI_Tool_" + args.date + ".rbf"
+    menu_name = prefix + "_" + args.date + ".rbf"
     files = {"binary/" + menu_name: raw.pop(rbf), SOURCE_ARCHIVE: raw.pop("LLAPITest-sources.tar.gz")}
     files.update({"evidence/" + name: payload for name, payload in raw.items()})
     sources = source_files(files[SOURCE_ARCHIVE])
@@ -236,6 +342,12 @@ def package(args):
                 "source_commit": args.source, "date": args.date, "menu_name": menu_name,
                 "hardware_validation": "pending",
                 "files": {name: {"bytes": len(payload), "sha256": digest(payload)} for name, payload in files.items()}}
+    if channel == EXPERIMENTAL_CHANNEL:
+        manifest.update(schema_version=2, channel=channel)
+        files.update({"runtime/" + name: payload for name, payload in
+                      firmware_runtime(manifest, sources, files["binary/" + menu_name]).items()})
+        manifest["files"] = {name: {"bytes": len(payload), "sha256": digest(payload)}
+                             for name, payload in files.items()}
     verify(manifest, files)
     checksum = write_zip(args.archive, args.date, {"MANIFEST.json": json_bytes(manifest), **files})
     print(json.dumps({"archive": str(args.archive), "sha256": checksum,
@@ -268,14 +380,52 @@ def load_archive(path, checksum_file):
 
 def install(args):
     manifest, files = load_archive(args.archive, args.sha256_file)
+    prefix = channel_prefix(package_channel(manifest))
     target = args.target.resolve()
     require(not (target / "_SNAC+LLAPI Enhanced").exists(),
             "Install before the distribution generator renames the Enhanced directory")
-    docs = DOCS / (manifest["date"] + "-" + manifest["source_commit"][:12])
+    docs = documentation_path(manifest)
     payloads = {docs / "MANIFEST.json": json_bytes(manifest)}
     payloads.update({docs / relative(name): payload for name, payload in files.items()
-                     if not name.startswith("binary/")})
+                     if not name.startswith(("binary/", "runtime/"))})
+    runtime = {relative(name.removeprefix("runtime/")): payload for name, payload in files.items()
+               if name.startswith("runtime/")}
+    payloads.update(runtime)
     payloads[STAGING / manifest["menu_name"]] = files["binary/" + manifest["menu_name"]]
+    # A companion update may replace its previously managed bytes only after
+    # validating the previous manifest and every existing runtime file. It
+    # never executes helper code, changes startup or stops a running service.
+    previous_runtime = {}
+    previous_manifest_path = target / FIRMWARE_MANIFEST
+    if runtime and previous_manifest_path.exists():
+        for path in (previous_manifest_path, *previous_manifest_path.parents):
+            if path == target:
+                break
+            require(not path.is_symlink(), "Existing firmware manifest has a symlink ancestor")
+        previous = decode(previous_manifest_path.read_bytes())
+        previous_rbf = previous.get("rbf_path", "")
+        require(previous.get("schema_version") == 1 and previous.get("project") == "LLAPI Tool Firmware"
+                and previous.get("default_mode") == "check-only"
+                and previous.get("hardware_validated") is False
+                and previous.get("firmware_hardware_validated") is False
+                and previous.get("timing_accepted") is True
+                and previous.get("target_firmware") == "3.0.034.1"
+                and previous.get("supported_core_names") == ["LLAPI Tool", "BlisSTerUpdater"]
+                and isinstance(previous_rbf, str)
+                and re.fullmatch(re.escape(str(FINAL)) + r"/LLAPI_Tool_13_Experimental_[0-9]{8}\.rbf", previous_rbf)
+                and isinstance(previous.get("files"), dict)
+                and set(previous["files"]) == set(FIRMWARE_SOURCES.values()) | {previous_rbf},
+                "Existing firmware service is not a complete managed bundle")
+        for name in FIRMWARE_SOURCES.values():
+            path = target / name
+            for parent in (path, *path.parents):
+                if parent == target:
+                    break
+                require(not parent.is_symlink(), "Existing firmware runtime has a symlink ancestor")
+            require(path.is_file() and digest(path.read_bytes()) == previous["files"][name],
+                    "Existing firmware runtime was edited or is incomplete: " + name)
+            previous_runtime[relative(name)] = previous["files"][name]
+        previous_runtime[relative(FIRMWARE_MANIFEST)] = digest(previous_manifest_path.read_bytes())
     for name, payload in payloads.items():
         destination = target / name
         require(target in destination.resolve().parents, "Output escapes destination")
@@ -284,21 +434,24 @@ def install(args):
             require(not cursor.is_symlink(), "Output has a symlink ancestor")
             cursor = cursor.parent
         if destination.exists():
-            require(destination.is_file() and destination.read_bytes() == payload,
+            require(destination.is_file() and (destination.read_bytes() == payload
+                    or (name in runtime and digest(destination.read_bytes()) == previous_runtime.get(name))),
                     "Different release content already exists: " + str(name))
     older = []
-    for path in (target / STAGING).glob("LLAPI_Tool_*.rbf"):
-        match = re.fullmatch(r"LLAPI_Tool_([0-9]{8})\.rbf", path.name)
+    for path in (target / STAGING).glob(prefix + "_*.rbf"):
+        # A channel can only replace older entries with its own exact prefix.
+        # In particular, neither install order can remove the other driver set.
+        match = re.fullmatch(re.escape(prefix) + r"_([0-9]{8})\.rbf", path.name)
         if match and path.name != manifest["menu_name"]:
             require(not path.is_symlink() and path.is_file() and match[1] < manifest["date"],
                     "Refusing an unsafe/older utility replacement")
             older.append(path)
     if not args.check_only:
         # All hashes and destination conflicts are checked before the first
-        # write. Install the RBF last, then remove only older copies of this tool.
+        # write. Install the RBF last, then remove older copies of this channel.
         for name, payload in payloads.items():
             destination = target / name
-            if destination.exists():
+            if destination.exists() and destination.read_bytes() == payload:
                 continue
             destination.parent.mkdir(parents=True, exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as stream:
@@ -319,11 +472,14 @@ def install(args):
 def sd_package(args):
     """Produce the user-facing SD-root ZIP through the verified installer."""
     manifest, _ = load_archive(args.archive, args.sha256_file)
-    require(args.output.name == "LLAPI_Tool_MiSTer_" + manifest["date"] + ".zip",
+    channel = package_channel(manifest)
+    prefix = channel_prefix(channel)
+    manifest_name = prefix + "_MANIFEST.json"
+    require(args.output.name == prefix + "_MiSTer_" + manifest["date"] + ".zip",
             "Unexpected manual-install ZIP name")
     require(not args.output.exists() and not Path(str(args.output) + ".sha256").exists(),
             "Preserve the existing package/checksum; choose a fresh output")
-    docs = DOCS / (manifest["date"] + "-" + manifest["source_commit"][:12])
+    docs = documentation_path(manifest)
     rbf_path = str(FINAL / manifest["menu_name"])
     with tempfile.TemporaryDirectory(prefix="llapi-tool-sd-") as temporary:
         target = Path(temporary) / "root"
@@ -339,24 +495,32 @@ def sd_package(args):
                 files[path.relative_to(target).as_posix()] = path.read_bytes()
     require({name for name in files if name.lower().endswith(".rbf")} == {rbf_path},
             "Manual package must contain exactly the final utility RBF")
-    files["LLAPI_Tool_README.txt"] = (
+    channel_note = ("Mantem LLAPI_Tool_AAAAMMDD.rbf: e a referencia Legacy/1.2 separada.\n"
+                    "Keep LLAPI_Tool_YYYYMMDD.rbf: it is the separate Legacy/1.2 reference.\n\n"
+                    "Firmware: executa Scripts/llapi_tool_firmware_install uma vez para instalar o assistente.\n"
+                    "Firmware: run Scripts/llapi_tool_firmware_install once to install the companion.\n"
+                    "Default CHECK-ONLY: checks never execute the programmer.\n"
+                    "See LLAPITool/Firmware/README.md for the shared service and explicit bench-flashing gate.\n\n"
+                    if channel == EXPERIMENTAL_CHANNEL else "")
+    files[prefix + "_README.txt"] = (
         "LLAPI Tool - instalacao manual / manual installation\n\n"
         "PT\n"
         "1. Extrai o conteudo deste ZIP para a raiz do cartao MiSTer, mantendo as pastas.\n"
         "2. Abre _SNAC+LLAPI Enhanced > _Utilities > LLAPI Tool no menu MiSTer.\n"
-        "3. Se existirem versoes antigas, remove apenas os ficheiros LLAPI_Tool_AAAAMMDD.rbf "
+        "3. Se existirem versoes antigas, remove apenas os ficheiros " + prefix + "_AAAAMMDD.rbf "
         "antigos nessa pasta para evitar entradas duplicadas.\n"
         "Compilacao e timing aprovados; validacao fisica de comandos/adaptadores pendente.\n\n"
         "EN\n"
         "1. Extract this ZIP into the root of the MiSTer SD card, preserving its folders.\n"
         "2. Open _SNAC+LLAPI Enhanced > _Utilities > LLAPI Tool in the MiSTer menu.\n"
-        "3. Remove only older LLAPI_Tool_YYYYMMDD.rbf files from that Utilities folder "
+        "3. Remove only older " + prefix + "_YYYYMMDD.rbf files from that Utilities folder "
         "if previous releases would create duplicate menu entries.\n"
         "Compilation and timing passed; physical controller/adapter validation remains pending.\n\n"
+        + channel_note +
         "Source commit: " + manifest["source_commit"] + "\n"
         "RBF: " + rbf_path + "\n"
         "Sources, licenses, compiler and simulation evidence: " + str(docs) + "/\n"
-        "LLAPI_Tool_MANIFEST.json lists SHA-256 and size for every other ZIP member.\n"
+        + manifest_name + " lists SHA-256 and size for every other ZIP member.\n"
     ).encode()
     sd_manifest = {
         "schema_version": 1, "project": "LLAPI Tool", "layout": "mister-sd-root",
@@ -367,8 +531,10 @@ def sd_package(args):
         "files": {name: {"bytes": len(payload), "sha256": digest(payload)}
                   for name, payload in files.items()},
     }
+    if channel == EXPERIMENTAL_CHANNEL:
+        sd_manifest.update(schema_version=2, channel=channel)
     checksum = write_zip(args.output, manifest["date"],
-                         {"LLAPI_Tool_MANIFEST.json": json_bytes(sd_manifest), **files})
+                         {manifest_name: json_bytes(sd_manifest), **files})
     print(json.dumps({"archive": str(args.output), "sha256": checksum,
                       "source_commit": manifest["source_commit"], "menu_path": rbf_path,
                       "layout": "mister-sd-root"}, indent=2))
@@ -383,6 +549,8 @@ def main():
     pack.add_argument("--source-repository", required=True, help="Source owner/repository")
     pack.add_argument("--date", required=True)
     pack.add_argument("--archive", type=Path, required=True)
+    pack.add_argument("--channel", choices=tuple(CHANNEL_PREFIXES), default=DEFAULT_CHANNEL,
+                      help="Keep the published Legacy/1.2 reference separate from the 1.3 experiment")
     unpack = commands.add_parser("install")
     unpack.add_argument("--archive", type=Path, required=True)
     unpack.add_argument("--sha256-file", type=Path, required=True)
