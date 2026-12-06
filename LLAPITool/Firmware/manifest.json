@@ -1,0 +1,33 @@
+{
+  "default_mode": "check-only",
+  "files": {
+    "LLAPITool/Firmware/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "LLAPITool/Firmware/NOTICE.md": "771812dcc14e170b9cc3d60a126e321d72ddff03e414f24e5dccf2ef4228fc6d",
+    "LLAPITool/Firmware/PROVENANCE.json": "5f7334c0f1e304aabad9994980fc41418b5196ac0fdc9173ef488c718c3a5a17",
+    "LLAPITool/Firmware/README.md": "b5f1586356ae9ed047951bba4fc62ee7da461db338d9082adbfd7262cd0e11af",
+    "LLAPITool/Firmware/host/blisster_updater.py": "45ca960a0cfd2965473d5113dc415d7f2de8f425b45841fd2daa0ac1390c24f4",
+    "LLAPITool/Firmware/install.py": "f8fd849ce6fd135cb3d3453c7d8de0f6765da8e7b465ca567579055489d040c7",
+    "LLAPITool/Firmware/package/3.0.034.1.hex": "9b1069c149c2712a9e0aa020e58f7626224ff352f0e0df49b705a9a84d660a34",
+    "LLAPITool/Firmware/package/blisSTer_flash": "98260024c821b3fe7a08188c9edbe0013b88c52c5f8b39508485f3a9ac4c8b3d",
+    "LLAPITool/Firmware/reference/FIRMWARE-3.0.034.1.md": "725858782ea7574616d3c95e406ace4dd99d11a3fec172e9100a07b872f89725",
+    "LLAPITool/Firmware/reference/NOTICE.md": "3e778fbfebcdc4efad46a67656662b2d159a4bc3d64a19eefcac1d938704ac2f",
+    "LLAPITool/Firmware/reference/PROTOCOL.md": "1dd8bda7be4fea5f69bd48c68058f38796018c799c872f682fcba367d5460038",
+    "LLAPITool/Firmware/reference/UPSTREAM_LICENSE.txt": "76785e3bff01c1a5e6bcb5bde72c27489a9d70468825e762de7eb99065fbc9fc",
+    "LLAPITool/Firmware/reference/upstream-source.tar.gz": "710b16b4ee6b9a749b02ca384577d4653cabeb924ee6f4e63631ec4e62a2c943",
+    "LLAPITool/Firmware/start.sh": "c77eb54088cfc20b45da69a92443c16691750cb083302c9def22e9eaae7ba892",
+    "Scripts/llapi_tool_firmware_install.sh": "00d3533fcc31b29af92cf42367b3cf35abb2a3844c3e2fcd4104d30045058d12",
+    "_SNAC+LLAPI Enhanced/_Utilities/LLAPI_Tool_13_Experimental_20261205.rbf": "502417a9d94e6a30fe618e64fd443242e706eaa4ce34d2fb667d384c271aa43b"
+  },
+  "firmware_hardware_validated": false,
+  "hardware_validated": false,
+  "project": "LLAPI Tool Firmware",
+  "rbf_path": "_SNAC+LLAPI Enhanced/_Utilities/LLAPI_Tool_13_Experimental_20261205.rbf",
+  "schema_version": 1,
+  "source_commit": "01851b832da42b5f93463543513770c51a458ddb",
+  "supported_core_names": [
+    "LLAPI Tool",
+    "BlisSTerUpdater"
+  ],
+  "target_firmware": "3.0.034.1",
+  "timing_accepted": true
+}

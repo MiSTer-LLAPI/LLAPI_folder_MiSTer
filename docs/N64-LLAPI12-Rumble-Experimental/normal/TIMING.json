@@ -1,0 +1,344 @@
+{
+  "accepted": false,
+  "required_categories": [
+    "setup",
+    "hold",
+    "recovery",
+    "removal",
+    "minimum pulse width"
+  ],
+  "corners": {
+    "Slow 1100mV 100C Model": {
+      "setup": [
+        -10.415,
+        -4.503,
+        -0.969,
+        -0.729,
+        -0.3,
+        3.176,
+        7.233,
+        8.12,
+        13.611
+      ],
+      "hold": [
+        -0.236,
+        -0.038,
+        0.07,
+        0.243,
+        0.258,
+        0.272,
+        0.307,
+        0.331,
+        0.417
+      ],
+      "recovery": [
+        2.943,
+        6.369,
+        16.17,
+        16.987,
+        18.095
+      ],
+      "removal": [
+        0.921,
+        0.969,
+        1.12,
+        2.209,
+        2.214
+      ],
+      "minimum pulse width": [
+        0.444,
+        1.122,
+        1.141,
+        1.196,
+        1.925,
+        2.562,
+        3.589,
+        3.94,
+        6.561,
+        8.565,
+        8.754,
+        8.836,
+        9.73,
+        18.905
+      ]
+    },
+    "Slow 1100mV -40C Model": {
+      "setup": [
+        -9.831,
+        -4.657,
+        -0.983,
+        -0.697,
+        -0.24,
+        3.335,
+        6.782,
+        8.305,
+        13.132
+      ],
+      "hold": [
+        -0.092,
+        0.045,
+        0.077,
+        0.131,
+        0.235,
+        0.258,
+        0.293,
+        0.309,
+        0.432
+      ],
+      "recovery": [
+        3.088,
+        6.627,
+        16.452,
+        17.12,
+        18.229
+      ],
+      "removal": [
+        0.867,
+        0.925,
+        1.018,
+        2.063,
+        2.125
+      ],
+      "minimum pulse width": [
+        0.444,
+        1.122,
+        1.141,
+        1.196,
+        1.909,
+        2.551,
+        3.566,
+        3.898,
+        6.543,
+        8.567,
+        8.772,
+        8.81,
+        9.754,
+        18.877
+      ]
+    },
+    "Fast 1100mV 100C Model": {
+      "setup": [
+        -6.183,
+        1.688,
+        1.849,
+        2.303,
+        2.74,
+        5.741,
+        13.167,
+        13.413,
+        26.462
+      ],
+      "hold": [
+        -0.181,
+        0.011,
+        0.029,
+        0.102,
+        0.137,
+        0.138,
+        0.156,
+        0.177,
+        0.177
+      ],
+      "recovery": [
+        4.582,
+        7.838,
+        17.959,
+        18.337,
+        19.01
+      ],
+      "removal": [
+        0.443,
+        0.46,
+        0.527,
+        1.179,
+        1.184
+      ],
+      "minimum pulse width": [
+        0.444,
+        1.122,
+        1.141,
+        1.196,
+        2.242,
+        2.88,
+        3.896,
+        4.246,
+        6.879,
+        8.644,
+        8.737,
+        9.149,
+        9.347,
+        19.218
+      ]
+    },
+    "Fast 1100mV -40C Model": {
+      "setup": [
+        -4.953,
+        2.581,
+        2.704,
+        2.732,
+        3.763,
+        6.466,
+        14.162,
+        14.25,
+        28.255
+      ],
+      "hold": [
+        -0.173,
+        -0.079,
+        0.02,
+        0.081,
+        0.103,
+        0.122,
+        0.142,
+        0.144,
+        0.164
+      ],
+      "recovery": [
+        4.905,
+        8.261,
+        18.28,
+        18.697,
+        19.145
+      ],
+      "removal": [
+        0.382,
+        0.394,
+        0.446,
+        0.984,
+        1.004
+      ],
+      "minimum pulse width": [
+        0.444,
+        1.122,
+        1.141,
+        1.196,
+        2.25,
+        2.886,
+        3.899,
+        4.245,
+        6.884,
+        8.531,
+        8.667,
+        9.154,
+        9.274,
+        19.223
+      ]
+    }
+  },
+  "all_global_summary_rows": [
+    [
+      "setup",
+      -10.415
+    ],
+    [
+      "hold",
+      -0.236
+    ],
+    [
+      "recovery",
+      2.943
+    ],
+    [
+      "removal",
+      0.921
+    ],
+    [
+      "minimum pulse width",
+      0.444
+    ],
+    [
+      "setup",
+      -9.831
+    ],
+    [
+      "hold",
+      -0.092
+    ],
+    [
+      "recovery",
+      3.088
+    ],
+    [
+      "removal",
+      0.867
+    ],
+    [
+      "minimum pulse width",
+      0.444
+    ],
+    [
+      "setup",
+      -6.183
+    ],
+    [
+      "hold",
+      -0.181
+    ],
+    [
+      "recovery",
+      4.582
+    ],
+    [
+      "removal",
+      0.443
+    ],
+    [
+      "minimum pulse width",
+      0.444
+    ],
+    [
+      "setup",
+      -4.953
+    ],
+    [
+      "hold",
+      -0.173
+    ],
+    [
+      "recovery",
+      4.905
+    ],
+    [
+      "removal",
+      0.382
+    ],
+    [
+      "minimum pulse width",
+      0.444
+    ]
+  ],
+  "errors": [
+    "Global setup slack -10.415 ns",
+    "Global hold slack -0.236 ns",
+    "Global setup slack -9.831 ns",
+    "Global hold slack -0.092 ns",
+    "Global setup slack -6.183 ns",
+    "Global hold slack -0.181 ns",
+    "Global setup slack -4.953 ns",
+    "Global hold slack -0.173 ns",
+    "Slow 1100mV 100C Model: setup slack -10.415 ns",
+    "Slow 1100mV 100C Model: hold slack -0.236 ns",
+    "Slow 1100mV -40C Model: setup slack -9.831 ns",
+    "Slow 1100mV -40C Model: hold slack -0.092 ns",
+    "Fast 1100mV 100C Model: setup slack -6.183 ns",
+    "Fast 1100mV 100C Model: hold slack -0.181 ns",
+    "Fast 1100mV -40C Model: setup slack -4.953 ns",
+    "Fast 1100mV -40C Model: hold slack -0.173 ns"
+  ],
+  "global_worst_slack_ns": {
+    "setup": -10.415,
+    "hold": -0.236,
+    "recovery": 2.943,
+    "removal": 0.382,
+    "minimum pulse width": 0.444
+  },
+  "worst_slack_ns": {
+    "setup": -10.415,
+    "hold": -0.236,
+    "recovery": 2.943,
+    "removal": 0.382,
+    "minimum pulse width": 0.444
+  },
+  "report": "N64.sta.rpt",
+  "report_sha256": "1cea38d170580d97b1811986b4cde20bb09ae288a924d07f4154b708229ba7dd"
+}

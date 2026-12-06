@@ -1,0 +1,19 @@
+{
+  "project": "LLAPI Tool",
+  "source_commit": "b3dfc1b914d9a515296af793c69cbbd5b0108ed3",
+  "source_tree": "93272debb3c87d2a9dc9df1a7c3fe4d22cf3fc3b",
+  "source_branch": "HEAD",
+  "source_dirty": false,
+  "template_commit": "d6324f239f43d3b357ddcd82326e10533e32af6e",
+  "enhanced_driver_sha256": "b03acafd0f92f50ce86f5c838a8c5bf5f6a4474bab43e2cb3181b28a9aadaf02",
+  "quartus_expected": "Version 20.1.1 Build 720",
+  "experimental": true,
+  "physical_hardware_validated": false,
+  "created_utc": "2026-12-05T09:43:58.939819+00:00",
+  "timing_accepted": true,
+  "quartus_actual": "Quartus Prime Shell\nVersion 20.1.1 Build 720 11/11/2020 SJ Lite Edition\nCopyright (C) 2020  Intel Corporation. All rights reserved.",
+  "compile_exit": 0,
+  "timing_exit": 0,
+  "rbf": "LLAPITest_b3dfc1b914d9.rbf",
+  "rbf_sha256": "c46510fdc6055c4bf40db40c27db2e9233c520c296a3e51bffab9103a926e346"
+}

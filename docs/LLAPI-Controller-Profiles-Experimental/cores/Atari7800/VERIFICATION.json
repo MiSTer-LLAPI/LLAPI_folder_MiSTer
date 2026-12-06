@@ -1,0 +1,120 @@
+{
+  "verified_at": "2026-12-03T20:39:06.930794+00:00",
+  "revision": "Atari7800",
+  "source_commit": "9a233ba0ab9508c7d8611882ab7228f533bd9492",
+  "source_tree": "34a556f1952d1ca5af827ba98d8ba159c05000c6",
+  "run_id": "47194013246",
+  "artifact_id": 15771100818,
+  "artifact_sha256": "155fb0303196f5dbd9950580b4adfc32f716201131d054a456124c4326bea5a5",
+  "source_hashes_verified": 200,
+  "report_hashes_verified": 44,
+  "original_report_hashes_verified": 11,
+  "compiled_settings_verified": 29,
+  "compiler_metadata_changes": {
+    "Atari7800.qsf": {
+      "source_sha256": "0666564487b6350ea893e5900e88c892f79ec11e39856b8540ac7e0165780c94",
+      "compiled_settings_sha256": "d6e23752ba87b1761cd5a8f62aecf2111444640017b2267812f6bdd00ec3a2ff",
+      "before": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"17.0.2 Lite Edition\""
+      ],
+      "after": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"20.1.1 Lite Edition\""
+      ],
+      "only_change": "Quartus LAST_QUARTUS_VERSION metadata and line-ending serialization"
+    }
+  },
+  "original_report_freshness": {
+    "output_files/Atari7800.sta.summary": true,
+    "output_files/Atari7800.sta.rpt": true,
+    "output_files/Atari7800.fit.rpt": true,
+    "output_files/Atari7800.fit.smsg": true,
+    "output_files/Atari7800.asm.rpt": true,
+    "output_files/Atari7800.map.summary": true,
+    "output_files/Atari7800.flow.rpt": true,
+    "output_files/Atari7800.fit.summary": true,
+    "output_files/Atari7800.map.rpt": true,
+    "output_files/Atari7800.pin": true,
+    "output_files/Atari7800.map.smsg": true
+  },
+  "original_outcomes": {
+    "compile_returncode": 0,
+    "compile_success": true,
+    "rbf_generated": true,
+    "five_category_timing_passed": true,
+    "compile_and_timing_passed": true,
+    "physical_cdc_passed": false,
+    "candidate_accepted": false,
+    "stable_accepted": false,
+    "physical_cdc_status": "pending_full_path_all_corner_analysis",
+    "hardware_validation": "pending",
+    "runtime_clock_modes_sta": "pending",
+    "error": null
+  },
+  "experimental_binary_verified": true,
+  "original_compile_errors": [],
+  "sdc_load_errors": [],
+  "timing_analyzer_completed_successfully": true,
+  "compile_flow_completed": true,
+  "timing_worst_slack_ns": {
+    "hold": 0.2,
+    "minimum pulse width": 1.091,
+    "recovery": 4.645,
+    "removal": 0.487,
+    "setup": 0.273
+  },
+  "timing_original": {
+    "accepted": true,
+    "report": "/core/llapi-reports/build/original-reports/output_files/Atari7800.sta.rpt",
+    "required_categories": [
+      "hold",
+      "minimum pulse width",
+      "recovery",
+      "removal",
+      "setup"
+    ],
+    "report_sha256": "9fbc67fe5aaa87913936290e51804316db71ef6557da39254194ee8014aabd3d",
+    "all_reported_rows": [
+      [
+        "setup",
+        0.273
+      ],
+      [
+        "hold",
+        0.2
+      ],
+      [
+        "recovery",
+        4.645
+      ],
+      [
+        "removal",
+        0.487
+      ],
+      [
+        "minimum pulse width",
+        1.091
+      ]
+    ],
+    "worst_slack_ns": {
+      "hold": 0.2,
+      "minimum pulse width": 1.091,
+      "recovery": 4.645,
+      "removal": 0.487,
+      "setup": 0.273
+    }
+  },
+  "rbf": {
+    "path": "/workspace/scratch/a7b2f860c4e3/publication_resumed/artifacts/Atari7800-9a233ba0ab95/build/experimental/Atari7800.rbf",
+    "bytes": 3718572,
+    "sha256": "feee4f8b0571c35ffb4a622156ce75d1cadc26435bbfaaae0db574db2e4214ad"
+  },
+  "limitations": [
+    "Full-core timing uses the original project clock and operating-condition settings.",
+    "Runtime clock modes and physical paddle/controller calibration remain pending.",
+    "Scoped 8 ns net constraints are not full-path, all-corner physical CDC acceptance.",
+    "Synthetic controller/axis fixtures are not physical adapter captures."
+  ],
+  "ready_for_experimental_handoff": true,
+  "build_receipt": "/workspace/scratch/a7b2f860c4e3/publication_resumed/artifacts/Atari7800-9a233ba0ab95/build/BUILD.json",
+  "original_build_archive": "/workspace/scratch/a7b2f860c4e3/publication_resumed/artifacts/Atari7800-9a233ba0ab95/Atari7800-build-run47194013246.zip"
+}

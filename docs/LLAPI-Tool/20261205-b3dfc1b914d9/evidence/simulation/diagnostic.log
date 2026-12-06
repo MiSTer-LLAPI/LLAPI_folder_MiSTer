@@ -1,0 +1,20 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.015s
+
+OK
+PASS controller map generation
+PASS diagnostics: snapshot integrity, timing, recovery, clear/reset priority, saturation
+PASS autofire: safe arming, all five rates, raw edges, recovery and saturation
+PASS raw preservation, explicit calibration, signed deadzone, clipping, axis inversion/swap, raw ranges and connection isolation
+PASS profiles: 63 guides, exact Auto resolution, current/legacy collision, identity separation and unknown fallback
+PASS controller maps: verified reference differences, keypad gaps, source isolation and USB logical contract
+PASS USB input: normalized lanes, change-only metrics, spinner toggles, no fake presence, P1/P2 isolation
+PASS USB rumble: captured motor levels, bounded requests, Stop/disable/reset priority, no replay
+PASS rumble: explicit start, parameter capture, bounded effect, stop priority, errors, cancellation, no replay
+PASS legacy rumble: explicit finite request gate, immediate stop, cancellation, no replay
+PASS Enhanced rumble real wires: 1C duration/level,11,12,18; reads continue, no replay
+PASS core link: five exclusive profiles, real Legacy jolt, Enhanced stop-before-switch, history across suspension, busy-bus guard
+PASS video: 800x525/640x480,25MHz CE,polarity,blanking,stable reset,frame snapshots,P1/P2 isolation
+PASS emu: PLL/reset, LLAPI profiles/OSD, USB state/autofire/rumble, source isolation, no replay
+PASS: standalone diagnostic suite and simulated dashboard capture

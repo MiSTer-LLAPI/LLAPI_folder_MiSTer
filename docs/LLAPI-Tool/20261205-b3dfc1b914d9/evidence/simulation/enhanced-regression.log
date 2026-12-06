@@ -1,0 +1,63 @@
+/tmp/tmp.vH9PSHaMbb/legacy.sv:200: warning: A non-blocking assignment should not be used in an always_comb process.
+/tmp/tmp.vH9PSHaMbb/legacy.sv:201: warning: A non-blocking assignment should not be used in an always_comb process.
+/tmp/tmp.vH9PSHaMbb/legacy.sv:203: warning: A non-blocking assignment should not be used in an always_comb process.
+/tmp/tmp.vH9PSHaMbb/legacy.sv:204: warning: A non-blocking assignment should not be used in an always_comb process.
+PASS legacy physical-wire polling, full analog payload and digital controller transition
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+PASS stuck lead-in bounded abort, neutral controls, released outputs and complete recovery
+PASS features: rx_delta=0 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+PASS features: rx_delta=0 automatic modes=241, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+PASS features: rx_delta=0 automatic modes=254, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+PASS features: rx_delta=0 automatic modes=255, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+PASS features: rx_delta=0 automatic modes=-1, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+PASS features: rx_delta=0 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+PASS features: rx_delta=0 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+PASS pressure faults: all12 truncated replies rejected, ordinary inputs preserved, all13 recovery bytes checked
+PASS payload faults: LATCH/DATA stalls after opcode/first parameter, one E2 completion, no writes while blocked, neutral inputs, recovery after modeled adapter reset
+PASS payload resets:9 cancellations across opcode/duration/level, early/middle/late, released outputs, no completion/replay, fresh request after modeled adapter reset
+PASS type/modes reconnect: one query per connection/type, invalidation on swap, zero bitmap valid, same-type reconnect refresh and mode application
+PASS features: rx_delta=-2 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+PASS receive patterns: all256 payload values across22 replies delta=-2
+PASS features: rx_delta=2 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+PASS receive patterns: all256 payload values across22 replies delta=2
+PASS stuck lead-in bounded abort, neutral controls, released outputs and complete recovery
+PASS fault reason timeout/rejected status/receive watchdog and disable clear
+PASS type/modes reconnect: one query per connection/type, invalidation on swap, zero bitmap valid, same-type reconnect refresh and mode application
+PASS cold boot with ENABLE tied high emits first poll
+PASS watchdog deadlines, atomic status/command outcomes and single-fault bus recovery
+PASS poll overlap AUTO_MODES=1: delayed replies, silent pressure E0, stable inputs and resumed polling
+PASS manual modes: explicit query, direct swap invalidation, no stale D-pad, explicit refresh
+PASS poll overlap AUTO_MODES=0: delayed replies, silent pressure E0, stable inputs and resumed polling
+PASS raw commands at USER pins: quick states, 24 TX, 13 RX, request capture, binary data, bounds, protected opcodes, early replies, timeout and resumed polling
+PASS RAW_COMMANDS=0 with CMD_RAW=1: extension rejected without wire activity, typed Get Modes returned and applied 0x80, normal polling resumed
+PASS complete status followed by physical poll frame after bus turnaround
+PASS complete status followed by physical poll frame after bus turnaround
+PASS blocked bus recovered and published a fresh report
+PASS EXTENDED_ACK=0 first_ACK=200 clocks, press/release/press, unplug, neutral reconnect
+PASS receive qualification EXPECT_FIX=1 EXTENDED_ACK=0
+PASS EXTENDED_ACK=1 first_ACK=1310600 clocks, press/release/press, unplug, neutral reconnect
+PASS receive qualification EXPECT_FIX=1 EXTENDED_ACK=1
+PASS case=0 early=0
+PASS case=0 early=1
+PASS case=1 early=0
+PASS case=1 early=1
+PASS case=2 early=0
+PASS case=2 early=1
+PASS case=3 early=0
+PASS case=3 early=1

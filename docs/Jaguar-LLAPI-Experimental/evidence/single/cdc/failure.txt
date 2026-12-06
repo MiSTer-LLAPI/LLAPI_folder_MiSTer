@@ -1,0 +1,30 @@
+Jaguar LLAPI CDC gate: no explicit clock-uncertainty point for 0/request->request_meta
+    while executing
+"error "Jaguar LLAPI CDC gate: $message" "
+    (procedure "fail" line 1)
+    invoked from within
+"fail "no explicit clock-uncertainty point for $port/$source->$target" "
+    invoked from within
+"if {$uncertainty_points == 0} { fail "no explicit clock-uncertainty point for $port/$source->$target" }"
+    invoked from within
+"foreach_in_collection path $paths {
+            incr n
+            endpoints $path $port $source $target
+            lassign [clock_for $path from $po..."
+    (procedure "false_path_details" line 6)
+    invoked from within
+"false_path_details $port $source $target $corner"
+    (procedure "measure_crossing" line 28)
+    invoked from within
+"measure_crossing $pair $corner token "
+    ("foreach" body line 1)
+    invoked from within
+"foreach pair $::jaguar_llapi_cdc::token_pairs { measure_crossing $pair $corner token }"
+    invoked from within
+"foreach_in_collection condition $conditions {
+            set_operating_conditions $condition
+            update_timing_netlist
+            set corner..."
+    (procedure "::llapi_gate::run" line 33)
+    invoked from within
+"::llapi_gate::run"

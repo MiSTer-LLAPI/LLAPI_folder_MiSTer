@@ -1,0 +1,77 @@
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.368s
+
+OK
+........BAD_STATE: CONFIRM does not match the current port and state
+BAD_STATE: active flashing cannot be cancelled
+..FLASH_DISABLED: helper was started without --enable-flash
+BAD_STATE: CONFIRM does not match the current port and state
+.FLASH_FAILED: injected failure
+BAD_STATE: CONFIRM does not match the current port and state
+.BAD_SESSION: stale or absent session token
+.BAD_STATE: CONFIRM does not match the current port and state
+.LINK_TIMEOUT: unconfirmed operation disarmed
+.BAD_STATE: CONFIRM does not match the current port and state
+NO_BOOTLOADER: hold the selected RESET: no bootloader present
+MULTIPLE_BOOTLOADERS: only one USB bootloader may be present
+.BAD_REQUEST: unknown command or port
+.PACKAGE: bad hash
+IO: cannot start package check: executor unavailable
+IO: executor unavailable
+...LINK_TIMEOUT: unconfirmed operation disarmed
+..BAD_STATE: release RESET first; a USB bootloader remains present
+...FLASH_DISABLED: helper was started without --enable-flash
+UART I/O failed: core identity changed during UART wait
+.CORE_CHANGED: unconfirmed operation disarmed
+UART I/O failed: core identity changed during UART wait
+UART I/O failed: core identity changed during UART wait
+UART I/O failed: core identity changed during UART wait
+...........
+----------------------------------------------------------------------
+Ran 37 tests in 3.155s
+
+OK
+Previous startup saved as /tmp/tmpneihbqhe/linux/user-startup.sh.blisster-backup-20261205T233411.908278Z
+Shared LLAPI Tool / BlisSTer Updater helper installed in CHECK-ONLY mode.
+No firmware was flashed. Open LLAPI Tool from Enhanced / Utilities.
+Shared LLAPI Tool / BlisSTer Updater helper installed in CHECK-ONLY mode.
+No firmware was flashed. Open LLAPI Tool from Enhanced / Utilities.
+Previous startup saved as /tmp/tmpneihbqhe/linux/user-startup.sh.blisster-backup-20261205T233411.910901Z
+BlisSTer autostart removed. Running operations were not interrupted.
+The helper will no longer start automatically after the next reboot.
+Previous startup saved as /tmp/tmpj9db1jf6/linux/user-startup.sh.blisster-backup-20261205T233411.914077Z
+Shared LLAPI Tool / BlisSTer Updater helper installed in CHECK-ONLY mode.
+No firmware was flashed. Open LLAPI Tool from Enhanced / Utilities.
+An updater helper is already running and was left untouched.
+The shared startup entry takes effect after a reboot when no flash is active.
+PASS controller map generation
+PASS diagnostics: snapshot integrity, timing, recovery, clear/reset priority, saturation
+Utilities/LLAPI-Tool/tests/diagnostics_tb.sv:176: $finish called at 93751000 (1ps)
+PASS autofire: safe arming, all five rates, raw edges, recovery and saturation
+Utilities/LLAPI-Tool/tests/autofire_tb.sv:166: $finish called at 5100443501000 (1ps)
+PASS raw preservation, explicit calibration, signed deadzone, clipping, axis inversion/swap, raw ranges and connection isolation
+Utilities/LLAPI-Tool/tests/axis_tb.sv:51: $finish called at 231000 (1ps)
+PASS profiles: 63 guides, exact Auto resolution, current/legacy collision, identity separation and unknown fallback
+Utilities/LLAPI-Tool/tests/profiles_tb.sv:119: $finish called at 95000 (1ps)
+PASS controller maps: verified reference differences, keypad gaps, source isolation and USB logical contract
+Utilities/LLAPI-Tool/tests/controller_maps_tb.sv:165: $finish called at 1099000 (1ps)
+PASS USB input: normalized lanes, change-only metrics, spinner toggles, no fake presence, P1/P2 isolation
+Utilities/LLAPI-Tool/tests/usb_input_tb.sv:136: $finish called at 654501000 (1ps)
+PASS USB rumble: captured motor levels, bounded requests, Stop/disable/reset priority, no replay
+Utilities/LLAPI-Tool/tests/usb_rumble_tb.sv:59: $finish called at 1436000 (1ps)
+PASS rumble: explicit start, parameter capture, bounded effect, stop priority, errors, cancellation, no replay
+Utilities/LLAPI-Tool/tests/rumble_tb.sv:179: $finish called at 9820000 (1ps)
+PASS legacy rumble: explicit finite request gate, immediate stop, cancellation, no replay
+Utilities/LLAPI-Tool/tests/legacy_rumble_tb.sv:40: $finish called at 1680000 (1ps)
+PASS Enhanced rumble real wires: 1C duration/level,11,12,18; reads continue, no replay
+Utilities/LLAPI-Tool/tests/rumble_wire_tb.sv:117: $finish called at 13498200000 (1ps)
+PASS core link: nine exclusive profiles, real reports, Legacy jolt, bidirectional 1.2/1.3 rumble handoff, held-Test no replay, busy-bus guard
+Utilities/LLAPI-Tool/tests/core_link_tb.sv:240: $finish called at 153578820000 (1ps)
+PASS: firmware interlock drains ports, gates flash, requires fresh confirmations and retains lock through link loss
+Utilities/LLAPI-Tool/tests/firmware_gate_tb.sv:87: $finish called at 3220000 (1ps)
+PASS video: raster,25MHz CE,blanking,reset,frame snapshots,port isolation,firmware footer mode=0
+Utilities/LLAPI-Tool/tests/video_tb.sv:212: $finish called at 67199991000 (1ps)
+PASS emu: PLL/reset, saved driver bits, 1.2/1.3/Legacy labels, USB isolation, firmware-mode pin release and held-Test no replay
+Utilities/LLAPI-Tool/tests/emu_smoke_tb.sv:252: $finish called at 1185120000 (1ps)
+PASS: standalone diagnostic suite and simulated dashboard capture
