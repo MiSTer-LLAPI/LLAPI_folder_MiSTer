@@ -1,4 +1,4 @@
-# Controller Lab 1.1 distribution package
+# Controller Lab 1.1.1 distribution package
 
 The active catalog contains one **Controller Lab** core in
 `_SNAC+LLAPI Enhanced/_Utilities/`. Legacy + Josh, Enhanced 1.2 and
@@ -11,17 +11,19 @@ build, publish, execute firmware, or modify the distribution index.
 
 ## Current package identity
 
-| Item | Controller Lab 1.1 |
+| Item | Controller Lab 1.1.1 |
 | --- | --- |
 | Channel | `controller_lab` |
-| Manifest | Schema 3, project `Controller Lab`, version `1.1` |
+| Manifest | Schema 3, project `Controller Lab`, version `1.1.1` |
 | Original CI binary | `Controller_Lab_<commit12>.rbf` |
 | RBF | `Controller_Lab_YYYYMMDD.rbf` |
 | Manual ZIP | `Controller_Lab_MiSTer_YYYYMMDD.zip` |
 | Evidence | `docs/Controller-Lab/YYYYMMDD-<commit12>/` |
 | Driver receipt | `["legacy-josh", "1.2", "1.3-experimental"]` |
 
-The manifest revision must match the clean compiled `source_identity.json`.
+The current channel requires version `1.1.1` in both the manifest and the
+clean compiled `source_identity.json`. A `1.1` receipt or manifest is rejected;
+changing a ZIP name or its outer checksum does not qualify an older build.
 The selected full source commit, binary digest, source inventory and original
 compiler/timing evidence are checked independently; a matching version label
 alone cannot qualify an artifact. Enhanced 1.2 and Legacy retain their
@@ -35,25 +37,70 @@ Schema 1 (`llapi12`) and schema 2 (`llapi13_experimental`) remain readable
 for historical verification. They retain their original format and
 per-channel installation behavior. The distribution workflow uses only
 schema 3 and does not reinstall these old channels.
+Historical schema 3 revision `1.1` remains in git with its corresponding
+packager and evidence. This current gate accepts only revision `1.1.1`.
+
+## Native SNAC qualification
+
+Controller Lab `1.1.1` also requires the complete native SNAC integration in
+the archived staged sources:
+
+- `rtl/llapi_snac_classic.sv`
+- `rtl/llapi_snac_psx.sv`
+- `rtl/llapi_snac_n64.sv`
+- `rtl/llapi_snac_bus.sv`
+- `rtl/llapi_snac_map.sv`
+- `docs/SNAC.md`
+
+Every required file must be nonempty. Each SNAC RTL file must occur exactly
+once as a `SYSTEMVERILOG_FILE` assignment in `files.qip`; simulation's RTL
+glob alone does not establish that Quartus compiled the reader. Any additional
+archived `rtl/llapi_snac_*.sv` file is subject to the same inclusion and
+receipt checks.
+
+The compiled `source_identity.json` must contain the exact `snac` object
+produced by the source build script: the SHA-256 of `files.qip`, a `sources`
+entry with the SHA-256 and integer byte count of every archived SNAC RTL file,
+`experimental: true`, and `physical_hardware_validated: false`. Missing,
+additional or mismatched receipt fields are rejected, including numeric values
+substituted for the validation booleans. The general source hash inventory
+also covers `docs/SNAC.md` and every other archived file.
+
+These checks run during packaging and again before installation or manual ZIP
+creation. Updating the ZIP checksum, package manifest and general source hash
+inventory cannot hide a mismatch with the compiled SNAC receipt. SNAC remains
+experimental with physical adapter/controller validation pending. Historical
+schema 1 and schema 2 packages retain their original requirements and do not
+need SNAC sources or a SNAC receipt.
 
 ## Prepare a qualified release
 
-Use the completed artifact directory from the exact final source commit:
+Use the completed CI artifact directory from the exact final `controller-lab`
+source commit. The values below are placeholders until that final run has
+completed; they are not a recorded source revision or a release qualification.
+Choose a new release staging directory so the current published ZIPs and
+checksums remain intact while the candidate is verified:
 
 ```bash
+LLAPI_TOOL_FINAL_ARTIFACTS=/path/to/final/ci/artifacts
+LLAPI_TOOL_FINAL_SOURCE=FULL_FINAL_1_1_1_COMMIT_SHA
+LLAPI_TOOL_RELEASE_STAGE=/path/to/new/controller-lab-1.1.1
+
 python3 .github/llapi_tool_package.py package \
-  --artifacts /path/to/final/artifacts \
-  --source FULL_FINAL_COMMIT_SHA \
+  --artifacts "$LLAPI_TOOL_FINAL_ARTIFACTS" \
+  --source "$LLAPI_TOOL_FINAL_SOURCE" \
   --source-repository MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced \
   --date 20261208 \
   --channel controller_lab \
-  --archive .github/Controller-Lab-20261208.zip
+  --archive "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip"
 ```
 
 The CLI refuses existing output packages. It creates the archive and
 `.zip.sha256` sidecar only after validation. The archive contains exactly
 one RBF, complete corresponding staged sources, licenses, original build
 receipts and compiler reports, and the matching firmware companion.
+The source branch does not replace the required full commit and matching build
+receipt. The current CLI does not fetch or infer a GitHub run or source SHA.
 
 Qualification requires Quartus Lite 20.1.1 Build 720, a clean source tree,
 the pinned MiSTer template, successful compile and timing exit codes, and
@@ -89,9 +136,9 @@ compiled source.
 
 ```bash
 python3 .github/llapi_tool_package.py install \
-  --archive .github/Controller-Lab-20261208.zip \
-  --sha256-file .github/Controller-Lab-20261208.zip.sha256 \
-  --target /path/to/distribution-staging \
+  --archive "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip" \
+  --sha256-file "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip.sha256" \
+  --target "$LLAPI_TOOL_RELEASE_STAGE/distribution" \
   --check-only
 ```
 
@@ -114,6 +161,17 @@ versions, conflicting bytes under the current name, symlinks, unsafe archive
 paths, duplicate members or mismatched evidence cause failure before writes.
 Repeated installation of the same verified release is idempotent.
 
+Revision `1.1.1` uses the same release date, `20261208`, and the same catalog
+path, `Controller_Lab_20261208.rbf`, as `1.1`. Prepare it in fresh distribution
+staging; a different existing RBF under that same name remains a conflict.
+The qualified replacement therefore keeps one current catalog entry without
+relaxing the installer's ownership, collision or migration checks.
+
+After qualification, publish the updated gate and the new package/checksum
+together at the paths used by `.github/update_distribution.sh`. Publishing
+the version gate alone would reject the still-current `1.1` package. Historical
+release notes and their qualification records are not rewritten by this CLI.
+
 The generated Update All database therefore contains just the current RBF.
 The official Downloader identifies obsolete paths from its local managed
 file store and removes them when `allow_delete` permits RBF deletion
@@ -127,15 +185,15 @@ No broad filesystem deletion rule is added to the database generator.
 
 ```bash
 python3 .github/llapi_tool_package.py sd-package \
-  --archive .github/Controller-Lab-20261208.zip \
-  --sha256-file .github/Controller-Lab-20261208.zip.sha256 \
-  --output .github/releases/Controller_Lab_MiSTer_20261208.zip
+  --archive "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip" \
+  --sha256-file "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip.sha256" \
+  --output "$LLAPI_TOOL_RELEASE_STAGE/Controller_Lab_MiSTer_20261208.zip"
 ```
 
 This runs the verified installer in temporary staging and produces a ZIP
 that can be extracted into the MiSTer SD root. It contains one RBF, the
 firmware companion, sources/licenses/evidence, `Controller_Lab_README.txt`
-and `Controller_Lab_MANIFEST.json`. The manifest identifies revision 1.1,
+and `Controller_Lab_MANIFEST.json`. The manifest identifies revision `1.1.1`,
 the exact source commit and updater package, and the size and SHA-256 of
 every other member. A `.zip.sha256` sidecar is also generated.
 
@@ -147,7 +205,7 @@ use the managed-file removal behavior described above.
 ## Offline regression checks
 
 ```bash
-python3 -m unittest discover -s .github/tests -p 'test_llapi_tool_package.py'
+python3 -m unittest discover -s .github/tests -p 'test_*.py'
 bash -n .github/update_distribution.sh
 ```
 
@@ -156,4 +214,9 @@ packages. Tests include all three driver receipts, source/version binding,
 firmware provenance and runtime hashes, migration from the published
 Laboratory companion, single-core cleanup, preservation of unrelated files,
 check-only/idempotence, newer-version and symlink rejection, and the manual
-ZIP identity. Historical schema 1/2 checks remain covered.
+ZIP identity. Old `1.1` receipts/manifests and conflicting same-date RBFs are
+rejected before writing. SNAC cases cover all five missing/empty readers or
+integration modules, missing/empty protocol documentation, omitted/duplicate
+QIP assignments, changed source/QIP bytes, incomplete or malformed receipts,
+additional archived SNAC RTL, and installer revalidation after inner and outer
+hashes have been rewritten. Historical schema 1/2 checks remain covered.

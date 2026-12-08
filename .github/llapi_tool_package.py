@@ -28,7 +28,7 @@ TEMPLATE_COMMIT = "d6324f239f43d3b357ddcd82326e10533e32af6e"
 DEFAULT_CHANNEL = "llapi12"
 EXPERIMENTAL_CHANNEL = "llapi13_experimental"
 LAB_CHANNEL = "controller_lab"
-LAB_VERSION = "1.1"
+LAB_VERSION = "1.1.1"
 CHANNEL_PREFIXES = {
     DEFAULT_CHANNEL: "LLAPI_Tool",
     EXPERIMENTAL_CHANNEL: "LLAPI_Tool_13_Experimental",
@@ -71,6 +71,11 @@ REQUIRED_SOURCES = {
     "rtl/llapi_enhanced.sv", "rtl/llapi_usb_input.sv", "rtl/llapi_usb_rumble_test.sv",
     "source_identity.json", *LICENSES,
 }
+SNAC_SOURCES = {
+    "rtl/llapi_snac_classic.sv", "rtl/llapi_snac_psx.sv", "rtl/llapi_snac_n64.sv",
+    "rtl/llapi_snac_bus.sv", "rtl/llapi_snac_map.sv",
+}
+SNAC_DOCUMENTATION = "docs/SNAC.md"
 
 
 def require(condition, message):
@@ -210,6 +215,42 @@ def source_files(payload):
     return files
 
 
+def verify_snac_sources(build, sources):
+    """Bind the native readers to the exact compiled source/QIP receipt.
+
+    Keep the reader inventory and QIP parsing aligned with build.py's
+    validate_snac_sources, while requiring the bus, display map and protocol
+    documentation that form the complete Controller Lab 1.1.1 integration.
+    Historical package channels do not call this gate.
+    """
+    required = SNAC_SOURCES | {SNAC_DOCUMENTATION}
+    require(required <= sources.keys() and all(sources[name] for name in required),
+            "Incomplete or empty Controller Lab SNAC source/documentation bundle")
+    entries = re.findall(
+        r'^\s*set_global_assignment\s+-name\s+SYSTEMVERILOG_FILE\s+(\S+)\s*$',
+        sources["files.qip"].decode(), re.MULTILINE)
+    declared = [entry.strip('"') for entry in entries]
+    # build.py also inventories accompanying SNAC RTL, not just the readers.
+    inventory = SNAC_SOURCES | {
+        name for name in sources
+        if PurePosixPath(name).parent == PurePosixPath("rtl")
+        and PurePosixPath(name).name.startswith("llapi_snac_") and name.endswith(".sv")
+    }
+    checked = {}
+    for name in sorted(inventory):
+        require(sources[name], "Empty Controller Lab SNAC source: " + name)
+        require(declared.count(name) == 1,
+                "SNAC source must occur once in files.qip: " + name)
+        checked[name] = {"sha256": digest(sources[name]), "bytes": len(sources[name])}
+    expected = {"files_qip_sha256": digest(sources["files.qip"]), "sources": checked,
+                "experimental": True, "physical_hardware_validated": False}
+    receipt = build.get("snac")
+    # Canonical JSON comparison also distinguishes true/1 and integer/float
+    # byte counts, and rejects omitted or additional receipt fields.
+    require(isinstance(receipt, dict) and json_bytes(receipt) == json_bytes(expected),
+            "SNAC build receipt differs from archived sources/QIP or pending hardware validation")
+
+
 def verify(manifest, files):
     channel = package_channel(manifest)
     project = "Controller Lab" if channel == LAB_CHANNEL else "LLAPI Tool"
@@ -279,6 +320,8 @@ def verify(manifest, files):
     sources = source_files(files[SOURCE_ARCHIVE])
     require(sources["source_identity.json"] == files[BUILD_RECEIPT],
             "Staged sources belong to another build")
+    if channel == LAB_CHANNEL:
+        verify_snac_sources(build, sources)
     if channel in (EXPERIMENTAL_CHANNEL, LAB_CHANNEL):
         require(build.get("driver_versions") == V13_DRIVER_VERSIONS,
                 "Experimental package must retain Legacy, 1.2 and 1.3 driver versions")
@@ -348,7 +391,7 @@ def package(args):
     files.update({"licenses/" + name: sources[name] for name in LICENSES})
     project = "Controller Lab" if channel == LAB_CHANNEL else "LLAPI Tool"
     files["documents/README.md"] = (
-        "# " + project + "\n\n"
+        "# " + project + (" " + LAB_VERSION if channel == LAB_CHANNEL else "") + "\n\n"
         "Standalone controller laboratory for BlisSTer LLAPI and MiSTer USB/HPS input.\n\n"
         "Compilation and all five multicorner timing categories passed for source `" + args.source + "`. "
         "Physical adapter/controller validation remains pending. Build timing does not confirm "
@@ -537,8 +580,8 @@ def sd_package(args):
     project = "Controller Lab" if channel == LAB_CHANNEL else "LLAPI Tool"
     if channel == LAB_CHANNEL:
         channel_note = (
-            "Controller Lab 1.1: um unico core com Legacy + Josh, Enhanced 1.2 e Enhanced 1.3 experimental.\n"
-            "Controller Lab 1.1: one core with Legacy + Josh, Enhanced 1.2 and experimental Enhanced 1.3.\n\n"
+            f"Controller Lab {manifest['version']}: um unico core com Legacy + Josh, Enhanced 1.2 e Enhanced 1.3 experimental.\n"
+            f"Controller Lab {manifest['version']}: one core with Legacy + Josh, Enhanced 1.2 and experimental Enhanced 1.3.\n\n"
             "Update All removes obsolete copies previously managed by its database when allow_delete permits RBF cleanup.\n"
             "For manual installations, keep only the RBF named below in the Utilities folder.\n"
             "Remove dated LLAPI_Tool_YYYYMMDD.rbf, LLAPI_Tool_13_Experimental_YYYYMMDD.rbf,\n"
