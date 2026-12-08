@@ -796,6 +796,7 @@ JOTEGO_ENHANCED
         exit 1
     fi
     mv -- "${1}/_LLAPI Enhanced" "${1}/_SNAC+LLAPI Enhanced" || exit 1
+    python3 .github/rename_llapi_laboratory.py "${1}" || exit 1
     python3 - "${1}" <<'JOTEGO22' || exit 1
 from pathlib import Path, PurePosixPath
 import hashlib, json, sys, zipfile

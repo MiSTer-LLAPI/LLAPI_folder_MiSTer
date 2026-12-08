@@ -1,4 +1,6 @@
-# LLAPI Tool distribution package
+# LLAPI Laboratory distribution package
+
+Update All shows the utility as **LLAPI Laboratory**, with a separate **1.3 Experimental** entry. The verified source packages and the firmware watcher retain their original identifiers.
 
 This CLI prepares and verifies one LLAPI Tool package locally. It does not
 download, build, publish, or modify the distribution index.
@@ -167,7 +169,7 @@ existing final directory rename. Staging and final paths are:
 | Stage | RBF path |
 | --- | --- |
 | Before rename | `_LLAPI Enhanced/_Utilities/LLAPI_Tool_20261205.rbf` |
-| Final catalog | `_SNAC+LLAPI Enhanced/_Utilities/LLAPI_Tool_20261205.rbf` |
+| Final catalog | `_SNAC+LLAPI Enhanced/_Utilities/LLAPI_Laboratory_20261205.rbf` |
 
 Matching sources, licenses, and evidence are retained under
 `docs/LLAPI-Tool/20261205-<commit12>/`. Installation verifies every package
