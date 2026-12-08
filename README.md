@@ -2,58 +2,88 @@
 
 This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced cores in `_SNAC+LLAPI Enhanced`.
 
-## Controller Lab 1.1
+## Controller Lab 1.1.1 — candidate
 
-**Compilation, simulation, all five timing categories and local installation
-and migration checks passed.** The source is
-[`4e80a346044b`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/4e80a346044b136647719af0756f32600198580b),
-with [CI run 48071867893](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48071867893).
-The [release record](.github/releases/Controller-Lab-1.1-20261208.md)
-records the measured build results, exact package hashes and validation limits.
+**DRAFT — PENDING_BUILD_QUALIFICATION.** The integrated candidate is
+[`bacd39e297c9`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/bacd39e297c96c16ba499b0001041837dcd15871),
+with [final CI run 48183591773](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48183591773)
+in progress when this draft was updated. The final simulation, FPGA fit/timing,
+package qualification and remote distribution checks are pending. The
+[release draft](.github/releases/Controller-Lab-1.1.1-20261208.md) records the
+exact source and evidence still required. **The published installation packages
+remain the qualified 1.1 release.** Earlier cancelled candidates are historical
+records, not the current build.
 
-Controller Lab replaces the LLAPI Tool / LLAPI Laboratory names in the
-application and OSD. The distribution workflow installs its single current core under
+The planned installation remains
 **SNAC+LLAPI Enhanced → Utilities → Controller Lab**, as
 `Controller_Lab_20261208.rbf`. Legacy with Josh's rumble, Enhanced 1.2 and
-Enhanced 1.3 EXP remain selectable independently for each port inside that
-same core; Enhanced 1.2 is the default.
+Enhanced 1.3 EXP remain selectable inside one current core; Enhanced 1.2 is
+the default. The application and OSD retain the **Controller Lab** name.
 
-- LLAPI Auto guides follow accepted controller IDs. A new identity or observed
-  reconnect expires the previous manual guide; intentional OSD, driver and
-  firmware pauses preserve it.
-- Button drawings light on press and clear on release. Additional bits remain
-  visible in the 32-bit activity strip, and an unknown mapping uses an
-  interactive raw diagram.
-- USB always uses a generic two-stick diagram and Main's logical controls.
-  Main does not provide controller identity or physical connection status to
-  this core, so no USB brand or detected model is claimed.
-- **Auto PSX-N64 test** starts On for LLAPI. Fresh reports spanning at least
-  250 ms can request one bounded rumble exercise and show a notice per port.
-  N64 requires a Rumble Pak. The notice reports a request, without claiming
-  physical motor or accessory detection. USB rumble remains manual, and the
-  OSD includes automatic-test Off and Stop controls.
-  Stop on a port with no observed session no longer suppresses its next
-  controller's first automatic test.
-- The main dashboard retains both ports, raw inputs, axes, link counters,
-  autofire and manual rumble tests. The included BlisSTer firmware helper
-  defaults to check-only; loading the core does not flash firmware.
+- The main screen combines the static demoscene-style title with **83 revised
+  controller illustrations**: filled shells, static shading, clearer control
+  rims and family-specific resting button colors. Atlas schema 2 preserves
+  live-control bindings and axis descriptors. Accepted LLAPI identity or a
+  manual guide chooses the picture independently of the firmware button map;
+  verified buttons highlight on press and clear on release, while raw inputs
+  remain available for unknown mappings.
+- **LLAPI adapter** selects **BlisSTer 2P** or **GPA Advanced 1P**, independently
+  of the driver revision. GPA uses the documented P1 level-shifter connection
+  and Extended ACK with Enhanced. An unavailable native P2 is shaded
+  and labelled, with readings and test actions blocked. Its Source choice stays
+  available for independent MiSTer USB input.
+- **Native SNAC** offers 13 explicit protocol selections: NES/Famicom, SNES,
+  Mega Drive 3/6-button, Master System, PC Engine 2/6-button, Saturn digital/3D,
+  Atari 2600/7800, PlayStation and Nintendo 64. Each selection chooses its
+  illustration and labels. The selected reader and adapter determine native
+  port capacity; incompatible selections release USER outputs and show
+  unavailable panels. The [SNAC guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/bacd39e297c96c16ba499b0001041837dcd15871/Utilities/LLAPI-Tool/docs/SNAC.md)
+  and [adapter guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/bacd39e297c96c16ba499b0001041837dcd15871/Utilities/LLAPI-Tool/docs/ADAPTERS.md)
+  specify wiring and capacity. Selecting a picture does not detect a physical
+  controller or certify an adapter.
+- USER I/O has one global owner. Switching to SNAC drains and suspends the
+  LLAPI hosts before the native reader starts; protocol, adapter and N64-bank
+  changes use the same guarded handoff. **USB slots remain independent** of
+  native port limits and always use a generic MiSTer logical-input diagram.
+  Main does not expose a USB model or connection signal to this core. Passive
+  SNAC inputs preserve unknown presence when the protocol cannot prove it.
+- **LLAPI auto PSX-N64** can request a bounded rumble exercise after qualified
+  reports, with a notice per port. N64 requires a Rumble Pak. Manual tests and
+  Stop remain available; USB motors use Main. Native SNAC rumble is unavailable
+  in this revision, and a request does not confirm motor movement.
+- Normalized/native inputs, axes, statistics, calibration, autofire and manual
+  rumble remain on the dashboard for available slots. New firmware package-check,
+  prepare and start actions are gated to **LLAPI / BlisSTer**. The helper keeps
+  its check-only default and explicit RESET procedure; GPA and SNAC cannot start
+  the BlisSTer package. Firmware mode locks the adapter selectors while allowing
+  an existing session to be cancelled or acknowledge RESET release.
 
-Download the manual SD-root package:
+The shared artwork ROM retains **860,160 five-bit pixels**. Simulation reads
+MEM; Quartus uses a MIF with identical decoded pixel values. A controlled
+[MIF probe](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48180878353)
+completed video-module synthesis in 2 min 40 s with the correct ROM. It did not
+qualify the integrated core's fit, timing or resources. The prepared independent
+package qualifier checks all MEM/MIF values, schema-2 metadata, original
+artefacts, timing, installation and the single-core package identity; the final
+positive qualification is still pending.
+
+Current manual SD-root package (**still 1.1 while this draft is pending**):
 [Controller_Lab_MiSTer_20261208.zip](.github/releases/Controller_Lab_MiSTer_20261208.zip)
 ([SHA-256](.github/releases/Controller_Lab_MiSTer_20261208.zip.sha256)).
-The periodic distribution workflow installs only the latest Controller Lab binary.
-Previous Tool/Laboratory binaries and packages remain recoverable from git history.
-Update All removes obsolete
-files it manages when the Downloader's `allow_delete` setting permits RBF
-deletion; manually copied older binaries need removal from the Utilities
-folder. Other cores and settings are preserved.
+The distribution workflow retains only the latest qualified Controller Lab
+binary. Previous Tool/Laboratory binaries and packages remain recoverable from
+git history. Update All removes obsolete files it manages when the Downloader's
+`allow_delete` setting permits RBF deletion; manually copied older binaries need
+removal from Utilities. Other cores and settings are preserved.
 
-See the [Portuguese user guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/4e80a346044b136647719af0756f32600198580b/Utilities/LLAPI-Tool/README.pt.md),
-[revision notes and simulated screen previews](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/4e80a346044b136647719af0756f32600198580b/Utilities/LLAPI-Tool/docs/REVISION-1.1.md)
+See the [Portuguese user guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/bacd39e297c96c16ba499b0001041837dcd15871/Utilities/LLAPI-Tool/README.pt.md),
+[revision notes and simulated screen previews](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/bacd39e297c96c16ba499b0001041837dcd15871/Utilities/LLAPI-Tool/docs/REVISION-1.1.1.md)
 and [distribution package contract](.github/llapi_tool_package_README.md).
-Physical MiSTer, controller, rumble and firmware-programming validation remains
-pending. This revision does not add SNAC transactions, a 15 kHz test mode or a
-GamerPro Advanced firmware image.
+Physical MiSTer, adapter, controller, rumble and firmware-programming validation
+remains pending. Native SNAC is experimental. This revision retains the
+640 × 480/HDMI presentation; it does not add a 15 kHz test mode, native motor/Pak
+or memory-card operations, eight-signal SNAC8/DB9 transport, a GPA firmware
+image/programmer, or a language selector.
 
 ## Experimental controller profiles
 
