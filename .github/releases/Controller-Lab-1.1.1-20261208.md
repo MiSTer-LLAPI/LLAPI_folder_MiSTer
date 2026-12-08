@@ -18,8 +18,8 @@ separate and pending.
 | Source branch | `controller-lab` |
 | Candidate CI run | [48167278258](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48167278258) |
 | Isolated diagram synthesis job | `147835416663`; **PASS**, module synthesis in 9 seconds |
-| Complete simulation job | `147835417331`; `PENDING_SIMULATION_RESULT` |
-| Full FPGA job | `PENDING_FPGA_JOB` |
+| Complete simulation job | `147835417331`; **PASS**, including both driver regressions, standalone diagnostics and the RTL raster |
+| Full FPGA job | `147846607015`; in progress, started 21:54:27 UTC |
 | Planned distribution channel | `controller_lab`; schema 3; project `Controller Lab`; version `1.1.1` |
 | Planned menu RBF | `_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261208.rbf` |
 | Expected original CI binary | `Controller_Lab_a5554d5e6657.rbf` |
@@ -202,14 +202,17 @@ evidence for the current candidate's complete build.
 The existing source suite includes 2,328 artwork-selector checks, 114
 axis/trigger RGB checks, 995 classic SNAC checks, PSX/N64 wire BFMs, 715 native
 drawing checks and 46 integrated ownership checks with fourteen released
-handoff guards. The source guide records the prior local passes. The current
-candidate's exact-source CI results must still be recorded below; previous
-results and a matching version string cannot replace them.
+handoff guards. The source guide records the prior local passes. The current candidate's complete
+simulation also passed. Its original artefact `16221588879` is 46,300 bytes,
+SHA-256 `c2b57dbeb15435fe7eff5ccf8e99c56efe92a01e4bcdc57940c74590c74bfe77`;
+its ZIP bytes, checksum and member CRCs match the preserved download. The full
+FPGA and package results must still be recorded below; previous results and a
+matching version string cannot replace them.
 
 | Check | Result to fill from current original artefacts |
 | --- | --- |
 | Isolated diagram synthesis | **PASS**; job `147835416663`, 9 seconds, zero errors; isolated module only |
-| Complete simulation result | `PENDING_SIMULATION_RESULT` |
+| Complete simulation result | **PASS**; job `147835417331`, Enhanced 1.2, Enhanced 1.3, standalone diagnostics, SNAC readers/ownership and RTL raster |
 | FPGA job / compile / timing exits | `PENDING_FPGA_RESULT` |
 | Clean receipt and exact source/template/driver hashes | `PENDING_SOURCE_IDENTITY_CHECK` |
 | Quartus actual version | `PENDING_QUARTUS_ACTUAL`; required Lite 20.1.1 Build 720 |
@@ -265,3 +268,13 @@ binaries require manual cleanup; unrelated cores and settings stay unchanged.
 Dashboard captures use the RTL renderer with synthetic inputs. OSD previews
 combine source menu strings and Main's font with those rasters. They do not
 demonstrate a physical connection, motor movement or successful firmware flash.
+
+## Requested for the next revision
+
+Add an explicit LLAPI adapter selector for **BlisSTer** and **Gamer-Pro Advanced**,
+independent of the Legacy/Enhanced driver version and controller guide. The
+selected adapter should be visible on the dashboard and use communication
+defaults verified for that hardware. Firmware actions must retain distinct
+targets and compatibility checks: the BlisSTer firmware must not be offered as a
+Gamer-Pro Advanced update. This is a recorded follow-up request, not functionality
+implemented or qualified by this 1.1.1 candidate.
