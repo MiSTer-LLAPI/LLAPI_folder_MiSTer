@@ -181,11 +181,23 @@ class ToolPackageTests(unittest.TestCase):
         sources = self.read_sources()
         (self.artifacts / self.build['rbf']).unlink()
         self.source = 'c' * 40
-        self.binary = b'SYNTHETIC CONTROLLER LAB 1.1; NEVER A RELEASE\n'
-        self.build.update(project='Controller Lab', version='1.1',
+        self.binary = b'SYNTHETIC CONTROLLER LAB 1.1.1; NEVER A RELEASE\n'
+        self.build.update(project='Controller Lab', version='1.1.1',
                           source_commit=self.source,
                           rbf='Controller_Lab_' + self.source[:12] + '.rbf',
                           rbf_sha256=sha(self.binary))
+        for name in pkg.SNAC_SOURCES:
+            sources[name] = ('SYNTHETIC SNAC RTL; NEVER A RELEASE: ' + name + '\n').encode()
+        sources[pkg.SNAC_DOCUMENTATION] = b'SYNTHETIC SNAC PROTOCOL/LIMITS DOCUMENTATION\n'
+        sources['files.qip'] = (''.join(
+            'set_global_assignment -name SYSTEMVERILOG_FILE ' + name + '\n'
+            for name in sorted(pkg.SNAC_SOURCES))).encode()
+        self.build['snac'] = {
+            'files_qip_sha256': sha(sources['files.qip']),
+            'sources': {name: {'sha256': sha(sources[name]), 'bytes': len(sources[name])}
+                        for name in sorted(pkg.SNAC_SOURCES)},
+            'experimental': True, 'physical_hardware_validated': False,
+        }
         (self.artifacts / self.build['rbf']).write_bytes(self.binary)
         (self.artifacts / 'source_identity.json').write_bytes(encoded(self.build))
         sources['source_identity.json'] = encoded(self.build)
@@ -195,6 +207,148 @@ class ToolPackageTests(unittest.TestCase):
         self.args.source = self.source
         self.args.date = '20261208'
         self.args.channel = pkg.LAB_CHANNEL
+
+    def write_build_sources(self, build, sources):
+        """Keep both receipt copies and the general source inventory coherent."""
+        payload = encoded(build)
+        (self.artifacts / 'source_identity.json').write_bytes(payload)
+        self.write_sources(dict(sources, **{'source_identity.json': payload}))
+
+    def test_controller_lab_requires_every_snac_source_and_documentation(self):
+        self.configure_controller_lab()
+        original_sources = self.read_sources()
+        for name in sorted(pkg.SNAC_SOURCES | {pkg.SNAC_DOCUMENTATION}):
+            for empty in (False, True):
+                with self.subTest(name=name, empty=empty):
+                    sources = dict(original_sources)
+                    if empty:
+                        sources[name] = b''
+                    else:
+                        del sources[name]
+                    # Recompute the outer source inventory: the SNAC gate must
+                    # reject this even when all remaining archive hashes agree.
+                    self.write_sources(sources)
+                    with self.assertRaisesRegex(ValueError, 'SNAC source/documentation bundle'):
+                        self.package()
+                    self.assertFalse(self.archive.exists())
+                    self.assertFalse(Path(str(self.archive) + '.sha256').exists())
+
+    def test_controller_lab_requires_each_snac_module_once_in_qip(self):
+        self.configure_controller_lab()
+        original_sources = self.read_sources()
+        for name in sorted(pkg.SNAC_SOURCES):
+            line = ('set_global_assignment -name SYSTEMVERILOG_FILE ' + name + '\n').encode()
+            for duplicate in (False, True):
+                with self.subTest(name=name, duplicate=duplicate):
+                    sources = dict(original_sources)
+                    sources['files.qip'] = (
+                        sources['files.qip'] + line if duplicate
+                        else sources['files.qip'].replace(line, b''))
+                    build = deepcopy(self.build)
+                    build['snac']['files_qip_sha256'] = sha(sources['files.qip'])
+                    self.write_build_sources(build, sources)
+                    with self.assertRaisesRegex(ValueError, 'SNAC source must occur once'):
+                        self.package()
+                    self.assertFalse(self.archive.exists())
+
+    def test_controller_lab_binds_snac_bytes_and_qip_to_the_compiled_receipt(self):
+        self.configure_controller_lab()
+        original_sources = self.read_sources()
+        for name in sorted(pkg.SNAC_SOURCES | {'files.qip'}):
+            with self.subTest(name=name):
+                sources = dict(original_sources)
+                sources[name] += b'\n# SYNTHETIC POST-BUILD CHANGE\n'
+                self.write_sources(sources)
+                with self.assertRaisesRegex(ValueError, 'SNAC build receipt differs'):
+                    self.package()
+                self.assertFalse(self.archive.exists())
+
+    def test_controller_lab_requires_the_exact_snac_receipt_schema_and_values(self):
+        self.configure_controller_lab()
+        sources = self.read_sources()
+        snac = self.build['snac']
+        name = 'rtl/llapi_snac_classic.sv'
+        cases = [('missing', None), ('not-object', []), ('empty-object', {})]
+        for key in snac:
+            changed = deepcopy(snac)
+            del changed[key]
+            cases.append(('missing-' + key, changed))
+        for key, value in (
+            ('files_qip_sha256', '0' * 64), ('experimental', False), ('experimental', 1),
+            ('physical_hardware_validated', True), ('physical_hardware_validated', 0),
+            ('unexpected', 'not part of the compiled contract'),
+        ):
+            changed = deepcopy(snac)
+            changed[key] = value
+            cases.append((key + '-' + str(value), changed))
+        for key, value in (('sha256', '0' * 64), ('bytes', snac['sources'][name]['bytes'] + 1),
+                           ('bytes', float(snac['sources'][name]['bytes'])), ('unexpected', 0)):
+            changed = deepcopy(snac)
+            changed['sources'][name][key] = value
+            cases.append(('source-' + key + '-' + str(value), changed))
+        changed = deepcopy(snac)
+        del changed['sources'][name]
+        cases.append(('missing-source-receipt', changed))
+        changed = deepcopy(snac)
+        changed['sources']['rtl/llapi_snac_nonexistent.sv'] = {'sha256': '0' * 64, 'bytes': 1}
+        cases.append(('nonexistent-source-receipt', changed))
+        for case, receipt in cases:
+            with self.subTest(case=case):
+                build = deepcopy(self.build)
+                if receipt is None:
+                    del build['snac']
+                else:
+                    build['snac'] = receipt
+                self.write_build_sources(build, sources)
+                with self.assertRaisesRegex(ValueError, 'SNAC build receipt differs'):
+                    self.package()
+                self.assertFalse(self.archive.exists())
+
+    def test_controller_lab_also_binds_additional_archived_snac_rtl(self):
+        self.configure_controller_lab()
+        sources = self.read_sources()
+        name = 'rtl/llapi_snac_test_extension.sv'
+        sources[name] = b'SYNTHETIC FUTURE SNAC EXTENSION; NEVER A RELEASE\n'
+        sources['files.qip'] += ('set_global_assignment -name SYSTEMVERILOG_FILE "' + name + '"\n').encode()
+        build = deepcopy(self.build)
+        build['snac']['files_qip_sha256'] = sha(sources['files.qip'])
+        self.write_build_sources(build, sources)
+        with self.assertRaisesRegex(ValueError, 'SNAC build receipt differs'):
+            self.package()
+        self.assertFalse(self.archive.exists())
+        build['snac']['sources'][name] = {'sha256': sha(sources[name]), 'bytes': len(sources[name])}
+        self.write_build_sources(build, sources)
+        self.package()
+        _, files = pkg.load_archive(self.archive, Path(str(self.archive) + '.sha256'))
+        self.assertEqual(json.loads(files[pkg.BUILD_RECEIPT])['snac'], build['snac'])
+
+    def test_installer_rechecks_snac_after_inner_and_outer_hashes_are_rewritten(self):
+        self.configure_controller_lab()
+        self.package()
+        sources = self.read_sources()
+        sources['rtl/llapi_snac_bus.sv'] += b'POST-BUILD BUS TAMPER\n'
+        sources['source_hashes.json'] = encoded({name: sha(payload) for name, payload in sources.items()
+                                               if name != 'source_hashes.json'})
+        payload = tar_bytes(sources)
+
+        def tamper(entries):
+            result = []
+            for member, data in entries:
+                if member.filename == pkg.SOURCE_ARCHIVE:
+                    data = payload
+                elif member.filename == 'MANIFEST.json':
+                    manifest = json.loads(data)
+                    manifest['files'][pkg.SOURCE_ARCHIVE] = {'bytes': len(payload), 'sha256': sha(payload)}
+                    data = encoded(manifest)
+                result.append((member, data))
+            return result
+
+        self.rewrite_zip(tamper)
+        for check in (True, False):
+            with self.subTest(check=check):
+                with self.assertRaisesRegex(ValueError, 'SNAC build receipt differs'):
+                    self.install(check=check)
+                self.assertFalse(self.target.exists())
 
     def test_controller_lab_replaces_both_old_names_and_keeps_unrelated_files(self):
         self.configure_controller_lab()
@@ -221,7 +375,7 @@ class ToolPackageTests(unittest.TestCase):
             self.assertEqual((utilities / name).read_bytes(), name.encode())
         manifest, _ = pkg.load_archive(self.archive, Path(str(self.archive) + '.sha256'))
         self.assertEqual((manifest['schema_version'], manifest['project'], manifest['version']),
-                         (3, 'Controller Lab', '1.1'))
+                         (3, 'Controller Lab', '1.1.1'))
         companion = json.loads((self.target / pkg.FIRMWARE_MANIFEST).read_bytes())
         self.assertEqual(companion['project'], 'Controller Lab Firmware')
         self.assertEqual(companion['supported_core_names'], pkg.LAB_CORE_NAMES)
@@ -260,6 +414,8 @@ class ToolPackageTests(unittest.TestCase):
         for changed, message in (
             ({'version': None}, 'revision differs'),
             ({'version': '1.0'}, 'revision differs'),
+            ({'version': '1.1'}, 'revision differs'),
+            ({'version': '1.1.2'}, 'revision differs'),
             ({'project': 'LLAPI Tool'}, 'Wrong or dirty compiled source'),
             ({'source_commit': 'd' * 40}, 'explicitly selected final source'),
             ({'driver_versions': ['1.2', '1.3-experimental']}, 'retain Legacy, 1.2 and 1.3'),
@@ -275,6 +431,45 @@ class ToolPackageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     self.package()
                 self.assertFalse(self.archive.exists())
+
+    def test_controller_lab_rejects_an_old_manifest_even_with_updated_zip_checksum(self):
+        self.configure_controller_lab()
+        self.package()
+
+        def downgrade_manifest(entries):
+            changed = []
+            for member, payload in entries:
+                if member.filename == 'MANIFEST.json':
+                    manifest = json.loads(payload)
+                    manifest['version'] = '1.1'
+                    payload = encoded(manifest)
+                changed.append((member, payload))
+            return changed
+
+        # A new outer checksum cannot make the historical revision current.
+        self.rewrite_zip(downgrade_manifest)
+        with self.assertRaisesRegex(ValueError, 'Unexpected Controller Lab revision'):
+            self.install()
+        self.assertFalse(self.target.exists())
+
+    def test_controller_lab_same_date_conflict_requires_fresh_staging(self):
+        self.configure_controller_lab()
+        self.package()
+        utilities = self.target / pkg.STAGING
+        utilities.mkdir(parents=True)
+        previous = utilities / 'Controller_Lab_20261208.rbf'
+        old_bytes = b'SYNTHETIC PREVIOUS 1.1 CORE; NEVER A RELEASE\n'
+        previous.write_bytes(old_bytes)
+        unrelated = utilities / 'Unrelated_Utility.rbf'
+        unrelated.write_bytes(b'preserve this utility')
+        for check in (True, False):
+            with self.subTest(check=check):
+                with self.assertRaisesRegex(ValueError, 'Different release content already exists'):
+                    self.install(check=check)
+                self.assertEqual(previous.read_bytes(), old_bytes)
+                self.assertEqual(unrelated.read_bytes(), b'preserve this utility')
+                self.assertFalse((self.target / pkg.FIRMWARE_MANIFEST).exists())
+                self.assertFalse((self.target / 'docs').exists())
 
     def test_controller_lab_requires_the_actual_compiled_artifact_name(self):
         self.configure_controller_lab()
@@ -320,14 +515,18 @@ class ToolPackageTests(unittest.TestCase):
             contents = {name: archive.read(name) for name in archive.namelist()}
         manifest = json.loads(contents['Controller_Lab_MANIFEST.json'])
         self.assertEqual((manifest['project'], manifest['version'], manifest['schema_version']),
-                         ('Controller Lab', '1.1', 3))
+                         ('Controller Lab', '1.1.1', 3))
         self.assertEqual({name for name in contents if name.endswith('.rbf')},
                          {str(pkg.FINAL / 'Controller_Lab_20261208.rbf')})
         readme = contents['Controller_Lab_README.txt'].decode()
+        self.assertIn('Controller Lab 1.1.1:', readme)
         self.assertIn('one core with Legacy + Josh, Enhanced 1.2', readme)
         self.assertNotIn('Keep LLAPI_Tool_YYYYMMDD.rbf', readme)
         self.assertIn('previously managed by its database', readme)
         self.assertIn('LLAPI_Laboratory_13_Experimental_YYYYMMDD.rbf', readme)
+        internal_manifest, internal_files = pkg.load_archive(self.archive, Path(str(self.archive)+'.sha256'))
+        self.assertEqual(internal_manifest['version'], '1.1.1')
+        self.assertTrue(internal_files['documents/README.md'].startswith(b'# Controller Lab 1.1.1\n'))
 
     def test_reference_and_experimental_install_in_either_order(self):
         self.package()
