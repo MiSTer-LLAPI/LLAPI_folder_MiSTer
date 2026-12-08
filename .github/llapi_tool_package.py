@@ -27,10 +27,14 @@ LEGACY_DRIVER_SHA256 = "2406eaefbb70e9b03e830ceafca8411b0c466545cce79f5979837eb5
 TEMPLATE_COMMIT = "d6324f239f43d3b357ddcd82326e10533e32af6e"
 DEFAULT_CHANNEL = "llapi12"
 EXPERIMENTAL_CHANNEL = "llapi13_experimental"
+LAB_CHANNEL = "controller_lab"
+LAB_VERSION = "1.1"
 CHANNEL_PREFIXES = {
     DEFAULT_CHANNEL: "LLAPI_Tool",
     EXPERIMENTAL_CHANNEL: "LLAPI_Tool_13_Experimental",
+    LAB_CHANNEL: "Controller_Lab",
 }
+LAB_CORE_NAMES = ["Controller Lab", "LLAPI Laboratory", "LLAPI Tool", "BlisSTerUpdater"]
 V13_DRIVER_SOURCE = "rtl/llapi_enhanced_v13.sv"
 LEGACY_DRIVER_SOURCE = "rtl/llapi_legacy_josh.sv"
 V13_DRIVER_VERSIONS = ["legacy-josh", "1.2", "1.3-experimental"]
@@ -120,24 +124,31 @@ def channel_prefix(channel):
 def package_channel(manifest):
     require(isinstance(manifest, dict), "Invalid package manifest schema")
     schema = manifest.get("schema_version")
-    require(type(schema) is int and schema in (1, 2), "Unsupported package schema")
+    require(type(schema) is int and schema in (1, 2, 3), "Unsupported package schema")
     fields = {"schema_version", "project", "source_repository", "source_commit", "date",
               "menu_name", "hardware_validation", "files"}
-    if schema == 2:
+    if schema in (2, 3):
         fields.add("channel")
+    if schema == 3:
+        fields.add("version")
     require(set(manifest) == fields, "Invalid package manifest schema")
     # Schema 1 and all of its paths remain the published 1.2 reference format.
-    # Schema 2 is deliberately limited to the separately named 1.3 experiment.
+    # Schema 2 preserves the historical separately named 1.3 experiment.
+    # Schema 3 is the single Controller Lab core, with all three drivers inside.
     channel = DEFAULT_CHANNEL if schema == 1 else manifest["channel"]
-    require(schema == 1 or channel == EXPERIMENTAL_CHANNEL,
+    require(schema == 1 or (schema == 2 and channel == EXPERIMENTAL_CHANNEL)
+            or (schema == 3 and channel == LAB_CHANNEL),
             "Unsupported LLAPI Tool channel")
     channel_prefix(channel)
+    if schema == 3:
+        require(manifest["version"] == LAB_VERSION, "Unexpected Controller Lab revision")
     return channel
 
 
 def documentation_path(manifest):
     channel = package_channel(manifest)
-    root = DOCS if channel == DEFAULT_CHANNEL else DOCS / channel
+    root = (PurePosixPath("docs/Controller-Lab") if channel == LAB_CHANNEL
+            else DOCS if channel == DEFAULT_CHANNEL else DOCS / channel)
     return root / (manifest["date"] + "-" + manifest["source_commit"][:12])
 
 
@@ -156,12 +167,14 @@ def firmware_runtime(manifest, sources, binary):
             "Original firmware-updater source provenance differs")
     runtime = {name: sources[source] for source, name in FIRMWARE_SOURCES.items()}
     rbf_path = str(FINAL / manifest["menu_name"])
+    laboratory = package_channel(manifest) == LAB_CHANNEL
     bundle = {
-        "schema_version": 1, "project": "LLAPI Tool Firmware",
+        "schema_version": 1, "project": "Controller Lab Firmware" if laboratory else "LLAPI Tool Firmware",
         "source_commit": manifest["source_commit"], "timing_accepted": True,
         "hardware_validated": False, "firmware_hardware_validated": False,
         "default_mode": "check-only", "target_firmware": "3.0.034.1",
-        "supported_core_names": ["LLAPI Tool", "BlisSTerUpdater"], "rbf_path": rbf_path,
+        "supported_core_names": LAB_CORE_NAMES if laboratory else ["LLAPI Tool", "BlisSTerUpdater"],
+        "rbf_path": rbf_path,
         "files": {name: digest(payload) for name, payload in runtime.items()},
     }
     bundle["files"][rbf_path] = digest(binary)
@@ -199,7 +212,8 @@ def source_files(payload):
 
 def verify(manifest, files):
     channel = package_channel(manifest)
-    require(manifest["project"] == "LLAPI Tool" and manifest["hardware_validation"] == "pending",
+    project = "Controller Lab" if channel == LAB_CHANNEL else "LLAPI Tool"
+    require(manifest["project"] == project and manifest["hardware_validation"] == "pending",
             "Package cannot claim physical validation")
     require(isinstance(manifest["source_repository"], str) and
             re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", manifest["source_repository"]),
@@ -218,7 +232,7 @@ def verify(manifest, files):
         require(name.casefold() not in seen, "Case-colliding archive member")
         seen.add(name.casefold())
         allowed_roots = {"binary", "evidence", "source", "licenses", "documents"}
-        if channel == EXPERIMENTAL_CHANNEL:
+        if channel in (EXPERIMENTAL_CHANNEL, LAB_CHANNEL):
             allowed_roots.add("runtime")
         require(path.parts[0] in allowed_roots,
                 "Unexpected package member: " + name)
@@ -234,17 +248,21 @@ def verify(manifest, files):
             "Package must contain exactly one RBF")
     build = decode(files[BUILD_RECEIPT])
     timing = decode(files[TIMING_RECEIPT])
-    require(build["project"] in {"LLAPI Test", "LLAPI Tool"}
+    build_projects = {"Controller Lab"} if channel == LAB_CHANNEL else {"LLAPI Test", "LLAPI Tool"}
+    require(build["project"] in build_projects
             and build["source_commit"] == manifest["source_commit"]
             and build["source_dirty"] is False, "Wrong or dirty compiled source")
+    if channel == LAB_CHANNEL:
+        require(build.get("version") == manifest["version"], "Compiled Controller Lab revision differs")
     require(build["physical_hardware_validated"] is False and build["experimental"] is True,
             "Original build does not preserve pending hardware validation")
     require(build["template_commit"] == TEMPLATE_COMMIT
             and build["enhanced_driver_sha256"] == DRIVER_SHA256, "Source pins differ")
     require(all(type(build[key]) is int and build[key] == 0 for key in ("compile_exit", "timing_exit"))
             and build["timing_accepted"] is True, "Compilation and timing must both have passed")
+    compiled_prefix = "Controller_Lab_" if channel == LAB_CHANNEL else "LLAPITest_"
     require(files[rbf_name] and build["rbf_sha256"] == digest(files[rbf_name])
-            and build["rbf"] == "LLAPITest_" + manifest["source_commit"][:12] + ".rbf",
+            and build["rbf"] == compiled_prefix + manifest["source_commit"][:12] + ".rbf",
             "RBF differs from the original build receipt")
     version = files["evidence/quartus-version.txt"].decode().strip()
     require(version == build["quartus_actual"] and
@@ -261,7 +279,7 @@ def verify(manifest, files):
     sources = source_files(files[SOURCE_ARCHIVE])
     require(sources["source_identity.json"] == files[BUILD_RECEIPT],
             "Staged sources belong to another build")
-    if channel == EXPERIMENTAL_CHANNEL:
+    if channel in (EXPERIMENTAL_CHANNEL, LAB_CHANNEL):
         require(build.get("driver_versions") == V13_DRIVER_VERSIONS,
                 "Experimental package must retain Legacy, 1.2 and 1.3 driver versions")
         v13_hash = build.get("enhanced_v13_driver_sha256")
@@ -328,8 +346,9 @@ def package(args):
     files.update({"evidence/" + name: payload for name, payload in raw.items()})
     sources = source_files(files[SOURCE_ARCHIVE])
     files.update({"licenses/" + name: sources[name] for name in LICENSES})
+    project = "Controller Lab" if channel == LAB_CHANNEL else "LLAPI Tool"
     files["documents/README.md"] = (
-        "# LLAPI Tool\n\n"
+        "# " + project + "\n\n"
         "Standalone controller laboratory for BlisSTer LLAPI and MiSTer USB/HPS input.\n\n"
         "Compilation and all five multicorner timing categories passed for source `" + args.source + "`. "
         "Physical adapter/controller validation remains pending. Build timing does not confirm "
@@ -338,12 +357,14 @@ def package(args):
         "The matching staged project, licenses, compiler output and original timing report "
         "are retained here. The source archive includes BUILD.txt for rebuilding with "
         "Quartus Lite 20.1.1 Build 720.\n").encode()
-    manifest = {"schema_version": 1, "project": "LLAPI Tool", "source_repository": args.source_repository,
+    manifest = {"schema_version": 1, "project": project, "source_repository": args.source_repository,
                 "source_commit": args.source, "date": args.date, "menu_name": menu_name,
                 "hardware_validation": "pending",
                 "files": {name: {"bytes": len(payload), "sha256": digest(payload)} for name, payload in files.items()}}
-    if channel == EXPERIMENTAL_CHANNEL:
-        manifest.update(schema_version=2, channel=channel)
+    if channel in (EXPERIMENTAL_CHANNEL, LAB_CHANNEL):
+        manifest.update(schema_version=3 if channel == LAB_CHANNEL else 2, channel=channel)
+        if channel == LAB_CHANNEL:
+            manifest["version"] = LAB_VERSION
         files.update({"runtime/" + name: payload for name, payload in
                       firmware_runtime(manifest, sources, files["binary/" + menu_name]).items()})
         manifest["files"] = {name: {"bytes": len(payload), "sha256": digest(payload)}
@@ -380,7 +401,8 @@ def load_archive(path, checksum_file):
 
 def install(args):
     manifest, files = load_archive(args.archive, args.sha256_file)
-    prefix = channel_prefix(package_channel(manifest))
+    channel = package_channel(manifest)
+    prefix = channel_prefix(channel)
     target = args.target.resolve()
     require(not (target / "_SNAC+LLAPI Enhanced").exists(),
             "Install before the distribution generator renames the Enhanced directory")
@@ -404,15 +426,21 @@ def install(args):
             require(not path.is_symlink(), "Existing firmware manifest has a symlink ancestor")
         previous = decode(previous_manifest_path.read_bytes())
         previous_rbf = previous.get("rbf_path", "")
-        require(previous.get("schema_version") == 1 and previous.get("project") == "LLAPI Tool Firmware"
+        previous_identity = (previous.get("project"), previous.get("supported_core_names"))
+        known_identity = previous_identity in (
+            ("LLAPI Tool Firmware", ["LLAPI Tool", "BlisSTerUpdater"]),
+            ("Controller Lab Firmware", LAB_CORE_NAMES),
+        )
+        previous_pattern = (r"/Controller_Lab_[0-9]{8}\.rbf" if previous.get("project") == "Controller Lab Firmware"
+                            else r"/LLAPI_(?:Tool|Laboratory)_13_Experimental_[0-9]{8}\.rbf")
+        require(previous.get("schema_version") == 1 and known_identity
                 and previous.get("default_mode") == "check-only"
                 and previous.get("hardware_validated") is False
                 and previous.get("firmware_hardware_validated") is False
                 and previous.get("timing_accepted") is True
                 and previous.get("target_firmware") == "3.0.034.1"
-                and previous.get("supported_core_names") == ["LLAPI Tool", "BlisSTerUpdater"]
                 and isinstance(previous_rbf, str)
-                and re.fullmatch(re.escape(str(FINAL)) + r"/LLAPI_Tool_13_Experimental_[0-9]{8}\.rbf", previous_rbf)
+                and re.fullmatch(re.escape(str(FINAL)) + previous_pattern, previous_rbf)
                 and isinstance(previous.get("files"), dict)
                 and set(previous["files"]) == set(FIRMWARE_SOURCES.values()) | {previous_rbf},
                 "Existing firmware service is not a complete managed bundle")
@@ -438,12 +466,16 @@ def install(args):
                     or (name in runtime and digest(destination.read_bytes()) == previous_runtime.get(name))),
                     "Different release content already exists: " + str(name))
     older = []
-    for path in (target / STAGING).glob(prefix + "_*.rbf"):
-        # A channel can only replace older entries with its own exact prefix.
-        # In particular, neither install order can remove the other driver set.
-        match = re.fullmatch(re.escape(prefix) + r"_([0-9]{8})\.rbf", path.name)
+    pattern = (r"(?:Controller_Lab|LLAPI_(?:Tool|Laboratory)(?:_13_Experimental)?)_([0-9]{8})\.rbf"
+               if channel == LAB_CHANNEL else re.escape(prefix) + r"_([0-9]{8})\.rbf")
+    for path in (target / STAGING).glob("*.rbf"):
+        # Controller Lab supersedes both former catalog variants. Historical
+        # package formats still retain their original per-channel replacement.
+        # Only exact dated names are managed; unrelated/user-named cores stay.
+        match = re.fullmatch(pattern, path.name)
         if match and path.name != manifest["menu_name"]:
-            require(not path.is_symlink() and path.is_file() and match[1] < manifest["date"],
+            require(not path.is_symlink() and path.is_file()
+                    and (match[1] <= manifest["date"] if channel == LAB_CHANNEL else match[1] < manifest["date"]),
                     "Refusing an unsafe/older utility replacement")
             older.append(path)
     if not args.check_only:
@@ -502,17 +534,31 @@ def sd_package(args):
                     "Default CHECK-ONLY: checks never execute the programmer.\n"
                     "See LLAPITool/Firmware/README.md for the shared service and explicit bench-flashing gate.\n\n"
                     if channel == EXPERIMENTAL_CHANNEL else "")
+    project = "Controller Lab" if channel == LAB_CHANNEL else "LLAPI Tool"
+    if channel == LAB_CHANNEL:
+        channel_note = (
+            "Controller Lab 1.1: um unico core com Legacy + Josh, Enhanced 1.2 e Enhanced 1.3 experimental.\n"
+            "Controller Lab 1.1: one core with Legacy + Josh, Enhanced 1.2 and experimental Enhanced 1.3.\n\n"
+            "Update All removes obsolete copies previously managed by its database when allow_delete permits RBF cleanup.\n"
+            "For manual installations, keep only the RBF named below in the Utilities folder.\n"
+            "Remove dated LLAPI_Tool_YYYYMMDD.rbf, LLAPI_Tool_13_Experimental_YYYYMMDD.rbf,\n"
+            "LLAPI_Laboratory_YYYYMMDD.rbf, LLAPI_Laboratory_13_Experimental_YYYYMMDD.rbf\n"
+            "and older Controller_Lab_YYYYMMDD.rbf entries there. Keep unrelated cores and settings.\n\n"
+            "Firmware: run Scripts/llapi_tool_firmware_install once to install the companion.\n"
+            "Default CHECK-ONLY: checks never execute the programmer.\n"
+            "See LLAPITool/Firmware/README.md for the firmware procedure.\n\n"
+        )
     files[prefix + "_README.txt"] = (
-        "LLAPI Tool - instalacao manual / manual installation\n\n"
+        project + " - instalacao manual / manual installation\n\n"
         "PT\n"
         "1. Extrai o conteudo deste ZIP para a raiz do cartao MiSTer, mantendo as pastas.\n"
-        "2. Abre _SNAC+LLAPI Enhanced > _Utilities > LLAPI Tool no menu MiSTer.\n"
+        "2. Abre _SNAC+LLAPI Enhanced > _Utilities > " + project + " no menu MiSTer.\n"
         "3. Se existirem versoes antigas, remove apenas os ficheiros " + prefix + "_AAAAMMDD.rbf "
         "antigos nessa pasta para evitar entradas duplicadas.\n"
         "Compilacao e timing aprovados; validacao fisica de comandos/adaptadores pendente.\n\n"
         "EN\n"
         "1. Extract this ZIP into the root of the MiSTer SD card, preserving its folders.\n"
-        "2. Open _SNAC+LLAPI Enhanced > _Utilities > LLAPI Tool in the MiSTer menu.\n"
+        "2. Open _SNAC+LLAPI Enhanced > _Utilities > " + project + " in the MiSTer menu.\n"
         "3. Remove only older " + prefix + "_YYYYMMDD.rbf files from that Utilities folder "
         "if previous releases would create duplicate menu entries.\n"
         "Compilation and timing passed; physical controller/adapter validation remains pending.\n\n"
@@ -523,7 +569,7 @@ def sd_package(args):
         + manifest_name + " lists SHA-256 and size for every other ZIP member.\n"
     ).encode()
     sd_manifest = {
-        "schema_version": 1, "project": "LLAPI Tool", "layout": "mister-sd-root",
+        "schema_version": 1, "project": project, "layout": "mister-sd-root",
         "date": manifest["date"], "source_repository": manifest["source_repository"],
         "source_commit": manifest["source_commit"], "hardware_validation": "pending",
         "rbf_path": rbf_path,
@@ -533,6 +579,8 @@ def sd_package(args):
     }
     if channel == EXPERIMENTAL_CHANNEL:
         sd_manifest.update(schema_version=2, channel=channel)
+    elif channel == LAB_CHANNEL:
+        sd_manifest.update(schema_version=3, channel=channel, version=manifest["version"])
     checksum = write_zip(args.output, manifest["date"],
                          {manifest_name: json_bytes(sd_manifest), **files})
     print(json.dumps({"archive": str(args.output), "sha256": checksum,
@@ -549,8 +597,8 @@ def main():
     pack.add_argument("--source-repository", required=True, help="Source owner/repository")
     pack.add_argument("--date", required=True)
     pack.add_argument("--archive", type=Path, required=True)
-    pack.add_argument("--channel", choices=tuple(CHANNEL_PREFIXES), default=DEFAULT_CHANNEL,
-                      help="Keep the published Legacy/1.2 reference separate from the 1.3 experiment")
+    pack.add_argument("--channel", choices=tuple(CHANNEL_PREFIXES), default=LAB_CHANNEL,
+                      help="Publish Controller Lab; old channels remain for historical package verification")
     unpack = commands.add_parser("install")
     unpack.add_argument("--archive", type=Path, required=True)
     unpack.add_argument("--sha256-file", type=Path, required=True)

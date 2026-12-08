@@ -2,6 +2,59 @@
 
 This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced cores in `_SNAC+LLAPI Enhanced`.
 
+## Controller Lab 1.1
+
+**Compilation, simulation, all five timing categories and local installation
+and migration checks passed.** The source is
+[`4e80a346044b`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/4e80a346044b136647719af0756f32600198580b),
+with [CI run 48071867893](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48071867893).
+The [release record](.github/releases/Controller-Lab-1.1-20261208.md)
+records the measured build results, exact package hashes and validation limits.
+
+Controller Lab replaces the LLAPI Tool / LLAPI Laboratory names in the
+application and OSD. The distribution workflow installs its single current core under
+**SNAC+LLAPI Enhanced → Utilities → Controller Lab**, as
+`Controller_Lab_20261208.rbf`. Legacy with Josh's rumble, Enhanced 1.2 and
+Enhanced 1.3 EXP remain selectable independently for each port inside that
+same core; Enhanced 1.2 is the default.
+
+- LLAPI Auto guides follow accepted controller IDs. A new identity or observed
+  reconnect expires the previous manual guide; intentional OSD, driver and
+  firmware pauses preserve it.
+- Button drawings light on press and clear on release. Additional bits remain
+  visible in the 32-bit activity strip, and an unknown mapping uses an
+  interactive raw diagram.
+- USB always uses a generic two-stick diagram and Main's logical controls.
+  Main does not provide controller identity or physical connection status to
+  this core, so no USB brand or detected model is claimed.
+- **Auto PSX-N64 test** starts On for LLAPI. Fresh reports spanning at least
+  250 ms can request one bounded rumble exercise and show a notice per port.
+  N64 requires a Rumble Pak. The notice reports a request, without claiming
+  physical motor or accessory detection. USB rumble remains manual, and the
+  OSD includes automatic-test Off and Stop controls.
+  Stop on a port with no observed session no longer suppresses its next
+  controller's first automatic test.
+- The main dashboard retains both ports, raw inputs, axes, link counters,
+  autofire and manual rumble tests. The included BlisSTer firmware helper
+  defaults to check-only; loading the core does not flash firmware.
+
+Download the manual SD-root package:
+[Controller_Lab_MiSTer_20261208.zip](.github/releases/Controller_Lab_MiSTer_20261208.zip)
+([SHA-256](.github/releases/Controller_Lab_MiSTer_20261208.zip.sha256)).
+The periodic distribution workflow installs only the latest Controller Lab binary.
+Previous Tool/Laboratory binaries and packages remain recoverable from git history.
+Update All removes obsolete
+files it manages when the Downloader's `allow_delete` setting permits RBF
+deletion; manually copied older binaries need removal from the Utilities
+folder. Other cores and settings are preserved.
+
+See the [Portuguese user guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/4e80a346044b136647719af0756f32600198580b/Utilities/LLAPI-Tool/README.pt.md),
+[revision notes and simulated screen previews](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/4e80a346044b136647719af0756f32600198580b/Utilities/LLAPI-Tool/docs/REVISION-1.1.md)
+and [distribution package contract](.github/llapi_tool_package_README.md).
+Physical MiSTer, controller, rumble and firmware-programming validation remains
+pending. This revision does not add SNAC transactions, a 15 kHz test mode or a
+GamerPro Advanced firmware image.
+
 ## Experimental controller profiles
 
 See the [current controller coverage and SNES NTT variants](docs/LLAPI-Controller-Profiles-Catalog/README.pt.md) for the shared profiles, current menu names and experimental limitations.

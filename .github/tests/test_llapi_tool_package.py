@@ -176,6 +176,159 @@ class ToolPackageTests(unittest.TestCase):
         self.args.source = self.source
         self.args.channel = pkg.EXPERIMENTAL_CHANNEL
 
+    def configure_controller_lab(self):
+        self.configure_experimental()
+        sources = self.read_sources()
+        (self.artifacts / self.build['rbf']).unlink()
+        self.source = 'c' * 40
+        self.binary = b'SYNTHETIC CONTROLLER LAB 1.1; NEVER A RELEASE\n'
+        self.build.update(project='Controller Lab', version='1.1',
+                          source_commit=self.source,
+                          rbf='Controller_Lab_' + self.source[:12] + '.rbf',
+                          rbf_sha256=sha(self.binary))
+        (self.artifacts / self.build['rbf']).write_bytes(self.binary)
+        (self.artifacts / 'source_identity.json').write_bytes(encoded(self.build))
+        sources['source_identity.json'] = encoded(self.build)
+        self.write_sources(sources)
+        self.archive = self.root / 'Controller-Lab-20261208.zip'
+        self.args.archive = self.archive
+        self.args.source = self.source
+        self.args.date = '20261208'
+        self.args.channel = pkg.LAB_CHANNEL
+
+    def test_controller_lab_replaces_both_old_names_and_keeps_unrelated_files(self):
+        self.configure_controller_lab()
+        self.package()
+        utilities = self.target / pkg.STAGING
+        utilities.mkdir(parents=True)
+        old_names = (
+            'LLAPI_Tool_20261205.rbf', 'LLAPI_Tool_13_Experimental_20261205.rbf',
+            'LLAPI_Laboratory_20261205.rbf', 'LLAPI_Laboratory_13_Experimental_20261208.rbf',
+            'Controller_Lab_20261207.rbf',
+        )
+        unrelated = ('Other_Utility.rbf', 'LLAPI_Tool_Custom.rbf', 'Controller_Lab_Backup.rbf')
+        for name in old_names + unrelated:
+            (utilities / name).write_bytes(name.encode())
+        self.install(check=True)
+        self.assertEqual({p.name for p in utilities.iterdir()}, set(old_names + unrelated))
+        self.assertFalse((self.target / pkg.FIRMWARE_MANIFEST).exists())
+        self.install()
+        self.install()  # The single-release operation is idempotent.
+        self.assertEqual({p.name for p in utilities.iterdir()},
+                         set(unrelated) | {'Controller_Lab_20261208.rbf'})
+        self.assertEqual((utilities / 'Controller_Lab_20261208.rbf').read_bytes(), self.binary)
+        for name in unrelated:
+            self.assertEqual((utilities / name).read_bytes(), name.encode())
+        manifest, _ = pkg.load_archive(self.archive, Path(str(self.archive) + '.sha256'))
+        self.assertEqual((manifest['schema_version'], manifest['project'], manifest['version']),
+                         (3, 'Controller Lab', '1.1'))
+        companion = json.loads((self.target / pkg.FIRMWARE_MANIFEST).read_bytes())
+        self.assertEqual(companion['project'], 'Controller Lab Firmware')
+        self.assertEqual(companion['supported_core_names'], pkg.LAB_CORE_NAMES)
+        self.assertEqual(companion['rbf_path'], str(pkg.FINAL / 'Controller_Lab_20261208.rbf'))
+        self.assertEqual(companion['files'][companion['rbf_path']], sha(self.binary))
+
+    def test_controller_lab_migrates_the_published_laboratory_companion(self):
+        self.configure_experimental()
+        self.package()
+        self.install()
+        utilities = self.target / pkg.STAGING
+        old_name = 'LLAPI_Tool_13_Experimental_20261205.rbf'
+        catalog_name = 'LLAPI_Laboratory_13_Experimental_20261205.rbf'
+        (utilities / old_name).rename(utilities / catalog_name)
+        bundle_path = self.target / pkg.FIRMWARE_MANIFEST
+        bundle = json.loads(bundle_path.read_bytes())
+        old_path = bundle['rbf_path']
+        bundle['rbf_path'] = str(pkg.FINAL / catalog_name)
+        bundle['files'][bundle['rbf_path']] = bundle['files'].pop(old_path)
+        # The catalog-only rename changed the installer and recorded its hash.
+        installer_name = 'LLAPITool/Firmware/install.py'
+        installer_path = self.target / installer_name
+        installer_path.write_bytes(b'SYNTHETIC PUBLISHED LABORATORY INSTALLER\n')
+        bundle['files'][installer_name] = sha(installer_path.read_bytes())
+        bundle_path.write_bytes(encoded(bundle))
+        self.configure_controller_lab()
+        self.package()
+        self.install()
+        self.assertEqual({p.name for p in utilities.glob('*.rbf')}, {'Controller_Lab_20261208.rbf'})
+        self.assertEqual(json.loads(bundle_path.read_bytes())['project'], 'Controller Lab Firmware')
+        self.assertEqual(installer_path.read_bytes(), self.read_sources()['firmware/install/install.py'])
+
+    def test_controller_lab_requires_the_compiled_revision_and_all_drivers(self):
+        self.configure_controller_lab()
+        original_sources = self.read_sources()
+        for changed, message in (
+            ({'version': None}, 'revision differs'),
+            ({'version': '1.0'}, 'revision differs'),
+            ({'project': 'LLAPI Tool'}, 'Wrong or dirty compiled source'),
+            ({'source_commit': 'd' * 40}, 'explicitly selected final source'),
+            ({'driver_versions': ['1.2', '1.3-experimental']}, 'retain Legacy, 1.2 and 1.3'),
+            ({'enhanced_v13_driver_sha256': '0' * 64}, '1.3 driver differs'),
+            ({'legacy_driver_sha256': '0' * 64}, 'Legacy driver differs'),
+            ({'timing_accepted': False}, 'Compilation and timing must both have passed'),
+        ):
+            with self.subTest(changed=changed):
+                receipt = dict(self.build, **changed)
+                sources = dict(original_sources, **{'source_identity.json': encoded(receipt)})
+                self.write_sources(sources)
+                (self.artifacts / 'source_identity.json').write_bytes(encoded(receipt))
+                with self.assertRaisesRegex(ValueError, message):
+                    self.package()
+                self.assertFalse(self.archive.exists())
+
+    def test_controller_lab_requires_the_actual_compiled_artifact_name(self):
+        self.configure_controller_lab()
+        original_rbf = self.build['rbf']
+        self.build['rbf'] = 'LLAPITest_' + self.source[:12] + '.rbf'
+        (self.artifacts / original_rbf).rename(self.artifacts / self.build['rbf'])
+        (self.artifacts / 'source_identity.json').write_bytes(encoded(self.build))
+        sources = self.read_sources()
+        sources['source_identity.json'] = encoded(self.build)
+        self.write_sources(sources)
+        with self.assertRaisesRegex(ValueError, 'RBF differs from the original build receipt'):
+            self.package()
+        self.assertFalse(self.archive.exists())
+
+    def test_controller_lab_refuses_newer_and_symlinked_entries_before_writes(self):
+        self.configure_controller_lab()
+        self.package()
+        for case in ('newer', 'symlink'):
+            with self.subTest(case=case):
+                target = self.root / case
+                utilities = target / pkg.STAGING
+                utilities.mkdir(parents=True)
+                old = utilities / 'LLAPI_Tool_20261205.rbf'
+                old.write_bytes(b'old release')
+                if case == 'newer':
+                    (utilities / 'Controller_Lab_20261209.rbf').write_bytes(b'newer release')
+                else:
+                    (utilities / 'LLAPI_Laboratory_20261205.rbf').symlink_to(old)
+                before = {p.name for p in utilities.iterdir()}
+                with self.assertRaisesRegex(ValueError, 'unsafe/older utility replacement'):
+                    pkg.install(SimpleNamespace(archive=self.archive,
+                                                sha256_file=Path(str(self.archive) + '.sha256'),
+                                                target=target, check_only=False))
+                self.assertEqual({p.name for p in utilities.iterdir()}, before)
+                self.assertEqual(old.read_bytes(), b'old release')
+                self.assertFalse((target / pkg.FIRMWARE_MANIFEST).exists())
+
+    def test_controller_lab_manual_archive_has_one_named_core_and_revision(self):
+        self.configure_controller_lab()
+        self.package()
+        output = self.sd_package(self.root / 'Controller_Lab_MiSTer_20261208.zip')
+        with ZipFile(output) as archive:
+            contents = {name: archive.read(name) for name in archive.namelist()}
+        manifest = json.loads(contents['Controller_Lab_MANIFEST.json'])
+        self.assertEqual((manifest['project'], manifest['version'], manifest['schema_version']),
+                         ('Controller Lab', '1.1', 3))
+        self.assertEqual({name for name in contents if name.endswith('.rbf')},
+                         {str(pkg.FINAL / 'Controller_Lab_20261208.rbf')})
+        readme = contents['Controller_Lab_README.txt'].decode()
+        self.assertIn('one core with Legacy + Josh, Enhanced 1.2', readme)
+        self.assertNotIn('Keep LLAPI_Tool_YYYYMMDD.rbf', readme)
+        self.assertIn('previously managed by its database', readme)
+        self.assertIn('LLAPI_Laboratory_13_Experimental_YYYYMMDD.rbf', readme)
+
     def test_reference_and_experimental_install_in_either_order(self):
         self.package()
         reference_archive = self.archive

@@ -1,0 +1,95 @@
+{
+  "scope": "LOCAL release verification; remote publication not performed or asserted",
+  "source_commit": "4e80a346044b136647719af0756f32600198580b",
+  "source_tree": "06b7be2cce601dcf067444c98fa1f58e0bf46043",
+  "ci_run": 48071867893,
+  "download_provenance_supplied_by_root": {
+    "fpga": {
+      "artifact_id": 16177255374,
+      "zip_sha256": "8330411643ed3c91d5d57521a68263ff1255f50244fb3f041cb8be91df5f4670"
+    },
+    "simulation": {
+      "artifact_id": 16173381973,
+      "zip_sha256": "9dbc21c766edcccc6634fe73aba8ef6f0110e58fb94ebbd54765ba6b5ac518cd"
+    }
+  },
+  "checks": {
+    "original_receipt_and_source_inventory": "PASS",
+    "independent_multicorner_report_parse": "PASS",
+    "all_original_artifact_bytes_retained": "PASS",
+    "real_historical_laboratory_companion_migration": "PASS",
+    "check_only_no_writes": "PASS",
+    "idempotent_install_no_rewrites": "PASS",
+    "old_dated_entries_removed": "PASS",
+    "unrelated_entries_configuration_and_startup_preserved": "PASS",
+    "one_current_family_rbf": "PASS",
+    "firmware_runtime_manifest_and_hashes": "PASS",
+    "manual_zip_every_member_hash_and_size": "PASS",
+    "manual_zip_exactly_one_rbf": "PASS",
+    "same_rbf_in_both_packages": "PASS",
+    "local_db_entry_size_and_md5": "PASS",
+    "local_db_no_old_family_entries": "PASS",
+    "four_frozen_support_files_unchanged": "PASS"
+  },
+  "migration": {
+    "historical_distribution_commit": "5286f3bf6e94e53eb659ecf4cb69ca31a53a5dbe",
+    "historical_package_sha256": "f903f75902078070dcfe07bf77a5ecc0902a29a4fd089ae18d77c1247870032c",
+    "removed_rbf_names": [
+      "LLAPI_Laboratory_13_Experimental_20261205.rbf",
+      "LLAPI_Laboratory_20261205.rbf"
+    ]
+  },
+  "rbf": {
+    "path": "_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261208.rbf",
+    "bytes": 3194800,
+    "sha256": "aa060652e63966f49108b51c88b23933fddb59e0381173affdccd2f11c46aca7",
+    "md5": "0ea2f09ce6568c4ec829aee0d5830377"
+  },
+  "packages": [
+    {
+      "path": ".github/Controller-Lab-20261208.zip",
+      "bytes": 3274169,
+      "sha256": "917a2e8cb0481d8c2716b0f4b9f35134b13e3b7cfba2dc3287795ff7ff107413"
+    },
+    {
+      "path": ".github/releases/Controller_Lab_MiSTer_20261208.zip",
+      "bytes": 3282465,
+      "sha256": "4a0249625fab018cf42832c3830967dc5de3d0d211593fd3dea0cf6e774487fa"
+    }
+  ],
+  "source_archive": {
+    "bytes": 669333,
+    "sha256": "e5a5182d73c0446d53652dff6f856179752d37ddefbfdfd6766e528ad739c0f7",
+    "source_files": 121
+  },
+  "timing": {
+    "accepted": true,
+    "worst_slack_ns": {
+      "setup": 0.006,
+      "hold": 0.078,
+      "recovery": 3.76,
+      "removal": 0.517,
+      "minimum pulse width": 1.122
+    },
+    "corners": [
+      "Slow 1100mV 100C Model",
+      "Slow 1100mV -40C Model",
+      "Fast 1100mV 100C Model",
+      "Fast 1100mV -40C Model"
+    ],
+    "report_sha256": "49b8dce1258d88980504715e69e324f90a6073f2d15fa364599d3c3ff807d123"
+  },
+  "package_members": {
+    "distribution": 64,
+    "manual": 66,
+    "simulation": 23
+  },
+  "physical_hardware_validation": "pending",
+  "remote_publication_verified": false,
+  "frozen_support_sha256": {
+    ".github/llapi_tool_package.py": "daf01b1f20e0dbc3773b06b0a1e344d39176d730d6a56f800c16f89b91c6e573",
+    ".github/llapi_tool_package_README.md": "2fcf0258d5c7c4ecad7fd520b76684fd7d5f9d64c2b37b8c96562fbe988df36d",
+    ".github/tests/test_llapi_tool_package.py": "a44fa66321feefe0d9ed58c3e9df76a3ad5798a3d69901c0ecdd50ad9ee75822",
+    ".github/update_distribution.sh": "9820fdf883fd30679e194e3c6348f920e9454666764d21f05063f444ee4e51ad"
+  }
+}
