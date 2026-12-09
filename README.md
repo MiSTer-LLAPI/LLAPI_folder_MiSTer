@@ -1,6 +1,6 @@
 # LLAPI Folder
 
-This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced cores in `_SNAC+LLAPI Enhanced`.
+This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced cores in `_Enhanced SNAC+LLAPI`.
 
 ## Controller Lab 1.1.2
 
@@ -46,7 +46,7 @@ See the [current controller coverage and SNES NTT variants](docs/LLAPI-Controlle
 
 ## Experimental console refresh (LLAPI 1.2)
 
-The reviewed SMS, ColecoVision, Astrocade, Vectrex and GX4000 refresh packages target `_SNAC+LLAPI Enhanced/_Experimental` and retain the existing classic and controller-profile builds.
+The reviewed SMS, ColecoVision, Astrocade, Vectrex and GX4000 refresh packages target `_Enhanced SNAC+LLAPI/_Experimental` and retain the existing classic and controller-profile builds.
 
 | Core | Experimental menu file | Reviewed source and build |
 | --- | --- | --- |
