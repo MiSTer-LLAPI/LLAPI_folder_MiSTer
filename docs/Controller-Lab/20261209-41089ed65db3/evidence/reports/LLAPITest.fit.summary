@@ -1,0 +1,20 @@
+Fitter Status : Successful - Wed Dec  9 10:03:06 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : LLAPITest
+Top-level Entity Name : sys_top
+Family : Cyclone V
+Device : 5CSEBA6U23I7
+Timing Models : Final
+Logic utilization (in ALMs) : 37,338 / 41,910 ( 89 % )
+Total registers : 33002
+Total pins : 145 / 314 ( 46 % )
+Total virtual pins : 0
+Total block memory bits : 4,727,552 / 5,662,720 ( 83 % )
+Total RAM Blocks : 479 / 553 ( 87 % )
+Total DSP Blocks : 36 / 112 ( 32 % )
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 3 / 6 ( 50 % )
+Total DLLs : 0 / 4 ( 0 % )

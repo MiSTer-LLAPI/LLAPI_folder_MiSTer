@@ -1,0 +1,72 @@
+{
+  "repository": "https://github.com/MiSTer-LLAPI/blisSTer_flash",
+  "commit": "dc186e4a736ef28dc7af6c59814260fc1d6555ed",
+  "source_archive": {
+    "path": "reference/upstream-source.tar.gz",
+    "sha256": "710b16b4ee6b9a749b02ca384577d4653cabeb924ee6f4e63631ec4e62a2c943"
+  },
+  "copied_from_upstream": {
+    "host/blisster_updater.py": {
+      "upstream_path": "core/host/blisster_updater.py",
+      "upstream_sha256": "5e4c20fd71687b66fb059cab13b0d88df0da831a49ecd74e40934c049b9c274b"
+    },
+    "install/install.py": {
+      "upstream_path": "core/install/install.py",
+      "upstream_sha256": "3c8f511c2dd13243a056f61df258f49ae5a4726c6ae5c846e2a08ef3b58c3c0e"
+    },
+    "install/start.sh": {
+      "upstream_path": "core/install/start.sh",
+      "upstream_sha256": "3bb8d5094e56e79faacf178dbc46e7281cd9054bd6c16b7fe32fceeba899a493"
+    },
+    "install/llapi_tool_firmware_install.sh": {
+      "upstream_path": "core/install/blisster_updater_install.sh",
+      "upstream_sha256": "1b56e724080c79811fbf2d356bce9cfcacf84432245d401fdb4c0ed6689d7e35"
+    },
+    "package/3.0.034.1.hex": {
+      "upstream_path": "release/3.0.034.1.hex",
+      "upstream_sha256": "9b1069c149c2712a9e0aa020e58f7626224ff352f0e0df49b705a9a84d660a34"
+    },
+    "package/blisSTer_flash": {
+      "upstream_path": "release/blisSTer_flash",
+      "upstream_sha256": "98260024c821b3fe7a08188c9edbe0013b88c52c5f8b39508485f3a9ac4c8b3d"
+    },
+    "reference/FIRMWARE-3.0.034.1.md": {
+      "upstream_path": "release/FIRMWARE-3.0.034.1.md",
+      "upstream_sha256": "725858782ea7574616d3c95e406ace4dd99d11a3fec172e9100a07b872f89725"
+    },
+    "reference/PROTOCOL.md": {
+      "upstream_path": "core/PROTOCOL.md",
+      "upstream_sha256": "1dd8bda7be4fea5f69bd48c68058f38796018c799c872f682fcba367d5460038"
+    },
+    "reference/NOTICE.md": {
+      "upstream_path": "core/NOTICE.md",
+      "upstream_sha256": "3e778fbfebcdc4efad46a67656662b2d159a4bc3d64a19eefcac1d938704ac2f"
+    },
+    "LICENSE": {
+      "upstream_path": "core/LICENSE",
+      "upstream_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "reference/UPSTREAM_LICENSE.txt": {
+      "upstream_path": "License.txt",
+      "upstream_sha256": "76785e3bff01c1a5e6bcb5bde72c27489a9d70468825e762de7eb99065fbc9fc"
+    },
+    "tests/test_host.py": {
+      "upstream_path": "core/tests/test_host.py",
+      "upstream_sha256": "60504d39974514175a0bbecad478fb13928329689cbc6f4fa11521a10e8891b8"
+    },
+    "tests/test_install.py": {
+      "upstream_path": "core/tests/test_install.py",
+      "upstream_sha256": "ebc20b01f1083b5782a33bd7d21e151a2171018644f22f61b1dcc5a6138797a1"
+    }
+  },
+  "modified_for_integration": [
+    "host/blisster_updater.py",
+    "install/install.py",
+    "install/start.sh",
+    "install/llapi_tool_firmware_install.sh",
+    "tests/test_host.py",
+    "tests/test_install.py"
+  ],
+  "firmware_hardware_validated": false,
+  "programmer_rebuilt": false
+}

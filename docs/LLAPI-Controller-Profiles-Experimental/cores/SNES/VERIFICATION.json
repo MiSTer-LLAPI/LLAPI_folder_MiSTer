@@ -1,0 +1,117 @@
+{
+  "source_commit": "b6c987d8ddee81c3188d8ec08baf7f9cd0b07f9f",
+  "source_tree": "ecfa56039e6ec1c4ad40be6bb71283ada265f57b",
+  "run_id": "47191531939",
+  "run_attempt": "1",
+  "build_json_sha256": "f2721cdfbd0554252e78402894903e6e072a2d44bd0d57c3f69f873c483e87af",
+  "source_hashes_verified": 281,
+  "source_verification_mode": "working_tree",
+  "report_hashes_verified": 45,
+  "original_reports_verified": 11,
+  "compiled_settings_changes": [
+    {
+      "path": "SNES.qsf",
+      "source_sha256": "fd4f55d90a77882b77575f97b855cb8104d5c459b4595f791c1e1cfab7bb9a1f",
+      "compiled_sha256": "25131502a782fd613298d01396bea0c2b507d1eaef2bd5fe7008a92908356b79",
+      "diff": [
+        "--- source_before\n",
+        "+++ compiled_setting\n",
+        "@@ -13,7 +13,7 @@\n",
+        " set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top",
+        " set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top",
+        " ",
+        "-set_global_assignment -name LAST_QUARTUS_VERSION \"17.0.2 Lite Edition\"",
+        "+set_global_assignment -name LAST_QUARTUS_VERSION \"20.1.1 Lite Edition\"",
+        " ",
+        " set_global_assignment -name GENERATE_RBF_FILE ON",
+        " set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files"
+      ]
+    }
+  ],
+  "build_outcomes": {
+    "compile_returncode": 0,
+    "compile_success": true,
+    "rbf_generated": true,
+    "five_category_timing_passed": false,
+    "physical_cdc_passed": false,
+    "compile_and_timing_passed": false,
+    "candidate_accepted": false,
+    "stable_accepted": false,
+    "physical_cdc_status": "pending_full_path_all_corner_analysis",
+    "hardware_validation": "pending",
+    "runtime_clock_modes_sta": "pending"
+  },
+  "compiler_error_lines": [],
+  "ignored_preservation_warnings": [],
+  "mailbox_router_duplicate_rows": [],
+  "original_timing_result": {
+    "accepted": false,
+    "report": "/core/llapi-reports/build/original-reports/output_files/SNES.sta.rpt",
+    "required_categories": [
+      "hold",
+      "minimum pulse width",
+      "recovery",
+      "removal",
+      "setup"
+    ],
+    "report_sha256": "4e71069b52f64f2c014581c4b4592eccfde727457c0c366d6e2c3e37f5b9d120",
+    "all_reported_rows": [
+      [
+        "setup",
+        -0.145
+      ],
+      [
+        "hold",
+        0.227
+      ],
+      [
+        "recovery",
+        4.125
+      ],
+      [
+        "removal",
+        0.982
+      ],
+      [
+        "minimum pulse width",
+        1.122
+      ]
+    ],
+    "worst_slack_ns": {
+      "hold": 0.227,
+      "minimum pulse width": 1.122,
+      "recovery": 4.125,
+      "removal": 0.982,
+      "setup": -0.145
+    }
+  },
+  "original_sta_slack_rows": [
+    [
+      "setup",
+      "-0.145"
+    ],
+    [
+      "hold",
+      "0.227"
+    ],
+    [
+      "recovery",
+      "4.125"
+    ],
+    [
+      "removal",
+      "0.982"
+    ],
+    [
+      "minimum pulse width",
+      "1.122"
+    ]
+  ],
+  "original_sta_sha256": "4e71069b52f64f2c014581c4b4592eccfde727457c0c366d6e2c3e37f5b9d120",
+  "rbf": {
+    "name": "SNES.rbf",
+    "bytes": 4456776,
+    "sha256": "866a2ee18171a15e4737233b58766bda1ea18d71960ddafa54307ee7aec912ab",
+    "path": "/workspace/scratch/a7b2f860c4e3/publication_resumed/artifacts/SNES/build-47191531939/experimental/SNES.rbf"
+  }
+}

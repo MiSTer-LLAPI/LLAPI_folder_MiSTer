@@ -1,0 +1,183 @@
+PASS v1.2 reproduces blocked-bus transmission CASE=0 IMMEDIATE=0
+tests/blocked_bus_v13_tb.sv:57: $finish called at 7010150000 (1ps)
+PASS v1.2 reproduces blocked-bus transmission CASE=1 IMMEDIATE=0
+tests/blocked_bus_v13_tb.sv:57: $finish called at 13417790000 (1ps)
+PASS v1.2 reproduces blocked-bus transmission CASE=2 IMMEDIATE=0
+tests/blocked_bus_v13_tb.sv:57: $finish called at 7066970000 (1ps)
+PASS v1.2 reproduces blocked-bus transmission CASE=3 IMMEDIATE=0
+tests/blocked_bus_v13_tb.sv:57: $finish called at 7632430000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=0 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 15855480000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=0 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 7622380000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=1 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 22263120000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=1 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 14030020000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=2 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 9902260000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=2 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 7649320000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=3 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 10569280000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=3 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 14030020000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=4 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 10477760000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=4 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 8224860000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=5 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 10477760000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=5 IMMEDIATE=0 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 7804620000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=0 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 15855480000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=0 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 7622380000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=1 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 9902260000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=1 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 8271640000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=2 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 9902260000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=2 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 7649320000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=3 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 10569280000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=3 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 8383260000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=4 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 10477760000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=4 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 8224860000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=5 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:205: $finish called at 10477760000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=5 IMMEDIATE=1 LATCH=0
+tests/blocked_bus_v13_tb.sv:172: $finish called at 7804620000 (1ps)
+PASS v1.3 blocked-bus timeout, quarantine and fresh-report recovery CASE=4 IMMEDIATE=0 LATCH=1
+tests/blocked_bus_v13_tb.sv:205: $finish called at 10477760000 (1ps)
+PASS v1.3 continuous idle and short-stall recovery CASE=4 IMMEDIATE=0 LATCH=1
+tests/blocked_bus_v13_tb.sv:172: $finish called at 8224860000 (1ps)
+/tmp/tmp.Z9ZICMkp84/legacy.sv:200: warning: A non-blocking assignment should not be used in an always_comb process.
+/tmp/tmp.Z9ZICMkp84/legacy.sv:201: warning: A non-blocking assignment should not be used in an always_comb process.
+/tmp/tmp.Z9ZICMkp84/legacy.sv:203: warning: A non-blocking assignment should not be used in an always_comb process.
+/tmp/tmp.Z9ZICMkp84/legacy.sv:204: warning: A non-blocking assignment should not be used in an always_comb process.
+PASS legacy physical-wire polling, full analog payload and digital controller transition
+tests/legacy_wire_tb.sv:51: $finish called at 14030200000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS Enhanced deterministic reset, physical-wire analog/digital reception and coherent snapshot during controller transition, truncated reply rejection and subsequent recovery
+tests/enhanced_reset_tb.sv:66: $finish called at 27438920000 (1ps)
+PASS stuck lead-in bounded abort, neutral controls, released outputs and complete recovery
+tests/stuck_leadin_tb.sv:85: $finish called at 22594440000 (1ps)
+PASS features: rx_delta=0 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+tests/features_tb.sv:268: $finish called at 132129370000 (1ps)
+PASS features: rx_delta=0 automatic modes=241, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+tests/features_tb.sv:268: $finish called at 125713890000 (1ps)
+PASS features: rx_delta=0 automatic modes=254, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+tests/features_tb.sv:268: $finish called at 125713890000 (1ps)
+PASS features: rx_delta=0 automatic modes=255, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+tests/features_tb.sv:268: $finish called at 125713890000 (1ps)
+PASS features: rx_delta=0 automatic modes=-1, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+tests/features_tb.sv:268: $finish called at 127507690000 (1ps)
+PASS features: rx_delta=0 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+tests/features_tb.sv:268: $finish called at 125713890000 (1ps)
+PASS features: rx_delta=0 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+tests/features_tb.sv:268: $finish called at 104185370000 (1ps)
+PASS pressure faults: all12 truncated replies rejected, ordinary inputs preserved, all13 recovery bytes checked
+tests/features_tb.sv:229: $finish called at 162153760000 (1ps)
+PASS payload faults: LATCH/DATA stalls after opcode/first parameter, one E2 completion, no writes while blocked, neutral inputs, recovery after modeled adapter reset
+tests/features_tb.sv:210: $finish called at 24513720000 (1ps)
+PASS payload resets:9 cancellations across opcode/duration/level, early/middle/late, released outputs, no completion/replay, fresh request after modeled adapter reset
+tests/features_tb.sv:184: $finish called at 135384720000 (1ps)
+PASS type/modes reconnect: one query per connection/type, invalidation on swap, zero bitmap valid, same-type reconnect refresh and mode application
+tests/features_tb.sv:156: $finish called at 53133510000 (1ps)
+PASS features: rx_delta=-2 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+tests/features_tb.sv:268: $finish called at 132244570000 (1ps)
+PASS receive patterns: all256 payload values across22 replies delta=-2
+tests/features_tb.sv:129: $finish called at 149486800000 (1ps)
+PASS features: rx_delta=2 automatic modes=128, pressure, atomic rumble/mode payloads, errors, bounded timeout, recovery, poll fairness
+tests/features_tb.sv:268: $finish called at 132014170000 (1ps)
+PASS receive patterns: all256 payload values across22 replies delta=2
+tests/features_tb.sv:129: $finish called at 149154000000 (1ps)
+PASS stuck lead-in bounded abort, neutral controls, released outputs and complete recovery
+tests/long_wait_tb.sv:85: $finish called at 66594440000 (1ps)
+PASS fault reason timeout/rejected status/receive watchdog and disable clear
+tests/fault_reason_tb.sv:26: $finish called at 220000 (1ps)
+PASS type/modes reconnect: one query per connection/type, invalidation on swap, zero bitmap valid, same-type reconnect refresh and mode application
+tests/equivalence_v021_tb.sv:159: $finish called at 53133510000 (1ps)
+PASS cold boot with ENABLE tied high emits first poll
+tests/cold_start_tb.sv:26: $finish called at 7049770000 (1ps)
+PASS watchdog deadlines, atomic status/command outcomes and single-fault bus recovery
+tests/watchdog_boundary_tb.sv:112: $finish called at 2013690000 (1ps)
+PASS poll overlap AUTO_MODES=1: delayed replies, silent pressure E0, stable inputs and resumed polling
+tests/poll_overlap_tb.sv:134: $finish called at 25656130000 (1ps)
+PASS manual modes: explicit query, direct swap invalidation, no stale D-pad, explicit refresh
+tests/manual_modes_swap_tb.sv:124: $finish called at 33276460000 (1ps)
+PASS poll overlap AUTO_MODES=0: delayed replies, silent pressure E0, stable inputs and resumed polling
+tests/poll_overlap_tb.sv:134: $finish called at 28386270000 (1ps)
+PASS raw commands at USER pins: quick states, 24 TX, 13 RX, request capture, binary data, bounds, protected opcodes, early replies, timeout and resumed polling
+tests/raw_commands_tb.sv:184: $finish called at 48799890000 (1ps)
+PASS RAW_COMMANDS=0 with CMD_RAW=1: extension rejected without wire activity, typed Get Modes returned and applied 0x80, normal polling resumed
+tests/raw_commands_tb.sv:148: $finish called at 14030030000 (1ps)
+PASS complete status followed by physical poll frame after bus turnaround
+tests/immediate_repoll_tb.sv:117: $finish called at 7665440000 (1ps)
+PASS complete status followed by physical poll frame after bus turnaround
+tests/immediate_repoll_tb.sv:117: $finish called at 8940160000 (1ps)
+PASS blocked bus recovered and published a fresh report
+tests/immediate_repoll_tb.sv:92: $finish called at 8690970000 (1ps)
+PASS EXTENDED_ACK=0 first_ACK=200 clocks, press/release/press, unplug, neutral reconnect
+tests/receive_start_tb.sv:122: $finish called at 13110880000 (1ps)
+PASS receive qualification EXPECT_FIX=1 EXTENDED_ACK=0
+tests/receive_start_tb.sv:122: $finish called at 7804320000 (1ps)
+PASS EXTENDED_ACK=1 first_ACK=1310600 clocks, press/release/press, unplug, neutral reconnect
+tests/receive_start_tb.sv:122: $finish called at 39318880000 (1ps)
+PASS receive qualification EXPECT_FIX=1 EXTENDED_ACK=1
+tests/receive_start_tb.sv:122: $finish called at 7804320000 (1ps)
+PASS case=0 early=0
+tests/commands_tb.sv:111: $finish called at 7780720000 (1ps)
+PASS case=0 early=1
+tests/commands_tb.sv:111: $finish called at 7780720000 (1ps)
+PASS case=1 early=0
+tests/commands_tb.sv:111: $finish called at 7780660000 (1ps)
+PASS case=1 early=1
+tests/commands_tb.sv:111: $finish called at 7675620000 (1ps)
+PASS case=2 early=0
+tests/commands_tb.sv:111: $finish called at 7727900000 (1ps)
+PASS case=2 early=1
+tests/commands_tb.sv:111: $finish called at 7675620000 (1ps)
+PASS case=3 early=0
+tests/commands_tb.sv:111: $finish called at 7780660000 (1ps)
+PASS case=3 early=1
+tests/commands_tb.sv:111: $finish called at 7675620000 (1ps)
+PASS Enhanced 1.3 focused bus-guard cases and unchanged 1.2 compatibility regression

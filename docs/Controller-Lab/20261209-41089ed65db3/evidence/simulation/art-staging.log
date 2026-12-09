@@ -1,0 +1,93 @@
+{
+  "project": "Controller Lab",
+  "version": "1.1.1",
+  "source_commit": "41089ed65db38fa9b6977198ce5862eeb06f6c1d",
+  "source_tree": "bdaf087571bb6c8fb93cdb0d084307b8cfb28c55",
+  "source_branch": "controller-lab",
+  "source_dirty": false,
+  "template_commit": "d6324f239f43d3b357ddcd82326e10533e32af6e",
+  "enhanced_driver_sha256": "b03acafd0f92f50ce86f5c838a8c5bf5f6a4474bab43e2cb3181b28a9aadaf02",
+  "quartus_expected": "Version 20.1.1 Build 720",
+  "enhanced_v13_driver_sha256": "8af6ab093840482d04d18b52168b74e864af65341955ec1148254a666fb48b8b",
+  "legacy_driver_sha256": "2406eaefbb70e9b03e830ceafca8411b0c466545cce79f5979837eb50865ab10",
+  "driver_versions": [
+    "legacy-josh",
+    "1.2",
+    "1.3-experimental"
+  ],
+  "controller_art": {
+    "catalogue_sha256": "d9d232185db4a63a581e554668218637e1e600a2e5e519b6ff8e9976bddbba72",
+    "generator_sha256": "96dcafda71d34bc167c94f45192a029ff686b8c8e87a1e6629b80f9ae719ade7",
+    "license_sha256": "330d5251b332912b1853599c948ae4cc7ce8ace8c1b6d90cf0c8da4f417f5e86",
+    "requirements_sha256": "d42e78753225602b339346c99ae464c93a40eb7564bd99bd741cd5284b1df9c0",
+    "rasterizer": {
+      "library": "Pillow",
+      "version": "13.0.0"
+    },
+    "art_count": 84,
+    "sprite_width": 160,
+    "sprite_height": 64,
+    "pixel_bits": 5,
+    "generated_files": {
+      "rtl/controller_art_pixels.mem": {
+        "sha256": "b4758d504d9a9355981e88a330722a261ae6e28b26068b3773c81cf73dad8057",
+        "bytes": 5160960,
+        "words": 860160,
+        "word_bits": 5
+      },
+      "rtl/controller_art_pixels.mif": {
+        "sha256": "7e259b1889843b3a7ea2519d3f266be8be7f9f159a7d2ba79540e6b2b1fb3ace",
+        "bytes": 1587672,
+        "words": 860160,
+        "word_bits": 5
+      },
+      "rtl/controller_art_metadata.hex": {
+        "sha256": "80e764e69814e2ff79932d0eeec93db56271544ce225efbb9965d5a736c75a21",
+        "bytes": 13440,
+        "words": 2688,
+        "word_bits": 16
+      },
+      "rtl/llapi_controller_art_catalog.svh": {
+        "sha256": "ae50403b9307ed28ae3545927c41c3f587d5c89c8127c6d403b8e4a505ec7cb1",
+        "bytes": 361
+      }
+    }
+  },
+  "snac": {
+    "files_qip_sha256": "a96f9a2337a612d9a7d43bd471622183e074fb50d032762ff75ce43622446031",
+    "sources": {
+      "rtl/llapi_snac_bus.sv": {
+        "sha256": "d2a1ff259991a54e1eb316f51a5add0122c51250df45341a19f415c3c13e2516",
+        "bytes": 7987
+      },
+      "rtl/llapi_snac_classic.sv": {
+        "sha256": "391f0b3da7e02b97bbbf5a85257a23996be6acdbf8b5450ed0e85823cc8c45b7",
+        "bytes": 17366
+      },
+      "rtl/llapi_snac_map.sv": {
+        "sha256": "2c15bebe8ec2d43283e91871cd136428cade1536b1d6ae63d51e965554f1d58b",
+        "bytes": 7587
+      },
+      "rtl/llapi_snac_n64.sv": {
+        "sha256": "bf7d41c2d8678c65baea06cacf698b3b6d7ff6bd0d3ebc5f161d3bda397dab37",
+        "bytes": 13880
+      },
+      "rtl/llapi_snac_psx.sv": {
+        "sha256": "6252d469a925b6d7eb3d70a6f48770a09f4b89591694eb82fe2f94d161ff8880",
+        "bytes": 13191
+      }
+    },
+    "experimental": true,
+    "physical_hardware_validated": false
+  },
+  "firmware_updater": {
+    "target": "3.0.034.1",
+    "installed_version": null,
+    "default_mode": "check-only",
+    "physical_flash_validated": false
+  },
+  "experimental": true,
+  "physical_hardware_validated": false,
+  "created_utc": "2026-12-09T08:28:43.219207+00:00",
+  "timing_accepted": false
+}
