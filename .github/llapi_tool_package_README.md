@@ -14,7 +14,7 @@ build, publish, execute firmware, or modify the distribution index.
 | Item | Controller Lab |
 | --- | --- |
 | Channel | `controller_lab` |
-| Manifest | Schema 3, project `Controller Lab`, compiled version `1.1` or `1.1.1` |
+| Manifest | Schema 3, project `Controller Lab`, compiled version `1.1`, `1.1.1` or `1.1.2` |
 | Original CI binary | `Controller_Lab_<commit12>.rbf` |
 | RBF | `Controller_Lab_YYYYMMDD.rbf` |
 | Manual ZIP | `Controller_Lab_MiSTer_YYYYMMDD.zip` |
@@ -24,8 +24,8 @@ build, publish, execute firmware, or modify the distribution index.
 The manifest revision must match the clean compiled `source_identity.json`.
 Packaging copies that exact revision into the manifest and manual-install
 instructions; it does not relabel an older binary as a newer version. Only
-the explicitly supported revisions `1.1` and `1.1.1` are accepted. Existing
-1.1 archives and their original checksums remain valid for verification and
+the explicitly supported revisions `1.1`, `1.1.1` and `1.1.2` are accepted. Existing
+1.1 and 1.1.1 archives and their original checksums remain valid for verification and
 managed upgrades.
 The selected full source commit, binary digest, source inventory and original
 compiler/timing evidence are checked independently; a matching version label
@@ -68,6 +68,17 @@ build and package pass all checks. Update the selector in
 replacement is ready: the periodic workflow assembles `main` from `develop`.
 Creating or checking a candidate package does not update the current RBF
 or `llapidb.json.zip`.
+
+For a second qualified patch on the same date, preserve the earlier package
+and checksum by choosing a fresh output, for example
+`.github/Controller-Lab-1.1.2-20261209.zip`. Keep the required dated manual ZIP
+name in a new directory, such as
+`.github/releases/1.1.2/Controller_Lab_MiSTer_20261209.zip`. Verify the new
+package in a fresh staging directory, as the distribution workflow does;
+the installer still rejects different bytes under an existing same-date RBF
+name. The source-specific evidence directory distinguishes the revisions.
+After publication, verify the catalog hash and the installed binary digest:
+the unchanged dated RBF name alone cannot identify the new patch.
 
 Qualification requires Quartus Lite 20.1.1 Build 720, a clean source tree,
 the pinned MiSTer template, successful compile and timing exit codes, and

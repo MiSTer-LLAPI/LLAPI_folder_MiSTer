@@ -1,0 +1,845 @@
+{
+  "schema_version": 1,
+  "project": "Controller Lab",
+  "version": "1.1.2",
+  "source_commit": "4a637aa818af22f3b36860ca75af7888395932de",
+  "source_tree": "8eba399bab8c26616e4fed7744ce40d457a35e83",
+  "source_dirty": false,
+  "ci": {
+    "repository": "MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced",
+    "run_id": 48278018640,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "4a637aa818af22f3b36860ca75af7888395932de",
+    "url": "https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48278018640",
+    "updated_at": "2026-12-09T10:59:49Z",
+    "jobs": [
+      {
+        "id": 148212791177,
+        "run_id": 48278018640,
+        "workflow_name": "Controller Lab core",
+        "head_branch": "controller-lab",
+        "run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48278018640",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOVeP2aM8AAAAigiu3iQ",
+        "head_sha": "4a637aa818af22f3b36860ca75af7888395932de",
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/jobs/148212791177",
+        "html_url": "https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48278018640/job/148212791177",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-09T10:08:26Z",
+        "started_at": "2026-12-09T10:08:28Z",
+        "completed_at": "2026-12-09T10:26:50Z",
+        "name": "simulation",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T10:08:29Z",
+            "completed_at": "2026-12-09T10:08:32Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-09T10:08:32Z",
+            "completed_at": "2026-12-09T10:08:36Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-09T10:08:36Z",
+            "completed_at": "2026-12-09T10:08:37Z"
+          },
+          {
+            "name": "Install simulator and pinned artwork dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-09T10:08:37Z",
+            "completed_at": "2026-12-09T10:09:00Z"
+          },
+          {
+            "name": "Existing Enhanced 1.2 regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-09T10:09:00Z",
+            "completed_at": "2026-12-09T10:14:25Z"
+          },
+          {
+            "name": "Experimental Enhanced 1.3 regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-09T10:14:25Z",
+            "completed_at": "2026-12-09T10:20:47Z"
+          },
+          {
+            "name": "Standalone diagnostic tests and raster",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-09T10:20:47Z",
+            "completed_at": "2026-12-09T10:26:45Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-09T10:26:45Z",
+            "completed_at": "2026-12-09T10:26:47Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-09T10:26:47Z",
+            "completed_at": "2026-12-09T10:26:47Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-09T10:26:47Z",
+            "completed_at": "2026-12-09T10:26:47Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-09T10:26:47Z",
+            "completed_at": "2026-12-09T10:26:47Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/check-runs/148212791177",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000018882,
+        "runner_name": "GitHub Actions 1000018882",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 148212791716,
+        "run_id": 48278018640,
+        "workflow_name": "Controller Lab core",
+        "head_branch": "controller-lab",
+        "run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48278018640",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOVeP2aM8AAAAigiu5pA",
+        "head_sha": "4a637aa818af22f3b36860ca75af7888395932de",
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/jobs/148212791716",
+        "html_url": "https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48278018640/job/148212791716",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-09T10:08:26Z",
+        "started_at": "2026-12-09T10:08:28Z",
+        "completed_at": "2026-12-09T10:10:35Z",
+        "name": "diagram_synthesis",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T10:08:28Z",
+            "completed_at": "2026-12-09T10:08:29Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-09T10:08:29Z",
+            "completed_at": "2026-12-09T10:08:31Z"
+          },
+          {
+            "name": "Check controller diagram synthesis within three minutes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-09T10:08:31Z",
+            "completed_at": "2026-12-09T10:10:32Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-09T10:10:32Z",
+            "completed_at": "2026-12-09T10:10:33Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-09T10:10:33Z",
+            "completed_at": "2026-12-09T10:10:34Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-09T10:10:34Z",
+            "completed_at": "2026-12-09T10:10:34Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/check-runs/148212791716",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000018883,
+        "runner_name": "GitHub Actions 1000018883",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 148223892283,
+        "run_id": 48278018640,
+        "workflow_name": "Controller Lab core",
+        "head_branch": "controller-lab",
+        "run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48278018640",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOVeP2aM8AAAAigtUbOw",
+        "head_sha": "4a637aa818af22f3b36860ca75af7888395932de",
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/jobs/148223892283",
+        "html_url": "https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48278018640/job/148223892283",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-09T10:26:51Z",
+        "started_at": "2026-12-09T10:26:54Z",
+        "completed_at": "2026-12-09T10:59:48Z",
+        "name": "fpga",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T10:26:55Z",
+            "completed_at": "2026-12-09T10:26:57Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-09T10:26:57Z",
+            "completed_at": "2026-12-09T10:27:03Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-09T10:27:03Z",
+            "completed_at": "2026-12-09T10:27:04Z"
+          },
+          {
+            "name": "Verify isolated Quartus synthesis startup",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-09T10:27:04Z",
+            "completed_at": "2026-12-09T10:28:19Z"
+          },
+          {
+            "name": "Compile with pinned Quartus and require multicorner timing",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-09T10:28:19Z",
+            "completed_at": "2026-12-09T10:59:40Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-09T10:59:40Z",
+            "completed_at": "2026-12-09T10:59:43Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-09T10:59:43Z",
+            "completed_at": "2026-12-09T10:59:44Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-09T10:59:44Z",
+            "completed_at": "2026-12-09T10:59:45Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-09T10:59:45Z",
+            "completed_at": "2026-12-09T10:59:45Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-09T10:59:45Z",
+            "completed_at": "2026-12-09T10:59:45Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/check-runs/148223892283",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000018884,
+        "runner_name": "GitHub Actions 1000018884",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16274453451,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI3NDQ1MzQ1MQ==",
+        "name": "llapi-test-fpga-4a637aa818af22f3b36860ca75af7888395932de",
+        "size_in_bytes": 5745096,
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/artifacts/16274453451",
+        "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/artifacts/16274453451/zip",
+        "expired": false,
+        "digest": "sha256:05b8bafaaef5350744a6d05832364f7768df44bf4442918aee138889977b7712",
+        "created_at": "2026-12-09T10:59:43Z",
+        "updated_at": "2026-12-09T10:59:43Z",
+        "expires_at": "2027-03-09T10:08:25Z",
+        "workflow_run": {
+          "id": 48278018640,
+          "repository_id": 1441003112,
+          "head_repository_id": 1441003112,
+          "head_branch": "controller-lab",
+          "head_sha": "4a637aa818af22f3b36860ca75af7888395932de"
+        }
+      },
+      {
+        "id": 16272350841,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI3MjM1MDg0MQ==",
+        "name": "llapi-test-simulation-4a637aa818af22f3b36860ca75af7888395932de",
+        "size_in_bytes": 47041,
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/artifacts/16272350841",
+        "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/artifacts/16272350841/zip",
+        "expired": false,
+        "digest": "sha256:344ff984157b3528faa40541e432d9b61ef68da50451a6a651fcbd88b6fa12fc",
+        "created_at": "2026-12-09T10:26:47Z",
+        "updated_at": "2026-12-09T10:26:47Z",
+        "expires_at": "2027-03-09T10:08:25Z",
+        "workflow_run": {
+          "id": 48278018640,
+          "repository_id": 1441003112,
+          "head_repository_id": 1441003112,
+          "head_branch": "controller-lab",
+          "head_sha": "4a637aa818af22f3b36860ca75af7888395932de"
+        }
+      }
+    ]
+  },
+  "downloaded_artifacts": {
+    "fpga": {
+      "file": "release/fpga.zip",
+      "artifact_id": 16274453451,
+      "bytes": 5745096,
+      "sha256": "05b8bafaaef5350744a6d05832364f7768df44bf4442918aee138889977b7712",
+      "members": 19,
+      "digest_matches_github": true
+    },
+    "simulation": {
+      "file": "release/simulation.zip",
+      "artifact_id": 16272350841,
+      "bytes": 47041,
+      "sha256": "344ff984157b3528faa40541e432d9b61ef68da50451a6a651fcbd88b6fa12fc",
+      "members": 34,
+      "digest_matches_github": true
+    }
+  },
+  "rbf": {
+    "name": "Controller_Lab_4a637aa818af.rbf",
+    "menu_path": "_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261209.rbf",
+    "bytes": 4312988,
+    "sha256": "82939777ebe6668407aca6ed3a0d9639e6aa73f6a1fddcfdef7618841108caad",
+    "md5": "003ca332c3f9f4e9d014ec5c38cbee75",
+    "receipt_matches": true,
+    "exactly_one_rbf": true
+  },
+  "quartus": {
+    "version": "Quartus Prime Shell\nVersion 20.1.1 Build 720 11/11/2020 SJ Lite Edition\nCopyright (C) 2020  Intel Corporation. All rights reserved.",
+    "compile_exit": 0,
+    "timing_exit": 0,
+    "full_compilation_success": true,
+    "resources": {
+      "Logic utilization (in ALMs)": "37,210 / 41,910 ( 89 % )",
+      "Total registers": "33081",
+      "Total block memory bits": "4,727,552 / 5,662,720 ( 83 % )",
+      "Total RAM Blocks": "479 / 553 ( 87 % )",
+      "Total DSP Blocks": "36 / 112 ( 32 % )"
+    },
+    "critical_warnings": [],
+    "timing_warnings": [
+      "Warning (332174): Ignored filter at sys_top.sdc(60): arc* could not be matched with a clock or keeper File: /repo/build/LLAPITest/sys/sys_top.sdc Line: 60",
+      "Warning (332174): Ignored filter at sys_top.sdc(61): arx* could not be matched with a clock or keeper or register or port or pin or cell or partition File: /repo/build/LLAPITest/sys/sys_top.sdc Line: 61",
+      "Warning (332174): Ignored filter at sys_top.sdc(61): ary* could not be matched with a clock or keeper or register or port or pin or cell or partition File: /repo/build/LLAPITest/sys/sys_top.sdc Line: 61",
+      "Warning (332049): Ignored set_false_path at sys_top.sdc(61): Argument <from> is not an object ID File: /repo/build/LLAPITest/sys/sys_top.sdc Line: 61"
+    ]
+  },
+  "timing": {
+    "independently_reparsed": true,
+    "accepted": true,
+    "original_report_sha256": "a606f13dc84c9c8254ea15884b085b5ae6c422dc8d2eab3aba63e64937f8848d",
+    "summary_matches_original": true,
+    "corners": {
+      "Slow 1100mV 100C Model": {
+        "setup": [
+          0.506,
+          1.303,
+          4.04,
+          5.181,
+          6.899,
+          8.041,
+          22.288
+        ],
+        "hold": [
+          0.241,
+          0.26,
+          0.276,
+          0.335,
+          0.408,
+          0.423,
+          0.446
+        ],
+        "recovery": [
+          4.359,
+          6.658,
+          16.074,
+          16.428
+        ],
+        "removal": [
+          1.154,
+          1.213,
+          1.282,
+          2.032
+        ],
+        "minimum pulse width": [
+          1.122,
+          1.196,
+          1.666,
+          1.93,
+          3.581,
+          4.209,
+          8.562,
+          9.212,
+          9.216,
+          9.73,
+          18.904
+        ]
+      },
+      "Slow 1100mV -40C Model": {
+        "setup": [
+          0.306,
+          1.234,
+          4.103,
+          5.439,
+          6.962,
+          7.857,
+          21.607
+        ],
+        "hold": [
+          0.13,
+          0.204,
+          0.264,
+          0.356,
+          0.403,
+          0.422,
+          0.427
+        ],
+        "recovery": [
+          4.492,
+          6.821,
+          16.217,
+          16.595
+        ],
+        "removal": [
+          1.07,
+          1.169,
+          1.233,
+          1.905
+        ],
+        "minimum pulse width": [
+          1.122,
+          1.196,
+          1.666,
+          1.91,
+          3.57,
+          4.221,
+          8.544,
+          9.325,
+          9.327,
+          9.754,
+          18.891
+        ]
+      },
+      "Fast 1100mV 100C Model": {
+        "setup": [
+          3.16,
+          6.368,
+          7.362,
+          9.446,
+          12.817,
+          13.292,
+          31.056
+        ],
+        "hold": [
+          0.102,
+          0.139,
+          0.143,
+          0.165,
+          0.177,
+          0.182,
+          0.187
+        ],
+        "recovery": [
+          5.305,
+          8.082,
+          17.715,
+          18.103
+        ],
+        "removal": [
+          0.545,
+          0.595,
+          0.625,
+          1.098
+        ],
+        "minimum pulse width": [
+          1.122,
+          1.196,
+          1.666,
+          2.245,
+          3.891,
+          4.576,
+          8.876,
+          9.138,
+          9.142,
+          9.347,
+          19.218
+        ]
+      },
+      "Fast 1100mV -40C Model": {
+        "setup": [
+          3.562,
+          6.966,
+          7.804,
+          11.001,
+          13.83,
+          14.476,
+          32.208
+        ],
+        "hold": [
+          0.081,
+          0.114,
+          0.125,
+          0.126,
+          0.15,
+          0.169,
+          0.173
+        ],
+        "recovery": [
+          5.541,
+          8.42,
+          18.026,
+          18.382
+        ],
+        "removal": [
+          0.47,
+          0.517,
+          0.538,
+          0.884
+        ],
+        "minimum pulse width": [
+          1.122,
+          1.196,
+          1.666,
+          2.253,
+          3.897,
+          4.566,
+          8.885,
+          9.079,
+          9.079,
+          9.274,
+          19.222
+        ]
+      }
+    },
+    "worst_slack_ns": {
+      "setup": 0.306,
+      "hold": 0.081,
+      "recovery": 4.359,
+      "removal": 0.47,
+      "minimum pulse width": 1.122
+    },
+    "errors": []
+  },
+  "sources": {
+    "archive_members": 234,
+    "inventory_entries": 233,
+    "inventory_complete_and_hashes_match": true,
+    "source_receipt_byte_identical": true,
+    "core_files_compared_to_commit": 167,
+    "template_files_compared_to_pin": 58,
+    "template_commit": "d6324f239f43d3b357ddcd82326e10533e32af6e",
+    "byte_mismatches": [],
+    "stager_generated_files_checked": [
+      "BUILD.txt",
+      "LLAPITest.qpf",
+      "LLAPITest.qsf",
+      "sys/pll_q20.qip"
+    ],
+    "tool_generated_files_covered_by_inventory": [
+      "build_id.v",
+      "c5_pin_model_dump.txt",
+      "jtag.cdf"
+    ],
+    "archive_sha256": "f0bf90efdd1324ccc60988bf53461c3f5bac14077c7bd104bb43ce2e62b07f6c"
+  },
+  "original_receipt": {
+    "project": "Controller Lab",
+    "version": "1.1.2",
+    "source_commit": "4a637aa818af22f3b36860ca75af7888395932de",
+    "source_tree": "8eba399bab8c26616e4fed7744ce40d457a35e83",
+    "source_branch": "controller-lab",
+    "source_dirty": false,
+    "template_commit": "d6324f239f43d3b357ddcd82326e10533e32af6e",
+    "enhanced_driver_sha256": "b03acafd0f92f50ce86f5c838a8c5bf5f6a4474bab43e2cb3181b28a9aadaf02",
+    "quartus_expected": "Version 20.1.1 Build 720",
+    "enhanced_v13_driver_sha256": "8af6ab093840482d04d18b52168b74e864af65341955ec1148254a666fb48b8b",
+    "legacy_driver_sha256": "2406eaefbb70e9b03e830ceafca8411b0c466545cce79f5979837eb50865ab10",
+    "driver_versions": [
+      "legacy-josh",
+      "1.2",
+      "1.3-experimental"
+    ],
+    "controller_art": {
+      "catalogue_sha256": "958f6c044c35cfdf9e51e112de418fc861b9e819d3cce2240f6f3bdd53bf02cd",
+      "generator_sha256": "dc6c38169ab563aa7934e7fb917a141fd97a4578a7a166b6068afc27ed5d23a6",
+      "license_sha256": "330d5251b332912b1853599c948ae4cc7ce8ace8c1b6d90cf0c8da4f417f5e86",
+      "requirements_sha256": "d42e78753225602b339346c99ae464c93a40eb7564bd99bd741cd5284b1df9c0",
+      "rasterizer": {
+        "library": "Pillow",
+        "version": "13.0.0"
+      },
+      "art_count": 84,
+      "sprite_width": 160,
+      "sprite_height": 64,
+      "pixel_bits": 5,
+      "generated_files": {
+        "rtl/controller_art_pixels.mem": {
+          "sha256": "4c6a3cc42335ea3e77be96b0d9681036a6a10ea48a57fe5fbafd41e935d10ef4",
+          "bytes": 5160960,
+          "words": 860160,
+          "word_bits": 5
+        },
+        "rtl/controller_art_pixels.mif": {
+          "sha256": "a1e791e7001c99c6ba494342397c8290669d9695b7285f006c86ed54c7f2b5a2",
+          "bytes": 1595473,
+          "words": 860160,
+          "word_bits": 5
+        },
+        "rtl/controller_art_metadata.hex": {
+          "sha256": "80e764e69814e2ff79932d0eeec93db56271544ce225efbb9965d5a736c75a21",
+          "bytes": 13440,
+          "words": 2688,
+          "word_bits": 16
+        },
+        "rtl/llapi_controller_art_catalog.svh": {
+          "sha256": "ae50403b9307ed28ae3545927c41c3f587d5c89c8127c6d403b8e4a505ec7cb1",
+          "bytes": 361
+        }
+      }
+    },
+    "snac": {
+      "files_qip_sha256": "a96f9a2337a612d9a7d43bd471622183e074fb50d032762ff75ce43622446031",
+      "sources": {
+        "rtl/llapi_snac_bus.sv": {
+          "sha256": "d2a1ff259991a54e1eb316f51a5add0122c51250df45341a19f415c3c13e2516",
+          "bytes": 7987
+        },
+        "rtl/llapi_snac_classic.sv": {
+          "sha256": "391f0b3da7e02b97bbbf5a85257a23996be6acdbf8b5450ed0e85823cc8c45b7",
+          "bytes": 17366
+        },
+        "rtl/llapi_snac_map.sv": {
+          "sha256": "2c15bebe8ec2d43283e91871cd136428cade1536b1d6ae63d51e965554f1d58b",
+          "bytes": 7587
+        },
+        "rtl/llapi_snac_n64.sv": {
+          "sha256": "bf7d41c2d8678c65baea06cacf698b3b6d7ff6bd0d3ebc5f161d3bda397dab37",
+          "bytes": 13880
+        },
+        "rtl/llapi_snac_psx.sv": {
+          "sha256": "6252d469a925b6d7eb3d70a6f48770a09f4b89591694eb82fe2f94d161ff8880",
+          "bytes": 13191
+        }
+      },
+      "experimental": true,
+      "physical_hardware_validated": false
+    },
+    "firmware_updater": {
+      "target": "3.0.034.1",
+      "installed_version": null,
+      "default_mode": "check-only",
+      "physical_flash_validated": false
+    },
+    "experimental": true,
+    "physical_hardware_validated": false,
+    "created_utc": "2026-12-09T10:28:19.517805+00:00",
+    "timing_accepted": true,
+    "quartus_actual": "Quartus Prime Shell\nVersion 20.1.1 Build 720 11/11/2020 SJ Lite Edition\nCopyright (C) 2020  Intel Corporation. All rights reserved.",
+    "compile_exit": 0,
+    "timing_exit": 0,
+    "rbf": "Controller_Lab_4a637aa818af.rbf",
+    "rbf_sha256": "82939777ebe6668407aca6ed3a0d9639e6aa73f6a1fddcfdef7618841108caad"
+  },
+  "artwork": {
+    "matches_immutable_source": true,
+    "catalogue_sha256": "958f6c044c35cfdf9e51e112de418fc861b9e819d3cce2240f6f3bdd53bf02cd",
+    "generator_sha256": "dc6c38169ab563aa7934e7fb917a141fd97a4578a7a166b6068afc27ed5d23a6",
+    "art_count": 84,
+    "sprite_dimensions": [
+      160,
+      64
+    ],
+    "pixel_bits": 5,
+    "pixel_words": 860160,
+    "mem_mif_equivalent": true,
+    "generated_files": {
+      "rtl/controller_art_pixels.mem": {
+        "sha256": "4c6a3cc42335ea3e77be96b0d9681036a6a10ea48a57fe5fbafd41e935d10ef4",
+        "words": 860160,
+        "word_bits": 5
+      },
+      "rtl/controller_art_pixels.mif": {
+        "sha256": "a1e791e7001c99c6ba494342397c8290669d9695b7285f006c86ed54c7f2b5a2",
+        "words": 860160,
+        "word_bits": 5
+      },
+      "rtl/controller_art_metadata.hex": {
+        "sha256": "80e764e69814e2ff79932d0eeec93db56271544ce225efbb9965d5a736c75a21",
+        "words": 2688,
+        "word_bits": 16
+      },
+      "rtl/llapi_controller_art_catalog.svh": {
+        "sha256": "ae50403b9307ed28ae3545927c41c3f587d5c89c8127c6d403b8e4a505ec7cb1"
+      }
+    }
+  },
+  "simulation": {
+    "full_ci_suites_confirmed": true,
+    "python_test_counts": [
+      26,
+      37
+    ],
+    "logs": {
+      "diagnostic.log": {
+        "sha256": "a9e47a8003c13cae66c2dfc5e6b79fdb6ad07ec434d75e23a8ee909b79089281",
+        "pass_line_count": 33,
+        "last_pass": "PASS: standalone diagnostic suite and simulated dashboard capture"
+      },
+      "enhanced-regression.log": {
+        "sha256": "0732366114dd9c2b432b44a66c6c7b9c58712c3abac73823ff6b6da43c959887",
+        "pass_line_count": 59,
+        "last_pass": "PASS case=3 early=1"
+      },
+      "enhanced-v13-regression.log": {
+        "sha256": "4ef5c167c792fb9973300053cbc0e418671fe3ee5df6120cc94c8ac96ebfa991",
+        "pass_line_count": 90,
+        "last_pass": "PASS Enhanced 1.3 focused bus-guard cases and unchanged 1.2 compatibility regression"
+      }
+    },
+    "required_diagnostic_gates_present": true,
+    "dashboard_png_sha256": "bd773b5565e505131b4a515617e5cde39242be77b9f8344b0d708cfa62a02275"
+  },
+  "historical_packages_to_preserve": {
+    ".github/Controller-Lab-20261209.zip": {
+      "path": "distribution/.github/Controller-Lab-20261209.zip",
+      "bytes": 5679323,
+      "sha256": "e3b7fde8074edb9e51aaeaf112ba74bea96fb0569b6c8fa8f735229dc40e0473"
+    },
+    ".github/Controller-Lab-20261209.zip.sha256": {
+      "path": "distribution/.github/Controller-Lab-20261209.zip.sha256",
+      "bytes": 94,
+      "sha256": "5cd44863236fbd1660bfff9a18aa7dde49d0a9b837e7a3184f51509dd723ec8a"
+    },
+    ".github/releases/Controller_Lab_MiSTer_20261209.zip": {
+      "path": "distribution/.github/releases/Controller_Lab_MiSTer_20261209.zip",
+      "bytes": 5688728,
+      "sha256": "bf8bdee90380f2fea466e0c5774d929bba5f3c74103e1b5b96a3bb1213c89ac4"
+    },
+    ".github/releases/Controller_Lab_MiSTer_20261209.zip.sha256": {
+      "path": "distribution/.github/releases/Controller_Lab_MiSTer_20261209.zip.sha256",
+      "bytes": 101,
+      "sha256": "8823080d5f732f1f796b28584bea2d44aee387c8d21a1b2d6a4bab1d8a99e2b8"
+    }
+  },
+  "validator": {
+    "script_sha256": "284e9176a6cfb4785ce12c791fcc06df0f68b85484a9c7b14df4fbc7e6e8fa22",
+    "packager_sha256": "78f12cd9d2afd925f6f701b2cb14c3e3596094d192eb84003aabe7fc32abcf7e",
+    "distribution_base_commit": "89ebac11595202aca5f9aa51f2faba0e1a183bcc",
+    "readme_input_sha256": "2e2880ad5b7d9b4b91c15b7d354967cc91e369b5c3a610ae9c88f417165243ee",
+    "source_archive_code_executed": false
+  },
+  "remote_publication_verified": false,
+  "hardware_validation": "pending",
+  "limitations": [
+    "This offline record qualifies the exact downloaded CI artifacts and local packages.",
+    "No network request, remote publication or MiSTer installation is performed by this script.",
+    "Physical adapter/controller operation, motor movement and firmware flashing remain unvalidated."
+  ],
+  "packages": {
+    "updater": {
+      "path": "release/qualified-v2/distribution-patch/.github/Controller-Lab-1.1.2-20261209.zip",
+      "bytes": 6154760,
+      "sha256": "ce0446e2880cde3737bee46883e9a3bda26337d0156c71ceec76e1e4962c0e8c"
+    },
+    "manual": {
+      "path": "release/qualified-v2/distribution-patch/.github/releases/1.1.2/Controller_Lab_MiSTer_20261209.zip",
+      "bytes": 6164174,
+      "sha256": "3987e604c06bcc1bdbab192849b77aa57e57ab9f2ec0dd0e59e535b97cabd7f7"
+    },
+    "updater_repo_path": ".github/Controller-Lab-1.1.2-20261209.zip",
+    "manual_repo_path": ".github/releases/1.1.2/Controller_Lab_MiSTer_20261209.zip",
+    "fresh_staging": {
+      "check_only_no_writes": true,
+      "idempotent": true,
+      "files": 75,
+      "exact_source_receipt": true
+    },
+    "manual_manifest_complete": true,
+    "same_rbf_in_both": true
+  },
+  "result": "PASS",
+  "accepted_for_packaging": true,
+  "checked_at_utc": "2026-12-09T11:17:17.522868+00:00"
+}
