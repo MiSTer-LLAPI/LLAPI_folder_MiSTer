@@ -1,13 +1,17 @@
 # Controller Lab 1.1.1 — 9 December 2026
 
-**Qualified build and packages prepared for publication.** Simulation, diagram
+**Published in Update All.** Simulation, diagram
 synthesis and the complete FPGA build passed in
 [CI run 48258382272](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48258382272)
 for source
 [`41089ed65db38fa9b6977198ce5862eeb06f6c1d`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/41089ed65db38fa9b6977198ce5862eeb06f6c1d).
 The original compiler and multicorner timing evidence qualified these exact
-bytes. These preparation notes do not assert that the Update All catalogue has
-already been published. Physical hardware validation remains pending.
+bytes. [Distribution run 48270226441](https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/actions/runs/48270226441)
+completed successfully on **9 December 2026 at 09:26:43 Lisbon time (UTC)**.
+Read-only remote verification finished at **09:27:19**, with **23/23 checks
+passed**: the active catalogue contains only the new Controller Lab entry,
+its pinned-commit RBF matches the qualified binary, and the published manual
+ZIP matches its recorded hash. Physical hardware validation remains pending.
 
 ## What changed
 
