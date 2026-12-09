@@ -5,16 +5,19 @@ This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced 
 ## Controller Lab 1.1.1 — candidate
 
 **DRAFT — PENDING_BUILD_QUALIFICATION.** The integrated candidate is
-[`ac356f39b7ea`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260)
-with [CI run 48196805034](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48196805034)
-in progress. It adds only `max_depth=2048` to the pixel ROM's synthesis
-attributes, preserving every atlas byte and the renderer behavior. Diagram
-synthesis and Enhanced 1.2/1.3 regressions passed; standalone/raster checks
-are still running and the full FPGA job has not started. The previous
-`360b662` candidate failed capacity checks and produced no RBF. An isolated
-ROM comparison measured 525 to 420 M10K blocks, with an ALM tradeoff and a
-physical-pin limitation; it does not qualify the core. Fit/timing, package
-qualification and publication remain pending. The
+[`1369827e4da7`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/1369827e4da73959dff4f0b618a9ba73661ca06d)
+with [CI run 48204574922](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48204574922)
+in progress, started on 9 December at 01:24:31 UTC. Three added build-script
+lines set `SYNTH_RESOURCE_AWARE_INFERENCE_FOR_BLOCK_RAM OFF`, retaining the
+native 2048 × 5 atlas layout, RTL and assets. This attempts to recover the
+automatic screen-buffer RAM implementation; the complete build must confirm it.
+The preceding `ac356f` build passed simulation but failed the Fitter: its atlas
+used 420 M10K and total mapped RAM was 468, yet OSD/other automatic memories
+remained in logic. Its 211% failed-fit ALM summary is not valid core occupancy.
+No new RBF is available. Simulation, fit/timing, package qualification and
+publication for the current source remain pending. Isolated diagram synthesis
+passed at 01:26:27 UTC; at 01:27:52 UTC the complete simulation was still running
+the Enhanced 1.2 regression, with FPGA compilation waiting for it. The
 [release draft](.github/releases/Controller-Lab-1.1.1-20261209.md) records the
 exact source and evidence still required. **The published installation packages
 remain the qualified 1.1 release of 8 December 2026.** Earlier cancelled candidates are historical
@@ -43,8 +46,8 @@ the default. The application and OSD retain the **Controller Lab** name.
   Atari 2600/7800, PlayStation and Nintendo 64. Each selection chooses its
   illustration and labels. The selected reader and adapter determine native
   port capacity; incompatible selections release USER outputs and show
-  unavailable panels. The [SNAC guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/SNAC.md)
-  and [adapter guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/ADAPTERS.md)
+  unavailable panels. The [SNAC guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/SNAC.md)
+  and [adapter guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/ADAPTERS.md)
   specify wiring and capacity. Selecting a picture does not detect a physical
   controller or certify an adapter.
 - **Classic 1P** explicitly selects a single-port classic SNAC adapter,
@@ -90,8 +93,8 @@ git history. Update All removes obsolete files it manages when the Downloader's
 `allow_delete` setting permits RBF deletion; manually copied older binaries need
 removal from Utilities. Other cores and settings are preserved.
 
-See the [Portuguese user guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/README.pt.md),
-[revision notes and simulated screen previews](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/REVISION-1.1.1.md)
+See the [Portuguese user guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/README.pt.md),
+[revision notes and simulated screen previews](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/REVISION-1.1.1.md)
 and [distribution package contract](.github/llapi_tool_package_README.md).
 Physical MiSTer, adapter, controller, rumble and firmware-programming validation
 remains pending. Native SNAC is experimental. This revision retains the

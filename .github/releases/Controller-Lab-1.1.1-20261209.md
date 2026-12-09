@@ -3,12 +3,15 @@
 **DRAFT — `PENDING_BUILD_QUALIFICATION`.** This record describes the integrated
 candidate with the revised schema-2 artwork, MIF initialization and adapter
 capacity controls, including the explicit Classic 1P selection. Its candidate
-source is `ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`, with CI run `48196805034`
-in progress. It adds only the pixel-ROM `max_depth=2048` synthesis attribute;
-atlas data and renderer behavior are preserved. Diagram synthesis and Enhanced
-1.2/1.3 passed; standalone/raster checks are running and the full FPGA job has
-not started. No new RBF or replacement package is available. The current
-distribution remains **Controller Lab 1.1**.
+source is `1369827e4da73959dff4f0b618a9ba73661ca06d`, with CI run `48204574922`
+in progress since 9 December at 01:24:31 UTC. Three added `build.py` lines set
+`SYNTH_RESOURCE_AWARE_INFERENCE_FOR_BLOCK_RAM OFF`, retaining the native
+2048 × 5 atlas layout, RTL and assets. This attempts to recover automatic
+screen-buffer RAM inference; current CI must establish the result. No new RBF
+or replacement package is available. The distribution remains **Controller Lab 1.1**.
+Isolated diagram synthesis passed at 01:26:27 UTC; at 01:27:52 UTC the complete
+simulation was still running the Enhanced 1.2 regression, with FPGA compilation
+waiting for it. These are the latest verified milestones on 9 December.
 Complete the pending fields from the exact final source's original CI artefacts,
 then perform the local package and remote publication checks before replacing
 either download. Physical MiSTer, adapter, controller, rumble and
@@ -20,19 +23,19 @@ firmware-programming tests remain separate and pending.
 | --- | --- |
 | Application / OSD | Controller Lab 1.1.1 |
 | Source repository | [MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced) |
-| Candidate source commit | [`ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260) |
-| Candidate source tree | `ac257e57da40e7a86b2317d505c8beda2e92746f` |
+| Candidate source commit | [`1369827e4da73959dff4f0b618a9ba73661ca06d`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/1369827e4da73959dff4f0b618a9ba73661ca06d) |
+| Candidate source tree | `8435cc2b124d343230e9a90beba2485921190d7f` |
 | Source branch | `controller-lab` |
-| Candidate CI run | [48196805034](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48196805034) — in progress; qualification pending |
-| Isolated diagram synthesis job | `147938618014` — **PASS** |
-| Complete simulation job | `147938617614` — in progress; Enhanced 1.2 **PASS** at 00:37:53 UTC and Enhanced 1.3 **PASS** at 00:44:18 UTC on 9 December; standalone/raster still running |
+| Candidate CI run | [48204574922](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48204574922) — in progress; started 9 December 2026 at 01:24:31 UTC; qualification pending |
+| Isolated diagram synthesis job | `147965091923` — **PASS**, completed 01:26:27 UTC on 9 December |
+| Complete simulation job | `147965091403` — result pending; still running Enhanced 1.2 at 01:27:52 UTC |
 | Full FPGA job | `PENDING_FINAL_FPGA_JOB` — not started; complete synthesis, Fitter and timing still required |
 | Planned distribution channel | `controller_lab`; schema 3; project `Controller Lab`; version `1.1.1` |
 | Planned menu RBF | `_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261209.rbf` |
-| Expected original CI binary | `Controller_Lab_ac356f39b7ea.rbf` |
+| Expected original CI binary | `Controller_Lab_1369827e4da7.rbf` |
 | Planned distribution archive | `.github/Controller-Lab-20261209.zip` |
 | Planned manual SD-root archive | `.github/releases/Controller_Lab_MiSTer_20261209.zip` |
-| Planned evidence directory | `docs/Controller-Lab/20261209-ac356f39b7ea/` |
+| Planned evidence directory | `docs/Controller-Lab/20261209-1369827e4da7/` |
 | Expected source archive | `LLAPITest-sources.tar.gz` |
 
 The previously qualified 1.1 downloads remain
@@ -361,6 +364,43 @@ Both fits used **27 physical pins**, with the same configuration. This preserves
 the measured ROM-packing comparison but does not demonstrate virtual-pin execution
 or qualify whole-core fit, recovered OSD memories, timing, hardware or an RBF.
 
+### Full-core depth candidate and memory-inference attempt
+
+Source `ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`,
+[run 48196805034](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48196805034),
+passed isolated decoder job `147938618014` and complete simulation job
+`147938617614` (finished 9 December at 00:50:22 UTC). FPGA job `147948130915`
+failed at **01:17:22 UTC**, compile exit `3`, with **90,068 combinational nodes
+against 83,820 available**. Analysis and synthesis completed, and the atlas
+actually used **420 M10K**, with **468 mapped M10K total**. The earlier RAM
+placement error `170040` was absent, but OSD and other affected automatic RAMs
+still had no block-memory implementation. There was no STA report or RBF.
+The failed summary's **211% ALM demand is not occupancy of a completed core**.
+
+| Original ac356f ZIP | Artefact ID | Bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| Decoder synthesis | `16232893372` | `513680` | `591e06f43eedda35d2a6f35397b3c273069312dc0d6ffcc089fd28dde8884561` |
+| Complete simulation | `16235846986` | `47480` | `d52a05b3b857aeb33ddc5426d48d5e5f72049bbde4f5f45f433547ff42f7b442` |
+| Failed FPGA build | `16235884661` | `2722897` | `279a52b983313fb3e76c16eef14f81a8beacb5a29bb17467d1ea8c83fc466f03` |
+
+GitHub sizes/digests and ZIP CRCs were verified. The original map-report SHA-256
+is `948a4a67ffe77f204564f46a68ebc910c50f148b59cdfceda6f605a65635b4c7`; the failed
+fit-report SHA-256 is `ea4c5961ac82e5d19d46edf7be46ad936dad4aacbe924c1d32a27191cbf897b5`.
+
+The current source `1369827` retains the successful ROM-depth constraint and
+adds `set_global_assignment -name SYNTH_RESOURCE_AWARE_INFERENCE_FOR_BLOCK_RAM OFF`
+to the staged QSF. Normal minimum-size and automatic-inference options stay
+unchanged. This targets early resource-budget suppression of RAM inference;
+the new whole-core fit must confirm actual screen-buffer recovery and timing.
+
+A focused staging/archive check passed on local source
+`9cf60cb029139ff6408c59f5c1bbecc011519aca`. Its `build.py` is byte-identical to
+the published candidate, SHA-256
+`cca742618e9d84da1e1c7cc5338b5eb842fe128d2fa233e58d8e78089febe6d8`.
+That check preserved all RTL/SDC/QIP bytes and the pinned system files; it made
+no Quartus or timing claim. The published source adds only three generic-date
+README edits to that local tree. Its own CI results remain required.
+
 ## Qualification evidence — pending
 
 The final source suite must include both Enhanced driver regressions,
@@ -370,8 +410,8 @@ capacity including NES/SNES dual-to-Classic-1P transitions, independent USB,
 unavailable-panel actions and the firmware target
 gate. The final source's RTL raster and exact staging receipt must accompany
 the original simulation logs. Earlier passes recorded above do not establish
-the result for the current Classic 1P source with the ROM-depth attribute,
-`ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`.
+the result for the current memory-inference source,
+`1369827e4da73959dff4f0b618a9ba73661ca06d`.
 
 The prepared local qualifier independently checks schema-2 catalogue bindings,
 metadata and all MEM/MIF words, reparses the original STA report, and verifies
@@ -382,10 +422,10 @@ RBF and matching original ZIPs are available. See the
 
 | Check | Result to fill from current original artefacts |
 | --- | --- |
-| Exact integrated source | `ac356f39b7ea2d9a7a56edea4c424dbb2bec4260` |
-| Candidate CI run and required job conclusions | `48196805034`; diagram **PASS**, simulation in progress, FPGA not started; `PENDING_FINAL_JOB_RESULTS` |
-| Isolated diagram synthesis for final source | **PASS**, job `147938618014` |
-| Complete simulation result for final source | Enhanced 1.2/1.3 **PASS**; standalone/raster in progress in job `147938617614`; `PENDING_FINAL_SIMULATION_RESULT` |
+| Exact integrated source | `1369827e4da73959dff4f0b618a9ba73661ca06d` |
+| Candidate CI run and required job conclusions | `48204574922` in progress; `PENDING_FINAL_JOB_RESULTS` |
+| Isolated diagram synthesis for final source | Job `147965091923`; **PASS** at 01:26:27 UTC; original artefact verification pending |
+| Complete simulation result for final source | Job `147965091403`; Enhanced 1.2 still running at 01:27:52 UTC; `PENDING_FINAL_SIMULATION_RESULT` |
 | Schema-2 atlas, complete MEM/MIF equality and metadata receipt | `PENDING_FINAL_ATLAS_QUALIFICATION` |
 | Adapter capacity, USB independence, shaded panels and firmware gate | `PENDING_FINAL_SIMULATION_RESULT` for the current source |
 | FPGA job / compile / timing exits | Not started; `PENDING_FPGA_RESULT` |
@@ -435,23 +475,23 @@ binaries require manual cleanup; unrelated cores and settings stay unchanged.
 ## Guides and visual evidence
 
 The following guides and images are pinned to the current integrated source
-`ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`, including the explicit Classic 1P
+`1369827e4da73959dff4f0b618a9ba73661ca06d`, including the explicit Classic 1P
 selection. Captures demonstrate the renderer with synthetic inputs; final
 build and hardware qualification remain separate.
 
 | Guide or image | Final source path |
 | --- | --- |
-| Portuguese user guide | [README.pt.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/README.pt.md) |
-| Revision notes and RTL raster captures | [docs/REVISION-1.1.1.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/REVISION-1.1.1.md) |
-| Adapter capacity, GPA 1P and firmware boundary | [docs/ADAPTERS.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/ADAPTERS.md) |
-| Native SNAC coverage and wiring | [docs/SNAC.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/SNAC.md) |
-| Classic pinouts and timing reference | [docs/SNAC_CLASSIC_REFERENCE.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/SNAC_CLASSIC_REFERENCE.md) |
-| Schema-2 artwork and binding-preservation notes | [docs/CONTROLLER_ART_VISUAL_DEVELOPMENT.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/CONTROLLER_ART_VISUAL_DEVELOPMENT.md) |
-| Original artwork gallery | [docs/controller-art-gallery.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/controller-art-gallery.png) |
-| GPA 1P screen with unavailable P2 shaded | [docs/controller-lab-1.1.1-gpa-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/controller-lab-1.1.1-gpa-1p.png) |
-| SNAC Classic 1P screen with unavailable P2 shaded | [docs/controller-lab-1.1.1-snac-classic-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/controller-lab-1.1.1-snac-classic-1p.png) |
-| Explicit Classic 1P OSD selection | [docs/osd-snac-classic-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/osd-snac-classic-1p.png) |
-| OSD previews and provenance | [docs/OSD_PREVIEWS.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/OSD_PREVIEWS.md) |
+| Portuguese user guide | [README.pt.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/README.pt.md) |
+| Revision notes and RTL raster captures | [docs/REVISION-1.1.1.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/REVISION-1.1.1.md) |
+| Adapter capacity, GPA 1P and firmware boundary | [docs/ADAPTERS.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/ADAPTERS.md) |
+| Native SNAC coverage and wiring | [docs/SNAC.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/SNAC.md) |
+| Classic pinouts and timing reference | [docs/SNAC_CLASSIC_REFERENCE.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/SNAC_CLASSIC_REFERENCE.md) |
+| Schema-2 artwork and binding-preservation notes | [docs/CONTROLLER_ART_VISUAL_DEVELOPMENT.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/CONTROLLER_ART_VISUAL_DEVELOPMENT.md) |
+| Original artwork gallery | [docs/controller-art-gallery.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/controller-art-gallery.png) |
+| GPA 1P screen with unavailable P2 shaded | [docs/controller-lab-1.1.1-gpa-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/controller-lab-1.1.1-gpa-1p.png) |
+| SNAC Classic 1P screen with unavailable P2 shaded | [docs/controller-lab-1.1.1-snac-classic-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/controller-lab-1.1.1-snac-classic-1p.png) |
+| Explicit Classic 1P OSD selection | [docs/osd-snac-classic-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/osd-snac-classic-1p.png) |
+| OSD previews and provenance | [docs/OSD_PREVIEWS.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/1369827e4da73959dff4f0b618a9ba73661ca06d/Utilities/LLAPI-Tool/docs/OSD_PREVIEWS.md) |
 
 Dashboard captures use the RTL renderer with synthetic inputs. OSD previews
 combine source menu strings and Main's font with those rasters. They do not

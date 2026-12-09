@@ -3,15 +3,19 @@
 **Preparation only — `PENDING_BUILD_QUALIFICATION`.** The published packages
 remain the qualified **1.1** release dated **20261208**. This document describes the prepared 1.1.1
 package gate and independent local qualifier for the integrated candidate.
-Its candidate source is `ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`, tree
-`ac257e57da40e7a86b2317d505c8beda2e92746f`, with run `48196805034` in progress.
-The only functional source change adds `max_depth=2048` to the pixel ROM's
-synthesis attributes. Diagram synthesis and Enhanced 1.2/1.3 passed;
-standalone/raster checks remain running and FPGA compilation has not started.
-The previous `360b662` candidate/run `48189170673` failed Fitter capacity and
-produced no RBF. The isolated 525-to-420 M10K comparison is diagnostic evidence,
-not core qualification; see the [release record](releases/Controller-Lab-1.1.1-20261209.md#isolated-rom-depth-comparison).
-Fit/timing, original artefact checks and package qualification remain pending.
+Its candidate source is `1369827e4da73959dff4f0b618a9ba73661ca06d`, tree
+`8435cc2b124d343230e9a90beba2485921190d7f`, with run `48204574922` in progress
+since 9 December at 01:24:31 UTC. Three added build-script lines set
+`SYNTH_RESOURCE_AWARE_INFERENCE_FOR_BLOCK_RAM OFF`; the native 2048 × 5 atlas,
+RTL, assets and existing size/inference rules remain unchanged. Screen-buffer
+RAM recovery must be confirmed by the complete build. Previous source `ac356f`
+passed simulation but failed Fitter capacity at 01:17:22 UTC, despite its
+420-block atlas and 468 mapped M10K total; OSD/other automatic RAMs stayed in logic.
+No RBF was produced. See the [release record](releases/Controller-Lab-1.1.1-20261209.md#full-core-depth-candidate-and-memory-inference-attempt)
+for archived evidence. Current simulation, fit/timing, original artefact checks
+and package qualification remain pending. Isolated diagram synthesis passed
+at 01:26:27 UTC; at 01:27:52 UTC the complete simulation was still running the
+Enhanced 1.2 regression, with FPGA compilation waiting for it.
 
 The active catalog contains one **Controller Lab** core in
 `_SNAC+LLAPI Enhanced/_Utilities/`. Legacy + Josh, Enhanced 1.2 and
@@ -108,8 +112,8 @@ need SNAC sources or a SNAC receipt.
 ## Prepare a qualified release
 
 Use the completed CI artifact directory from the exact final `controller-lab`
-source commit. The source/run identities below name the current `max_depth=2048`
-candidate, including Classic 1P. It has no RBF available yet. Use these commands
+source commit. The source/run identities below name the current memory-inference
+candidate, retaining `max_depth=2048` and Classic 1P. It has no RBF available yet. Use these commands
 only after its complete simulation, FPGA build and timing pass and the original
 artefacts have been verified.
 These commands are a preparation recipe, not a recorded release qualification.
@@ -119,7 +123,7 @@ checksums remain intact while the candidate is verified:
 ```bash
 LLAPI_TOOL_FINAL_ARTIFACTS=/path/to/final/ci/artifacts
 # Final integrated source; use its matching original CI artefacts.
-LLAPI_TOOL_FINAL_SOURCE=ac356f39b7ea2d9a7a56edea4c424dbb2bec4260
+LLAPI_TOOL_FINAL_SOURCE=1369827e4da73959dff4f0b618a9ba73661ca06d
 LLAPI_TOOL_RELEASE_STAGE=/path/to/new/controller-lab-1.1.1
 
 python3 .github/llapi_tool_package.py package \
@@ -159,7 +163,7 @@ supports the initialization change: the a555 video context passed Analysis &
 Synthesis in 2 min 40 s with the correct 860,160 × 5-bit ROM. It did not run
 Fitter or STA, did not contain the final artwork/adapter integration and did not
 produce a release RBF. It cannot qualify the final integrated source or replace
-the required complete results from run `48196805034`.
+the required complete results from run `48204574922`.
 
 ## Firmware companion
 
@@ -327,7 +331,7 @@ overwrite a report, including a previous failure report.
 
 ```bash
 # Final integrated source run; qualification requires its completed artefacts.
-LLAPI_TOOL_FINAL_CI_RUN=48196805034
+LLAPI_TOOL_FINAL_CI_RUN=48204574922
 
 python3 .github/qualify_controller_lab.py \
   --source "$LLAPI_TOOL_FINAL_SOURCE" \
