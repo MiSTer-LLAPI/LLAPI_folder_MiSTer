@@ -3,11 +3,15 @@
 **Preparation only — `PENDING_BUILD_QUALIFICATION`.** The published packages
 remain the qualified **1.1** release dated **20261208**. This document describes the prepared 1.1.1
 package gate and independent local qualifier for the integrated candidate.
-Its final source is `360b662de3e1e4d8362f27233e0605efffa17142`, including the
-explicit Classic 1P selection, with run `48189170673` in progress when this draft
-was updated. Isolated diagram synthesis and complete simulation passed; the
-FPGA job has started. Full compilation, fit/timing, original artefact digest
-checks and package qualification remain pending before publication.
+Its candidate source is `ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`, tree
+`ac257e57da40e7a86b2317d505c8beda2e92746f`, with run `48196805034` in progress.
+The only functional source change adds `max_depth=2048` to the pixel ROM's
+synthesis attributes. Diagram synthesis and Enhanced 1.2/1.3 passed;
+standalone/raster checks remain running and FPGA compilation has not started.
+The previous `360b662` candidate/run `48189170673` failed Fitter capacity and
+produced no RBF. The isolated 525-to-420 M10K comparison is diagnostic evidence,
+not core qualification; see the [release record](releases/Controller-Lab-1.1.1-20261209.md#isolated-rom-depth-comparison).
+Fit/timing, original artefact checks and package qualification remain pending.
 
 The active catalog contains one **Controller Lab** core in
 `_SNAC+LLAPI Enhanced/_Utilities/`. Legacy + Josh, Enhanced 1.2 and
@@ -104,9 +108,10 @@ need SNAC sources or a SNAC receipt.
 ## Prepare a qualified release
 
 Use the completed CI artifact directory from the exact final `controller-lab`
-source commit. The source/run identities below name the final integrated
-candidate, including Classic 1P. The artefact paths remain placeholders until
-its run completes and the original downloads are verified.
+source commit. The source/run identities below name the current `max_depth=2048`
+candidate, including Classic 1P. It has no RBF available yet. Use these commands
+only after its complete simulation, FPGA build and timing pass and the original
+artefacts have been verified.
 These commands are a preparation recipe, not a recorded release qualification.
 Choose a new release staging directory so the current published ZIPs and
 checksums remain intact while the candidate is verified:
@@ -114,7 +119,7 @@ checksums remain intact while the candidate is verified:
 ```bash
 LLAPI_TOOL_FINAL_ARTIFACTS=/path/to/final/ci/artifacts
 # Final integrated source; use its matching original CI artefacts.
-LLAPI_TOOL_FINAL_SOURCE=360b662de3e1e4d8362f27233e0605efffa17142
+LLAPI_TOOL_FINAL_SOURCE=ac356f39b7ea2d9a7a56edea4c424dbb2bec4260
 LLAPI_TOOL_RELEASE_STAGE=/path/to/new/controller-lab-1.1.1
 
 python3 .github/llapi_tool_package.py package \
@@ -154,7 +159,7 @@ supports the initialization change: the a555 video context passed Analysis &
 Synthesis in 2 min 40 s with the correct 860,160 × 5-bit ROM. It did not run
 Fitter or STA, did not contain the final artwork/adapter integration and did not
 produce a release RBF. It cannot qualify the final integrated source or replace
-the required complete results from run `48189170673`.
+the required complete results from run `48196805034`.
 
 ## Firmware companion
 
@@ -322,7 +327,7 @@ overwrite a report, including a previous failure report.
 
 ```bash
 # Final integrated source run; qualification requires its completed artefacts.
-LLAPI_TOOL_FINAL_CI_RUN=48189170673
+LLAPI_TOOL_FINAL_CI_RUN=48196805034
 
 python3 .github/qualify_controller_lab.py \
   --source "$LLAPI_TOOL_FINAL_SOURCE" \

@@ -2,11 +2,13 @@
 
 **DRAFT — `PENDING_BUILD_QUALIFICATION`.** This record describes the integrated
 candidate with the revised schema-2 artwork, MIF initialization and adapter
-capacity controls, including the explicit Classic 1P selection. Its final
-source is `360b662de3e1e4d8362f27233e0605efffa17142`, with CI run `48189170673`
-in progress when this draft was updated. Isolated diagram synthesis and complete
-simulation passed; the FPGA job has started. No replacement RBF or installation
-package is qualified or published. The current distribution remains **Controller Lab 1.1**.
+capacity controls, including the explicit Classic 1P selection. Its candidate
+source is `ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`, with CI run `48196805034`
+in progress. It adds only the pixel-ROM `max_depth=2048` synthesis attribute;
+atlas data and renderer behavior are preserved. Diagram synthesis and Enhanced
+1.2/1.3 passed; standalone/raster checks are running and the full FPGA job has
+not started. No new RBF or replacement package is available. The current
+distribution remains **Controller Lab 1.1**.
 Complete the pending fields from the exact final source's original CI artefacts,
 then perform the local package and remote publication checks before replacing
 either download. Physical MiSTer, adapter, controller, rumble and
@@ -18,18 +20,19 @@ firmware-programming tests remain separate and pending.
 | --- | --- |
 | Application / OSD | Controller Lab 1.1.1 |
 | Source repository | [MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced) |
-| Final integrated source commit | [`360b662de3e1e4d8362f27233e0605efffa17142`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/360b662de3e1e4d8362f27233e0605efffa17142) |
+| Candidate source commit | [`ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260) |
+| Candidate source tree | `ac257e57da40e7a86b2317d505c8beda2e92746f` |
 | Source branch | `controller-lab` |
-| Final candidate CI run | [48189170673](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48189170673) — in progress; qualification pending |
-| Isolated diagram synthesis job | `147912318585` — **PASS** |
-| Complete simulation job | `147912317799` — **PASS**, completed 9 December 2026 at 00:00:48 UTC |
-| Full FPGA job | `147922177691` — in progress; preflight started 9 December 2026 at 00:00:50 UTC; complete synthesis, Fitter and timing still pending |
+| Candidate CI run | [48196805034](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48196805034) — in progress; qualification pending |
+| Isolated diagram synthesis job | `147938618014` — **PASS** |
+| Complete simulation job | `147938617614` — in progress; Enhanced 1.2 **PASS** at 00:37:53 UTC and Enhanced 1.3 **PASS** at 00:44:18 UTC on 9 December; standalone/raster still running |
+| Full FPGA job | `PENDING_FINAL_FPGA_JOB` — not started; complete synthesis, Fitter and timing still required |
 | Planned distribution channel | `controller_lab`; schema 3; project `Controller Lab`; version `1.1.1` |
 | Planned menu RBF | `_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261209.rbf` |
-| Expected original CI binary | `Controller_Lab_360b662de3e1.rbf` |
+| Expected original CI binary | `Controller_Lab_ac356f39b7ea.rbf` |
 | Planned distribution archive | `.github/Controller-Lab-20261209.zip` |
 | Planned manual SD-root archive | `.github/releases/Controller_Lab_MiSTer_20261209.zip` |
-| Planned evidence directory | `docs/Controller-Lab/20261209-360b662de3e1/` |
+| Planned evidence directory | `docs/Controller-Lab/20261209-ac356f39b7ea/` |
 | Expected source archive | `LLAPITest-sources.tar.gz` |
 
 The previously qualified 1.1 downloads remain
@@ -310,8 +313,53 @@ the integrated core. No Fitter, STA or RBF was produced by this probe.
 | Initialization equivalence | All 860,160 MEM/MIF values identical; unchanged a555 RTL raster byte-identical |
 
 This establishes a completed synthesis result for the minimal initialization
-change. The final integrated source's simulation result is recorded below;
-its complete FPGA build remains pending.
+change. It did not qualify the complete core; the subsequent capacity failure
+and the current candidate are recorded below.
+
+### Previous integrated candidate capacity failure
+
+Source `360b662de3e1e4d8362f27233e0605efffa17142`,
+[run 48189170673](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48189170673),
+passed diagram synthesis and simulation but failed the Fitter
+with **89,536 combinational nodes against 83,820 available**. The mapped pixel
+ROM uses **525 M10K blocks**, metadata **8**, and infrastructure **40**: their
+**573-block total exceeds the device's 553**. The HDMI and VGA OSD buffers
+mapped to logic instead of block RAM, adding approximately 32,000 ALUT and
+66,000 registers together. These resource mappings are the diagnosed capacity
+drivers. No corrected implementation is yet qualified, and this run produced
+no release RBF or passing full-core timing result.
+
+Its diagram job `147912318585` and simulation job `147912317799` passed;
+simulation finished on 9 December at 00:00:48 UTC. Its log records
+`ADAPTER_PORTS PASS`, 168 ownership checks, 26 released guards and 83,192
+Classic 1P quiet-P2 cycles over 8 P1 reports. Full FPGA job `147922177691`
+failed capacity. These results belong to the previous source.
+
+### Isolated ROM-depth comparison
+
+The verified original artefacts of
+[run 48197848920](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48197848920),
+workflow commit `86b7c413554b1dc26cd6c71c276ddbdc4d64818b`, compare the same
+860,160 × 5-bit ROM with and without `max_depth=2048`. Both isolated fits
+completed. M10K use fell **525 → 420** (105 blocks, 20%), while ALMs rose
+**185 → 741**. Both retained the same **4,300,800 logical bits** and byte-identical
+MIF, SHA-256 `3380b5b7ad6a465f0169fa7b3e83de7a70d9cfbfc2e3ba9d13bb8e23777c5fea`.
+
+| Original probe ZIP | Artefact ID | Bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| Baseline | `16233369045` | `482658` | `93988d58da623368fec2716b478811b3c00d5a255a241f9350775d79f9b3bc51` |
+| With `max_depth=2048` | `16235066249` | `475428` | `518a2cccffac38cd47142891a474607d8550dd2eebab9aa5f1120e2c6ce8e12b` |
+
+GitHub sizes/digests and ZIP CRCs were verified. The QSF, QPF, timing constraints,
+MIF and archived workflow are byte-identical between variants; the sole top-level
+RTL difference is the depth attribute. The archived workflow SHA-256 is
+`7c8aa0ad0eacd25c4d16c9ab2e8c0221b63c11abcdcaf74ab2117b215e2483a1`.
+
+**Limitation:** Quartus ignored the intended virtual-pin assignments because of
+invalid brace-wrapped node names and assignments associated with `sys_top`.
+Both fits used **27 physical pins**, with the same configuration. This preserves
+the measured ROM-packing comparison but does not demonstrate virtual-pin execution
+or qualify whole-core fit, recovered OSD memories, timing, hardware or an RBF.
 
 ## Qualification evidence — pending
 
@@ -322,8 +370,8 @@ capacity including NES/SNES dual-to-Classic-1P transitions, independent USB,
 unavailable-panel actions and the firmware target
 gate. The final source's RTL raster and exact staging receipt must accompany
 the original simulation logs. Earlier passes recorded above do not establish
-the result for the final Classic 1P source
-`360b662de3e1e4d8362f27233e0605efffa17142`.
+the result for the current Classic 1P source with the ROM-depth attribute,
+`ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`.
 
 The prepared local qualifier independently checks schema-2 catalogue bindings,
 metadata and all MEM/MIF words, reparses the original STA report, and verifies
@@ -334,13 +382,13 @@ RBF and matching original ZIPs are available. See the
 
 | Check | Result to fill from current original artefacts |
 | --- | --- |
-| Exact integrated source | `360b662de3e1e4d8362f27233e0605efffa17142` |
-| Final CI run and required job conclusions | `48189170673`; diagram/simulation **PASS**, FPGA in progress; final conclusions `PENDING_FINAL_JOB_RESULTS` |
-| Isolated diagram synthesis for final source | **PASS**, job `147912318585` |
-| Complete simulation result for final source | **PASS**, job `147912317799`; Enhanced 1.2, Enhanced 1.3 and complete standalone suite |
+| Exact integrated source | `ac356f39b7ea2d9a7a56edea4c424dbb2bec4260` |
+| Candidate CI run and required job conclusions | `48196805034`; diagram **PASS**, simulation in progress, FPGA not started; `PENDING_FINAL_JOB_RESULTS` |
+| Isolated diagram synthesis for final source | **PASS**, job `147938618014` |
+| Complete simulation result for final source | Enhanced 1.2/1.3 **PASS**; standalone/raster in progress in job `147938617614`; `PENDING_FINAL_SIMULATION_RESULT` |
 | Schema-2 atlas, complete MEM/MIF equality and metadata receipt | `PENDING_FINAL_ATLAS_QUALIFICATION` |
-| Adapter capacity, USB independence, shaded panels and firmware gate | **PASS**: `ADAPTER_PORTS`; 168 ownership checks, 26 released guards, 83,192 Classic 1P quiet-P2 cycles over 8 P1 reports |
-| FPGA job / compile / timing exits | `147922177691` in progress; compile/timing exits `PENDING_FPGA_RESULT` |
+| Adapter capacity, USB independence, shaded panels and firmware gate | `PENDING_FINAL_SIMULATION_RESULT` for the current source |
+| FPGA job / compile / timing exits | Not started; `PENDING_FPGA_RESULT` |
 | Clean receipt and exact source/template/driver hashes | `PENDING_SOURCE_IDENTITY_CHECK` |
 | Quartus actual version | `PENDING_QUARTUS_ACTUAL`; required Lite 20.1.1 Build 720 |
 | MiSTer template | Required `d6324f239f43d3b357ddcd82326e10533e32af6e`; receipt check pending |
@@ -386,24 +434,24 @@ binaries require manual cleanup; unrelated cores and settings stay unchanged.
 
 ## Guides and visual evidence
 
-The following guides and images are pinned to the final integrated source
-`360b662de3e1e4d8362f27233e0605efffa17142`, including the explicit Classic 1P
+The following guides and images are pinned to the current integrated source
+`ac356f39b7ea2d9a7a56edea4c424dbb2bec4260`, including the explicit Classic 1P
 selection. Captures demonstrate the renderer with synthetic inputs; final
 build and hardware qualification remain separate.
 
 | Guide or image | Final source path |
 | --- | --- |
-| Portuguese user guide | [README.pt.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/README.pt.md) |
-| Revision notes and RTL raster captures | [docs/REVISION-1.1.1.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/REVISION-1.1.1.md) |
-| Adapter capacity, GPA 1P and firmware boundary | [docs/ADAPTERS.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/ADAPTERS.md) |
-| Native SNAC coverage and wiring | [docs/SNAC.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/SNAC.md) |
-| Classic pinouts and timing reference | [docs/SNAC_CLASSIC_REFERENCE.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/SNAC_CLASSIC_REFERENCE.md) |
-| Schema-2 artwork and binding-preservation notes | [docs/CONTROLLER_ART_VISUAL_DEVELOPMENT.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/CONTROLLER_ART_VISUAL_DEVELOPMENT.md) |
-| Original artwork gallery | [docs/controller-art-gallery.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/controller-art-gallery.png) |
-| GPA 1P screen with unavailable P2 shaded | [docs/controller-lab-1.1.1-gpa-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/controller-lab-1.1.1-gpa-1p.png) |
-| SNAC Classic 1P screen with unavailable P2 shaded | [docs/controller-lab-1.1.1-snac-classic-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/controller-lab-1.1.1-snac-classic-1p.png) |
-| Explicit Classic 1P OSD selection | [docs/osd-snac-classic-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/osd-snac-classic-1p.png) |
-| OSD previews and provenance | [docs/OSD_PREVIEWS.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/360b662de3e1e4d8362f27233e0605efffa17142/Utilities/LLAPI-Tool/docs/OSD_PREVIEWS.md) |
+| Portuguese user guide | [README.pt.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/README.pt.md) |
+| Revision notes and RTL raster captures | [docs/REVISION-1.1.1.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/REVISION-1.1.1.md) |
+| Adapter capacity, GPA 1P and firmware boundary | [docs/ADAPTERS.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/ADAPTERS.md) |
+| Native SNAC coverage and wiring | [docs/SNAC.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/SNAC.md) |
+| Classic pinouts and timing reference | [docs/SNAC_CLASSIC_REFERENCE.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/SNAC_CLASSIC_REFERENCE.md) |
+| Schema-2 artwork and binding-preservation notes | [docs/CONTROLLER_ART_VISUAL_DEVELOPMENT.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/CONTROLLER_ART_VISUAL_DEVELOPMENT.md) |
+| Original artwork gallery | [docs/controller-art-gallery.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/controller-art-gallery.png) |
+| GPA 1P screen with unavailable P2 shaded | [docs/controller-lab-1.1.1-gpa-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/controller-lab-1.1.1-gpa-1p.png) |
+| SNAC Classic 1P screen with unavailable P2 shaded | [docs/controller-lab-1.1.1-snac-classic-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/controller-lab-1.1.1-snac-classic-1p.png) |
+| Explicit Classic 1P OSD selection | [docs/osd-snac-classic-1p.png](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/osd-snac-classic-1p.png) |
+| OSD previews and provenance | [docs/OSD_PREVIEWS.md](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/ac356f39b7ea2d9a7a56edea4c424dbb2bec4260/Utilities/LLAPI-Tool/docs/OSD_PREVIEWS.md) |
 
 Dashboard captures use the RTL renderer with synthetic inputs. OSD previews
 combine source menu strings and Main's font with those rasters. They do not
