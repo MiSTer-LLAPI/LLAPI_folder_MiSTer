@@ -2,28 +2,38 @@
 
 This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced cores in `_SNAC+LLAPI Enhanced`.
 
-## Controller Lab 1.1
+## Controller Lab 1.1.1
 
 **Compilation, simulation, all five timing categories and local installation
 and migration checks passed.** The source is
-[`4e80a346044b`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/4e80a346044b136647719af0756f32600198580b),
-with [CI run 48071867893](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48071867893).
-The [release record](.github/releases/Controller-Lab-1.1-20261208.md)
+[`41089ed65db3`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/41089ed65db38fa9b6977198ce5862eeb06f6c1d),
+with [CI run 48258382272](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48258382272).
+The [release record](.github/releases/Controller-Lab-1.1.1-20261209.md)
 records the measured build results, exact package hashes and validation limits.
+**Published in Update All** by [distribution run 48270226441](https://github.com/MiSTer-LLAPI/LLAPI_folder_MiSTer/actions/runs/48270226441);
+the active catalogue and downloaded release bytes passed all 23 publication checks.
 
 Controller Lab replaces the LLAPI Tool / LLAPI Laboratory names in the
 application and OSD. The distribution workflow installs its single current core under
 **SNAC+LLAPI Enhanced → Utilities → Controller Lab**, as
-`Controller_Lab_20261208.rbf`. Legacy with Josh's rumble, Enhanced 1.2 and
+`Controller_Lab_20261209.rbf`. Legacy with Josh's rumble, Enhanced 1.2 and
 Enhanced 1.3 EXP remain selectable independently for each port inside that
 same core; Enhanced 1.2 is the default.
+
+Revision 1.1.1 adds rounded casings and discreet contours across the 83
+controller illustrations, preserving their live control zones and atlas capacity.
+LLAPI adapter selection distinguishes **BlisSTer 2P** from **GPA Advanced 1P**;
+native SNAC includes an explicit **Classic 1P** choice. An unavailable native
+P2 is shaded and shows no stale controls or tests, while choosing USB for that
+slot remains independent. The native SNAC readers retain their experimental
+status and documented protocol limits.
 
 - LLAPI Auto guides follow accepted controller IDs. A new identity or observed
   reconnect expires the previous manual guide; intentional OSD, driver and
   firmware pauses preserve it.
 - Button drawings light on press and clear on release. Additional bits remain
-  visible in the 32-bit activity strip, and an unknown mapping uses an
-  interactive raw diagram.
+  visible in the 32-bit activity strip. An unknown mapping keeps the
+  recognized controller illustration and exposes its inputs through raw indicators.
 - USB always uses a generic two-stick diagram and Main's logical controls.
   Main does not provide controller identity or physical connection status to
   this core, so no USB brand or detected model is claimed.
@@ -39,8 +49,8 @@ same core; Enhanced 1.2 is the default.
   defaults to check-only; loading the core does not flash firmware.
 
 Download the manual SD-root package:
-[Controller_Lab_MiSTer_20261208.zip](.github/releases/Controller_Lab_MiSTer_20261208.zip)
-([SHA-256](.github/releases/Controller_Lab_MiSTer_20261208.zip.sha256)).
+[Controller_Lab_MiSTer_20261209.zip](.github/releases/Controller_Lab_MiSTer_20261209.zip)
+([SHA-256](.github/releases/Controller_Lab_MiSTer_20261209.zip.sha256)).
 The periodic distribution workflow installs only the latest Controller Lab binary.
 Previous Tool/Laboratory binaries and packages remain recoverable from git history.
 Update All removes obsolete
@@ -48,12 +58,12 @@ files it manages when the Downloader's `allow_delete` setting permits RBF
 deletion; manually copied older binaries need removal from the Utilities
 folder. Other cores and settings are preserved.
 
-See the [Portuguese user guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/4e80a346044b136647719af0756f32600198580b/Utilities/LLAPI-Tool/README.pt.md),
-[revision notes and simulated screen previews](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/4e80a346044b136647719af0756f32600198580b/Utilities/LLAPI-Tool/docs/REVISION-1.1.md)
+See the [Portuguese user guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/41089ed65db38fa9b6977198ce5862eeb06f6c1d/Utilities/LLAPI-Tool/README.pt.md),
+[revision notes and simulated screen previews](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/41089ed65db38fa9b6977198ce5862eeb06f6c1d/Utilities/LLAPI-Tool/docs/REVISION-1.1.1.md)
 and [distribution package contract](.github/llapi_tool_package_README.md).
 Physical MiSTer, controller, rumble and firmware-programming validation remains
-pending. This revision does not add SNAC transactions, a 15 kHz test mode or a
-GamerPro Advanced firmware image.
+pending. Native SNAC support is experimental and limited to the documented
+readers. A 15 kHz test mode and a GamerPro Advanced firmware image are not included.
 
 ## Experimental controller profiles
 
