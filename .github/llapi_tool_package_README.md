@@ -1,4 +1,4 @@
-# Controller Lab 1.1 distribution package
+# Controller Lab distribution packages
 
 The active catalog contains one **Controller Lab** core in
 `_SNAC+LLAPI Enhanced/_Utilities/`. Legacy + Josh, Enhanced 1.2 and
@@ -9,12 +9,12 @@ periodic distribution workflow; their exact bytes remain in git history.
 This CLI prepares and verifies a package locally. It does not download,
 build, publish, execute firmware, or modify the distribution index.
 
-## Current package identity
+## Package identity
 
-| Item | Controller Lab 1.1 |
+| Item | Controller Lab |
 | --- | --- |
 | Channel | `controller_lab` |
-| Manifest | Schema 3, project `Controller Lab`, version `1.1` |
+| Manifest | Schema 3, project `Controller Lab`, compiled version `1.1` or `1.1.1` |
 | Original CI binary | `Controller_Lab_<commit12>.rbf` |
 | RBF | `Controller_Lab_YYYYMMDD.rbf` |
 | Manual ZIP | `Controller_Lab_MiSTer_YYYYMMDD.zip` |
@@ -22,6 +22,11 @@ build, publish, execute firmware, or modify the distribution index.
 | Driver receipt | `["legacy-josh", "1.2", "1.3-experimental"]` |
 
 The manifest revision must match the clean compiled `source_identity.json`.
+Packaging copies that exact revision into the manifest and manual-install
+instructions; it does not relabel an older binary as a newer version. Only
+the explicitly supported revisions `1.1` and `1.1.1` are accepted. Existing
+1.1 archives and their original checksums remain valid for verification and
+managed upgrades.
 The selected full source commit, binary digest, source inventory and original
 compiler/timing evidence are checked independently; a matching version label
 alone cannot qualify an artifact. Enhanced 1.2 and Legacy retain their
@@ -54,6 +59,15 @@ The CLI refuses existing output packages. It creates the archive and
 `.zip.sha256` sidecar only after validation. The archive contains exactly
 one RBF, complete corresponding staged sources, licenses, original build
 receipts and compiler reports, and the matching firmware companion.
+
+For a qualified 1.1.1 build distributed on 9 December 2026, use
+`--date 20261209` and a new `.github/Controller-Lab-20261209.zip` output. Keep the
+20261208 package and active distribution selector unchanged until the new
+build and package pass all checks. Update the selector in
+`.github/update_distribution.sh` on the `develop` branch only when the
+replacement is ready: the periodic workflow assembles `main` from `develop`.
+Creating or checking a candidate package does not update the current RBF
+or `llapidb.json.zip`.
 
 Qualification requires Quartus Lite 20.1.1 Build 720, a clean source tree,
 the pinned MiSTer template, successful compile and timing exit codes, and
@@ -135,7 +149,7 @@ python3 .github/llapi_tool_package.py sd-package \
 This runs the verified installer in temporary staging and produces a ZIP
 that can be extracted into the MiSTer SD root. It contains one RBF, the
 firmware companion, sources/licenses/evidence, `Controller_Lab_README.txt`
-and `Controller_Lab_MANIFEST.json`. The manifest identifies revision 1.1,
+and `Controller_Lab_MANIFEST.json`. The manifest identifies the exact compiled revision,
 the exact source commit and updater package, and the size and SHA-256 of
 every other member. A `.zip.sha256` sidecar is also generated.
 
