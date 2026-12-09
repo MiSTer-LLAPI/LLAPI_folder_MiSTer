@@ -813,6 +813,24 @@ for name, digest in manifest.items():
             output.write_bytes(package.read(member))
 JOTEGO22
     python3 .github/organize_enhanced_arcade.py "${1}" || exit 1
+    # Migrate only the assembled public tree; pinned package evidence remains unchanged.
+    python3 - "${1}" <<'RENAME_ENHANCED' || exit 1
+from pathlib import Path
+import sys
+root = Path(sys.argv[1])
+old = root / '_SNAC+LLAPI Enhanced'
+new = root / '_Enhanced SNAC+LLAPI'
+if new.exists() or not old.is_dir():
+    raise SystemExit('Enhanced folder migration collision or missing source')
+for path in root.rglob('*'):
+    if '.git' in path.parts or '.github' in path.parts or not path.is_file() or path.suffix.lower() not in ('.mgl', '.mra'):
+        continue
+    data = path.read_bytes()
+    updated = data.replace(b'_SNAC+LLAPI Enhanced/', b'_Enhanced SNAC+LLAPI/')
+    if updated != data:
+        path.write_bytes(updated)
+old.rename(new)
+RENAME_ENHANCED
 fi
 
 
