@@ -28,7 +28,10 @@ TEMPLATE_COMMIT = "d6324f239f43d3b357ddcd82326e10533e32af6e"
 DEFAULT_CHANNEL = "llapi12"
 EXPERIMENTAL_CHANNEL = "llapi13_experimental"
 LAB_CHANNEL = "controller_lab"
-LAB_VERSION = "1.1"
+# Keep historical packages verifiable while admitting the reviewed patch
+# revision. The selected version always comes from the original build receipt;
+# packaging must never relabel an older binary as the latest revision.
+LAB_VERSIONS = ("1.1", "1.1.1")
 CHANNEL_PREFIXES = {
     DEFAULT_CHANNEL: "LLAPI_Tool",
     EXPERIMENTAL_CHANNEL: "LLAPI_Tool_13_Experimental",
@@ -141,7 +144,8 @@ def package_channel(manifest):
             "Unsupported LLAPI Tool channel")
     channel_prefix(channel)
     if schema == 3:
-        require(manifest["version"] == LAB_VERSION, "Unexpected Controller Lab revision")
+        require(isinstance(manifest["version"], str) and manifest["version"] in LAB_VERSIONS,
+                "Unexpected Controller Lab revision")
     return channel
 
 
@@ -364,7 +368,7 @@ def package(args):
     if channel in (EXPERIMENTAL_CHANNEL, LAB_CHANNEL):
         manifest.update(schema_version=3 if channel == LAB_CHANNEL else 2, channel=channel)
         if channel == LAB_CHANNEL:
-            manifest["version"] = LAB_VERSION
+            manifest["version"] = build.get("version")
         files.update({"runtime/" + name: payload for name, payload in
                       firmware_runtime(manifest, sources, files["binary/" + menu_name]).items()})
         manifest["files"] = {name: {"bytes": len(payload), "sha256": digest(payload)}
@@ -537,8 +541,8 @@ def sd_package(args):
     project = "Controller Lab" if channel == LAB_CHANNEL else "LLAPI Tool"
     if channel == LAB_CHANNEL:
         channel_note = (
-            "Controller Lab 1.1: um unico core com Legacy + Josh, Enhanced 1.2 e Enhanced 1.3 experimental.\n"
-            "Controller Lab 1.1: one core with Legacy + Josh, Enhanced 1.2 and experimental Enhanced 1.3.\n\n"
+            f"Controller Lab {manifest['version']}: um unico core com Legacy + Josh, Enhanced 1.2 e Enhanced 1.3 experimental.\n"
+            f"Controller Lab {manifest['version']}: one core with Legacy + Josh, Enhanced 1.2 and experimental Enhanced 1.3.\n\n"
             "Update All removes obsolete copies previously managed by its database when allow_delete permits RBF cleanup.\n"
             "For manual installations, keep only the RBF named below in the Utilities folder.\n"
             "Remove dated LLAPI_Tool_YYYYMMDD.rbf, LLAPI_Tool_13_Experimental_YYYYMMDD.rbf,\n"
