@@ -1,12 +1,13 @@
 # Controller Lab 1.1.1 distribution package
 
 **Preparation only — `PENDING_BUILD_QUALIFICATION`.** The published packages
-remain the qualified **1.1** release. This document describes the prepared 1.1.1
+remain the qualified **1.1** release dated **20261208**. This document describes the prepared 1.1.1
 package gate and independent local qualifier for the integrated candidate.
 Its final source is `360b662de3e1e4d8362f27233e0605efffa17142`, including the
 explicit Classic 1P selection, with run `48189170673` in progress when this draft
-was updated. Do not replace the published gate or download ZIPs until that same
-final source passes compilation, timing and package qualification.
+was updated. Isolated diagram synthesis and complete simulation passed; the
+FPGA job has started. Full compilation, fit/timing, original artefact digest
+checks and package qualification remain pending before publication.
 
 The active catalog contains one **Controller Lab** core in
 `_SNAC+LLAPI Enhanced/_Utilities/`. Legacy + Josh, Enhanced 1.2 and
@@ -120,9 +121,9 @@ python3 .github/llapi_tool_package.py package \
   --artifacts "$LLAPI_TOOL_FINAL_ARTIFACTS" \
   --source "$LLAPI_TOOL_FINAL_SOURCE" \
   --source-repository MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced \
-  --date 20261208 \
+  --date 20261209 \
   --channel controller_lab \
-  --archive "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip"
+  --archive "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261209.zip"
 ```
 
 The CLI refuses existing output packages. It creates the archive and
@@ -188,8 +189,8 @@ compiled source.
 
 ```bash
 python3 .github/llapi_tool_package.py install \
-  --archive "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip" \
-  --sha256-file "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip.sha256" \
+  --archive "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261209.zip" \
+  --sha256-file "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261209.zip.sha256" \
   --target "$LLAPI_TOOL_RELEASE_STAGE/distribution" \
   --check-only
 ```
@@ -213,11 +214,12 @@ versions, conflicting bytes under the current name, symlinks, unsafe archive
 paths, duplicate members or mismatched evidence cause failure before writes.
 Repeated installation of the same verified release is idempotent.
 
-Revision `1.1.1` uses the same release date, `20261208`, and the same catalog
-path, `Controller_Lab_20261208.rbf`, as `1.1`. Prepare it in fresh distribution
-staging; a different existing RBF under that same name remains a conflict.
-The qualified replacement therefore keeps one current catalog entry without
-relaxing the installer's ownership, collision or migration checks.
+Revision `1.1.1` is prepared with date `20261209` and catalog path
+`Controller_Lab_20261209.rbf`. The previously qualified `1.1` release and its
+downloads retain date `20261208` while this candidate remains pending.
+Prepare the new release in fresh distribution staging. After qualification,
+the installer replaces the recognized older dated core, keeping one current
+catalog entry under its existing ownership, collision and migration checks.
 
 After qualification, publish the updated gate and the new package/checksum
 together at the paths used by `.github/update_distribution.sh`. Publishing
@@ -237,9 +239,9 @@ No broad filesystem deletion rule is added to the database generator.
 
 ```bash
 python3 .github/llapi_tool_package.py sd-package \
-  --archive "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip" \
-  --sha256-file "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip.sha256" \
-  --output "$LLAPI_TOOL_RELEASE_STAGE/Controller_Lab_MiSTer_20261208.zip"
+  --archive "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261209.zip" \
+  --sha256-file "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261209.zip.sha256" \
+  --output "$LLAPI_TOOL_RELEASE_STAGE/Controller_Lab_MiSTer_20261209.zip"
 ```
 
 This runs the verified installer in temporary staging and produces a ZIP
@@ -333,10 +335,10 @@ python3 .github/qualify_controller_lab.py \
   --simulation-artifact-id PENDING_SIMULATION_ARTIFACT_ID \
   --simulation-sha256 PENDING_SIMULATION_ZIP_SHA256 \
   --simulation-zip-bytes PENDING_SIMULATION_ZIP_BYTES \
-  --distribution-zip "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip" \
-  --distribution-sidecar "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261208.zip.sha256" \
-  --sd-zip "$LLAPI_TOOL_RELEASE_STAGE/Controller_Lab_MiSTer_20261208.zip" \
-  --sd-sidecar "$LLAPI_TOOL_RELEASE_STAGE/Controller_Lab_MiSTer_20261208.zip.sha256" \
+  --distribution-zip "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261209.zip" \
+  --distribution-sidecar "$LLAPI_TOOL_RELEASE_STAGE/Controller-Lab-20261209.zip.sha256" \
+  --sd-zip "$LLAPI_TOOL_RELEASE_STAGE/Controller_Lab_MiSTer_20261209.zip" \
+  --sd-sidecar "$LLAPI_TOOL_RELEASE_STAGE/Controller_Lab_MiSTer_20261209.zip.sha256" \
   --output "$LLAPI_TOOL_RELEASE_STAGE/qualification.json"
 ```
 

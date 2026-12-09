@@ -1,11 +1,12 @@
-# Controller Lab 1.1.1 — 8 December 2026
+# Controller Lab 1.1.1 — 9 December 2026
 
 **DRAFT — `PENDING_BUILD_QUALIFICATION`.** This record describes the integrated
 candidate with the revised schema-2 artwork, MIF initialization and adapter
 capacity controls, including the explicit Classic 1P selection. Its final
 source is `360b662de3e1e4d8362f27233e0605efffa17142`, with CI run `48189170673`
-in progress when this draft was updated. No replacement RBF or installation package is
-qualified or published. The current distribution remains **Controller Lab 1.1**.
+in progress when this draft was updated. Isolated diagram synthesis and complete
+simulation passed; the FPGA job has started. No replacement RBF or installation
+package is qualified or published. The current distribution remains **Controller Lab 1.1**.
 Complete the pending fields from the exact final source's original CI artefacts,
 then perform the local package and remote publication checks before replacing
 either download. Physical MiSTer, adapter, controller, rumble and
@@ -20,21 +21,23 @@ firmware-programming tests remain separate and pending.
 | Final integrated source commit | [`360b662de3e1e4d8362f27233e0605efffa17142`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/360b662de3e1e4d8362f27233e0605efffa17142) |
 | Source branch | `controller-lab` |
 | Final candidate CI run | [48189170673](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48189170673) — in progress; qualification pending |
-| Isolated diagram synthesis job | `PENDING_FINAL_DIAGRAM_JOB` — required for the final source |
-| Complete simulation job | `PENDING_FINAL_SIMULATION_JOB` — both driver regressions, standalone diagnostics, native SNAC, adapter availability and RTL raster |
-| Full FPGA job | `PENDING_FINAL_FPGA_JOB` — complete synthesis, Fitter and timing still required |
+| Isolated diagram synthesis job | `147912318585` — **PASS** |
+| Complete simulation job | `147912317799` — **PASS**, completed 9 December 2026 at 00:00:48 UTC |
+| Full FPGA job | `147922177691` — in progress; preflight started 9 December 2026 at 00:00:50 UTC; complete synthesis, Fitter and timing still pending |
 | Planned distribution channel | `controller_lab`; schema 3; project `Controller Lab`; version `1.1.1` |
-| Planned menu RBF | `_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261208.rbf` |
+| Planned menu RBF | `_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261209.rbf` |
 | Expected original CI binary | `Controller_Lab_360b662de3e1.rbf` |
-| Planned distribution archive | `.github/Controller-Lab-20261208.zip` |
-| Planned manual SD-root archive | `.github/releases/Controller_Lab_MiSTer_20261208.zip` |
-| Planned evidence directory | `docs/Controller-Lab/20261208-360b662de3e1/` |
+| Planned distribution archive | `.github/Controller-Lab-20261209.zip` |
+| Planned manual SD-root archive | `.github/releases/Controller_Lab_MiSTer_20261209.zip` |
+| Planned evidence directory | `docs/Controller-Lab/20261209-360b662de3e1/` |
 | Expected source archive | `LLAPITest-sources.tar.gz` |
 
-The dated ZIP paths currently contain the preceding qualified 1.1 release.
-They must not be described as 1.1.1 downloads until their bytes and manifests
-have been replaced and independently checked. The two planned installation
-packages must contain the same single qualified RBF.
+The previously qualified 1.1 downloads remain
+[Controller-Lab-20261208.zip](../Controller-Lab-20261208.zip) and
+[Controller_Lab_MiSTer_20261208.zip](Controller_Lab_MiSTer_20261208.zip) while
+this candidate is pending. The planned 20261209 paths are not qualified
+downloads yet. Both new installation packages must contain the same single
+qualified RBF, with their original bytes and manifests independently checked.
 
 ## Controller illustrations and main screen
 
@@ -307,8 +310,8 @@ the integrated core. No Fitter, STA or RBF was produced by this probe.
 | Initialization equivalence | All 860,160 MEM/MIF values identical; unchanged a555 RTL raster byte-identical |
 
 This establishes a completed synthesis result for the minimal initialization
-change. The final schema-2 artwork, adapter controls and all other integrated
-changes still require their own complete simulation and full-core build.
+change. The final integrated source's simulation result is recorded below;
+its complete FPGA build remains pending.
 
 ## Qualification evidence — pending
 
@@ -332,12 +335,12 @@ RBF and matching original ZIPs are available. See the
 | Check | Result to fill from current original artefacts |
 | --- | --- |
 | Exact integrated source | `360b662de3e1e4d8362f27233e0605efffa17142` |
-| Final CI run and required job conclusions | `48189170673`; conclusions `PENDING_FINAL_JOB_RESULTS` |
-| Isolated diagram synthesis for final source | `PENDING_FINAL_DIAGRAM_RESULT` |
-| Complete simulation result for final source | `PENDING_FINAL_SIMULATION_RESULT` |
+| Final CI run and required job conclusions | `48189170673`; diagram/simulation **PASS**, FPGA in progress; final conclusions `PENDING_FINAL_JOB_RESULTS` |
+| Isolated diagram synthesis for final source | **PASS**, job `147912318585` |
+| Complete simulation result for final source | **PASS**, job `147912317799`; Enhanced 1.2, Enhanced 1.3 and complete standalone suite |
 | Schema-2 atlas, complete MEM/MIF equality and metadata receipt | `PENDING_FINAL_ATLAS_QUALIFICATION` |
-| Adapter capacity, USB independence, shaded panels and firmware gate | `PENDING_FINAL_SIMULATION_RESULT` |
-| FPGA job / compile / timing exits | `PENDING_FPGA_RESULT` |
+| Adapter capacity, USB independence, shaded panels and firmware gate | **PASS**: `ADAPTER_PORTS`; 168 ownership checks, 26 released guards, 83,192 Classic 1P quiet-P2 cycles over 8 P1 reports |
+| FPGA job / compile / timing exits | `147922177691` in progress; compile/timing exits `PENDING_FPGA_RESULT` |
 | Clean receipt and exact source/template/driver hashes | `PENDING_SOURCE_IDENTITY_CHECK` |
 | Quartus actual version | `PENDING_QUARTUS_ACTUAL`; required Lite 20.1.1 Build 720 |
 | MiSTer template | Required `d6324f239f43d3b357ddcd82326e10533e32af6e`; receipt check pending |
@@ -370,7 +373,7 @@ publication checks must be reported separately.
 ## Planned installation and migration
 
 The target remains **SNAC+LLAPI Enhanced → Utilities → Controller Lab**.
-After qualification, update both dated ZIPs and their checksums atomically with
+After qualification, publish both new 20261209 ZIPs and their checksums atomically with
 the recovered 1.1.1 package gates and this completed release record. Keep one
 current Controller Lab RBF in the active catalogue. Historical bytes remain
 recoverable from git.

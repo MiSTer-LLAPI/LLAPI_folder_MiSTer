@@ -7,17 +7,18 @@ This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced 
 **DRAFT — PENDING_BUILD_QUALIFICATION.** The final integrated source is
 [`360b662de3e1`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/360b662de3e1e4d8362f27233e0605efffa17142)
 with [CI run 48189170673](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48189170673)
-in progress when this draft was updated. This source includes the explicit
-Classic 1P selection described below. Final simulation, FPGA fit/timing,
-package qualification and remote distribution checks remain pending. The
-[release draft](.github/releases/Controller-Lab-1.1.1-20261208.md) records the
+in progress when this draft was updated. Isolated diagram synthesis and the
+complete simulation passed, including Enhanced 1.2/1.3 and Classic 1P checks.
+The FPGA job has started; full compilation, fit/timing, package qualification
+and remote distribution checks remain pending. The
+[release draft](.github/releases/Controller-Lab-1.1.1-20261209.md) records the
 exact source and evidence still required. **The published installation packages
-remain the qualified 1.1 release.** Earlier cancelled candidates are historical
+remain the qualified 1.1 release of 8 December 2026.** Earlier cancelled candidates are historical
 records, not the current build.
 
 The planned installation remains
 **SNAC+LLAPI Enhanced → Utilities → Controller Lab**, as
-`Controller_Lab_20261208.rbf`. Legacy with Josh's rumble, Enhanced 1.2 and
+`Controller_Lab_20261209.rbf`. Legacy with Josh's rumble, Enhanced 1.2 and
 Enhanced 1.3 EXP remain selectable inside one current core; Enhanced 1.2 is
 the default. The application and OSD retain the **Controller Lab** name.
 
@@ -76,7 +77,7 @@ package qualifier checks all MEM/MIF values, schema-2 metadata, original
 artefacts, timing, installation and the single-core package identity; the final
 positive qualification is still pending.
 
-Current manual SD-root package (**still 1.1 while this draft is pending**):
+Previously qualified manual SD-root package (**1.1, dated 8 December; still the published download while this draft is pending**):
 [Controller_Lab_MiSTer_20261208.zip](.github/releases/Controller_Lab_MiSTer_20261208.zip)
 ([SHA-256](.github/releases/Controller_Lab_MiSTer_20261208.zip.sha256)).
 The distribution workflow retains only the latest qualified Controller Lab
