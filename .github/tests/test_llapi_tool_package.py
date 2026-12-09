@@ -262,6 +262,8 @@ class ToolPackageTests(unittest.TestCase):
             ({'version': '1.0'}, 'Unexpected Controller Lab revision'),
             ({'version': '1.2'}, 'Unexpected Controller Lab revision'),
             ({'version': '1.1.1 '}, 'Unexpected Controller Lab revision'),
+            ({'version': '1.1.2 '}, 'Unexpected Controller Lab revision'),
+            ({'version': '1.1.3'}, 'Unexpected Controller Lab revision'),
             ({'version': 1.1}, 'Unexpected Controller Lab revision'),
             ({'project': 'LLAPI Tool'}, 'Wrong or dirty compiled source'),
             ({'source_commit': 'd' * 40}, 'explicitly selected final source'),
@@ -362,9 +364,15 @@ class ToolPackageTests(unittest.TestCase):
 
     def test_controller_lab_supported_revisions_cannot_relabel_each_other(self):
         for version, date, other in (('1.1', '20261208', '1.1.1'),
-                                     ('1.1.1', '20261209', '1.1')):
+                                     ('1.1', '20261208', '1.1.2'),
+                                     ('1.1.1', '20261209', '1.1'),
+                                     ('1.1.1', '20261209', '1.1.2'),
+                                     ('1.1.2', '20261209', '1.1'),
+                                     ('1.1.2', '20261209', '1.1.1')):
             with self.subTest(version=version, relabelled=other):
                 self.configure_controller_lab(version=version, date=date)
+                self.archive = self.root / (version + '-as-' + other) / self.archive.name
+                self.args.archive = self.archive
                 self.package()
                 # Even a recomputed outer ZIP digest cannot make an allowed
                 # version label describe a different original compiled receipt.
@@ -375,6 +383,79 @@ class ToolPackageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Compiled Controller Lab revision differs'):
                     self.install(check=True)
                 self.assertFalse(self.target.exists())
+
+    def test_controller_lab_same_day_patch_requires_fresh_outputs_and_staging(self):
+        self.configure_controller_lab(version='1.1.1', date='20261209', source='d' * 40)
+        self.package()
+        self.install()
+        old_archive = self.archive
+        old_checksum = Path(str(old_archive) + '.sha256')
+        old_manual = self.sd_package(self.root / '1.1.1' / 'Controller_Lab_MiSTer_20261209.zip')
+        historical_outputs = {path: path.read_bytes() for path in (
+            old_archive, old_checksum, old_manual, Path(str(old_manual) + '.sha256'))}
+        installed_before = {path.relative_to(self.target): path.read_bytes()
+                            for path in self.target.rglob('*') if path.is_file()}
+
+        self.configure_controller_lab(version='1.1.2', date='20261209', source='e' * 40)
+        original_artifacts = {path.relative_to(self.artifacts): path.read_bytes()
+                              for path in self.artifacts.rglob('*') if path.is_file()}
+        # A patch on the same day must not rewrite the previous reviewed ZIP.
+        with self.assertRaisesRegex(ValueError, 'Preserve the existing'):
+            self.package()
+        self.archive = self.root / 'Controller-Lab-1.1.2-20261209.zip'
+        self.args.archive = self.archive
+        self.package()
+        manifest, files = pkg.load_archive(self.archive, Path(str(self.archive) + '.sha256'))
+        self.assertEqual((manifest['version'], manifest['source_commit'], manifest['menu_name']),
+                         ('1.1.2', self.source, 'Controller_Lab_20261209.rbf'))
+        self.assertEqual(files[pkg.BUILD_RECEIPT], original_artifacts[Path('source_identity.json')])
+        self.assertEqual(pkg.source_files(files[pkg.SOURCE_ARCHIVE])['source_identity.json'],
+                         original_artifacts[Path('source_identity.json')])
+        self.assertEqual(files['binary/Controller_Lab_20261209.rbf'], self.binary)
+
+        # Existing same-name RBFs still require identical bytes, even when the
+        # new package has a supported later revision and valid source evidence.
+        for check in (True, False):
+            with self.subTest(check_only=check):
+                with self.assertRaisesRegex(ValueError, 'Different release content'):
+                    self.install(check=check)
+                self.assertEqual({path.relative_to(self.target): path.read_bytes()
+                                  for path in self.target.rglob('*') if path.is_file()},
+                                 installed_before)
+
+        self.target = self.root / 'fresh-1.1.2-distribution'
+        self.install(check=True)
+        self.assertFalse(self.target.exists())
+        self.install()
+        self.install()
+        self.assertEqual({path.name for path in (self.target / pkg.STAGING).glob('*.rbf')},
+                         {'Controller_Lab_20261209.rbf'})
+        companion = json.loads((self.target / pkg.FIRMWARE_MANIFEST).read_bytes())
+        self.assertEqual(companion['source_commit'], self.source)
+        self.assertEqual(companion['files'][companion['rbf_path']], sha(self.binary))
+        self.assertEqual((self.target / pkg.documentation_path(manifest) / 'MANIFEST.json').read_bytes(),
+                         pkg.json_bytes(manifest))
+
+        with self.assertRaisesRegex(ValueError, 'Preserve the existing'):
+            self.sd_package(old_manual)
+        output = self.sd_package(self.root / '1.1.2' / 'Controller_Lab_MiSTer_20261209.zip')
+        with ZipFile(output) as archive:
+            contents = {name: archive.read(name) for name in archive.namelist()}
+        manual = json.loads(contents['Controller_Lab_MANIFEST.json'])
+        self.assertEqual((manual['schema_version'], manual['version'], manual['source_commit']),
+                         (3, '1.1.2', self.source))
+        self.assertEqual({name for name in contents if name.endswith('.rbf')},
+                         {str(pkg.FINAL / 'Controller_Lab_20261209.rbf')})
+        self.assertEqual(contents[manual['rbf_path']], self.binary)
+        self.assertIn('Controller Lab 1.1.2: one core', contents['Controller_Lab_README.txt'].decode())
+        self.assertEqual(set(manual['files']), set(contents) - {'Controller_Lab_MANIFEST.json'})
+        for name, entry in manual['files'].items():
+            self.assertEqual(entry, {'bytes': len(contents[name]), 'sha256': sha(contents[name])})
+        self.assertEqual({path.relative_to(self.artifacts): path.read_bytes()
+                          for path in self.artifacts.rglob('*') if path.is_file()}, original_artifacts)
+        self.assertEqual({path: path.read_bytes() for path in historical_outputs}, historical_outputs)
+        historical, _ = pkg.load_archive(old_archive, old_checksum)
+        self.assertEqual(historical['version'], '1.1.1')
 
     def test_controller_lab_patch_upgrade_keeps_old_release_until_verified_install(self):
         self.configure_controller_lab()

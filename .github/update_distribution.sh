@@ -780,8 +780,8 @@ JOTEGO_ENHANCED
     # compiled source, licenses and original passing multicorner evidence.
     # Earlier Tool/Laboratory releases remain recoverable in git history.
     python3 .github/llapi_tool_package.py install \
-        --archive .github/Controller-Lab-20261209.zip \
-        --sha256-file .github/Controller-Lab-20261209.zip.sha256 \
+        --archive .github/Controller-Lab-1.1.2-20261209.zip \
+        --sha256-file .github/Controller-Lab-1.1.2-20261209.zip.sha256 \
         --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then

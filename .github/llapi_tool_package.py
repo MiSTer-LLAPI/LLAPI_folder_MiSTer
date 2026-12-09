@@ -29,9 +29,9 @@ DEFAULT_CHANNEL = "llapi12"
 EXPERIMENTAL_CHANNEL = "llapi13_experimental"
 LAB_CHANNEL = "controller_lab"
 # Keep historical packages verifiable while admitting the reviewed patch
-# revision. The selected version always comes from the original build receipt;
+# revisions. The selected version always comes from the original build receipt;
 # packaging must never relabel an older binary as the latest revision.
-LAB_VERSIONS = ("1.1", "1.1.1")
+LAB_VERSIONS = ("1.1", "1.1.1", "1.1.2")
 CHANNEL_PREFIXES = {
     DEFAULT_CHANNEL: "LLAPI_Tool",
     EXPERIMENTAL_CHANNEL: "LLAPI_Tool_13_Experimental",
