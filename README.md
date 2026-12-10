@@ -2,6 +2,10 @@
 
 This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced cores in `_Enhanced SNAC+LLAPI`.
 
+## Audio Lab 0.2.0 (experimental)
+
+Open **Scripts → Audio Lab** to play **Demos → Photon Drift.mod** immediately. For MIDI, supply your own SF2 SoundFont or connect a configured MT32-Pi. Run **Scripts → Audio Lab Autostart** once to launch the player directly from **Enhanced SNAC+LLAPI → Utilities → Audio Lab**. [Manual SD package](.github/Audio-Lab-0.2.0-20261210.zip?raw=1) | [Screenshots, quick start and build evidence](.github/releases/Audio-Lab-0.2.0-20261210/)
+
 ## Controller Lab 1.1.3
 
 **Compilation, simulation, all five timing categories and local package checks
