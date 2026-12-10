@@ -1,15 +1,16 @@
-"""Offline publication-gate tests; every compiler artifact here is synthetic."""
+"""Offline gates: synthetic compiler artifacts and one reviewed installer fixture."""
 from contextlib import redirect_stdout
 from copy import deepcopy
 import hashlib
 import importlib.util
 import io
+from itertools import permutations
 import json
 from pathlib import Path
 import stat
 import tarfile
 import tempfile
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 import unittest
 from unittest import mock
 import warnings
@@ -19,6 +20,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / 'llapi_tool_package.py'
 spec = importlib.util.spec_from_file_location('llapi_tool_package', SCRIPT)
 pkg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pkg)
+INSTALLER_FIXTURE = Path(__file__).with_name('fixtures') / 'controller_lab_install_original.py'
 
 
 def sha(data):
@@ -189,6 +191,8 @@ class ToolPackageTests(unittest.TestCase):
         (self.artifacts / self.build['rbf']).write_bytes(self.binary)
         (self.artifacts / 'source_identity.json').write_bytes(encoded(self.build))
         sources['source_identity.json'] = encoded(self.build)
+        if version == '1.1.3':
+            sources['firmware/install/install.py'] = INSTALLER_FIXTURE.read_bytes()
         self.write_sources(sources)
         self.archive = self.root / ('Controller-Lab-' + date + '.zip')
         self.args.archive = self.archive
@@ -263,7 +267,8 @@ class ToolPackageTests(unittest.TestCase):
             ({'version': '1.2'}, 'Unexpected Controller Lab revision'),
             ({'version': '1.1.1 '}, 'Unexpected Controller Lab revision'),
             ({'version': '1.1.2 '}, 'Unexpected Controller Lab revision'),
-            ({'version': '1.1.3'}, 'Unexpected Controller Lab revision'),
+            ({'version': '1.1.3 '}, 'Unexpected Controller Lab revision'),
+            ({'version': '1.1.4'}, 'Unexpected Controller Lab revision'),
             ({'version': 1.1}, 'Unexpected Controller Lab revision'),
             ({'project': 'LLAPI Tool'}, 'Wrong or dirty compiled source'),
             ({'source_commit': 'd' * 40}, 'explicitly selected final source'),
@@ -363,13 +368,9 @@ class ToolPackageTests(unittest.TestCase):
                           for p in self.artifacts.rglob('*') if p.is_file()}, original_artifacts)
 
     def test_controller_lab_supported_revisions_cannot_relabel_each_other(self):
-        for version, date, other in (('1.1', '20261208', '1.1.1'),
-                                     ('1.1', '20261208', '1.1.2'),
-                                     ('1.1.1', '20261209', '1.1'),
-                                     ('1.1.1', '20261209', '1.1.2'),
-                                     ('1.1.2', '20261209', '1.1'),
-                                     ('1.1.2', '20261209', '1.1.1')):
+        for version, other in permutations(('1.1', '1.1.1', '1.1.2', '1.1.3'), 2):
             with self.subTest(version=version, relabelled=other):
+                date = '20261208' if version == '1.1' else '20261209'
                 self.configure_controller_lab(version=version, date=date)
                 self.archive = self.root / (version + '-as-' + other) / self.archive.name
                 self.args.archive = self.archive
@@ -393,69 +394,300 @@ class ToolPackageTests(unittest.TestCase):
         old_manual = self.sd_package(self.root / '1.1.1' / 'Controller_Lab_MiSTer_20261209.zip')
         historical_outputs = {path: path.read_bytes() for path in (
             old_archive, old_checksum, old_manual, Path(str(old_manual) + '.sha256'))}
-        installed_before = {path.relative_to(self.target): path.read_bytes()
-                            for path in self.target.rglob('*') if path.is_file()}
+        historical_releases = [('1.1.1', old_archive, old_manual)]
+        for version, source in (('1.1.2', 'e' * 40), ('1.1.3', 'f' * 40)):
+            with self.subTest(version=version):
+                installed_before = {path.relative_to(self.target): path.read_bytes()
+                                    for path in self.target.rglob('*') if path.is_file()}
+                self.configure_controller_lab(version=version, date='20261209', source=source)
+                original_artifacts = {path.relative_to(self.artifacts): path.read_bytes()
+                                      for path in self.artifacts.rglob('*') if path.is_file()}
+                # A later same-day revision cannot overwrite either reviewed
+                # historical package, even when every new artifact is valid.
+                for _, archived_updater, _ in historical_releases:
+                    self.archive = archived_updater
+                    self.args.archive = self.archive
+                    with self.assertRaisesRegex(ValueError, 'Preserve the existing'):
+                        self.package()
+                self.archive = self.root / ('Controller-Lab-' + version + '-20261209.zip')
+                self.args.archive = self.archive
+                self.package()
+                manifest, files = pkg.load_archive(self.archive, Path(str(self.archive) + '.sha256'))
+                self.assertEqual((manifest['version'], manifest['source_commit'], manifest['menu_name']),
+                                 (version, self.source, 'Controller_Lab_20261209.rbf'))
+                self.assertEqual(files[pkg.BUILD_RECEIPT], original_artifacts[Path('source_identity.json')])
+                self.assertEqual(pkg.source_files(files[pkg.SOURCE_ARCHIVE])['source_identity.json'],
+                                 original_artifacts[Path('source_identity.json')])
+                self.assertEqual(files['binary/Controller_Lab_20261209.rbf'], self.binary)
 
-        self.configure_controller_lab(version='1.1.2', date='20261209', source='e' * 40)
-        original_artifacts = {path.relative_to(self.artifacts): path.read_bytes()
-                              for path in self.artifacts.rglob('*') if path.is_file()}
-        # A patch on the same day must not rewrite the previous reviewed ZIP.
-        with self.assertRaisesRegex(ValueError, 'Preserve the existing'):
-            self.package()
-        self.archive = self.root / 'Controller-Lab-1.1.2-20261209.zip'
-        self.args.archive = self.archive
+                # Same-name RBFs still require identical bytes, including an
+                # upgrade from 1.1.1 to 1.1.2 or from 1.1.2 to 1.1.3.
+                for check in (True, False):
+                    with self.subTest(check_only=check):
+                        with self.assertRaisesRegex(ValueError, 'Different release content'):
+                            self.install(check=check)
+                        self.assertEqual({path.relative_to(self.target): path.read_bytes()
+                                          for path in self.target.rglob('*') if path.is_file()},
+                                         installed_before)
+
+                self.target = self.root / ('fresh-' + version + '-distribution')
+                self.install(check=True)
+                self.assertFalse(self.target.exists())
+                self.install()
+                self.install()
+                self.assertEqual({path.name for path in (self.target / pkg.STAGING).glob('*.rbf')},
+                                 {'Controller_Lab_20261209.rbf'})
+                companion = json.loads((self.target / pkg.FIRMWARE_MANIFEST).read_bytes())
+                self.assertEqual(companion['source_commit'], self.source)
+                self.assertEqual(companion['files'][companion['rbf_path']], sha(self.binary))
+                self.assertEqual((self.target / pkg.documentation_path(manifest) / 'MANIFEST.json').read_bytes(),
+                                 pkg.json_bytes(manifest))
+
+                for _, _, archived_manual in historical_releases:
+                    with self.assertRaisesRegex(ValueError, 'Preserve the existing'):
+                        self.sd_package(archived_manual)
+                output = self.sd_package(self.root / version / 'Controller_Lab_MiSTer_20261209.zip')
+                with ZipFile(output) as archive:
+                    contents = {name: archive.read(name) for name in archive.namelist()}
+                manual = json.loads(contents['Controller_Lab_MANIFEST.json'])
+                self.assertEqual((manual['schema_version'], manual['version'], manual['source_commit']),
+                                 (3, version, self.source))
+                final = ('_Enhanced SNAC+LLAPI/_Utilities' if version == '1.1.3'
+                         else '_SNAC+LLAPI Enhanced/_Utilities')
+                self.assertEqual({name for name in contents if name.endswith('.rbf')},
+                                 {final + '/Controller_Lab_20261209.rbf'})
+                self.assertEqual(contents[manual['rbf_path']], self.binary)
+                self.assertIn('Controller Lab ' + version + ': one core', contents['Controller_Lab_README.txt'].decode())
+                self.assertEqual(set(manual['files']), set(contents) - {'Controller_Lab_MANIFEST.json'})
+                for name, entry in manual['files'].items():
+                    self.assertEqual(entry, {'bytes': len(contents[name]), 'sha256': sha(contents[name])})
+                self.assertEqual({path.relative_to(self.artifacts): path.read_bytes()
+                                  for path in self.artifacts.rglob('*') if path.is_file()}, original_artifacts)
+                self.assertEqual({path: path.read_bytes() for path in historical_outputs}, historical_outputs)
+                for previous_version, archived_updater, _ in historical_releases:
+                    historical, _ = pkg.load_archive(archived_updater, Path(str(archived_updater) + '.sha256'))
+                    self.assertEqual(historical['version'], previous_version)
+                historical_outputs.update({path: path.read_bytes() for path in (
+                    self.archive, Path(str(self.archive) + '.sha256'), output, Path(str(output) + '.sha256'))})
+                historical_releases.append((version, self.archive, output))
+
+    def test_controller_lab_113_relocation_preserves_evidence_and_real_installer(self):
+        self.configure_controller_lab(version='1.1.3', date='20261209')
+        before = {p.relative_to(self.artifacts): p.read_bytes()
+                  for p in self.artifacts.rglob('*') if p.is_file()}
+        original = INSTALLER_FIXTURE.read_bytes()
+        self.assertEqual(sha(original), '0b5ecbea2d3b24d603c7b1d8cfa676d5a9caa1b96e9bca23eaba9a0362536f6a')
+        old_line = b'CORE_PREFIX = "_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_"\n'
+        new_line = b'CORE_PREFIX = "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_"\n'
+        self.assertEqual(original.count(old_line), 1)
+        reviewed_derived = original.replace(old_line, new_line, 1)
+        self.assertEqual(sha(reviewed_derived), '3c170bca24efa3c99f163387124962676a49f1bbb67dbddd1c655b9600b1bf35')
         self.package()
         manifest, files = pkg.load_archive(self.archive, Path(str(self.archive) + '.sha256'))
-        self.assertEqual((manifest['version'], manifest['source_commit'], manifest['menu_name']),
-                         ('1.1.2', self.source, 'Controller_Lab_20261209.rbf'))
-        self.assertEqual(files[pkg.BUILD_RECEIPT], original_artifacts[Path('source_identity.json')])
-        self.assertEqual(pkg.source_files(files[pkg.SOURCE_ARCHIVE])['source_identity.json'],
-                         original_artifacts[Path('source_identity.json')])
+        self.assertEqual(files[pkg.SOURCE_ARCHIVE], before[Path('LLAPITest-sources.tar.gz')])
+        self.assertEqual(files[pkg.BUILD_RECEIPT], before[Path('source_identity.json')])
         self.assertEqual(files['binary/Controller_Lab_20261209.rbf'], self.binary)
+        sources = pkg.source_files(files[pkg.SOURCE_ARCHIVE])
+        self.assertEqual(sources['firmware/install/install.py'], original)
+        for source, target in pkg.FIRMWARE_SOURCES.items():
+            expected = reviewed_derived if source == 'firmware/install/install.py' else sources[source]
+            self.assertEqual(files['runtime/' + target], expected)
+        companion = json.loads(files['runtime/' + pkg.FIRMWARE_MANIFEST])
+        final_rbf = '_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261209.rbf'
+        self.assertEqual(companion['rbf_path'], final_rbf)
+        self.assertEqual(companion['files'][final_rbf], sha(self.binary))
+        relocation = companion['distribution']
+        self.assertEqual((relocation['channel'], relocation['version']), ('controller_lab', '1.1.3'))
+        self.assertEqual(relocation['public_rbf_path'], final_rbf)
+        self.assertEqual(relocation['legacy_rbf_path'], '_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261209.rbf')
+        self.assertEqual(relocation['installer_derivation']['original_sha256'], sha(original))
+        self.assertEqual(relocation['installer_derivation']['derived_sha256'], sha(reviewed_derived))
+        self.assertIn(final_rbf.encode(), files['documents/README.md'])
 
-        # Existing same-name RBFs still require identical bytes, even when the
-        # new package has a supported later revision and valid source evidence.
-        for check in (True, False):
-            with self.subTest(check_only=check):
-                with self.assertRaisesRegex(ValueError, 'Different release content'):
-                    self.install(check=check)
-                self.assertEqual({path.relative_to(self.target): path.read_bytes()
-                                  for path in self.target.rglob('*') if path.is_file()},
-                                 installed_before)
-
-        self.target = self.root / 'fresh-1.1.2-distribution'
-        self.install(check=True)
-        self.assertFalse(self.target.exists())
-        self.install()
-        self.install()
-        self.assertEqual({path.name for path in (self.target / pkg.STAGING).glob('*.rbf')},
-                         {'Controller_Lab_20261209.rbf'})
-        companion = json.loads((self.target / pkg.FIRMWARE_MANIFEST).read_bytes())
-        self.assertEqual(companion['source_commit'], self.source)
-        self.assertEqual(companion['files'][companion['rbf_path']], sha(self.binary))
-        self.assertEqual((self.target / pkg.documentation_path(manifest) / 'MANIFEST.json').read_bytes(),
-                         pkg.json_bytes(manifest))
-
-        with self.assertRaisesRegex(ValueError, 'Preserve the existing'):
-            self.sd_package(old_manual)
-        output = self.sd_package(self.root / '1.1.2' / 'Controller_Lab_MiSTer_20261209.zip')
+        output = self.sd_package(self.root / 'Controller_Lab_MiSTer_20261209.zip')
         with ZipFile(output) as archive:
             contents = {name: archive.read(name) for name in archive.namelist()}
         manual = json.loads(contents['Controller_Lab_MANIFEST.json'])
-        self.assertEqual((manual['schema_version'], manual['version'], manual['source_commit']),
-                         (3, '1.1.2', self.source))
-        self.assertEqual({name for name in contents if name.endswith('.rbf')},
-                         {str(pkg.FINAL / 'Controller_Lab_20261209.rbf')})
-        self.assertEqual(contents[manual['rbf_path']], self.binary)
-        self.assertIn('Controller Lab 1.1.2: one core', contents['Controller_Lab_README.txt'].decode())
+        self.assertEqual({name for name in contents if name.endswith('.rbf')}, {final_rbf})
+        self.assertEqual(manual['rbf_path'], final_rbf)
         self.assertEqual(set(manual['files']), set(contents) - {'Controller_Lab_MANIFEST.json'})
         for name, entry in manual['files'].items():
             self.assertEqual(entry, {'bytes': len(contents[name]), 'sha256': sha(contents[name])})
-        self.assertEqual({path.relative_to(self.artifacts): path.read_bytes()
-                          for path in self.artifacts.rglob('*') if path.is_file()}, original_artifacts)
-        self.assertEqual({path: path.read_bytes() for path in historical_outputs}, historical_outputs)
-        historical, _ = pkg.load_archive(old_archive, old_checksum)
-        self.assertEqual(historical['version'], '1.1.1')
+        self.assertFalse(any(name.startswith(('_SNAC+LLAPI Enhanced/', '_LLAPI Enhanced/')) for name in contents))
+        self.assertIn(b'_Enhanced SNAC+LLAPI > _Utilities', contents['Controller_Lab_README.txt'])
+        self.assertEqual({p.relative_to(self.artifacts): p.read_bytes()
+                          for p in self.artifacts.rglob('*') if p.is_file()}, before)
+
+        # Execute only the reviewed, hash-pinned fixture derivation above,
+        # never Python taken from a compiler/source archive or release ZIP.
+        installer = ModuleType('reviewed_controller_lab_installer')
+        exec(compile(reviewed_derived, str(INSTALLER_FIXTURE), 'exec'), installer.__dict__)
+        root = self.root / 'manual-root'
+        for name, data in contents.items():
+            destination = root / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+        (root / 'linux').mkdir()
+        startup = root / 'linux/user-startup.sh'
+        user_startup = b'#!/bin/sh\n# Preserve this unrelated startup task\nexit 0\n'
+        startup.write_bytes(user_startup)
+        # Only synthetic firmware/programmer trust anchors are substituted,
+        # as in the original installer's tests; validation logic is unchanged.
+        with mock.patch.object(installer, 'FW_SHA256', pkg.FIRMWARE_SHA256), \
+             mock.patch.object(installer, 'FLASH_SHA256', pkg.PROGRAMMER_SHA256), \
+             mock.patch.object(installer.subprocess, 'Popen', side_effect=AssertionError('must not launch')) as launch, \
+             mock.patch.object(installer.os, 'kill', side_effect=AssertionError('must not signal')) as signal, \
+             redirect_stdout(io.StringIO()) as output:
+            installer.validate_bundle(root)
+            self.assertEqual(startup.read_bytes(), user_startup)
+            self.assertEqual(installer.main(['--root', str(root), '--no-start']), 0)
+            first = startup.read_bytes()
+            self.assertEqual(installer.remove_block(first.decode()).encode(), user_startup)
+            self.assertEqual(installer.main(['--root', str(root), '--no-start']), 0)
+            self.assertEqual(startup.read_bytes(), first)
+            self.assertIn('CHECK-ONLY', output.getvalue())
+            launch.assert_not_called()
+            signal.assert_not_called()
+            (root / final_rbf).write_bytes(b'changed core')
+            with self.assertRaisesRegex(ValueError, 'missing or changed'):
+                installer.validate_bundle(root)
+            self.assertEqual(startup.read_bytes(), first)
+
+    def test_controller_lab_113_rejects_unexpected_original_installer(self):
+        self.configure_controller_lab(version='1.1.3', date='20261209')
+        original_sources = self.read_sources()
+        original = original_sources['firmware/install/install.py']
+        for changed in (original + b'# edited\n',
+                        original.replace(b'CORE_PREFIX = ', b'OTHER_PREFIX = ', 1),
+                        original + b'CORE_PREFIX = "_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_"\n',
+                        original.replace(b'\n', b'\r\n')):
+            with self.subTest(digest=sha(changed)):
+                sources = dict(original_sources, **{'firmware/install/install.py': changed})
+                self.write_sources(sources)  # Even a complete updated source inventory is insufficient.
+                with self.assertRaisesRegex(ValueError, 'Unexpected.*installer source'):
+                    self.package()
+                self.assertFalse(self.archive.exists())
+                self.assertFalse(self.target.exists())
+
+    def test_controller_lab_113_derivation_cannot_hide_behind_updated_manifests(self):
+        self.configure_controller_lab(version='1.1.3', date='20261209')
+        self.package()
+        pristine = self.archive.read_bytes()
+        checksum = Path(str(self.archive) + '.sha256')
+        pristine_checksum = checksum.read_bytes()
+        for change in ('installer', 'source-hash', 'public-path', 'missing-record'):
+            with self.subTest(change=change):
+                self.archive.write_bytes(pristine)
+                checksum.write_bytes(pristine_checksum)
+                def tamper(entries):
+                    payloads = {member.filename: data for member, data in entries}
+                    runtime_name = 'runtime/' + pkg.FIRMWARE_MANIFEST
+                    companion = json.loads(payloads[runtime_name])
+                    if change == 'installer':
+                        name = 'LLAPITool/Firmware/install.py'
+                        payloads['runtime/' + name] += b'# unauthorized change\n'
+                        companion['files'][name] = sha(payloads['runtime/' + name])
+                        companion['distribution']['installer_derivation']['derived_sha256'] = companion['files'][name]
+                    elif change == 'source-hash':
+                        companion['distribution']['installer_derivation']['original_sha256'] = '0' * 64
+                    elif change == 'public-path':
+                        companion['distribution']['public_rbf_path'] = companion['distribution']['legacy_rbf_path']
+                    else:
+                        del companion['distribution']
+                    payloads[runtime_name] = encoded(companion)
+                    outer = json.loads(payloads['MANIFEST.json'])
+                    outer['files'] = {name: {'bytes': len(data), 'sha256': sha(data)}
+                                      for name, data in payloads.items() if name != 'MANIFEST.json'}
+                    payloads['MANIFEST.json'] = encoded(outer)
+                    return [(member, payloads[member.filename]) for member, _ in entries]
+                self.rewrite_zip(tamper)
+                with self.assertRaisesRegex(ValueError, 'Firmware runtime differs'):
+                    self.install(check=True)
+                self.assertFalse(self.target.exists())
+
+    def test_controller_lab_112_to_113_migration_and_reinstall(self):
+        self.configure_controller_lab(version='1.1.2', date='20261209', source='d' * 40)
+        self.package()
+        old_archive, old_bytes = self.archive, self.archive.read_bytes()
+        self.install()
+        old_manifest = json.loads((self.target / pkg.FIRMWARE_MANIFEST).read_bytes())
+        self.assertNotIn('distribution', old_manifest)
+        self.assertEqual(old_manifest['rbf_path'], '_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261209.rbf')
+        self.assertEqual((self.target / 'LLAPITool/Firmware/install.py').read_bytes(),
+                         self.read_sources()['firmware/install/install.py'])
+        startup = self.target / 'linux/user-startup.sh'
+        startup.parent.mkdir()
+        startup.write_bytes(b'#!/bin/sh\necho keep user startup\n')
+        before = {p.relative_to(self.target): p.read_bytes() for p in self.target.rglob('*') if p.is_file()}
+        self.configure_controller_lab(version='1.1.3', date='20261210', source='e' * 40)
+        self.package()
+        self.install(check=True)
+        self.assertEqual({p.relative_to(self.target): p.read_bytes() for p in self.target.rglob('*') if p.is_file()}, before)
+        self.install()
+        after = {p.relative_to(self.target): p.read_bytes() for p in self.target.rglob('*') if p.is_file()}
+        self.install()
+        self.assertEqual({p.relative_to(self.target): p.read_bytes() for p in self.target.rglob('*') if p.is_file()}, after)
+        self.assertEqual(startup.read_bytes(), before[Path('linux/user-startup.sh')])
+        self.assertEqual({p.name for p in (self.target / pkg.STAGING).glob('*.rbf')}, {'Controller_Lab_20261210.rbf'})
+        companion = json.loads((self.target / pkg.FIRMWARE_MANIFEST).read_bytes())
+        self.assertEqual(companion['rbf_path'], '_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261210.rbf')
+        self.assertEqual(old_archive.read_bytes(), old_bytes)
+        historical, _ = pkg.load_archive(old_archive, Path(str(old_archive) + '.sha256'))
+        self.assertEqual(historical['version'], '1.1.2')
+
+    def test_controller_lab_113_previous_runtime_and_prefixes_remain_strict(self):
+        self.configure_controller_lab(version='1.1.3', date='20261209')
+        self.package()
+        self.install()
+        installer = self.target / 'LLAPITool/Firmware/install.py'
+        original_installer = installer.read_bytes()
+        bundle_path = self.target / pkg.FIRMWARE_MANIFEST
+        original_bundle = bundle_path.read_bytes()
+        for change in ('edited-runtime', 'symlink-runtime', 'derivation', 'unknown-prefix', 'legacy-new-prefix'):
+            with self.subTest(change=change):
+                if installer.is_symlink():
+                    installer.unlink()
+                installer.write_bytes(original_installer)
+                bundle_path.write_bytes(original_bundle)
+                bundle = json.loads(original_bundle)
+                if change == 'edited-runtime':
+                    installer.write_bytes(original_installer + b'# user edit\n')
+                elif change == 'symlink-runtime':
+                    outside = self.root / 'preserved-installer.py'
+                    outside.write_bytes(original_installer)
+                    installer.unlink()
+                    installer.symlink_to(outside)
+                elif change == 'derivation':
+                    bundle['distribution']['installer_derivation']['original_sha256'] = '0' * 64
+                else:
+                    old = bundle['rbf_path']
+                    if change == 'unknown-prefix':
+                        new = '_Other/_Utilities/Controller_Lab_20261209.rbf'
+                    else:
+                        bundle['project'] = 'LLAPI Tool Firmware'
+                        bundle['supported_core_names'] = ['LLAPI Tool', 'BlisSTerUpdater']
+                        new = '_Enhanced SNAC+LLAPI/_Utilities/LLAPI_Tool_13_Experimental_20261209.rbf'
+                    bundle['rbf_path'] = new
+                    bundle['files'][new] = bundle['files'].pop(old)
+                if change not in ('edited-runtime', 'symlink-runtime'):
+                    bundle_path.write_bytes(encoded(bundle))
+                before = {p.relative_to(self.target): p.read_bytes() for p in self.target.rglob('*') if p.is_file()}
+                for check in (True, False):
+                    with self.assertRaises(ValueError):
+                        self.install(check=check)
+                    self.assertEqual({p.relative_to(self.target): p.read_bytes()
+                                      for p in self.target.rglob('*') if p.is_file()}, before)
+
+    def test_controller_lab_113_rejects_already_assembled_public_roots(self):
+        self.configure_controller_lab(version='1.1.3', date='20261209')
+        self.package()
+        for name in ('_SNAC+LLAPI Enhanced', '_Enhanced SNAC+LLAPI'):
+            with self.subTest(name=name):
+                self.target = self.root / ('staging-' + name)
+                (self.target / name).mkdir(parents=True)
+                with self.assertRaisesRegex(ValueError, 'before.*renames'):
+                    self.install()
+                self.assertEqual(list(self.target.iterdir()), [self.target / name])
 
     def test_controller_lab_patch_upgrade_keeps_old_release_until_verified_install(self):
         self.configure_controller_lab()

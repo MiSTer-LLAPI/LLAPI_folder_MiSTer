@@ -31,7 +31,7 @@ LAB_CHANNEL = "controller_lab"
 # Keep historical packages verifiable while admitting the reviewed patch
 # revisions. The selected version always comes from the original build receipt;
 # packaging must never relabel an older binary as the latest revision.
-LAB_VERSIONS = ("1.1", "1.1.1", "1.1.2")
+LAB_VERSIONS = ("1.1", "1.1.1", "1.1.2", "1.1.3")
 CHANNEL_PREFIXES = {
     DEFAULT_CHANNEL: "LLAPI_Tool",
     EXPERIMENTAL_CHANNEL: "LLAPI_Tool_13_Experimental",
@@ -63,6 +63,13 @@ MAX_PACKAGE_BYTES = 512 * 1024 * 1024
 MAX_SOURCE_BYTES = 256 * 1024 * 1024
 STAGING = PurePosixPath("_LLAPI Enhanced/_Utilities")
 FINAL = PurePosixPath("_SNAC+LLAPI Enhanced/_Utilities")
+RELOCATED_FINAL = PurePosixPath("_Enhanced SNAC+LLAPI/_Utilities")
+RELOCATION_INSTALLER_SOURCE = "firmware/install/install.py"
+RELOCATION_INSTALLER_RUNTIME = "LLAPITool/Firmware/install.py"
+RELOCATION_INSTALLER_ORIGINAL_SHA256 = "0b5ecbea2d3b24d603c7b1d8cfa676d5a9caa1b96e9bca23eaba9a0362536f6a"
+RELOCATION_INSTALLER_DERIVED_SHA256 = "3c170bca24efa3c99f163387124962676a49f1bbb67dbddd1c655b9600b1bf35"
+RELOCATION_ORIGINAL_LINE = b'CORE_PREFIX = "_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_"\n'
+RELOCATION_DERIVED_LINE = b'CORE_PREFIX = "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_"\n'
 DOCS = PurePosixPath("docs/LLAPI-Tool")
 SOURCE_ARCHIVE = "source/LLAPITest-sources.tar.gz"
 BUILD_RECEIPT = "evidence/source_identity.json"
@@ -156,6 +163,28 @@ def documentation_path(manifest):
     return root / (manifest["date"] + "-" + manifest["source_commit"][:12])
 
 
+def final_directory(channel, version=None):
+    # Historical channels/revisions keep their exact package and runtime bytes.
+    return RELOCATED_FINAL if channel == LAB_CHANNEL and version == "1.1.3" else FINAL
+
+
+def relocation_record(menu_name):
+    return {
+        "schema_version": 1, "channel": LAB_CHANNEL, "version": "1.1.3",
+        "legacy_rbf_path": str(FINAL / menu_name),
+        "public_rbf_path": str(RELOCATED_FINAL / menu_name),
+        "installer_derivation": {
+            "source_path": RELOCATION_INSTALLER_SOURCE,
+            "runtime_path": RELOCATION_INSTALLER_RUNTIME,
+            "original_sha256": RELOCATION_INSTALLER_ORIGINAL_SHA256,
+            "derived_sha256": RELOCATION_INSTALLER_DERIVED_SHA256,
+            "operation": "replace-one-exact-CORE_PREFIX-line",
+            "original_line": RELOCATION_ORIGINAL_LINE.decode().rstrip("\n"),
+            "derived_line": RELOCATION_DERIVED_LINE.decode().rstrip("\n"),
+        },
+    }
+
+
 def firmware_runtime(manifest, sources, binary):
     """Derive install bytes only from the compiled clean source archive."""
     require(set(FIRMWARE_SOURCES) <= sources.keys(), "Incomplete firmware companion source bundle")
@@ -170,8 +199,23 @@ def firmware_runtime(manifest, sources, binary):
             and digest(sources["firmware/reference/upstream-source.tar.gz"]) == UPDATER_SOURCE_SHA256,
             "Original firmware-updater source provenance differs")
     runtime = {name: sources[source] for source, name in FIRMWARE_SOURCES.items()}
-    rbf_path = str(FINAL / manifest["menu_name"])
-    laboratory = package_channel(manifest) == LAB_CHANNEL
+    channel = package_channel(manifest)
+    final = final_directory(channel, manifest.get("version"))
+    if final == RELOCATED_FINAL:
+        # This reviewed distribution-only derivation never changes the source
+        # archive, its receipt, or the compiled RBF. Both exact byte streams
+        # are pinned; no archived Python is imported or executed.
+        original = sources[RELOCATION_INSTALLER_SOURCE]
+        require(digest(original) == RELOCATION_INSTALLER_ORIGINAL_SHA256,
+                "Unexpected Controller Lab relocation installer source")
+        require(original.count(RELOCATION_ORIGINAL_LINE) == 1,
+                "Relocation requires exactly one original CORE_PREFIX line")
+        derived = original.replace(RELOCATION_ORIGINAL_LINE, RELOCATION_DERIVED_LINE, 1)
+        require(digest(derived) == RELOCATION_INSTALLER_DERIVED_SHA256,
+                "Derived Controller Lab relocation installer differs")
+        runtime[RELOCATION_INSTALLER_RUNTIME] = derived
+    rbf_path = str(final / manifest["menu_name"])
+    laboratory = channel == LAB_CHANNEL
     bundle = {
         "schema_version": 1, "project": "Controller Lab Firmware" if laboratory else "LLAPI Tool Firmware",
         "source_commit": manifest["source_commit"], "timing_accepted": True,
@@ -181,6 +225,8 @@ def firmware_runtime(manifest, sources, binary):
         "rbf_path": rbf_path,
         "files": {name: digest(payload) for name, payload in runtime.items()},
     }
+    if final == RELOCATED_FINAL:
+        bundle["distribution"] = relocation_record(manifest["menu_name"])
     bundle["files"][rbf_path] = digest(binary)
     runtime[FIRMWARE_MANIFEST] = json_bytes(bundle)
     return runtime
@@ -351,13 +397,14 @@ def package(args):
     sources = source_files(files[SOURCE_ARCHIVE])
     files.update({"licenses/" + name: sources[name] for name in LICENSES})
     project = "Controller Lab" if channel == LAB_CHANNEL else "LLAPI Tool"
+    final = final_directory(channel, build.get("version"))
     files["documents/README.md"] = (
         "# " + project + "\n\n"
         "Standalone controller laboratory for BlisSTer LLAPI and MiSTer USB/HPS input.\n\n"
         "Compilation and all five multicorner timing categories passed for source `" + args.source + "`. "
         "Physical adapter/controller validation remains pending. Build timing does not confirm "
         "button mapping, rumble movement or motor stop on hardware.\n\n"
-        "Menu path: `" + str(FINAL / menu_name) + "`.\n\n"
+        "Menu path: `" + str(final / menu_name) + "`.\n\n"
         "The matching staged project, licenses, compiler output and original timing report "
         "are retained here. The source archive includes BUILD.txt for rebuilding with "
         "Quartus Lite 20.1.1 Build 720.\n").encode()
@@ -376,7 +423,7 @@ def package(args):
     verify(manifest, files)
     checksum = write_zip(args.archive, args.date, {"MANIFEST.json": json_bytes(manifest), **files})
     print(json.dumps({"archive": str(args.archive), "sha256": checksum,
-                      "source_commit": args.source, "menu_path": str(FINAL / menu_name)}, indent=2))
+                      "source_commit": args.source, "menu_path": str(final / menu_name)}, indent=2))
 
 
 def load_archive(path, checksum_file):
@@ -408,7 +455,7 @@ def install(args):
     channel = package_channel(manifest)
     prefix = channel_prefix(channel)
     target = args.target.resolve()
-    require(not (target / "_SNAC+LLAPI Enhanced").exists(),
+    require(not any((target / final.parts[0]).exists() for final in (FINAL, RELOCATED_FINAL)),
             "Install before the distribution generator renames the Enhanced directory")
     docs = documentation_path(manifest)
     payloads = {docs / "MANIFEST.json": json_bytes(manifest)}
@@ -437,6 +484,8 @@ def install(args):
         )
         previous_pattern = (r"/Controller_Lab_[0-9]{8}\.rbf" if previous.get("project") == "Controller Lab Firmware"
                             else r"/LLAPI_(?:Tool|Laboratory)_13_Experimental_[0-9]{8}\.rbf")
+        previous_finals = ((FINAL, RELOCATED_FINAL)
+                           if previous.get("project") == "Controller Lab Firmware" else (FINAL,))
         require(previous.get("schema_version") == 1 and known_identity
                 and previous.get("default_mode") == "check-only"
                 and previous.get("hardware_validated") is False
@@ -444,10 +493,14 @@ def install(args):
                 and previous.get("timing_accepted") is True
                 and previous.get("target_firmware") == "3.0.034.1"
                 and isinstance(previous_rbf, str)
-                and re.fullmatch(re.escape(str(FINAL)) + previous_pattern, previous_rbf)
+                and any(re.fullmatch(re.escape(str(final)) + previous_pattern, previous_rbf)
+                        for final in previous_finals)
                 and isinstance(previous.get("files"), dict)
                 and set(previous["files"]) == set(FIRMWARE_SOURCES.values()) | {previous_rbf},
                 "Existing firmware service is not a complete managed bundle")
+        if previous_rbf.startswith(str(RELOCATED_FINAL) + "/"):
+            require(previous.get("distribution") == relocation_record(PurePosixPath(previous_rbf).name),
+                    "Existing relocated companion derivation differs")
         for name in FIRMWARE_SOURCES.values():
             path = target / name
             for parent in (path, *path.parents):
@@ -516,14 +569,15 @@ def sd_package(args):
     require(not args.output.exists() and not Path(str(args.output) + ".sha256").exists(),
             "Preserve the existing package/checksum; choose a fresh output")
     docs = documentation_path(manifest)
-    rbf_path = str(FINAL / manifest["menu_name"])
+    final = final_directory(channel, manifest.get("version"))
+    rbf_path = str(final / manifest["menu_name"])
     with tempfile.TemporaryDirectory(prefix="llapi-tool-sd-") as temporary:
         target = Path(temporary) / "root"
         install(argparse.Namespace(archive=args.archive, sha256_file=args.sha256_file,
                                    target=target, check_only=False))
         require((target / docs / "MANIFEST.json").read_bytes() == json_bytes(manifest),
                 "Input package changed while staging the manual installation")
-        (target / "_LLAPI Enhanced").rename(target / "_SNAC+LLAPI Enhanced")
+        (target / "_LLAPI Enhanced").rename(target / final.parts[0])
         files = {}
         for path in sorted(target.rglob("*")):
             require(not path.is_symlink(), "Symlink in manual staging")
@@ -556,13 +610,13 @@ def sd_package(args):
         project + " - instalacao manual / manual installation\n\n"
         "PT\n"
         "1. Extrai o conteudo deste ZIP para a raiz do cartao MiSTer, mantendo as pastas.\n"
-        "2. Abre _SNAC+LLAPI Enhanced > _Utilities > " + project + " no menu MiSTer.\n"
+        "2. Abre " + final.parts[0] + " > _Utilities > " + project + " no menu MiSTer.\n"
         "3. Se existirem versoes antigas, remove apenas os ficheiros " + prefix + "_AAAAMMDD.rbf "
         "antigos nessa pasta para evitar entradas duplicadas.\n"
         "Compilacao e timing aprovados; validacao fisica de comandos/adaptadores pendente.\n\n"
         "EN\n"
         "1. Extract this ZIP into the root of the MiSTer SD card, preserving its folders.\n"
-        "2. Open _SNAC+LLAPI Enhanced > _Utilities > " + project + " in the MiSTer menu.\n"
+        "2. Open " + final.parts[0] + " > _Utilities > " + project + " in the MiSTer menu.\n"
         "3. Remove only older " + prefix + "_YYYYMMDD.rbf files from that Utilities folder "
         "if previous releases would create duplicate menu entries.\n"
         "Compilation and timing passed; physical controller/adapter validation remains pending.\n\n"
