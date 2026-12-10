@@ -2,37 +2,52 @@
 
 This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced cores in `_Enhanced SNAC+LLAPI`.
 
-## Controller Lab 1.1.2
+## Controller Lab 1.1.3
 
 **Compilation, simulation, all five timing categories and local package checks
-passed** for source [`4a637aa818af`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/4a637aa818af22f3b36860ca75af7888395932de),
-in [CI run 48278018640](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48278018640). The [release record](.github/releases/Controller-Lab-1.1.2-20261209.md) retains measured
+passed** for source [`b1b12bb6d4f5`](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/commit/b1b12bb6d4f5fa47a94aea1ed0a31580387a1526),
+in [CI run 48329746538](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48329746538). The [release record](.github/releases/Controller-Lab-1.1.3-20261209.md) retains measured
 timing, fitter resources, package hashes and validation limits.
 
-Open **SNAC+LLAPI Enhanced → Utilities → Controller Lab**. The single binary
+Open **Enhanced SNAC+LLAPI → Utilities → Controller Lab**. The single binary
 `Controller_Lab_20261209.rbf` includes Legacy + Josh, Enhanced 1.2 and Enhanced 1.3 EXP, with
 independent per-port settings and Enhanced 1.2 as the default.
 
-Revision 1.1.2 organizes the OSD into **Connections, Controllers,
-Autofire, Analog, Rumble, Options and Firmware**. Controllers provides an
-**Edit port** selector for P1/P2. Native adapter capability and USB selection
-remain independent, including P2 USB with a GPA one-port adapter.
-Saturn Digital and Saturn 3D have refined native casings while retaining
-their existing live button zones and analog behavior.
+Revision 1.1.3 puts **User port mode**, **P1 input** and **P2 input**
+directly in the main menu, beneath **USB / LLAPI / SNAC**. Select LLAPI or
+SNAC for the shared native connector, then native input or **USB (MiSTer)**
+independently for each slot. P2 USB remains available with a one-port adapter.
+The dashboard header reports the selected P1/P2 sources, and LLAPI waiting
+guidance explicitly says **INSERT CONTROLLER**.
+
+Complete settings remain under **LLAPI / SNAC setup**, **Controller settings**,
+**Autofire tests**, **Analog calibration**, **Rumble tests**, **General options**
+and **BlisSTer firmware**. Controller settings retains the **Edit port** selector
+and independent saved P1/P2 values. The N64 drawing gains a longer central
+grip and an octagonal stick gate, with its existing button roles and axes.
+The SNES casing adds the SNES label above Select/Start (37 static texels).
+All other 83 atlas slots, including N64 and Saturn Digital/3D, are unchanged
+relative to the seed 2 base; control zones and metadata are preserved.
 
 Download the manual SD-root package:
-[Controller_Lab_MiSTer_20261209.zip](.github/releases/1.1.2/Controller_Lab_MiSTer_20261209.zip)
-([SHA-256](.github/releases/1.1.2/Controller_Lab_MiSTer_20261209.zip.sha256)). This second patch keeps the same dated RBF
-name; identify 1.1.2 by its source receipt and binary SHA-256
-`82939777ebe6668407aca6ed3a0d9639e6aa73f6a1fddcfdef7618841108caad`. The earlier 1.1.1 packages remain preserved.
+[Controller_Lab_MiSTer_20261209.zip](.github/releases/1.1.3/Controller_Lab_MiSTer_20261209.zip)
+([SHA-256](.github/releases/1.1.3/Controller_Lab_MiSTer_20261209.zip.sha256)). This patch keeps the same dated RBF
+name; identify 1.1.3 by its source receipt and binary SHA-256
+`f0407ea4125a1ad7d044853d3c6dd37bf29974bf36bf97fb50b6f59a7ac989cb`. The earlier 1.1.1 and 1.1.2 packages and checksum
+sidecars remain preserved.
+
+The manual package and firmware companion use the current **Enhanced SNAC+LLAPI**
+directory. The companion's path-only packaging adjustment is recorded in its
+manifest; the FPGA binary, original receipt and source archive retain their
+qualified CI identity.
 
 The distribution workflow selects this one current Controller Lab core.
 Update All updates managed files using the catalog hash; its configured
 deletion policy controls cleanup of obsolete dated RBFs. The source and
-compiler evidence are installed under `docs/Controller-Lab/20261209-4a637aa818af/`.
+compiler evidence are installed under `docs/Controller-Lab/20261209-b1b12bb6d4f5/`.
 
-See the [Portuguese guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/4a637aa818af22f3b36860ca75af7888395932de/Utilities/LLAPI-Tool/README.pt.md),
-[revision notes and native previews](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/4a637aa818af22f3b36860ca75af7888395932de/Utilities/LLAPI-Tool/docs/REVISION-1.1.2.md)
+See the [Portuguese guide](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/b1b12bb6d4f5fa47a94aea1ed0a31580387a1526/Utilities/LLAPI-Tool/README.pt.md),
+[revision notes and native previews](https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/blob/b1b12bb6d4f5fa47a94aea1ed0a31580387a1526/Utilities/LLAPI-Tool/docs/REVISION-1.1.3.md)
 and [distribution package contract](.github/llapi_tool_package_README.md).
 Physical controller/adapter, rumble movement and firmware-programming
 validation remain pending for this build. Native SNAC remains experimental;

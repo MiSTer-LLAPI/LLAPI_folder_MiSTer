@@ -1,0 +1,991 @@
+{
+  "schema_version": 1,
+  "project": "Controller Lab",
+  "version": "1.1.3",
+  "source_commit": "b1b12bb6d4f5fa47a94aea1ed0a31580387a1526",
+  "source_tree": "4d24a426b59855b35f1cf85c29ba315484b63c6f",
+  "source_dirty": false,
+  "ci": {
+    "repository": "MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced",
+    "run_id": 48329746538,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "b1b12bb6d4f5fa47a94aea1ed0a31580387a1526",
+    "url": "https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48329746538",
+    "updated_at": "2026-12-09T16:00:12Z",
+    "jobs": [
+      {
+        "id": 148394617287,
+        "run_id": 48329746538,
+        "workflow_name": "Controller Lab core",
+        "head_branch": "controller-lab-snes-label-1.1.3",
+        "run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48329746538",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOVeP2aM8AAAAijQIpxw",
+        "head_sha": "b1b12bb6d4f5fa47a94aea1ed0a31580387a1526",
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/jobs/148394617287",
+        "html_url": "https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48329746538/job/148394617287",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-09T14:55:08Z",
+        "started_at": "2026-12-09T14:55:10Z",
+        "completed_at": "2026-12-09T15:17:14Z",
+        "name": "simulation",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T14:55:10Z",
+            "completed_at": "2026-12-09T14:55:13Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-09T14:55:13Z",
+            "completed_at": "2026-12-09T14:55:19Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-09T14:55:19Z",
+            "completed_at": "2026-12-09T14:55:20Z"
+          },
+          {
+            "name": "Install simulator and pinned artwork dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-09T14:55:20Z",
+            "completed_at": "2026-12-09T14:55:49Z"
+          },
+          {
+            "name": "Existing Enhanced 1.2 regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-09T14:55:49Z",
+            "completed_at": "2026-12-09T15:01:16Z"
+          },
+          {
+            "name": "Experimental Enhanced 1.3 regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-09T15:01:16Z",
+            "completed_at": "2026-12-09T15:07:42Z"
+          },
+          {
+            "name": "Standalone diagnostic tests and raster",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-09T15:07:42Z",
+            "completed_at": "2026-12-09T15:17:09Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-09T15:17:09Z",
+            "completed_at": "2026-12-09T15:17:10Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-09T15:17:10Z",
+            "completed_at": "2026-12-09T15:17:10Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-09T15:17:10Z",
+            "completed_at": "2026-12-09T15:17:11Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-09T15:17:11Z",
+            "completed_at": "2026-12-09T15:17:11Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/check-runs/148394617287",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000018902,
+        "runner_name": "GitHub Actions 1000018902",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 148394617219,
+        "run_id": 48329746538,
+        "workflow_name": "Controller Lab core",
+        "head_branch": "controller-lab-snes-label-1.1.3",
+        "run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48329746538",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOVeP2aM8AAAAijQIpgw",
+        "head_sha": "b1b12bb6d4f5fa47a94aea1ed0a31580387a1526",
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/jobs/148394617219",
+        "html_url": "https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48329746538/job/148394617219",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-09T14:55:08Z",
+        "started_at": "2026-12-09T14:55:10Z",
+        "completed_at": "2026-12-09T14:57:28Z",
+        "name": "diagram_synthesis",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T14:55:10Z",
+            "completed_at": "2026-12-09T14:55:11Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-09T14:55:11Z",
+            "completed_at": "2026-12-09T14:55:13Z"
+          },
+          {
+            "name": "Check controller diagram synthesis within three minutes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-09T14:55:13Z",
+            "completed_at": "2026-12-09T14:57:24Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-09T14:57:24Z",
+            "completed_at": "2026-12-09T14:57:25Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-09T14:57:25Z",
+            "completed_at": "2026-12-09T14:57:25Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-09T14:57:25Z",
+            "completed_at": "2026-12-09T14:57:25Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/check-runs/148394617219",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000018903,
+        "runner_name": "GitHub Actions 1000018903",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 148411169722,
+        "run_id": 48329746538,
+        "workflow_name": "Controller Lab core",
+        "head_branch": "controller-lab-snes-label-1.1.3",
+        "run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48329746538",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOVeP2aM8AAAAijf67ug",
+        "head_sha": "b1b12bb6d4f5fa47a94aea1ed0a31580387a1526",
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/jobs/148411169722",
+        "html_url": "https://github.com/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/runs/48329746538/job/148411169722",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-09T15:17:14Z",
+        "started_at": "2026-12-09T15:17:16Z",
+        "completed_at": "2026-12-09T16:00:11Z",
+        "name": "fpga",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T15:17:17Z",
+            "completed_at": "2026-12-09T15:17:18Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-09T15:17:18Z",
+            "completed_at": "2026-12-09T15:17:20Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-09T15:17:20Z",
+            "completed_at": "2026-12-09T15:17:21Z"
+          },
+          {
+            "name": "Verify isolated Quartus synthesis startup",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-09T15:17:21Z",
+            "completed_at": "2026-12-09T15:19:17Z"
+          },
+          {
+            "name": "Compile with pinned Quartus and require multicorner timing",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-09T15:19:17Z",
+            "completed_at": "2026-12-09T16:00:04Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-09T16:00:04Z",
+            "completed_at": "2026-12-09T16:00:06Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-09T16:00:06Z",
+            "completed_at": "2026-12-09T16:00:08Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-09T16:00:08Z",
+            "completed_at": "2026-12-09T16:00:08Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-09T16:00:08Z",
+            "completed_at": "2026-12-09T16:00:08Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-09T16:00:08Z",
+            "completed_at": "2026-12-09T16:00:08Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/check-runs/148411169722",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000018904,
+        "runner_name": "GitHub Actions 1000018904",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16304009398,
+        "node_id": "MDg6QXJ0aWZhY3QxNjMwNDAwOTM5OA==",
+        "name": "llapi-test-fpga-b1b12bb6d4f5fa47a94aea1ed0a31580387a1526",
+        "size_in_bytes": 6105065,
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/artifacts/16304009398",
+        "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/artifacts/16304009398/zip",
+        "expired": false,
+        "digest": "sha256:1e9ab2e585e04b8030bf5a8ad0e6e079aa4c665c35973ae292008036cce0bbe7",
+        "created_at": "2026-12-09T16:00:06Z",
+        "updated_at": "2026-12-09T16:00:06Z",
+        "expires_at": "2027-03-09T14:55:08Z",
+        "workflow_run": {
+          "id": 48329746538,
+          "repository_id": 1441003112,
+          "head_repository_id": 1441003112,
+          "head_branch": "controller-lab-snes-label-1.1.3",
+          "head_sha": "b1b12bb6d4f5fa47a94aea1ed0a31580387a1526"
+        }
+      },
+      {
+        "id": 16298759119,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI5ODc1OTExOQ==",
+        "name": "llapi-test-simulation-b1b12bb6d4f5fa47a94aea1ed0a31580387a1526",
+        "size_in_bytes": 46951,
+        "url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/artifacts/16298759119",
+        "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced/actions/artifacts/16298759119/zip",
+        "expired": false,
+        "digest": "sha256:5a6bea2525daa545163b1b34b6d80984b93f46333a109aafa9832ad353f6cb0d",
+        "created_at": "2026-12-09T15:17:10Z",
+        "updated_at": "2026-12-09T15:17:10Z",
+        "expires_at": "2027-03-09T14:55:08Z",
+        "workflow_run": {
+          "id": 48329746538,
+          "repository_id": 1441003112,
+          "head_repository_id": 1441003112,
+          "head_branch": "controller-lab-snes-label-1.1.3",
+          "head_sha": "b1b12bb6d4f5fa47a94aea1ed0a31580387a1526"
+        }
+      }
+    ]
+  },
+  "downloaded_artifacts": {
+    "fpga": {
+      "file": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/release/snes-label-qualification/fpga.zip",
+      "artifact_id": 16304009398,
+      "bytes": 6105065,
+      "sha256": "1e9ab2e585e04b8030bf5a8ad0e6e079aa4c665c35973ae292008036cce0bbe7",
+      "members": 19,
+      "digest_matches_github": true
+    },
+    "simulation": {
+      "file": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/release/snes-label-qualification/simulation.zip",
+      "artifact_id": 16298759119,
+      "bytes": 46951,
+      "sha256": "5a6bea2525daa545163b1b34b6d80984b93f46333a109aafa9832ad353f6cb0d",
+      "members": 34,
+      "digest_matches_github": true
+    }
+  },
+  "rbf": {
+    "name": "Controller_Lab_b1b12bb6d4f5.rbf",
+    "menu_path": "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261209.rbf",
+    "bytes": 4338372,
+    "sha256": "f0407ea4125a1ad7d044853d3c6dd37bf29974bf36bf97fb50b6f59a7ac989cb",
+    "md5": "5041eb801de391d3122af9c556fbc014",
+    "receipt_matches": true,
+    "exactly_one_rbf": true
+  },
+  "quartus": {
+    "version": "Quartus Prime Shell\nVersion 20.1.1 Build 720 11/11/2020 SJ Lite Edition\nCopyright (C) 2020  Intel Corporation. All rights reserved.",
+    "compile_exit": 0,
+    "timing_exit": 0,
+    "full_compilation_success": true,
+    "resources": {
+      "Logic utilization (in ALMs)": "37,438 / 41,910 ( 89 % )",
+      "Total registers": "33101",
+      "Total block memory bits": "4,727,552 / 5,662,720 ( 83 % )",
+      "Total RAM Blocks": "479 / 553 ( 87 % )",
+      "Total DSP Blocks": "36 / 112 ( 32 % )"
+    },
+    "critical_warnings": [],
+    "timing_warnings": [
+      "Warning (332174): Ignored filter at sys_top.sdc(60): arc* could not be matched with a clock or keeper File: /repo/build/LLAPITest/sys/sys_top.sdc Line: 60",
+      "Warning (332174): Ignored filter at sys_top.sdc(61): arx* could not be matched with a clock or keeper or register or port or pin or cell or partition File: /repo/build/LLAPITest/sys/sys_top.sdc Line: 61",
+      "Warning (332174): Ignored filter at sys_top.sdc(61): ary* could not be matched with a clock or keeper or register or port or pin or cell or partition File: /repo/build/LLAPITest/sys/sys_top.sdc Line: 61",
+      "Warning (332049): Ignored set_false_path at sys_top.sdc(61): Argument <from> is not an object ID File: /repo/build/LLAPITest/sys/sys_top.sdc Line: 61"
+    ]
+  },
+  "timing": {
+    "independently_reparsed": true,
+    "accepted": true,
+    "original_report_sha256": "256769c886b79246802591c7e0a50c747a881262ef9fa93036e7fb8c024e2287",
+    "summary_matches_original": true,
+    "corners": {
+      "Slow 1100mV 100C Model": {
+        "setup": [
+          0.546,
+          1.285,
+          3.898,
+          4.851,
+          6.042,
+          7.694,
+          20.855
+        ],
+        "hold": [
+          0.197,
+          0.197,
+          0.293,
+          0.326,
+          0.361,
+          0.413,
+          0.414
+        ],
+        "recovery": [
+          3.829,
+          7.596,
+          15.272,
+          16.513
+        ],
+        "removal": [
+          1.056,
+          1.143,
+          1.272,
+          2.54
+        ],
+        "minimum pulse width": [
+          1.122,
+          1.196,
+          1.666,
+          1.928,
+          3.592,
+          4.208,
+          8.566,
+          9.204,
+          9.207,
+          9.73,
+          18.897
+        ]
+      },
+      "Slow 1100mV -40C Model": {
+        "setup": [
+          0.262,
+          1.398,
+          3.985,
+          5.052,
+          6.26,
+          7.522,
+          20.427
+        ],
+        "hold": [
+          0.094,
+          0.094,
+          0.28,
+          0.305,
+          0.345,
+          0.406,
+          0.432
+        ],
+        "recovery": [
+          3.931,
+          7.763,
+          15.523,
+          16.652
+        ],
+        "removal": [
+          0.984,
+          1.076,
+          1.19,
+          2.333
+        ],
+        "minimum pulse width": [
+          1.122,
+          1.196,
+          1.666,
+          1.91,
+          3.563,
+          4.22,
+          8.548,
+          9.315,
+          9.327,
+          9.754,
+          18.878
+        ]
+      },
+      "Fast 1100mV 100C Model": {
+        "setup": [
+          3.353,
+          6.238,
+          7.111,
+          9.214,
+          12.205,
+          13.524,
+          30.273
+        ],
+        "hold": [
+          0.103,
+          0.103,
+          0.152,
+          0.164,
+          0.177,
+          0.181,
+          0.185
+        ],
+        "recovery": [
+          4.89,
+          8.624,
+          17.111,
+          18.158
+        ],
+        "removal": [
+          0.511,
+          0.564,
+          0.617,
+          1.435
+        ],
+        "minimum pulse width": [
+          1.122,
+          1.196,
+          1.666,
+          2.243,
+          3.898,
+          4.576,
+          8.877,
+          9.138,
+          9.138,
+          9.347,
+          19.218
+        ]
+      },
+      "Fast 1100mV -40C Model": {
+        "setup": [
+          3.669,
+          6.853,
+          7.647,
+          11.015,
+          13.361,
+          14.379,
+          31.555
+        ],
+        "hold": [
+          0.006,
+          0.006,
+          0.134,
+          0.141,
+          0.151,
+          0.165,
+          0.169
+        ],
+        "recovery": [
+          5.208,
+          8.873,
+          17.576,
+          18.414
+        ],
+        "removal": [
+          0.431,
+          0.481,
+          0.53,
+          1.149
+        ],
+        "minimum pulse width": [
+          1.122,
+          1.196,
+          1.666,
+          2.251,
+          3.901,
+          4.565,
+          8.884,
+          9.077,
+          9.08,
+          9.274,
+          19.224
+        ]
+      }
+    },
+    "worst_slack_ns": {
+      "setup": 0.262,
+      "hold": 0.006,
+      "recovery": 3.829,
+      "removal": 0.431,
+      "minimum pulse width": 1.122
+    },
+    "errors": []
+  },
+  "sources": {
+    "archive_members": 256,
+    "inventory_entries": 255,
+    "inventory_complete_and_hashes_match": true,
+    "source_receipt_byte_identical": true,
+    "core_files_compared_to_commit": 189,
+    "template_files_compared_to_pin": 58,
+    "template_commit": "d6324f239f43d3b357ddcd82326e10533e32af6e",
+    "byte_mismatches": [],
+    "stager_generated_files_checked": [
+      "BUILD.txt",
+      "LLAPITest.qpf",
+      "LLAPITest.qsf",
+      "sys/pll_q20.qip"
+    ],
+    "tool_generated_files_covered_by_inventory": [
+      "build_id.v",
+      "c5_pin_model_dump.txt",
+      "jtag.cdf"
+    ],
+    "archive_sha256": "da832abba5e4e1e14bada56f570d6d83d6afd9bcba9955fccbc52e6f82503192"
+  },
+  "original_receipt": {
+    "project": "Controller Lab",
+    "version": "1.1.3",
+    "source_commit": "b1b12bb6d4f5fa47a94aea1ed0a31580387a1526",
+    "source_tree": "4d24a426b59855b35f1cf85c29ba315484b63c6f",
+    "source_branch": "controller-lab-snes-label-1.1.3",
+    "source_dirty": false,
+    "template_commit": "d6324f239f43d3b357ddcd82326e10533e32af6e",
+    "enhanced_driver_sha256": "b03acafd0f92f50ce86f5c838a8c5bf5f6a4474bab43e2cb3181b28a9aadaf02",
+    "quartus_expected": "Version 20.1.1 Build 720",
+    "enhanced_v13_driver_sha256": "8af6ab093840482d04d18b52168b74e864af65341955ec1148254a666fb48b8b",
+    "legacy_driver_sha256": "2406eaefbb70e9b03e830ceafca8411b0c466545cce79f5979837eb50865ab10",
+    "driver_versions": [
+      "legacy-josh",
+      "1.2",
+      "1.3-experimental"
+    ],
+    "controller_art": {
+      "catalogue_sha256": "526a672e74a39c9b7059cf4f66576cc1474cc665a03ad81be7407b41573e1ba9",
+      "generator_sha256": "8f66f3da479dcf4a522d2094d81c9989f620b09aa6cb9acac520e87e1ff44ae9",
+      "license_sha256": "330d5251b332912b1853599c948ae4cc7ce8ace8c1b6d90cf0c8da4f417f5e86",
+      "requirements_sha256": "d42e78753225602b339346c99ae464c93a40eb7564bd99bd741cd5284b1df9c0",
+      "rasterizer": {
+        "library": "Pillow",
+        "version": "13.0.0"
+      },
+      "art_count": 84,
+      "sprite_width": 160,
+      "sprite_height": 64,
+      "pixel_bits": 5,
+      "generated_files": {
+        "rtl/controller_art_pixels.mem": {
+          "sha256": "0d04662e4b5af2da127f3da89837b7d954262871fd0e40919a5ee6445c3fa21e",
+          "bytes": 5160960,
+          "words": 860160,
+          "word_bits": 5
+        },
+        "rtl/controller_art_pixels.mif": {
+          "sha256": "bc3e6e6aa794cfc9c48650b320e9a5bb2b3a947fe69cdf080828e92867179ff3",
+          "bytes": 1595270,
+          "words": 860160,
+          "word_bits": 5
+        },
+        "rtl/controller_art_metadata.hex": {
+          "sha256": "eee78707295b037da1df24eb4f39caf55f30d6fa336119e3f876dcc54daec4be",
+          "bytes": 13440,
+          "words": 2688,
+          "word_bits": 16
+        },
+        "rtl/llapi_controller_art_catalog.svh": {
+          "sha256": "ae50403b9307ed28ae3545927c41c3f587d5c89c8127c6d403b8e4a505ec7cb1",
+          "bytes": 361
+        }
+      }
+    },
+    "snac": {
+      "files_qip_sha256": "a96f9a2337a612d9a7d43bd471622183e074fb50d032762ff75ce43622446031",
+      "sources": {
+        "rtl/llapi_snac_bus.sv": {
+          "sha256": "d2a1ff259991a54e1eb316f51a5add0122c51250df45341a19f415c3c13e2516",
+          "bytes": 7987
+        },
+        "rtl/llapi_snac_classic.sv": {
+          "sha256": "391f0b3da7e02b97bbbf5a85257a23996be6acdbf8b5450ed0e85823cc8c45b7",
+          "bytes": 17366
+        },
+        "rtl/llapi_snac_map.sv": {
+          "sha256": "2c15bebe8ec2d43283e91871cd136428cade1536b1d6ae63d51e965554f1d58b",
+          "bytes": 7587
+        },
+        "rtl/llapi_snac_n64.sv": {
+          "sha256": "bf7d41c2d8678c65baea06cacf698b3b6d7ff6bd0d3ebc5f161d3bda397dab37",
+          "bytes": 13880
+        },
+        "rtl/llapi_snac_psx.sv": {
+          "sha256": "6252d469a925b6d7eb3d70a6f48770a09f4b89591694eb82fe2f94d161ff8880",
+          "bytes": 13191
+        }
+      },
+      "experimental": true,
+      "physical_hardware_validated": false
+    },
+    "firmware_updater": {
+      "target": "3.0.034.1",
+      "installed_version": null,
+      "default_mode": "check-only",
+      "physical_flash_validated": false
+    },
+    "experimental": true,
+    "physical_hardware_validated": false,
+    "created_utc": "2026-12-09T15:19:17.650854+00:00",
+    "timing_accepted": true,
+    "quartus_actual": "Quartus Prime Shell\nVersion 20.1.1 Build 720 11/11/2020 SJ Lite Edition\nCopyright (C) 2020  Intel Corporation. All rights reserved.",
+    "compile_exit": 0,
+    "timing_exit": 0,
+    "rbf": "Controller_Lab_b1b12bb6d4f5.rbf",
+    "rbf_sha256": "f0407ea4125a1ad7d044853d3c6dd37bf29974bf36bf97fb50b6f59a7ac989cb"
+  },
+  "artwork": {
+    "matches_immutable_source": true,
+    "catalogue_sha256": "526a672e74a39c9b7059cf4f66576cc1474cc665a03ad81be7407b41573e1ba9",
+    "generator_sha256": "8f66f3da479dcf4a522d2094d81c9989f620b09aa6cb9acac520e87e1ff44ae9",
+    "art_count": 84,
+    "sprite_dimensions": [
+      160,
+      64
+    ],
+    "pixel_bits": 5,
+    "pixel_words": 860160,
+    "mem_mif_equivalent": true,
+    "generated_files": {
+      "rtl/controller_art_pixels.mem": {
+        "sha256": "0d04662e4b5af2da127f3da89837b7d954262871fd0e40919a5ee6445c3fa21e",
+        "words": 860160,
+        "word_bits": 5
+      },
+      "rtl/controller_art_pixels.mif": {
+        "sha256": "bc3e6e6aa794cfc9c48650b320e9a5bb2b3a947fe69cdf080828e92867179ff3",
+        "words": 860160,
+        "word_bits": 5
+      },
+      "rtl/controller_art_metadata.hex": {
+        "sha256": "eee78707295b037da1df24eb4f39caf55f30d6fa336119e3f876dcc54daec4be",
+        "words": 2688,
+        "word_bits": 16
+      },
+      "rtl/llapi_controller_art_catalog.svh": {
+        "sha256": "ae50403b9307ed28ae3545927c41c3f587d5c89c8127c6d403b8e4a505ec7cb1"
+      }
+    }
+  },
+  "simulation": {
+    "full_ci_suites_confirmed": true,
+    "python_test_counts": [
+      26,
+      37
+    ],
+    "logs": {
+      "diagnostic.log": {
+        "sha256": "45d2c47c4c43af1920a850dbf260450741a3d39c1eafd0f5c38fa20bf82ae2c0",
+        "pass_line_count": 35,
+        "last_pass": "PASS: standalone diagnostic suite and simulated dashboard capture"
+      },
+      "enhanced-regression.log": {
+        "sha256": "b2e66a6fb4661a1e460f0ad94e257813c3e0bb10d240076a34dc8931903160c9",
+        "pass_line_count": 59,
+        "last_pass": "PASS case=3 early=1"
+      },
+      "enhanced-v13-regression.log": {
+        "sha256": "09c5a0e62af160c97c12ea233719bc474d9036d06357a153548e85cbcb1ebc1d",
+        "pass_line_count": 90,
+        "last_pass": "PASS Enhanced 1.3 focused bus-guard cases and unchanged 1.2 compatibility regression"
+      }
+    },
+    "required_diagnostic_gates_present": true,
+    "dashboard_png_sha256": "90642df923a2aa865632ae131416b7ea200208a15f2c117fd28aa1b28c8c5148"
+  },
+  "historical_packages_to_preserve": {
+    ".github/Controller-Lab-20261209.zip": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/distribution-relocated/.github/Controller-Lab-20261209.zip",
+      "bytes": 5679323,
+      "sha256": "e3b7fde8074edb9e51aaeaf112ba74bea96fb0569b6c8fa8f735229dc40e0473"
+    },
+    ".github/Controller-Lab-20261209.zip.sha256": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/distribution-relocated/.github/Controller-Lab-20261209.zip.sha256",
+      "bytes": 94,
+      "sha256": "5cd44863236fbd1660bfff9a18aa7dde49d0a9b837e7a3184f51509dd723ec8a"
+    },
+    ".github/releases/Controller_Lab_MiSTer_20261209.zip": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/distribution-relocated/.github/releases/Controller_Lab_MiSTer_20261209.zip",
+      "bytes": 5688728,
+      "sha256": "bf8bdee90380f2fea466e0c5774d929bba5f3c74103e1b5b96a3bb1213c89ac4"
+    },
+    ".github/releases/Controller_Lab_MiSTer_20261209.zip.sha256": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/distribution-relocated/.github/releases/Controller_Lab_MiSTer_20261209.zip.sha256",
+      "bytes": 101,
+      "sha256": "8823080d5f732f1f796b28584bea2d44aee387c8d21a1b2d6a4bab1d8a99e2b8"
+    },
+    ".github/Controller-Lab-1.1.2-20261209.zip": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/distribution-relocated/.github/Controller-Lab-1.1.2-20261209.zip",
+      "bytes": 6154760,
+      "sha256": "ce0446e2880cde3737bee46883e9a3bda26337d0156c71ceec76e1e4962c0e8c"
+    },
+    ".github/Controller-Lab-1.1.2-20261209.zip.sha256": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/distribution-relocated/.github/Controller-Lab-1.1.2-20261209.zip.sha256",
+      "bytes": 100,
+      "sha256": "9dd22bf72c661e8ccdb1d61c07e4dfbf60f42367968c3a60e61ad7d488408f46"
+    },
+    ".github/releases/1.1.2/Controller_Lab_MiSTer_20261209.zip": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/distribution-relocated/.github/releases/1.1.2/Controller_Lab_MiSTer_20261209.zip",
+      "bytes": 6164174,
+      "sha256": "3987e604c06bcc1bdbab192849b77aa57e57ab9f2ec0dd0e59e535b97cabd7f7"
+    },
+    ".github/releases/1.1.2/Controller_Lab_MiSTer_20261209.zip.sha256": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/distribution-relocated/.github/releases/1.1.2/Controller_Lab_MiSTer_20261209.zip.sha256",
+      "bytes": 101,
+      "sha256": "b5cb33b3356d0c7433f911b31d7962cebc816e6592826c2f5b992ca0732f26da"
+    }
+  },
+  "historical_distribution_base": "7293797588c21f5e156b25ed845accc233d8a2f3",
+  "validator": {
+    "script_sha256": "8c57ec7b850f63ca3cf4f5a8a1657a06c8f924340c879e07473bb95b1535d71d",
+    "packager_sha256": "5a436c11361183aba99c1104e34aa747d6ae93d9fbc414dd51117c4f1cf215ac",
+    "distribution_base_commit": "2979a9a675bc3461b674769f34992ab8d493da3b",
+    "readme_input_sha256": "600c098b8a00de1a98ca3f1838c312e589c459c8c70c8e6758d40f0c1e4f5da5",
+    "source_archive_code_executed": false
+  },
+  "remote_publication_verified": false,
+  "hardware_validation": "pending",
+  "limitations": [
+    "This offline record qualifies the exact downloaded CI artifacts and local packages.",
+    "No network request, remote publication or MiSTer installation is performed by this script.",
+    "Physical adapter/controller operation, motor movement and firmware flashing remain unvalidated."
+  ],
+  "distribution_layout": {
+    "public_rbf": "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261209.rbf",
+    "internal_staging": "_LLAPI Enhanced/_Utilities",
+    "source_archive_and_receipt_preserved": true,
+    "installer_source_sha256": "0b5ecbea2d3b24d603c7b1d8cfa676d5a9caa1b96e9bca23eaba9a0362536f6a",
+    "installer_distributed_sha256": "3c170bca24efa3c99f163387124962676a49f1bbb67dbddd1c655b9600b1bf35",
+    "installer_changed_lines": 1,
+    "runtime_manifest": {
+      "default_mode": "check-only",
+      "distribution": {
+        "channel": "controller_lab",
+        "installer_derivation": {
+          "derived_line": "CORE_PREFIX = \"_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_\"",
+          "derived_sha256": "3c170bca24efa3c99f163387124962676a49f1bbb67dbddd1c655b9600b1bf35",
+          "operation": "replace-one-exact-CORE_PREFIX-line",
+          "original_line": "CORE_PREFIX = \"_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_\"",
+          "original_sha256": "0b5ecbea2d3b24d603c7b1d8cfa676d5a9caa1b96e9bca23eaba9a0362536f6a",
+          "runtime_path": "LLAPITool/Firmware/install.py",
+          "source_path": "firmware/install/install.py"
+        },
+        "legacy_rbf_path": "_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261209.rbf",
+        "public_rbf_path": "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261209.rbf",
+        "schema_version": 1,
+        "version": "1.1.3"
+      },
+      "files": {
+        "LLAPITool/Firmware/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "LLAPITool/Firmware/NOTICE.md": "011ba8cab45c4e17906356ceb03c22afed845f69b8583e213f76a29eed71f87f",
+        "LLAPITool/Firmware/PROVENANCE.json": "5f7334c0f1e304aabad9994980fc41418b5196ac0fdc9173ef488c718c3a5a17",
+        "LLAPITool/Firmware/README.md": "540ffe65ff319e397bf5582373129d26ba5d6b37b798f559477d6a87b09a03a1",
+        "LLAPITool/Firmware/host/blisster_updater.py": "223d0f4f250714481ee498b71baad538d1e75ef4b0dfae3e24680c66dcb1d593",
+        "LLAPITool/Firmware/install.py": "3c170bca24efa3c99f163387124962676a49f1bbb67dbddd1c655b9600b1bf35",
+        "LLAPITool/Firmware/package/3.0.034.1.hex": "9b1069c149c2712a9e0aa020e58f7626224ff352f0e0df49b705a9a84d660a34",
+        "LLAPITool/Firmware/package/blisSTer_flash": "98260024c821b3fe7a08188c9edbe0013b88c52c5f8b39508485f3a9ac4c8b3d",
+        "LLAPITool/Firmware/reference/FIRMWARE-3.0.034.1.md": "725858782ea7574616d3c95e406ace4dd99d11a3fec172e9100a07b872f89725",
+        "LLAPITool/Firmware/reference/NOTICE.md": "3e778fbfebcdc4efad46a67656662b2d159a4bc3d64a19eefcac1d938704ac2f",
+        "LLAPITool/Firmware/reference/PROTOCOL.md": "1dd8bda7be4fea5f69bd48c68058f38796018c799c872f682fcba367d5460038",
+        "LLAPITool/Firmware/reference/UPSTREAM_LICENSE.txt": "76785e3bff01c1a5e6bcb5bde72c27489a9d70468825e762de7eb99065fbc9fc",
+        "LLAPITool/Firmware/reference/upstream-source.tar.gz": "710b16b4ee6b9a749b02ca384577d4653cabeb924ee6f4e63631ec4e62a2c943",
+        "LLAPITool/Firmware/start.sh": "c77eb54088cfc20b45da69a92443c16691750cb083302c9def22e9eaae7ba892",
+        "Scripts/llapi_tool_firmware_install.sh": "a854eb3c40ea1f8fa0e0eb84cccfcc98ba84cdb9f6b99508fc11d037d0ee0e4f",
+        "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261209.rbf": "f0407ea4125a1ad7d044853d3c6dd37bf29974bf36bf97fb50b6f59a7ac989cb"
+      },
+      "firmware_hardware_validated": false,
+      "hardware_validated": false,
+      "project": "Controller Lab Firmware",
+      "rbf_path": "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261209.rbf",
+      "schema_version": 1,
+      "source_commit": "b1b12bb6d4f5fa47a94aea1ed0a31580387a1526",
+      "supported_core_names": [
+        "Controller Lab",
+        "LLAPI Laboratory",
+        "LLAPI Tool",
+        "BlisSTerUpdater"
+      ],
+      "target_firmware": "3.0.034.1",
+      "timing_accepted": true
+    },
+    "runtime_files": {
+      "LLAPITool/Firmware/LICENSE": {
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      "LLAPITool/Firmware/NOTICE.md": {
+        "bytes": 1394,
+        "sha256": "011ba8cab45c4e17906356ceb03c22afed845f69b8583e213f76a29eed71f87f"
+      },
+      "LLAPITool/Firmware/PROVENANCE.json": {
+        "bytes": 2944,
+        "sha256": "5f7334c0f1e304aabad9994980fc41418b5196ac0fdc9173ef488c718c3a5a17"
+      },
+      "LLAPITool/Firmware/README.md": {
+        "bytes": 4428,
+        "sha256": "540ffe65ff319e397bf5582373129d26ba5d6b37b798f559477d6a87b09a03a1"
+      },
+      "LLAPITool/Firmware/host/blisster_updater.py": {
+        "bytes": 41986,
+        "sha256": "223d0f4f250714481ee498b71baad538d1e75ef4b0dfae3e24680c66dcb1d593"
+      },
+      "LLAPITool/Firmware/install.py": {
+        "bytes": 9583,
+        "sha256": "3c170bca24efa3c99f163387124962676a49f1bbb67dbddd1c655b9600b1bf35"
+      },
+      "LLAPITool/Firmware/manifest.json": {
+        "bytes": 3189,
+        "sha256": "82c208028e35e9bb8892ef2f7ba8c110ab3e99d2bebfe4692713a2bece56fcc8"
+      },
+      "LLAPITool/Firmware/package/3.0.034.1.hex": {
+        "bytes": 80445,
+        "sha256": "9b1069c149c2712a9e0aa020e58f7626224ff352f0e0df49b705a9a84d660a34"
+      },
+      "LLAPITool/Firmware/package/blisSTer_flash": {
+        "bytes": 9824,
+        "sha256": "98260024c821b3fe7a08188c9edbe0013b88c52c5f8b39508485f3a9ac4c8b3d"
+      },
+      "LLAPITool/Firmware/reference/FIRMWARE-3.0.034.1.md": {
+        "bytes": 1385,
+        "sha256": "725858782ea7574616d3c95e406ace4dd99d11a3fec172e9100a07b872f89725"
+      },
+      "LLAPITool/Firmware/reference/NOTICE.md": {
+        "bytes": 1589,
+        "sha256": "3e778fbfebcdc4efad46a67656662b2d159a4bc3d64a19eefcac1d938704ac2f"
+      },
+      "LLAPITool/Firmware/reference/PROTOCOL.md": {
+        "bytes": 4671,
+        "sha256": "1dd8bda7be4fea5f69bd48c68058f38796018c799c872f682fcba367d5460038"
+      },
+      "LLAPITool/Firmware/reference/UPSTREAM_LICENSE.txt": {
+        "bytes": 19126,
+        "sha256": "76785e3bff01c1a5e6bcb5bde72c27489a9d70468825e762de7eb99065fbc9fc"
+      },
+      "LLAPITool/Firmware/reference/upstream-source.tar.gz": {
+        "bytes": 314033,
+        "sha256": "710b16b4ee6b9a749b02ca384577d4653cabeb924ee6f4e63631ec4e62a2c943"
+      },
+      "LLAPITool/Firmware/start.sh": {
+        "bytes": 605,
+        "sha256": "c77eb54088cfc20b45da69a92443c16691750cb083302c9def22e9eaae7ba892"
+      },
+      "Scripts/llapi_tool_firmware_install.sh": {
+        "bytes": 259,
+        "sha256": "a854eb3c40ea1f8fa0e0eb84cccfcc98ba84cdb9f6b99508fc11d037d0ee0e4f"
+      }
+    }
+  },
+  "packages": {
+    "updater": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/release/snes-label-relocated/qualified/distribution-patch/.github/Controller-Lab-1.1.3-20261209.zip",
+      "bytes": 6510083,
+      "sha256": "e533d8298956a2e47e742fe1db32d17f865afac49d938f087c9de0c5cade7e23"
+    },
+    "manual": {
+      "path": "/Users/ricardosaraiva/Documents/Codex/2026-12-09/controller-lab-input-menu-1.1.3/release/snes-label-relocated/qualified/distribution-patch/.github/releases/1.1.3/Controller_Lab_MiSTer_20261209.zip",
+      "bytes": 6519488,
+      "sha256": "92354876750282fd4ec416b79e37fca5d1535aaea70e4d5cd3887dd7ce540c56"
+    },
+    "updater_repo_path": ".github/Controller-Lab-1.1.3-20261209.zip",
+    "manual_repo_path": ".github/releases/1.1.3/Controller_Lab_MiSTer_20261209.zip",
+    "fresh_staging": {
+      "check_only_no_writes": true,
+      "idempotent": true,
+      "files": 75,
+      "exact_source_receipt": true
+    },
+    "manual_manifest_complete": true,
+    "same_rbf_in_both": true
+  },
+  "result": "PASS",
+  "accepted_for_packaging": true,
+  "checked_at_utc": "2026-12-10T08:07:35.707704+00:00"
+}
