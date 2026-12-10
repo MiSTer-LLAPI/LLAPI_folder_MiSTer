@@ -837,6 +837,8 @@ for path in root.rglob('*'):
         path.write_bytes(updated)
 old.rename(new)
 RENAME_ENHANCED
+    # Display Lab 0.1 experimental: exact original RBF and corresponding source.
+    python3 .github/display_lab_package.py .github/Display-Lab-0.1-20261210.zip "${1}" || exit 1
 fi
 
 
