@@ -783,6 +783,12 @@ JOTEGO_ENHANCED
         --archive .github/Controller-Lab-1.1.3-20261209.zip \
         --sha256-file .github/Controller-Lab-1.1.3-20261209.zip.sha256 \
         --target "${1}" || exit 1
+    # Audio Lab 0.2.0, verified SD archive and ARM player.
+    python3 .github/audio_lab_package.py install \
+        --archive .github/Audio-Lab-0.2.0-20261210.zip \
+        --sha256 53508c4ebcd6fd180f2b4d91d19f9d63e0ef4e64b0d3511c7efce95335ec23ad \
+        --source b1d47605684c72a8080030dd58d13f8d6b01f604 \
+        --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then
         echo "Enhanced catalog destination already exists" >&2
