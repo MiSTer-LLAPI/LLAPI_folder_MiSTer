@@ -837,10 +837,8 @@ for path in root.rglob('*'):
         path.write_bytes(updated)
 old.rename(new)
 RENAME_ENHANCED
-    # Display Lab 0.1 experimental: exact original RBF and corresponding source.
-    python3 .github/display_lab_package.py .github/Display-Lab-0.1-20261210.zip "${1}" || exit 1
-    # Memory Lab 0.3, exact qualified RBF and source.
-    python3 .github/memory_lab_package.py .github/Memory-Lab-0.3-20261210.zip "${1}" || exit 1
+    # Display Lab and Memory Lab are on hold. Keep the original packages
+    # in .github outside the generated Update All distribution.
 fi
 
 
