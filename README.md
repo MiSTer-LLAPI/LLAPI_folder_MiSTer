@@ -2,9 +2,11 @@
 
 This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced cores in `_Enhanced SNAC+LLAPI`.
 
-## Audio Lab 0.2.0 (experimental)
+## Audio Lab 0.3.0 (experimental)
 
-Open **Scripts → Audio Lab** to play **Demos → Photon Drift.mod** immediately. For MIDI, supply your own SF2 SoundFont or connect a configured MT32-Pi. Run **Scripts → Audio Lab Autostart** once to launch the player directly from **Enhanced SNAC+LLAPI → Utilities → Audio Lab**. [Manual SD package](.github/Audio-Lab-0.2.0-20261210.zip?raw=1) | [Screenshots, quick start and build evidence](.github/releases/Audio-Lab-0.2.0-20261210/)
+Run Update All with LLAPI enabled, then open **Scripts → Audio Lab**. Includes MOD, General MIDI, MT32-Pi, five-band EQ, Demo Info (F7), reSIDfp HQ/Fast and SIDLite (Single, Dual and Triple SID). Start with **Demos → SID Tests**; use SIDLite first and compare HQ/Fast. GeneralUser GS 2.0.3 is supplied with its original license and will not overwrite an existing bank. **Scripts → MT32 ARM Test** is an independent offline diagnostic, not yet an integrated synthesizer; supply your own ROMs for actual synthesis. No third-party copyrighted songs or commercial ROMs are included. Hardware testing is pending. The FPGA binary is unchanged from the qualified 0.2.0 release.
+
+[Manual SD package](.github/Audio-Lab-0.3.0-20261211.zip?raw=1) | [Extras: SF2, SID tests and MT-32 diagnostic](.github/Audio-Lab-Extras-20261211.zip?raw=1) | [Release record](.github/releases/Audio-Lab-0.3.0-20261211.md)
 
 ## Controller Lab 1.1.3
 
