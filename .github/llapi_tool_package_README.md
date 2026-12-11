@@ -14,7 +14,7 @@ build, publish, execute firmware, or modify the distribution index.
 | Item | Controller Lab |
 | --- | --- |
 | Channel | `controller_lab` |
-| Manifest | Schema 3, project `Controller Lab`, compiled version `1.1`, `1.1.1`, `1.1.2` or `1.1.3` |
+| Manifest | Schema 3, project `Controller Lab`, compiled version `1.1`, `1.1.1`, `1.1.2`, `1.1.3` or `1.2.0` |
 | Original CI binary | `Controller_Lab_<commit12>.rbf` |
 | RBF | `Controller_Lab_YYYYMMDD.rbf` |
 | Manual ZIP | `Controller_Lab_MiSTer_YYYYMMDD.zip` |
@@ -23,10 +23,10 @@ build, publish, execute firmware, or modify the distribution index.
 
 The manifest revision must match the clean compiled `source_identity.json`.
 Packaging copies that exact revision into the manifest and manual-install
-instructions; it does not relabel an older binary as a newer version. Only
-the explicitly supported revisions `1.1`, `1.1.1`, `1.1.2` and `1.1.3` are accepted. Existing
-1.1, 1.1.1 and 1.1.2 archives and their original checksums remain valid for verification and
-managed upgrades.
+instructions. Only the revisions listed above are accepted. The driver
+identifier `1.2` is invalid as a Controller Lab release number. Existing
+1.1 through 1.1.3 archives and their original checksums remain valid for
+verification and managed upgrades.
 The selected full source commit, binary digest, source inventory and original
 compiler/timing evidence are checked independently; a matching version label
 alone cannot qualify an artifact. Enhanced 1.2 and Legacy retain their
@@ -41,10 +41,11 @@ for historical verification. They retain their original format and
 per-channel installation behavior. The distribution workflow uses only
 schema 3 and does not reinstall these old channels.
 
-Only channel `controller_lab` with compiled version **1.1.3** uses the new
-public directory in generated packages. `FINAL` remains the historical
-`_SNAC+LLAPI Enhanced/_Utilities` path; `final_directory(channel, version)`
-selects `_Enhanced SNAC+LLAPI/_Utilities` for this explicit revision. Older
+For channel `controller_lab`, only compiled versions **1.1.3** and **1.2.0**
+use the new public directory in generated packages. `FINAL` remains the
+historical `_SNAC+LLAPI Enhanced/_Utilities` path. The function
+`final_directory(channel, version)` selects `_Enhanced SNAC+LLAPI/_Utilities`
+for these two revisions. Older
 Controller Lab versions and both legacy channels retain their original
 package layouts, runtime manifests and manual ZIP bytes. This rule does not
 automatically apply to a future version or an unrelated channel.
@@ -58,12 +59,14 @@ python3 .github/llapi_tool_package.py package \
   --artifacts /path/to/final/artifacts \
   --source FULL_FINAL_COMMIT_SHA \
   --source-repository MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced \
-  --date 20261208 \
+  --date 20261210 \
   --channel controller_lab \
-  --archive .github/Controller-Lab-20261208.zip
+  --archive .github/Controller-Lab-1.2.0-20261210.zip
 ```
 
-The CLI refuses existing output packages. It creates the archive and
+The examples use a 1.2.0 candidate dated 10 December 2026. Use the actual
+release date consistently in all commands and keep earlier packages and
+checksums intact. The CLI refuses existing output packages. It creates the archive and
 `.zip.sha256` sidecar only after validation. The archive contains exactly
 one RBF, complete corresponding staged sources, licenses, original build
 receipts and compiler reports, and the matching firmware companion.
@@ -104,9 +107,9 @@ recorded separately as pending.
 The service remains under `LLAPITool/Firmware/` for compatibility. Its
 manifest project is `Controller Lab Firmware`, with the exact core-name list
 `["Controller Lab", "LLAPI Laboratory", "LLAPI Tool", "BlisSTerUpdater"]`.
-Runtime files come from the same clean compiled source archive. Version
-1.1.3 includes the narrowly defined distribution derivation below; all
-historical revisions retain their original runtime bytes.
+Runtime files come from the same clean compiled source archive. Versions
+1.1.3 and 1.2.0 use the same narrowly defined distribution derivation below.
+Earlier revisions retain their original runtime bytes.
 The BlisSTer firmware, ARM programmer and historical updater source archive
 retain their fixed hashes and provenance. Packaging cannot substitute a
 GamerPro image or a different programmer under this identity.
@@ -123,7 +126,7 @@ incomplete runtime bundles cause failure before writes. The published
 catalog-only Laboratory rename is recognized without treating it as a new
 compiled source.
 
-### Reviewed 1.1.3 folder relocation
+### Reviewed folder relocation for 1.1.3 and 1.2.0
 
 The compiled source archive, source inventory, original build receipt and RBF
 remain byte-identical to the accepted CI artifacts. The distributor changes
@@ -151,7 +154,8 @@ failure before an output package is written. Packaging never imports or
 executes the archived installer.
 
 The runtime manifest records the old and new RBF paths and a `distribution`
-record for channel `controller_lab`, version `1.1.3`. Its
+record for channel `controller_lab` with the exact compiled version,
+either `1.1.3` or `1.2.0`. Its
 `installer_derivation` records the source/runtime paths, both fixed hashes,
 the exact old/new lines and the one-line replacement operation. Its `files`
 hashes cover the derived installer and the unchanged RBF at the new path.
@@ -161,7 +165,8 @@ an outer ZIP checksum or manifest cannot authorize another modification.
 
 A managed Controller Lab predecessor can use either of the two explicit
 public directory names. A predecessor using the new name must have the exact
-reviewed derivation record. Runtime hashes, symlink checks, same-name RBF
+reviewed derivation record for an allowed relocation version and the pinned
+derived installer hash. Runtime hashes, symlink checks, same-name RBF
 conflicts and checks before writes remain mandatory. Historical LLAPI Tool
 and Laboratory companion identities retain only their original prefix.
 
@@ -169,8 +174,8 @@ and Laboratory companion identities retain only their original prefix.
 
 ```bash
 python3 .github/llapi_tool_package.py install \
-  --archive .github/Controller-Lab-20261208.zip \
-  --sha256-file .github/Controller-Lab-20261208.zip.sha256 \
+  --archive .github/Controller-Lab-1.2.0-20261210.zip \
+  --sha256-file .github/Controller-Lab-1.2.0-20261210.zip.sha256 \
   --target /path/to/distribution-staging \
   --check-only
 ```
@@ -210,9 +215,9 @@ No broad filesystem deletion rule is added to the database generator.
 
 ```bash
 python3 .github/llapi_tool_package.py sd-package \
-  --archive .github/Controller-Lab-20261208.zip \
-  --sha256-file .github/Controller-Lab-20261208.zip.sha256 \
-  --output .github/releases/Controller_Lab_MiSTer_20261208.zip
+  --archive .github/Controller-Lab-1.2.0-20261210.zip \
+  --sha256-file .github/Controller-Lab-1.2.0-20261210.zip.sha256 \
+  --output .github/releases/1.2.0/Controller_Lab_MiSTer_20261210.zip
 ```
 
 This runs the verified installer in temporary staging and produces a ZIP
@@ -222,7 +227,7 @@ and `Controller_Lab_MANIFEST.json`. The manifest identifies the exact compiled r
 the exact source commit and updater package, and the size and SHA-256 of
 every other member. A `.zip.sha256` sidecar is also generated.
 
-For 1.1.3, the manual ZIP places its only RBF under
+For 1.1.3 and 1.2.0, the manual ZIP places its only RBF under
 `_Enhanced SNAC+LLAPI/_Utilities/`, and its README and firmware manifest use
 that same path. Historical manual ZIP generation retains the earlier layout.
 
@@ -251,7 +256,8 @@ Tests include all three driver receipts, source/version binding,
 firmware provenance and runtime hashes, migration from the published
 Laboratory companion, single-core cleanup, preservation of unrelated files,
 check-only/idempotence, newer-version and symlink rejection, and the manual
-ZIP identity. They also cover the 1.1.2-to-1.1.3 managed transition, same-date
+ZIP identity. They also cover managed upgrades from 1.1.2 to 1.1.3 and
+from 1.1.3 to 1.2.0, same-date
 conflict preservation, exact installer source, forged derivation records and
 both explicit Controller Lab prefixes without widening legacy channels.
 Historical schema 1/2 checks remain covered.

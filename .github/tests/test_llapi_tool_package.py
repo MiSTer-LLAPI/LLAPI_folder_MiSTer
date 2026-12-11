@@ -191,7 +191,7 @@ class ToolPackageTests(unittest.TestCase):
         (self.artifacts / self.build['rbf']).write_bytes(self.binary)
         (self.artifacts / 'source_identity.json').write_bytes(encoded(self.build))
         sources['source_identity.json'] = encoded(self.build)
-        if version == '1.1.3':
+        if version in ('1.1.3', '1.2.0'):
             sources['firmware/install/install.py'] = INSTALLER_FIXTURE.read_bytes()
         self.write_sources(sources)
         self.archive = self.root / ('Controller-Lab-' + date + '.zip')
@@ -269,6 +269,8 @@ class ToolPackageTests(unittest.TestCase):
             ({'version': '1.1.2 '}, 'Unexpected Controller Lab revision'),
             ({'version': '1.1.3 '}, 'Unexpected Controller Lab revision'),
             ({'version': '1.1.4'}, 'Unexpected Controller Lab revision'),
+            ({'version': '1.2.0 '}, 'Unexpected Controller Lab revision'),
+            ({'version': '1.2.1'}, 'Unexpected Controller Lab revision'),
             ({'version': 1.1}, 'Unexpected Controller Lab revision'),
             ({'project': 'LLAPI Tool'}, 'Wrong or dirty compiled source'),
             ({'source_commit': 'd' * 40}, 'explicitly selected final source'),
@@ -368,7 +370,7 @@ class ToolPackageTests(unittest.TestCase):
                           for p in self.artifacts.rglob('*') if p.is_file()}, original_artifacts)
 
     def test_controller_lab_supported_revisions_cannot_relabel_each_other(self):
-        for version, other in permutations(('1.1', '1.1.1', '1.1.2', '1.1.3'), 2):
+        for version, other in permutations(('1.1', '1.1.1', '1.1.2', '1.1.3', '1.2.0'), 2):
             with self.subTest(version=version, relabelled=other):
                 date = '20261208' if version == '1.1' else '20261209'
                 self.configure_controller_lab(version=version, date=date)
@@ -395,7 +397,7 @@ class ToolPackageTests(unittest.TestCase):
         historical_outputs = {path: path.read_bytes() for path in (
             old_archive, old_checksum, old_manual, Path(str(old_manual) + '.sha256'))}
         historical_releases = [('1.1.1', old_archive, old_manual)]
-        for version, source in (('1.1.2', 'e' * 40), ('1.1.3', 'f' * 40)):
+        for version, source in (('1.1.2', 'e' * 40), ('1.1.3', 'f' * 40), ('1.2.0', 'a' * 40)):
             with self.subTest(version=version):
                 installed_before = {path.relative_to(self.target): path.read_bytes()
                                     for path in self.target.rglob('*') if path.is_file()}
@@ -420,8 +422,7 @@ class ToolPackageTests(unittest.TestCase):
                                  original_artifacts[Path('source_identity.json')])
                 self.assertEqual(files['binary/Controller_Lab_20261209.rbf'], self.binary)
 
-                # Same-name RBFs still require identical bytes, including an
-                # upgrade from 1.1.1 to 1.1.2 or from 1.1.2 to 1.1.3.
+                # Same-name RBFs still require identical bytes across revisions.
                 for check in (True, False):
                     with self.subTest(check_only=check):
                         with self.assertRaisesRegex(ValueError, 'Different release content'):
@@ -452,7 +453,7 @@ class ToolPackageTests(unittest.TestCase):
                 manual = json.loads(contents['Controller_Lab_MANIFEST.json'])
                 self.assertEqual((manual['schema_version'], manual['version'], manual['source_commit']),
                                  (3, version, self.source))
-                final = ('_Enhanced SNAC+LLAPI/_Utilities' if version == '1.1.3'
+                final = ('_Enhanced SNAC+LLAPI/_Utilities' if version in ('1.1.3', '1.2.0')
                          else '_SNAC+LLAPI Enhanced/_Utilities')
                 self.assertEqual({name for name in contents if name.endswith('.rbf')},
                                  {final + '/Controller_Lab_20261209.rbf'})
@@ -575,7 +576,7 @@ class ToolPackageTests(unittest.TestCase):
         pristine = self.archive.read_bytes()
         checksum = Path(str(self.archive) + '.sha256')
         pristine_checksum = checksum.read_bytes()
-        for change in ('installer', 'source-hash', 'public-path', 'missing-record'):
+        for change in ('installer', 'source-hash', 'public-path', 'wrong-revision', 'missing-record'):
             with self.subTest(change=change):
                 self.archive.write_bytes(pristine)
                 checksum.write_bytes(pristine_checksum)
@@ -592,6 +593,8 @@ class ToolPackageTests(unittest.TestCase):
                         companion['distribution']['installer_derivation']['original_sha256'] = '0' * 64
                     elif change == 'public-path':
                         companion['distribution']['public_rbf_path'] = companion['distribution']['legacy_rbf_path']
+                    elif change == 'wrong-revision':
+                        companion['distribution']['version'] = '1.2.0'
                     else:
                         del companion['distribution']
                     payloads[runtime_name] = encoded(companion)
@@ -635,6 +638,49 @@ class ToolPackageTests(unittest.TestCase):
         historical, _ = pkg.load_archive(old_archive, Path(str(old_archive) + '.sha256'))
         self.assertEqual(historical['version'], '1.1.2')
 
+    def test_controller_lab_113_to_120_preserves_relocation_and_compiled_revision(self):
+        self.configure_controller_lab(version='1.1.3', date='20261209', source='e' * 40)
+        self.package()
+        self.install()
+        bundle_path = self.target / pkg.FIRMWARE_MANIFEST
+        previous = json.loads(bundle_path.read_bytes())
+        self.assertEqual(previous['distribution']['version'], '1.1.3')
+        before = {p.relative_to(self.target): p.read_bytes() for p in self.target.rglob('*') if p.is_file()}
+
+        self.configure_controller_lab(version='1.2.0', date='20261210', source='f' * 40)
+        self.package()
+        self.install(check=True)
+        self.assertEqual({p.relative_to(self.target): p.read_bytes() for p in self.target.rglob('*') if p.is_file()},
+                         before)
+        self.install()
+        self.install()
+        final_rbf = '_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261210.rbf'
+        self.assertEqual({p.name: p.read_bytes() for p in (self.target / pkg.STAGING).glob('*.rbf')},
+                         {'Controller_Lab_20261210.rbf': self.binary})
+        current = json.loads(bundle_path.read_bytes())
+        self.assertEqual(current['source_commit'], self.source)
+        self.assertEqual(current['rbf_path'], final_rbf)
+        self.assertEqual(current['distribution']['public_rbf_path'], final_rbf)
+        self.assertEqual(current['distribution']['version'], '1.2.0')
+        self.assertEqual(current['distribution']['installer_derivation'],
+                         previous['distribution']['installer_derivation'])
+        self.assertEqual(sha((self.target / pkg.RELOCATION_INSTALLER_RUNTIME).read_bytes()),
+                         pkg.RELOCATION_INSTALLER_DERIVED_SHA256)
+        output = self.sd_package(self.root / 'Controller_Lab_MiSTer_20261210.zip')
+        with ZipFile(output) as archive:
+            self.assertEqual(json.loads(archive.read('Controller_Lab_MANIFEST.json'))['version'], '1.2.0')
+            self.assertEqual(archive.read(pkg.FIRMWARE_MANIFEST), bundle_path.read_bytes())
+            self.assertEqual(archive.read(final_rbf), self.binary)
+
+    def test_controller_lab_120_rejects_changed_installer_source(self):
+        self.configure_controller_lab(version='1.2.0', date='20261210')
+        sources = self.read_sources()
+        sources['firmware/install/install.py'] += b'# changed source\n'
+        self.write_sources(sources)
+        with self.assertRaisesRegex(ValueError, 'Unexpected.*installer source'):
+            self.package()
+        self.assertFalse(self.archive.exists())
+
     def test_controller_lab_113_previous_runtime_and_prefixes_remain_strict(self):
         self.configure_controller_lab(version='1.1.3', date='20261209')
         self.package()
@@ -643,7 +689,8 @@ class ToolPackageTests(unittest.TestCase):
         original_installer = installer.read_bytes()
         bundle_path = self.target / pkg.FIRMWARE_MANIFEST
         original_bundle = bundle_path.read_bytes()
-        for change in ('edited-runtime', 'symlink-runtime', 'derivation', 'unknown-prefix', 'legacy-new-prefix'):
+        for change in ('edited-runtime', 'symlink-runtime', 'derivation', 'unknown-version',
+                       'rehashed-installer', 'unknown-prefix', 'legacy-new-prefix'):
             with self.subTest(change=change):
                 if installer.is_symlink():
                     installer.unlink()
@@ -659,6 +706,11 @@ class ToolPackageTests(unittest.TestCase):
                     installer.symlink_to(outside)
                 elif change == 'derivation':
                     bundle['distribution']['installer_derivation']['original_sha256'] = '0' * 64
+                elif change == 'unknown-version':
+                    bundle['distribution']['version'] = '1.2.1'
+                elif change == 'rehashed-installer':
+                    installer.write_bytes(original_installer + b'# changed installer\n')
+                    bundle['files'][pkg.RELOCATION_INSTALLER_RUNTIME] = sha(installer.read_bytes())
                 else:
                     old = bundle['rbf_path']
                     if change == 'unknown-prefix':

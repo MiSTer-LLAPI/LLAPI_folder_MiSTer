@@ -780,8 +780,8 @@ JOTEGO_ENHANCED
     # compiled source, licenses and original passing multicorner evidence.
     # Earlier Tool/Laboratory releases remain recoverable in git history.
     python3 .github/llapi_tool_package.py install \
-        --archive .github/Controller-Lab-1.1.3-20261209.zip \
-        --sha256-file .github/Controller-Lab-1.1.3-20261209.zip.sha256 \
+        --archive .github/Controller-Lab-1.2.0-20261211.zip \
+        --sha256-file .github/Controller-Lab-1.2.0-20261211.zip.sha256 \
         --target "${1}" || exit 1
     # Audio Lab 0.2.0, verified SD archive and ARM player.
     python3 .github/audio_lab_package.py install \
@@ -837,8 +837,8 @@ for path in root.rglob('*'):
         path.write_bytes(updated)
 old.rename(new)
 RENAME_ENHANCED
-    # Display Lab and Memory Lab are on hold. Keep the original packages
-    # in .github outside the generated Update All distribution.
+    # Experimental Display Lab 0.2 and Memory Lab 0.5 RC1, explicitly enabled for hardware testing.
+    python3 .github/lab_test_package.py "${1}" || exit 1
 fi
 
 
