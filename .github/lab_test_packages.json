@@ -56,5 +56,47 @@
       "docs/Memory-Lab/20261211-204b80dca9d8/source/MemTest-86f89561.tar.gz",
       "docs/Memory-Lab/20261211-204b80dca9d8/source/Memory-Lab-0.5-RC1-Source.zip"
     ]
+  },
+  {
+    "archive": "Memory-Lab-0.6-RC1-20261211.zip",
+    "sha256": "7365c1a6ccb9a1086d8dab54432641f5eb5afa71c72367fa5a195d29d2557e6b",
+    "source": "f67a1a9a6608427ae9f2a353aa44a90efbc0be61",
+    "core": "_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.6_RC1_20261211.rbf",
+    "qual": "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/qualification.json",
+    "report": "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.sta.summary",
+    "raw": "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.sta.rpt",
+    "clock": "emu|clock_unit|pll|",
+    "rows": 164,
+    "names": [
+      "_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.6_RC1_20261211.rbf",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/LICENSE",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/MISTER_LICENSE",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/README.md",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.asm.rpt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.fit.rpt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.fit.summary",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.flow.rpt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.map.rpt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.map.summary",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.qsf",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.sta.rpt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/Memory_Lab.sta.summary",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/ci-artifact.sha256",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/compile.log",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/extra-sta.log",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/fixed-detail.txt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/hashes.sha256",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/identity.txt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/inspect.json",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/qualification.json",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/simulation-06.log",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/simulation.log",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/sta.log",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/timing-gate.txt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/worst-hold.txt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/evidence/worst-setup.txt",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/source/MemTest-86f89561.tar.gz",
+      "docs/Memory-Lab/20261211-f67a1a9a6608/source/Memory-Lab-0.6-RC1-Source.zip"
+    ]
   }
 ]

@@ -46,16 +46,28 @@ def verify(meta,here):
 def install(root):
     here=Path(__file__).resolve().parent
     records=json.loads((here/'lab_test_packages.json').read_text())
-    require(len(records)==2,'package count')
-    payload={};labs=set()
+    # Explicitly pin the only three approved identities and destinations.
+    # Do not allow arbitrary additional versions or overwrite the 0.5 RC1.
+    approved={
+        ('Display','4d649a10e4a0a3a6c23e72161a8e6cd6a05c8737'):'_Enhanced SNAC+LLAPI/_Utilities/Display_Lab_20261211.rbf',
+        ('Memory','204b80dca9d8c8ed48556121f26ca647f384cd47'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_20261211.rbf',
+        ('Memory','f67a1a9a6608427ae9f2a353aa44a90efbc0be61'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.6_RC1_20261211.rbf',
+    }
+    require(len(records)==len(approved),'package count')
+    payload={};identities=set()
     for meta in records:
         files,q=verify(meta,here)
-        require(q['lab'] in {'Display','Memory'} and q['lab'] not in labs,'lab identity')
-        labs.add(q['lab'])
-        existing=list((root/'_Enhanced SNAC+LLAPI/_Utilities').glob(q['lab']+'_Lab_*.rbf'))
-        require(all(p==root/meta['core'] for p in existing),'unexpected duplicate Lab')
+        identity=(q['lab'],q['source'])
+        require(identity in approved and identity not in identities and meta['core']==approved[identity],'lab identity')
+        identities.add(identity)
         require(not (set(payload)&set(files)),'package collision')
         payload.update(files)
+    require(identities==set(approved),'missing approved Lab')
+    allowed={root/p for p in approved.values()}
+    utilities=root/'_Enhanced SNAC+LLAPI/_Utilities'
+    for p in utilities.iterdir() if utilities.exists() else ():
+        if p.suffix.lower()=='.rbf' and p.name.lower().startswith(('display_lab_','memory_lab_')):
+            require(p in allowed,'unexpected duplicate Lab')
     require(root.is_dir(),'missing target')
     for k,v in payload.items():
         p=root/k
@@ -64,5 +76,5 @@ def install(root):
     for k,v in payload.items():
         p=root/k;p.parent.mkdir(parents=True,exist_ok=True)
         if not p.exists(): p.write_bytes(v)
-    print('PASS: both experimental Lab packages, original timing reports and source installed;',len(payload),'files')
+    print('PASS: three explicitly approved experimental Lab packages, original timing reports and source installed;',len(payload),'files')
 if __name__=='__main__': install(Path(sys.argv[1]).resolve())
