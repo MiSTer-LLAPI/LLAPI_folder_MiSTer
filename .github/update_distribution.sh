@@ -783,11 +783,16 @@ JOTEGO_ENHANCED
         --archive .github/Controller-Lab-1.2.0-20261211.zip \
         --sha256-file .github/Controller-Lab-1.2.0-20261211.zip.sha256 \
         --target "${1}" || exit 1
-    # Audio Lab 0.2.0, verified SD archive and ARM player.
+    # Audio Lab 0.3.0 experimental: exact qualified RBF, updated ARM player,
+    # original SID tests, GeneralUser GS and standalone MT-32 ARM diagnostic.
     python3 .github/audio_lab_package.py install \
-        --archive .github/Audio-Lab-0.2.0-20261210.zip \
-        --sha256 53508c4ebcd6fd180f2b4d91d19f9d63e0ef4e64b0d3511c7efce95335ec23ad \
-        --source b1d47605684c72a8080030dd58d13f8d6b01f604 \
+        --archive .github/Audio-Lab-0.3.0-20261211.zip \
+        --sha256 5d62771b4c43fdcfbbb8a836292ac9ca662a9cdbe40afd00b440146ab513fbde \
+        --source fe81a7f6ba8ba837e48f4c9ec1f82463caac6bbb \
+        --target "${1}" || exit 1
+    python3 .github/audio_lab_extras.py \
+        --archive .github/Audio-Lab-Extras-20261211.zip \
+        --sha256 a27e0ecee8b54d4fda175e17869c7039d9bcf27d29a9a22ad549a6a9f8e26caa \
         --target "${1}" || exit 1
     # Rename the assembled directory before generating the Update All index.
     if [[ -e "${1}/_SNAC+LLAPI Enhanced" ]]; then

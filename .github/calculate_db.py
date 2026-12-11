@@ -724,9 +724,11 @@ def create_summary(finder: Finder, tags: Tags, source):
         if (file_name == 'boot.rom' or file_name == 'boot1.rom' or file_name == 'boot0.rom') and not strfile.startswith('games/AO486/'):
             summary["files"][strfile]['overwrite'] = False
 
-        # The two original Audio Lab examples are starter files, not required
-        # runtime components. Preserve an existing user's edited copy.
-        if strfile in ('games/AudioLab/Demos/Photon Drift.mod', 'games/AudioLab/Demos/Photon Drift.mid'):
+        # Audio Lab starter music, artwork and SoundFont: preserve user edits.
+        if (strfile in ('games/AudioLab/Demos/Photon Drift.mod',
+                       'games/AudioLab/Demos/Photon Drift.mid',
+                       'games/AudioLab/SoundFonts/GeneralUser-GS.sf2')
+                or strfile.startswith('games/AudioLab/Demos/SID Tests/')):
             summary["files"][strfile]['overwrite'] = False
             
         if strfile in main_binaries or strfile.startswith('linux/'):
