@@ -1,0 +1,60 @@
+[
+  {
+    "archive": "Display-Lab-0.2-20261211.zip",
+    "sha256": "3b68811a4a9e36197da4c669858b69e474fbeab62db73a73fb12744e0e6c6586",
+    "source": "4d649a10e4a0a3a6c23e72161a8e6cd6a05c8737",
+    "core": "_Enhanced SNAC+LLAPI/_Utilities/Display_Lab_20261211.rbf",
+    "qual": "docs/Display-Lab/20261211-4d649a10e4a0/evidence/qualification.json",
+    "report": "docs/Display-Lab/20261211-4d649a10e4a0/evidence/DisplayLab.sta.summary",
+    "raw": "docs/Display-Lab/20261211-4d649a10e4a0/evidence/DisplayLab.sta.rpt",
+    "clock": "emu|pll",
+    "rows": 132,
+    "names": [
+      "_Enhanced SNAC+LLAPI/_Utilities/Display_Lab_20261211.rbf",
+      "docs/Display-Lab/20261211-4d649a10e4a0/FONT_LICENSE",
+      "docs/Display-Lab/20261211-4d649a10e4a0/LICENSE",
+      "docs/Display-Lab/20261211-4d649a10e4a0/MISTER_LICENSE",
+      "docs/Display-Lab/20261211-4d649a10e4a0/README.md",
+      "docs/Display-Lab/20261211-4d649a10e4a0/evidence/DisplayLab.fit.summary",
+      "docs/Display-Lab/20261211-4d649a10e4a0/evidence/DisplayLab.sta.rpt",
+      "docs/Display-Lab/20261211-4d649a10e4a0/evidence/DisplayLab.sta.summary",
+      "docs/Display-Lab/20261211-4d649a10e4a0/evidence/qualification.json",
+      "docs/Display-Lab/20261211-4d649a10e4a0/evidence/simulation.log",
+      "docs/Display-Lab/20261211-4d649a10e4a0/evidence/timing-gate.txt",
+      "docs/Display-Lab/20261211-4d649a10e4a0/source/DisplayLab-sources.tar.gz"
+    ]
+  },
+  {
+    "archive": "Memory-Lab-0.5-RC1-20261211.zip",
+    "sha256": "34c18b4afcd5017c2a81c902d89538a28e36d95146cea994f404b37c74b9f792",
+    "source": "204b80dca9d8c8ed48556121f26ca647f384cd47",
+    "core": "_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_20261211.rbf",
+    "qual": "docs/Memory-Lab/20261211-204b80dca9d8/evidence/qualification.json",
+    "report": "docs/Memory-Lab/20261211-204b80dca9d8/evidence/Memory_Lab.sta.summary",
+    "raw": "docs/Memory-Lab/20261211-204b80dca9d8/evidence/Memory_Lab.sta.rpt",
+    "clock": "emu|clock_unit|pll|",
+    "rows": 164,
+    "names": [
+      "_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_20261211.rbf",
+      "docs/Memory-Lab/20261211-204b80dca9d8/LICENSE",
+      "docs/Memory-Lab/20261211-204b80dca9d8/MISTER_LICENSE",
+      "docs/Memory-Lab/20261211-204b80dca9d8/README.md",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/Memory_Lab.fit.summary",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/Memory_Lab.qsf",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/Memory_Lab.sta.rpt",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/Memory_Lab.sta.summary",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/fixed-detail.txt",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/fulltest.log",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/hashes.sha256",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/inspect.json",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/qualification.json",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/rates-full.log",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/regression.log",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/timing-gate.txt",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/verify-source.txt",
+      "docs/Memory-Lab/20261211-204b80dca9d8/evidence/worst-setup.txt",
+      "docs/Memory-Lab/20261211-204b80dca9d8/source/MemTest-86f89561.tar.gz",
+      "docs/Memory-Lab/20261211-204b80dca9d8/source/Memory-Lab-0.5-RC1-Source.zip"
+    ]
+  }
+]

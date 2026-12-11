@@ -28,10 +28,11 @@ TEMPLATE_COMMIT = "d6324f239f43d3b357ddcd82326e10533e32af6e"
 DEFAULT_CHANNEL = "llapi12"
 EXPERIMENTAL_CHANNEL = "llapi13_experimental"
 LAB_CHANNEL = "controller_lab"
-# Keep historical packages verifiable while admitting the reviewed patch
+# Keep historical packages verifiable while admitting the reviewed
 # revisions. The selected version always comes from the original build receipt;
 # packaging must never relabel an older binary as the latest revision.
-LAB_VERSIONS = ("1.1", "1.1.1", "1.1.2", "1.1.3")
+RELOCATED_LAB_VERSIONS = ("1.1.3", "1.2.0")
+LAB_VERSIONS = ("1.1", "1.1.1", "1.1.2", *RELOCATED_LAB_VERSIONS)
 CHANNEL_PREFIXES = {
     DEFAULT_CHANNEL: "LLAPI_Tool",
     EXPERIMENTAL_CHANNEL: "LLAPI_Tool_13_Experimental",
@@ -165,12 +166,13 @@ def documentation_path(manifest):
 
 def final_directory(channel, version=None):
     # Historical channels/revisions keep their exact package and runtime bytes.
-    return RELOCATED_FINAL if channel == LAB_CHANNEL and version == "1.1.3" else FINAL
+    return RELOCATED_FINAL if channel == LAB_CHANNEL and version in RELOCATED_LAB_VERSIONS else FINAL
 
 
-def relocation_record(menu_name):
+def relocation_record(menu_name, version):
+    require(version in RELOCATED_LAB_VERSIONS, "Unexpected Controller Lab relocation revision")
     return {
-        "schema_version": 1, "channel": LAB_CHANNEL, "version": "1.1.3",
+        "schema_version": 1, "channel": LAB_CHANNEL, "version": version,
         "legacy_rbf_path": str(FINAL / menu_name),
         "public_rbf_path": str(RELOCATED_FINAL / menu_name),
         "installer_derivation": {
@@ -226,7 +228,7 @@ def firmware_runtime(manifest, sources, binary):
         "files": {name: digest(payload) for name, payload in runtime.items()},
     }
     if final == RELOCATED_FINAL:
-        bundle["distribution"] = relocation_record(manifest["menu_name"])
+        bundle["distribution"] = relocation_record(manifest["menu_name"], manifest["version"])
     bundle["files"][rbf_path] = digest(binary)
     runtime[FIRMWARE_MANIFEST] = json_bytes(bundle)
     return runtime
@@ -499,7 +501,10 @@ def install(args):
                 and set(previous["files"]) == set(FIRMWARE_SOURCES.values()) | {previous_rbf},
                 "Existing firmware service is not a complete managed bundle")
         if previous_rbf.startswith(str(RELOCATED_FINAL) + "/"):
-            require(previous.get("distribution") == relocation_record(PurePosixPath(previous_rbf).name),
+            previous_menu = PurePosixPath(previous_rbf).name
+            require(any(previous.get("distribution") == relocation_record(previous_menu, version)
+                        for version in RELOCATED_LAB_VERSIONS)
+                    and previous["files"][RELOCATION_INSTALLER_RUNTIME] == RELOCATION_INSTALLER_DERIVED_SHA256,
                     "Existing relocated companion derivation differs")
         for name in FIRMWARE_SOURCES.values():
             path = target / name
