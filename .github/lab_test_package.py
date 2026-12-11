@@ -46,12 +46,10 @@ def verify(meta,here):
 def install(root):
     here=Path(__file__).resolve().parent
     records=json.loads((here/'lab_test_packages.json').read_text())
-    # Explicitly pin the only four approved identities and destinations.
-    # Do not allow arbitrary additional versions or overwrite the 0.5 RC1.
+    # Explicitly pin the only two approved identities and destinations.
+    # Do not allow arbitrary additional versions or overwrite any approved core.
     approved={
         ('Display','4d649a10e4a0a3a6c23e72161a8e6cd6a05c8737'):'_Enhanced SNAC+LLAPI/_Utilities/Display_Lab_20261211.rbf',
-        ('Memory','204b80dca9d8c8ed48556121f26ca647f384cd47'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_20261211.rbf',
-        ('Memory','f67a1a9a6608427ae9f2a353aa44a90efbc0be61'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.6_RC1_20261211.rbf',
         ('Memory','475bc03979edb4cf9a9e5c0f53d928bbdc33c749'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.7_RC1_20261211.rbf',
     }
     require(len(records)==len(approved),'package count')
@@ -77,5 +75,5 @@ def install(root):
     for k,v in payload.items():
         p=root/k;p.parent.mkdir(parents=True,exist_ok=True)
         if not p.exists(): p.write_bytes(v)
-    print('PASS: four explicitly approved experimental Lab packages, original timing reports and source installed;',len(payload),'files')
+    print('PASS: two explicitly approved experimental Lab packages, original timing reports and source installed;',len(payload),'files')
 if __name__=='__main__': install(Path(sys.argv[1]).resolve())
