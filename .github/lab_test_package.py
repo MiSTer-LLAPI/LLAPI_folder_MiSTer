@@ -46,18 +46,40 @@ def verify(meta,here):
 def install(root):
     here=Path(__file__).resolve().parent
     records=json.loads((here/'lab_test_packages.json').read_text())
-    # Explicitly pin the only two approved identities and destinations.
+    # Explicitly pin each approved identity (including physical variant) and destination.
     # Do not allow arbitrary additional versions or overwrite any approved core.
     approved={
-        ('Display','4d649a10e4a0a3a6c23e72161a8e6cd6a05c8737'):'_Enhanced SNAC+LLAPI/_Utilities/Display_Lab_20261211.rbf',
-        ('Memory','475bc03979edb4cf9a9e5c0f53d928bbdc33c749'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.7_RC1_20261211.rbf',
+        ('Display','4d649a10e4a0a3a6c23e72161a8e6cd6a05c8737',None):'_Enhanced SNAC+LLAPI/_Utilities/Display_Lab_20261211.rbf',
+        ('Memory','475bc03979edb4cf9a9e5c0f53d928bbdc33c749',None):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.7_RC1_20261211.rbf',
+        ('Memory','c05d1cb1fa76a993800406a6d3d1ae693c2f9ecd','vga'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.8_RC1_VGA_20261211.rbf',
+        ('Memory','c05d1cb1fa76a993800406a6d3d1ae693c2f9ecd','dual'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.8_RC1_Dual_20261211.rbf',
     }
     require(len(records)==len(approved),'package count')
     payload={};identities=set()
     for meta in records:
         files,q=verify(meta,here)
-        identity=(q['lab'],q['source'])
+        identity=(q['lab'],q['source'],q.get('variant'))
+        require(q.get('variant')==meta.get('variant'),'variant identity')
         require(identity in approved and identity not in identities and meta['core']==approved[identity],'lab identity')
+        if identity[2] is not None:
+            # Bind the original approved CI build, physical configuration and payload.
+            variant=identity[2]
+            expected={
+                'vga': (48812961911,6,2782472,'51f0233ae606c32d0b96a5a621f9108ec38a0f6c08ec842e9431c20a8167e66b','sys_analog.tcl','sys_dual_sdram.tcl'),
+                'dual': (48812971837,8,2851116,'4db6c8d17be8777a90946c3cfac907fc0dfa243a204f1fdedf886ead4b8f807e','sys_dual_sdram.tcl','sys_analog.tcl'),
+            }
+            run,seed,size,digest,pins,other=expected[variant]
+            require(q['run']==run and q['seed']==seed and q['attempt']==1,'variant CI identity')
+            require(len(files[meta['core']])==size and sha(files[meta['core']])==digest,'variant RBF identity')
+            evidence=str(PurePosixPath(meta['qual']).parent)+'/'
+            require(files[evidence+'identity.txt'].decode().strip()==f'{q["source"]} {run} 1 {seed}','CI receipt')
+            require(files[evidence+'variant.txt'].decode().strip()==variant,'variant receipt')
+            qsf=files[evidence+'Memory_Lab.qsf'].decode()
+            require('source sys/'+pins in qsf and 'source sys/'+other not in qsf,'physical pin template')
+            require(('pad_bus2' in qsf)==(variant=='dual'),'secondary pin placement')
+            require(re.search(r'^set_global_assignment -name SEED '+str(seed)+r'\s*$',qsf,re.M),'QSF seed')
+            require('PASS VGA 15/31 kHz raster pixel equivalence' in files[evidence+'simulation-vga08.log'].decode(),'VGA regression')
+            require(json.loads(files[evidence+'inspect.json'])['status']=='PASS','independent inspection')
         identities.add(identity)
         require(not (set(payload)&set(files)),'package collision')
         payload.update(files)
@@ -75,5 +97,5 @@ def install(root):
     for k,v in payload.items():
         p=root/k;p.parent.mkdir(parents=True,exist_ok=True)
         if not p.exists(): p.write_bytes(v)
-    print('PASS: two explicitly approved experimental Lab packages, original timing reports and source installed;',len(payload),'files')
+    print('PASS:',len(approved),'explicitly approved experimental Lab packages, original timing reports and source installed;',len(payload),'files')
 if __name__=='__main__': install(Path(sys.argv[1]).resolve())
