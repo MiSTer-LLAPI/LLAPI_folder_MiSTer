@@ -53,6 +53,8 @@ def install(root):
         ('Memory','475bc03979edb4cf9a9e5c0f53d928bbdc33c749',None):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.7_RC1_20261211.rbf',
         ('Memory','c05d1cb1fa76a993800406a6d3d1ae693c2f9ecd','vga'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.8_RC1_VGA_20261211.rbf',
         ('Memory','c05d1cb1fa76a993800406a6d3d1ae693c2f9ecd','dual'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.8_RC1_Dual_20261211.rbf',
+        ('Memory','540b8bc1c3e69511556253c414327b640bfcfde1','vga'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.9_RC1_Single_RAM_20261212.rbf',
+        ('Memory','36ebe793a646d7af3b6bc97715282748abb40043','dual'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.9_RC1_Dual_RAM_20261212.rbf',
     }
     require(len(records)==len(approved),'package count')
     payload={};identities=set()
@@ -65,10 +67,12 @@ def install(root):
             # Bind the original approved CI build, physical configuration and payload.
             variant=identity[2]
             expected={
-                'vga': (48812961911,6,2782472,'51f0233ae606c32d0b96a5a621f9108ec38a0f6c08ec842e9431c20a8167e66b','sys_analog.tcl','sys_dual_sdram.tcl'),
-                'dual': (48812971837,8,2851116,'4db6c8d17be8777a90946c3cfac907fc0dfa243a204f1fdedf886ead4b8f807e','sys_dual_sdram.tcl','sys_analog.tcl'),
+                ('c05d1cb1fa76a993800406a6d3d1ae693c2f9ecd','vga'): (48812961911,6,2782472,'51f0233ae606c32d0b96a5a621f9108ec38a0f6c08ec842e9431c20a8167e66b','sys_analog.tcl','sys_dual_sdram.tcl'),
+                ('c05d1cb1fa76a993800406a6d3d1ae693c2f9ecd','dual'): (48812971837,8,2851116,'4db6c8d17be8777a90946c3cfac907fc0dfa243a204f1fdedf886ead4b8f807e','sys_dual_sdram.tcl','sys_analog.tcl'),
+                ('540b8bc1c3e69511556253c414327b640bfcfde1','vga'): (48983135429,9,2767028,'d0d479c35e6b1023bb58c308ef958399066c8b3901a7dd3bb1255c71806f8239','sys_analog.tcl','sys_dual_sdram.tcl'),
+                ('36ebe793a646d7af3b6bc97715282748abb40043','dual'): (48967494675,8,2868560,'850afda9b2eba022971a0e0fe78d99819cca799b38ad3c20465103ab0079fee7','sys_dual_sdram.tcl','sys_analog.tcl'),
             }
-            run,seed,size,digest,pins,other=expected[variant]
+            run,seed,size,digest,pins,other=expected[(identity[1],variant)]
             require(q['run']==run and q['seed']==seed and q['attempt']==1,'variant CI identity')
             require(len(files[meta['core']])==size and sha(files[meta['core']])==digest,'variant RBF identity')
             evidence=str(PurePosixPath(meta['qual']).parent)+'/'
@@ -80,6 +84,20 @@ def install(root):
             require(re.search(r'^set_global_assignment -name SEED '+str(seed)+r'\s*$',qsf,re.M),'QSF seed')
             require('PASS VGA 15/31 kHz raster pixel equivalence' in files[evidence+'simulation-vga08.log'].decode(),'VGA regression')
             require(json.loads(files[evidence+'inspect.json'])['status']=='PASS','independent inspection')
+            # The 0.9 artifacts include independently downloaded, pinned CI
+            # digests, exact fitted pin inventory, and offline audit receipts.
+            current={
+                '540b8bc1c3e69511556253c414327b640bfcfde1':(16622525209,'f8eb0292423b622e8048616dfba585adf21bc13f732d071f55c47455034a089a',69),
+                '36ebe793a646d7af3b6bc97715282748abb40043':(16614454912,'d38d4b79b5033d4916c881eb8ccf566a4aaf60cbbc36b9ba44c88a2834d526dd',136),
+            }
+            if identity[1] in current:
+                aid,artifact_sha,packing=current[identity[1]]
+                require(q['version']=='0.9 RC1' and q['artifact_id']==aid and q['artifact_sha256']==artifact_sha,'0.9 artifact identity')
+                require(files[evidence+'ci-artifact.sha256'].decode().split()[0]==artifact_sha,'CI artifact receipt')
+                require(len(json.loads(files[evidence+'physical-pins.json']))==145,'full fitted pin inventory')
+                receipt=files[evidence+'offline-audit.txt'].decode()
+                require(f'PASS {variant}: 145/145 physical pin locations; {packing}/{packing} I/O registers' in receipt and 'PASS offline artifact audit' in receipt,'offline audit receipt')
+                require('PASS 13 actual clock-glyph color cases' in files[evidence+'simulation-clock-color.log'].decode(),'clock color regression')
         identities.add(identity)
         require(not (set(payload)&set(files)),'package collision')
         payload.update(files)
@@ -110,5 +128,5 @@ def install(root):
     for k,v in payload.items():
         p=root/k;p.parent.mkdir(parents=True,exist_ok=True)
         if not p.exists(): p.write_bytes(v)
-    print('PASS:',len(approved),'verified historical/current Lab packages; 3 active RBFs, original reports and source installed;',len(payload),'files')
+    print('PASS:',len(approved),'verified historical/current Lab packages;',len(allowed),'active RBFs, original reports and source installed;',len(payload),'files')
 if __name__=='__main__': install(Path(sys.argv[1]).resolve())
