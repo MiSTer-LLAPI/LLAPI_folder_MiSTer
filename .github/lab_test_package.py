@@ -55,6 +55,8 @@ def install(root):
         ('Memory','c05d1cb1fa76a993800406a6d3d1ae693c2f9ecd','dual'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.8_RC1_Dual_20261211.rbf',
         ('Memory','540b8bc1c3e69511556253c414327b640bfcfde1','vga'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.9_RC1_Single_RAM_20261212.rbf',
         ('Memory','36ebe793a646d7af3b6bc97715282748abb40043','dual'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.9_RC1_Dual_RAM_20261212.rbf',
+        ('Memory','f24bd9e09db7bf688f5ee7a200731d6e4e352edf','vga'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.9_RC3_Single_RAM_20261212.rbf',
+        ('Memory','f24bd9e09db7bf688f5ee7a200731d6e4e352edf','dual'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.9_RC3_Dual_RAM_20261212.rbf',
     }
     require(len(records)==len(approved),'package count')
     payload={};identities=set()
@@ -71,6 +73,8 @@ def install(root):
                 ('c05d1cb1fa76a993800406a6d3d1ae693c2f9ecd','dual'): (48812971837,8,2851116,'4db6c8d17be8777a90946c3cfac907fc0dfa243a204f1fdedf886ead4b8f807e','sys_dual_sdram.tcl','sys_analog.tcl'),
                 ('540b8bc1c3e69511556253c414327b640bfcfde1','vga'): (48983135429,9,2767028,'d0d479c35e6b1023bb58c308ef958399066c8b3901a7dd3bb1255c71806f8239','sys_analog.tcl','sys_dual_sdram.tcl'),
                 ('36ebe793a646d7af3b6bc97715282748abb40043','dual'): (48967494675,8,2868560,'850afda9b2eba022971a0e0fe78d99819cca799b38ad3c20465103ab0079fee7','sys_dual_sdram.tcl','sys_analog.tcl'),
+                ('f24bd9e09db7bf688f5ee7a200731d6e4e352edf','vga'): (49011306638,9,2755160,'4cb524c7b33810a2575684b892252383212e6837cbb26da75579de8872a24438','sys_analog.tcl','sys_dual_sdram.tcl'),
+                ('f24bd9e09db7bf688f5ee7a200731d6e4e352edf','dual'): (49011310343,8,2869736,'867ea13c40f3d87edb8bfdb3e81704a7535f6514da7810b21bfe43d8ee12f04e','sys_dual_sdram.tcl','sys_analog.tcl'),
             }
             run,seed,size,digest,pins,other=expected[(identity[1],variant)]
             require(q['run']==run and q['seed']==seed and q['attempt']==1,'variant CI identity')
@@ -86,18 +90,29 @@ def install(root):
             require(json.loads(files[evidence+'inspect.json'])['status']=='PASS','independent inspection')
             # The 0.9 artifacts include independently downloaded, pinned CI
             # digests, exact fitted pin inventory, and offline audit receipts.
+            # RC3 builds share a source commit. The variant identifies the pin map.
             current={
-                '540b8bc1c3e69511556253c414327b640bfcfde1':(16622525209,'f8eb0292423b622e8048616dfba585adf21bc13f732d071f55c47455034a089a',69),
-                '36ebe793a646d7af3b6bc97715282748abb40043':(16614454912,'d38d4b79b5033d4916c881eb8ccf566a4aaf60cbbc36b9ba44c88a2834d526dd',136),
+                ('540b8bc1c3e69511556253c414327b640bfcfde1','vga'):('0.9 RC1',16622525209,'f8eb0292423b622e8048616dfba585adf21bc13f732d071f55c47455034a089a',69),
+                ('36ebe793a646d7af3b6bc97715282748abb40043','dual'):('0.9 RC1',16614454912,'d38d4b79b5033d4916c881eb8ccf566a4aaf60cbbc36b9ba44c88a2834d526dd',136),
+                ('f24bd9e09db7bf688f5ee7a200731d6e4e352edf','vga'):('0.9 RC3',16634470925,'7a8b380237805cb323dfbd793b46cebd61f6c5fb72568c70730372d6a9a26d05',69),
+                ('f24bd9e09db7bf688f5ee7a200731d6e4e352edf','dual'):('0.9 RC3',16633444570,'9247ea5d081c5578b29cf1e00069430f9e1e15e811403244f8313994c1af3b59',136),
             }
-            if identity[1] in current:
-                aid,artifact_sha,packing=current[identity[1]]
-                require(q['version']=='0.9 RC1' and q['artifact_id']==aid and q['artifact_sha256']==artifact_sha,'0.9 artifact identity')
+            if (identity[1],variant) in current:
+                version,aid,artifact_sha,packing=current[(identity[1],variant)]
+                require(q['version']==version and q['artifact_id']==aid and q['artifact_sha256']==artifact_sha,'0.9 artifact identity')
                 require(files[evidence+'ci-artifact.sha256'].decode().split()[0]==artifact_sha,'CI artifact receipt')
                 require(len(json.loads(files[evidence+'physical-pins.json']))==145,'full fitted pin inventory')
                 receipt=files[evidence+'offline-audit.txt'].decode()
                 require(f'PASS {variant}: 145/145 physical pin locations; {packing}/{packing} I/O registers' in receipt and 'PASS offline artifact audit' in receipt,'offline audit receipt')
                 require('PASS 13 actual clock-glyph color cases' in files[evidence+'simulation-clock-color.log'].decode(),'clock color regression')
+                if version=='0.9 RC3':
+                    boot=files[evidence+'simulation-boot09.log'].decode().splitlines()
+                    require(any(line.startswith('PASS boot policy:') for line in boot),'boot policy')
+                    require(sum('one-shot automatic MemTest, primary-only, Stop/reset/restart' in line for line in boot)==2,'automatic MemTest')
+                    require(all(boot.count(f'PASS real emu boot edge case {n}')==2 for n in range(1,8)),'boot edge cases')
+                    header=files[evidence+'simulation-header09.log'].decode()
+                    require(all(f'PASS {v}: 12 composed headers; exact static and dynamic glyphs, no overlap' in header for v in ('SD','DS')),'header regression')
+                    require('PASS 14 composed logical RGB screens; complete footer, diagnostic borders and inactive-slot fields' in files[evidence+'simulation-visual09.log'].decode(),'diagnostic regression')
         identities.add(identity)
         require(not (set(payload)&set(files)),'package collision')
         payload.update(files)
