@@ -1,0 +1,20 @@
+{
+  "id": 15825975927,
+  "name": "Atari7800-original-build-reports-and-experimental-rbf",
+  "size_in_bytes": 1998373,
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/Atari7800_MiSTer/actions/artifacts/15825975927",
+  "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/Atari7800_MiSTer/actions/artifacts/15825975927/zip",
+  "expired": false,
+  "created_at": "2026-12-04T09:11:46Z",
+  "expires_at": "2027-03-04T08:53:11Z",
+  "updated_at": "2026-12-04T09:11:46Z",
+  "digest": "sha256:9edf6d22eea0f5b8e126d5a9f302701b6082fc497cb6083c880663684b643783",
+  "workflow_run": {
+    "id": 47301441889,
+    "repository_id": 477382589,
+    "head_repository_id": 477382589,
+    "head_branch": "feature/llapi12-controller-profiles",
+    "head_sha": "4d78ed9e2694b654391ef22dcf025c03ebeb7562"
+  },
+  "local_archive": "Atari7800-build-run47301441889.zip"
+}

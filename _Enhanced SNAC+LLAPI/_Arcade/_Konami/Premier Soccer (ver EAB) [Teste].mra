@@ -1,0 +1,72 @@
+<misterromdescription>
+    <about author="jotego" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores" />
+    <rotation>horizontal</rotation>
+    <name>Premier Soccer (ver EAB) [Teste]</name>
+    <setname>prmrsocr</setname>
+    <mameversion>0282</mameversion>
+    <year>1993</year>
+    <manufacturer>Konami</manufacturer>
+    <players>2</players>
+    <rbf>jtprmr_llapi22_test</rbf>
+    <joystick>8</joystick>
+    <region>World</region>
+    <rom index="0" zip="prmrsocr.zip" md5="None" address="0x30000000" asm_md5="8bbe3dc529c084d115f4e650a34fd770">
+        
+        <part>
+            00 00 80 00 A0 02 20 03
+            FF FF 00 00 00 00 00 01
+        </part>
+        
+        <interleave output="16">
+            <part name="101eab07.4h" crc="5f408eca" map="01" />
+            <part name="101eab08.1h" crc="47208de6" map="10" />
+        </interleave>
+        
+        <part name="101c05.5e" crc="02c3679f" />
+        
+        <part name="101a06.1d" crc="4f48e043" />
+        
+        <interleave output="32">
+            <part name="101a12.12l" crc="33530d7f" map="0021" length="0x40000" />
+            <part name="101a11.12k" crc="7f773271" map="2100" length="0x40000" />
+        </interleave>
+        
+        
+        <interleave output="16">
+            <part name="101a09.3l" crc="b6a1b424" map="01" />
+            <part name="101a10.8l" crc="bbd58adc" map="10" />
+        </interleave>
+        
+        
+        <part name="101a03.18f" crc="59a1a91c" />
+        
+        
+        <interleave output="16">
+            <part name="101a02.16d" crc="222869c7" map="01" />
+            <part name="101a01.18d" crc="716f910f" map="10" />
+        </interleave>
+        
+    </rom>
+    <rom index="2">
+        <part>
+03 F1 FC 0E 91 01 45 41 42 00 00 00 02 03 80 14
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+</part>
+    </rom>
+    <nvram index="2" size="128" />
+    
+    <rom index="1">
+        <part>20 4B</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="16" default="ff,ef">
+        <P1_COINS />
+        <dip name="Sound" bits="12" ids="Stereo,Mono" />
+    </switches>
+    <buttons names="Shoot,Pass,-,Start,Coin,Core credits,Test,Service" default="A,B,Start,Select,L2,R2,L3" count="2" />
+</misterromdescription>

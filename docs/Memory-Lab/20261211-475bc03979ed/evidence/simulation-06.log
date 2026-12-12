@@ -1,0 +1,25 @@
+PASS four independent phases, fixed 150 MHz, pass/fail and per-slot errors
+PASS fixed-bank timed secondary and Both result, independent masks, no false PASS
+PASS 10/60/120 min thresholds, incomplete, stop, timeout, PLL fault, config change and secondary guards
+sim/tb_sequence.sv:85: $finish called at 2660000 (1ps)
+PASS emu: four real memory-engine phases, retained first error at 150 MHz, correct results and video snapshot
+PASS emu: blocked suite cannot start without secondary interface
+sim/tb_compare6.sv:48: $finish called at 37060000 (1ps)
+PASS same=0 auto=0 MHz=150 DQ_ps=2500/2500 errors=0/0 last_fail=000/000 drops=0 last_drop=000 mask=00
+PASS same=0 auto=0 MHz=150 DQ_ps=2500/5000 errors=0/256 last_fail=000/150 drops=0 last_drop=000 mask=00
+PASS same=0 auto=0 MHz=150 DQ_ps=5000/2500 errors=256/0 last_fail=150/000 drops=0 last_drop=000 mask=00
+PASS same=0 auto=0 MHz=150 DQ_ps=5000/5000 errors=256/256 last_fail=150/150 drops=0 last_drop=000 mask=00
+PASS same=0 auto=0 MHz=090 DQ_ps=5000/5000 errors=0/0 last_fail=000/000 drops=0 last_drop=000 mask=00
+PASS same=0 auto=1 MHz=090 DQ_ps=2500/5520 errors=0/0 last_fail=000/091 drops=62 last_drop=091 mask=10
+PASS same=0 auto=1 MHz=090 DQ_ps=5520/2500 errors=0/0 last_fail=091/000 drops=62 last_drop=091 mask=01
+PASS same=0 auto=1 MHz=090 DQ_ps=5520/5520 errors=0/0 last_fail=091/091 drops=62 last_drop=091 mask=11
+PASS same=1 auto=0 MHz=150 DQ_ps=2500/2500 errors=0/0 last_fail=000/000 drops=0 last_drop=000 mask=00
+PASS same=1 auto=0 MHz=150 DQ_ps=2500/5000 errors=0/256 last_fail=000/150 drops=0 last_drop=000 mask=00
+PASS same=1 auto=0 MHz=150 DQ_ps=5000/2500 errors=256/0 last_fail=150/000 drops=0 last_drop=000 mask=00
+PASS same=1 auto=0 MHz=150 DQ_ps=5000/5000 errors=256/256 last_fail=150/150 drops=0 last_drop=000 mask=00
+PASS same=1 auto=0 MHz=090 DQ_ps=5000/5000 errors=0/0 last_fail=000/000 drops=0 last_drop=000 mask=00
+PASS same=1 auto=1 MHz=090 DQ_ps=2500/5520 errors=0/0 last_fail=000/091 drops=62 last_drop=091 mask=10
+PASS same=1 auto=1 MHz=090 DQ_ps=5520/2500 errors=0/0 last_fail=091/000 drops=62 last_drop=091 mask=01
+PASS same=1 auto=1 MHz=090 DQ_ps=5520/5520 errors=0/0 last_fail=091/091 drops=62 last_drop=091 mask=11
+PASS 16 reduced dual-window trials. Synthetic DQ only.
+sim/tb_dual_window.sv:145: $finish called at 4268940000 (1ps)

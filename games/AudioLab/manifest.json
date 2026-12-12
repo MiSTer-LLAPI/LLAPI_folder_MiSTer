@@ -1,0 +1,127 @@
+{
+  "app_path": "games/AudioLab/audiolab",
+  "channel": "experimental",
+  "core_name": "AudioLab",
+  "date": "20261212",
+  "files": {
+    "Scripts/Audio_Lab.sh": {
+      "bytes": 1453,
+      "sha256": "2879b04c09cedbffb7e1683cbc29c62915d762fbc95e85be8c79c0885aaa8c25"
+    },
+    "Scripts/Audio_Lab_Autostart.sh": {
+      "bytes": 6152,
+      "sha256": "287c06e5702551cadaadd0f1c8a9f91067ede17079117a1a27304093c9176e50"
+    },
+    "_Enhanced SNAC+LLAPI/_Utilities/Audio_Lab_20261212.rbf": {
+      "bytes": 4039368,
+      "sha256": "3cb9570258f5b843cf23cf2b297a68860463c475f53d29a67a59d2e49649f216"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/INSTALL.md": {
+      "bytes": 3450,
+      "sha256": "b220ad7a4df7e1fe49e3723c986dc16a31c33b74fd6335b96a33758586c6ddc8"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/evidence/AudioLab.fit.rpt": {
+      "bytes": 10054694,
+      "sha256": "52ef79edcd4898fb99f7e5506aae9778bd328d7ae08ff9aa0971cb5cde13448d"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/evidence/AudioLab.fit.summary": {
+      "bytes": 680,
+      "sha256": "62be914273e1c16a777608b4eb9267fe358a41a6724703ccbbb7d1f7bb9359ec"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/evidence/AudioLab.flow.rpt": {
+      "bytes": 13756,
+      "sha256": "53d69814c12ac3eaf026e240d22fa8963345aacd82806072046829b788633fae"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/evidence/AudioLab.map.rpt": {
+      "bytes": 7789737,
+      "sha256": "59e4dd0543f3d81782b642cac2127bb01da519a1cc96de14e76f52122a6d5b79"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/evidence/AudioLab.sta.rpt": {
+      "bytes": 910888,
+      "sha256": "f1a3bfbf742df5daa118335daf070172e50fbc22b1f2f37f8706e5caad6131af"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/evidence/AudioLab.sta.summary": {
+      "bytes": 22388,
+      "sha256": "be85759b51372b9489e6e19d3d351e2245f520ef9a391c3ce3583981ec255efe"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/evidence/compile.log": {
+      "bytes": 4204703,
+      "sha256": "505b9be3ac5e3cc2a4414c4ff5b6e4f8cd40123d3a8b1ec35033bc2389742168"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/evidence/qualification.json": {
+      "bytes": 1868,
+      "sha256": "b420f4e9067978f29fb7c630cb144b1716f1c9435113dcc523c9a8f68b14ed8a"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/evidence/sta.log": {
+      "bytes": 356719,
+      "sha256": "8d00faa8e4c7d25942ccb156f5357fa888afc2d9901c940150a91d5898db410b"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/guide/ARM-DSP-BENCH.md": {
+      "bytes": 3129,
+      "sha256": "aa06353d6ae2dc8e26d7961650b4f0f22ee8ff6b81051fd9574e0ae4f83cb7eb"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/guide/DEMO-INFO.md": {
+      "bytes": 2860,
+      "sha256": "97165f530fffa9108b167358ba6c2ceb3073b6cac23b03be052b54da532ce7b0"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/guide/DEMOSCENE-STUDIO.md": {
+      "bytes": 3027,
+      "sha256": "9fcac8b18b8f039e5d6282c544c6ba69cbdce0365c2a4735a7873678a4b3e80c"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/guide/GUIDE.md": {
+      "bytes": 12315,
+      "sha256": "b1dfbe5144c9d8935b6a9c3a625bf4a72d26cbc85b7042e1b41deb83bb25acd0"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/guide/MOD-PERFORMANCE.md": {
+      "bytes": 2984,
+      "sha256": "78102ddf4d76882676ebeacb381e23425b81e6fe89071ae30a13a77e930826e9"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/guide/NEON-HYBRID.md": {
+      "bytes": 3504,
+      "sha256": "ec55648da9819d8591ae0b243820141ed1485736831963acf878ba87cbb64015"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/guide/SID-MULTI-ENGINE.md": {
+      "bytes": 3916,
+      "sha256": "9a9a1733ae315ac6fd7fedc6dfd87011e3fdc52b25ebf5c59d47af50585c79e5"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/guide/VERSION-IDENTITY.md": {
+      "bytes": 1623,
+      "sha256": "81dc2ae95de784778905d101171ab0d39d597053e4ef39b2cc39a801dcb1b914"
+    },
+    "docs/Audio-Lab/20261212-13170231ceb3/source/AudioLab-sources.tar.gz": {
+      "bytes": 2357591,
+      "sha256": "1496b32e6a0cdb841fb4e44bc4561c49e1a411e34bcf3108df05f6700469ad1a"
+    },
+    "games/AudioLab/Demos/Photon Drift.mid": {
+      "bytes": 1630,
+      "sha256": "13dd3712272f145360b40d270cfff6eaba455a416a139bc99197e48833cc65d7"
+    },
+    "games/AudioLab/Demos/Photon Drift.mod": {
+      "bytes": 5276,
+      "sha256": "3d1f71ac198cec21051e6e18cf08459e607b5ab6750748409949e93b6a045046"
+    },
+    "games/AudioLab/audio_lab_launch.sh": {
+      "bytes": 2866,
+      "sha256": "b84c60fdd1ac50b37ed433deb88742538b3c34472f265bee75dd29fa323ff796"
+    },
+    "games/AudioLab/audiolab": {
+      "bytes": 1758024,
+      "sha256": "379782c3086a464bcd0e357edd737f02ceff1f71b5989f60410088908d1a61ad"
+    },
+    "games/AudioLab/core.path": {
+      "bytes": 55,
+      "sha256": "5996147667d03f6b946262bfae812572665e62dc50471e0766cfe07fbd747a9b"
+    }
+  },
+  "hardware_verified": false,
+  "project": "Audio Lab",
+  "rbf_path": "_Enhanced SNAC+LLAPI/_Utilities/Audio_Lab_20261212.rbf",
+  "schema": 1,
+  "source": "13170231ceb39016d43a97b92057bdafe85ade9c",
+  "source_manifest_sha256": "7ce85d4bdf5cbf6c2f047ecb08452a9a0226b2f9af6f5245aa4daf8f2cc24cfa",
+  "version": "0.4.0"
+}

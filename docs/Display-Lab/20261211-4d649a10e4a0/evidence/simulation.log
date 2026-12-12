@@ -1,0 +1,6 @@
+PASS Laggy presence, synchronized trigger, timing, statistics, average, pause, timeout, disconnect
+PASS raster 240p/288p/480p pixel totals, active areas, frame-boundary switching
+PASS sequential decimal conversion for Laggy statistics
+PASS emu elaboration against pinned ports and simulation-only HPS stub
+PASS deterministic UI ROM
+PASS UI art, mode labels, dynamic stats, exact Laggy patches and raw calibration pixels

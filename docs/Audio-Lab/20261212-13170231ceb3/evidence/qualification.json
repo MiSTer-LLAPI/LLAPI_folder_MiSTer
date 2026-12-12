@@ -1,0 +1,59 @@
+{
+  "app_sha256": "379782c3086a464bcd0e357edd737f02ceff1f71b5989f60410088908d1a61ad",
+  "arm_run": {
+    "artifact_id": 16614550990,
+    "digest": "sha256:4338bf946ed8dc306500d5c7f07b391b2b731e1b309b1284c7dec76770edf20c",
+    "jobs": {
+      "arm": "success",
+      "host": "success"
+    },
+    "run": "https://github.com/MiSTer-LLAPI/AudioLab_MiSTer/actions/runs/48967950780",
+    "run_attempt": 1
+  },
+  "arm_tests": {
+    "downmix_samples": 424064,
+    "fft_stereo_tone_cases": 24,
+    "interpolation_cases": 4325376,
+    "pcm_comparisons": 36,
+    "physical_performance_verified": false
+  },
+  "corners": [
+    "Slow 1100mV 100C Model",
+    "Slow 1100mV -40C Model",
+    "Fast 1100mV 100C Model",
+    "Fast 1100mV -40C Model"
+  ],
+  "fpga_reused": true,
+  "fpga_run": {
+    "artifact_id": 16612528240,
+    "digest": "sha256:a6fe2fb3c00de097e2b3f8e96cad75dcced5cefeb101c279696e2f198fddffe9",
+    "jobs": {
+      "dsp": "success",
+      "fpga": "success"
+    },
+    "run": "https://github.com/MiSTer-LLAPI/AudioLab_MiSTer/actions/runs/48962143370"
+  },
+  "fpga_source": "1a33d2a9104db5613d844bae8d01aff377505bc1",
+  "hardware_verified": false,
+  "host_artifact": {
+    "digest": "sha256:777b43d79abcb7da43f30f4b5918bec1bcfb6e32ee411c20e7d795133298a99e",
+    "id": 16614096930
+  },
+  "previous_release_sha256": "2503b8199927fc5ef712c4b90fa5de1b310fe4338ff6127887a6b4330fc9c5d5",
+  "rbf_sha256": "3cb9570258f5b843cf23cf2b297a68860463c475f53d29a67a59d2e49649f216",
+  "simulation_passed": true,
+  "source": "13170231ceb39016d43a97b92057bdafe85ade9c",
+  "timing_passed": true,
+  "trees": {
+    "core": "0bfdd466c26ffb737b0a6aa1da4da1949ccd43c3",
+    "rtl": "5e3ecf823ad7ece4bdf0a901f33d4c29c16f0225"
+  },
+  "version": "0.4.0",
+  "worst_slack_ns": {
+    "hold": 0.075,
+    "minimum pulse width": 0.769,
+    "recovery": 2.75,
+    "removal": 0.433,
+    "setup": 0.132
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "accepted": true,
+  "report": "/core/llapi-reports/build/original-reports/output_files/Atari7800.sta.rpt",
+  "required_categories": [
+    "hold",
+    "minimum pulse width",
+    "recovery",
+    "removal",
+    "setup"
+  ],
+  "report_sha256": "9fbc67fe5aaa87913936290e51804316db71ef6557da39254194ee8014aabd3d",
+  "all_reported_rows": [
+    [
+      "setup",
+      0.273
+    ],
+    [
+      "hold",
+      0.2
+    ],
+    [
+      "recovery",
+      4.645
+    ],
+    [
+      "removal",
+      0.487
+    ],
+    [
+      "minimum pulse width",
+      1.091
+    ]
+  ],
+  "worst_slack_ns": {
+    "hold": 0.2,
+    "minimum pulse width": 1.091,
+    "recovery": 4.645,
+    "removal": 0.487,
+    "setup": 0.273
+  }
+}

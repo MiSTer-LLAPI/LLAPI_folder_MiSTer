@@ -1,0 +1,110 @@
+JTSDRAM / JTFRAME verified: 13 files, 0 written
+PASS 32-bit decimal and H:MM:SS snapshots, extremes and 50 random vectors
+sim/tb_numbers.sv:61: $finish called at 2163124616 (1ps)
+PASS size=1 chip=0: 256 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS size=2 chip=0: 512 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS size=3 chip=0: 1024 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS size=3 chip=1: 512 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS size=3 chip=2: 512 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS size=1 chip=0: 256 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS size=2 chip=0: 512 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS size=3 chip=0: 1024 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS size=3 chip=1: 512 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS size=3 chip=2: 512 words/sweep, 3 sweeps, errors 3/1, first errors exact
+PASS ml_mem disabled, phase progress, full reduced ranges, refresh, isolated last-word and multi-word errors
+sim/tb_mem.sv:170: $finish called at 795550000 (1ps)
+PASS 32 MiB full-width sparse dual, 96 bursts/sweep, two sweeps, A12:A11 masks=1111/0000, ACT/read overlaps=108, rank switches during read=0, errors=0/1
+PASS 64 MiB full-width sparse dual, 104 bursts/sweep, two sweeps, A12:A11 masks=1111/0000, ACT/read overlaps=116, rank switches during read=0, errors=1/1
+PASS 128 MiB full-width sparse dual, 152 bursts/sweep, two sweeps, A12:A11 masks=1111/1111, ACT/read overlaps=178, rank switches during read=2, errors=2/1
+sim/tb_rank_extra.sv:179: $finish called at 1088477908 (1ps)
+PASS JT 48 MHz profile, MRS and writes, four shortened rounds, each bank detected an injected fault
+PASS JT 96 MHz profile, MRS and writes, four shortened rounds, each bank detected an injected fault
+sim/tb_jt.sv:87: $finish called at 221845595 (1ps)
+PASS JT 48 MHz, reduced CAS-2 RAM: 4 banks, 4 rounds, 148 writes, 204 reads, 0 errors
+PASS JT 96 MHz, reduced CAS-2 RAM: 4 banks, 4 rounds, 147 writes, 205 reads, 0 errors
+sim/tb_jt_ram.sv:101: $finish called at 282684010 (1ps)
+PASS 48/96 MHz modes stay fixed with every speed preset and both arrows
+PASS Auto 167 -> 160 -> 150, slot isolation, fixed 150 keeps errors visible
+PASS mode selection, start/stop, missing slots, dual guard, counters, timeout, errors, auto and manual MHz, lock loss
+PASS target masks, independent capacity/enable guards, stop on error, inactive-slot isolation and timeout
+PASS 432 Auto drops through 45 MHz, individual last failures, simultaneous errors, persistence and restart
+sim/tb_control.sv:192: $finish called at 2497040000 (1ps)
+PASS 45 new nominal ratios, max quantization error 0.001455 Hz.
+PASS all 110 selectors: BCD, counter encoding, fractional ratio, measurement target; max error 1.3315 Hz. Unused selectors idle.
+PASS PLL model, BCD=048 count=960 deliberate divider error=0 ok=1
+PASS PLL model, BCD=096 count=1920 deliberate divider error=0 ok=1
+PASS PLL model, BCD=096 count=960 deliberate divider error=1 ok=0
+PASS PLL model, BCD=625 count=1250 deliberate divider error=0 ok=1
+PASS PLL model, BCD=090 count=1800 deliberate divider error=0 ok=1
+PASS PLL model, BCD=119 count=2380 deliberate divider error=0 ok=1
+PASS PLL model, BCD=099 count=1980 deliberate divider error=0 ok=1
+PASS PLL model, BCD=091 count=1819 deliberate divider error=0 ok=1
+PASS PLL model, BCD=071 count=1420 deliberate divider error=0 ok=1
+PASS PLL model, BCD=045 count=900 deliberate divider error=0 ok=1
+PASS PLL model, BCD=150 count=3001 deliberate divider error=0 ok=1
+PASS PLL model, BCD=167 count=3340 deliberate divider error=0 ok=1
+PASS sub-cycle loss of lock flagged at 167 MHz
+PASS PLL supervisor, stalls, lock loss, wrong clock rejection, recovery
+sim/tb_clock.sv:152: $finish called at 30780640000 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 3, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x240, 225917 ticks per frame, mode 2, state 2
+sim/tb_video.sv:110: $finish called at 33468544336 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 1, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 2, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 0, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 0, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 1, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 2, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 3, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 2, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 0, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 1, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x240, 225917 ticks per frame, mode 3, state 2
+sim/tb_video.sv:110: $finish called at 33468544336 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 3, state 4
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 3, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 3, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 3, state 2
+sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS all 720x480 RGB pixels match the doubled 720x240 scan
+PASS actual emu dual start gates and concurrent complementary DQ writes, immediate release
+PASS brief PLL loss stops both slots, reports fault and waits for restart
+PASS MemTest default, Dual RAM, SDRAM 48 MHz, SDRAM 96 MHz, 4 engine selections, F12 status, joystick and keyboard events, no secondary drive in single modes
+PASS single targets, first written word identical on each bus at 150 MHz, isolation, EN loss during writes
+PASS same data, isolated RAM 2 drop at 167 MHz, 160 MHz reconfiguration, video snapshot and history reset
+sim/tb_top.sv:146: $finish called at 24453980000 (1ps)
+PASS fixed profile 048 MHz RAM 1, 4 banks/rounds, 148 writes, 204 reads, bank mask 0, correct slot attribution
+PASS fixed profile 048 MHz RAM 1, 4 banks/rounds, 148 writes, 204 reads, bank mask 4, correct slot attribution
+PASS fixed profile 096 MHz RAM 1, 4 banks/rounds, 147 writes, 205 reads, bank mask 0, correct slot attribution
+PASS fixed profile 096 MHz RAM 1, 4 banks/rounds, 147 writes, 205 reads, bank mask 4, correct slot attribution
+PASS fixed profile 048 MHz RAM 2, 4 banks/rounds, 148 writes, 204 reads, bank mask 0, correct slot attribution
+PASS fixed profile 048 MHz RAM 2, 4 banks/rounds, 148 writes, 204 reads, bank mask 4, correct slot attribution
+PASS fixed profile 096 MHz RAM 2, 4 banks/rounds, 147 writes, 205 reads, bank mask 0, correct slot attribution
+PASS fixed profile 096 MHz RAM 2, 4 banks/rounds, 147 writes, 205 reads, bank mask 4, correct slot attribution
+PASS fixed-profile secondary EN/Off guards and asynchronous release
+sim/tb_bank07.sv:135: $finish called at 24335560000 (1ps)
+PASS BOTH 048 MHz concurrent writes, independent sweeps and masks 0/0, reads        204/       204
+PASS BOTH 048 MHz concurrent writes, independent sweeps and masks 0/4, reads        204/       204
+PASS BOTH 048 MHz concurrent writes, independent sweeps and masks 2/0, reads        204/       204
+PASS BOTH 048 MHz concurrent writes, independent sweeps and masks 2/4, reads        204/       204
+PASS BOTH 096 MHz concurrent writes, independent sweeps and masks 0/0, reads        205/       205
+PASS BOTH 096 MHz concurrent writes, independent sweeps and masks 0/4, reads        205/       205
+PASS BOTH 096 MHz concurrent writes, independent sweeps and masks 2/0, reads        205/       205
+PASS BOTH 096 MHz concurrent writes, independent sweeps and masks 2/4, reads        205/       205
+PASS Both requires secondary enable and disables both on EN loss
+sim/tb_bank_both07.sv:112: $finish called at 24332820000 (1ps)
+All simulation checks passed. Quartus and board validation are separate.

@@ -1,0 +1,596 @@
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 5 setup paths (0 violated).  Worst case slack is 1.627 
+
+Tcl Command:
+    report_timing -setup -file fixed-detail.txt -from [get_registers {*|*arcade*|*}] -to [get_registers {*|*arcade*|*}] -npaths 5 -detail full_path
+
+Options:
+    -from [get_registers {*|*arcade*|*}] 
+    -to [get_registers {*|*arcade*|*}] 
+    -setup 
+    -npaths 5 
+    -detail full_path 
+    -file {fixed-detail.txt} 
+
+Delay Model:
+    Slow 1100mV 100C Model
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                                                                                                                                                                                                                                                                                                                                                             ;
++-------+---------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------+--------------+------------+------------+
+; Slack ; From Node                                                                                                                       ; To Node                                                                                 ; Launch Clock                                                                           ; Latch Clock                                                                            ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------+--------------+------------+------------+
+; 1.627 ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[24]~DUPLICATE ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; 9.500        ; -0.492     ; 7.181      ;
+; 1.629 ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[3]~DUPLICATE  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; 9.500        ; -0.493     ; 7.178      ;
+; 1.629 ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[7]            ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; 9.500        ; -0.492     ; 7.179      ;
+; 1.630 ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[16]~DUPLICATE ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; 9.500        ; -0.493     ; 7.177      ;
+; 1.632 ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[2]            ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk ; 9.500        ; -0.492     ; 7.176      ;
++-------+---------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------+--------------+------------+------------+
+
+Path #1: Setup slack is 1.627 
+===============================================================================
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                                                                          ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Property            ; Value                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; From Node           ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; To Node             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[24]~DUPLICATE                                         ;
+; Launch Clock        ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Latch Clock         ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Max Delay Exception ; 9.500                                                                                                                           ;
+; Data Arrival Time   ; 15.764                                                                                                                          ;
+; Data Required Time  ; 17.391                                                                                                                          ;
+; Slack               ; 1.627                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------------------+
+; Statistics                                                                                        ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Property                            ; Value  ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Setup Relationship (from Max Delay) ; 9.500  ;       ;             ;            ;        ;        ;
+; Clock Skew                          ; -0.492 ;       ;             ;            ;        ;        ;
+; Data Delay                          ; 7.181  ;       ;             ;            ;        ;        ;
+; Number of Logic Levels              ;        ; 5     ;             ;            ;        ;        ;
+; Physical Delays                     ;        ;       ;             ;            ;        ;        ;
+;  Arrival Path                       ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.660       ; 54         ; 0.000  ; 2.332  ;
+;    Cell                             ;        ; 6     ; 3.923       ; 46         ; 0.185  ; 1.747  ;
+;   Data                              ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.409       ; 61         ; 0.000  ; 1.197  ;
+;    Cell                             ;        ; 7     ; 2.772       ; 39         ; 0.000  ; 0.578  ;
+;    uTco                             ;        ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path                      ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.008       ; 55         ; 0.000  ; 1.916  ;
+;    Cell                             ;        ; 5     ; 3.332       ; 45         ; 0.292  ; 1.468  ;
+;    PLL Compensation                 ;        ; 1     ; -0.151      ; 0          ; -0.151 ; -0.151 ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                                                                      ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                   ; Element                                                                                                                         ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                            ; launch edge time                                                                                                                ;
+; 8.583    ; 8.583   ;    ;      ;        ;                            ; clock path                                                                                                                      ;
+;   0.000  ;   0.000 ;    ;      ;        ;                            ; source latency                                                                                                                  ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                                                                    ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                                                            ;
+;   0.761  ;   0.761 ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                                                            ;
+;   2.470  ;   1.709 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]                                             ;
+;   2.803  ;   0.333 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout                                               ;
+;   2.803  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                                                      ;
+;   2.988  ;   0.185 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                                                      ;
+;   2.988  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0]                                       ;
+;   4.735  ;   1.747 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+;   5.354  ;   0.619 ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk                                                   ;
+;   5.672  ;   0.318 ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk                                                  ;
+;   8.004  ;   2.332 ; RR ; IC   ; 1      ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|clk                                                 ;
+;   8.583  ;   0.579 ; RR ; CELL ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; 15.764   ; 7.181   ;    ;      ;        ;                            ; data path                                                                                                                       ;
+;   8.583  ;   0.000 ;    ; uTco ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+;   8.583  ;   0.000 ; FF ; CELL ; 82     ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|q                                                   ;
+;   9.672  ;   1.089 ; FF ; IC   ; 1      ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|datab                                                        ;
+;   10.220 ;   0.548 ; FR ; CELL ; 22     ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|combout                                                      ;
+;   10.442 ;   0.222 ; RR ; IC   ; 1      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|datab                                                                                   ;
+;   11.020 ;   0.578 ; RF ; CELL ; 2      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|combout                                                                                 ;
+;   12.217 ;   1.197 ; FF ; IC   ; 1      ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|datad                                                                               ;
+;   12.733 ;   0.516 ; FF ; CELL ; 59     ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|combout                                                                             ;
+;   13.538 ;   0.805 ; FF ; IC   ; 1      ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|datad                                                                                   ;
+;   13.913 ;   0.375 ; FR ; CELL ; 25     ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|combout                                                                                 ;
+;   15.009 ;   1.096 ; RR ; IC   ; 1      ; LABCELL_X40_Y11_N42        ; emu|arcade|engine|u_prog|full_addr[24]_NEW454|datac                                                                             ;
+;   15.498 ;   0.489 ; RF ; CELL ; 2      ; LABCELL_X40_Y11_N42        ; emu|arcade|engine|u_prog|full_addr[24]_NEW454|combout                                                                           ;
+;   15.498 ;   0.000 ; FF ; IC   ; 1      ; FF_X40_Y11_N44             ; emu|arcade|engine|u_prog|full_addr[24]~DUPLICATE|d                                                                              ;
+;   15.764 ;   0.266 ; FF ; CELL ; 1      ; FF_X40_Y11_N44             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[24]~DUPLICATE                                         ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                                ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                                                   ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; 9.500    ; 9.500    ;    ;      ;        ;                            ; latch edge time                                                                           ;
+; 17.591   ; 8.091    ;    ;      ;        ;                            ; clock path                                                                                ;
+;   9.500  ;   0.000  ;    ;      ;        ;                            ; source latency                                                                            ;
+;   9.500  ;   0.000  ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                              ;
+;   9.500  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                      ;
+;   10.261 ;   0.761  ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                      ;
+;   11.785 ;   1.524  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]       ;
+;   12.093 ;   0.308  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout         ;
+;   12.093 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                ;
+;   11.942 ;   -0.151 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                ;
+;   11.942 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0] ;
+;   13.410 ;   1.468  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk    ;
+;   13.978 ;   0.568  ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk             ;
+;   14.270 ;   0.292  ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk            ;
+;   16.186 ;   1.916  ; RR ; IC   ; 1      ; FF_X40_Y11_N44             ; emu|arcade|engine|u_prog|full_addr[24]~DUPLICATE|clk                                      ;
+;   16.689 ;   0.503  ; RR ; CELL ; 1      ; FF_X40_Y11_N44             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[24]~DUPLICATE   ;
+;   17.591 ;   0.902  ;    ;      ;        ;                            ; clock pessimism removed                                                                   ;
+; 17.391   ; -0.200   ;    ;      ;        ;                            ; clock uncertainty                                                                         ;
+; 17.391   ; 0.000    ;    ; uTsu ; 1      ; FF_X40_Y11_N44             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[24]~DUPLICATE   ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #2: Setup slack is 1.629 
+===============================================================================
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                                                                          ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Property            ; Value                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; From Node           ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; To Node             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[3]~DUPLICATE                                          ;
+; Launch Clock        ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Latch Clock         ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Max Delay Exception ; 9.500                                                                                                                           ;
+; Data Arrival Time   ; 15.761                                                                                                                          ;
+; Data Required Time  ; 17.390                                                                                                                          ;
+; Slack               ; 1.629                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------------------+
+; Statistics                                                                                        ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Property                            ; Value  ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Setup Relationship (from Max Delay) ; 9.500  ;       ;             ;            ;        ;        ;
+; Clock Skew                          ; -0.493 ;       ;             ;            ;        ;        ;
+; Data Delay                          ; 7.178  ;       ;             ;            ;        ;        ;
+; Number of Logic Levels              ;        ; 5     ;             ;            ;        ;        ;
+; Physical Delays                     ;        ;       ;             ;            ;        ;        ;
+;  Arrival Path                       ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.660       ; 54         ; 0.000  ; 2.332  ;
+;    Cell                             ;        ; 6     ; 3.923       ; 46         ; 0.185  ; 1.747  ;
+;   Data                              ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.410       ; 61         ; 0.000  ; 1.197  ;
+;    Cell                             ;        ; 7     ; 2.768       ; 39         ; 0.000  ; 0.578  ;
+;    uTco                             ;        ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path                      ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.008       ; 55         ; 0.000  ; 1.916  ;
+;    Cell                             ;        ; 5     ; 3.331       ; 45         ; 0.292  ; 1.468  ;
+;    PLL Compensation                 ;        ; 1     ; -0.151      ; 0          ; -0.151 ; -0.151 ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                                                                      ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                   ; Element                                                                                                                         ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                            ; launch edge time                                                                                                                ;
+; 8.583    ; 8.583   ;    ;      ;        ;                            ; clock path                                                                                                                      ;
+;   0.000  ;   0.000 ;    ;      ;        ;                            ; source latency                                                                                                                  ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                                                                    ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                                                            ;
+;   0.761  ;   0.761 ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                                                            ;
+;   2.470  ;   1.709 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]                                             ;
+;   2.803  ;   0.333 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout                                               ;
+;   2.803  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                                                      ;
+;   2.988  ;   0.185 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                                                      ;
+;   2.988  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0]                                       ;
+;   4.735  ;   1.747 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+;   5.354  ;   0.619 ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk                                                   ;
+;   5.672  ;   0.318 ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk                                                  ;
+;   8.004  ;   2.332 ; RR ; IC   ; 1      ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|clk                                                 ;
+;   8.583  ;   0.579 ; RR ; CELL ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; 15.761   ; 7.178   ;    ;      ;        ;                            ; data path                                                                                                                       ;
+;   8.583  ;   0.000 ;    ; uTco ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+;   8.583  ;   0.000 ; FF ; CELL ; 82     ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|q                                                   ;
+;   9.672  ;   1.089 ; FF ; IC   ; 1      ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|datab                                                        ;
+;   10.220 ;   0.548 ; FR ; CELL ; 22     ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|combout                                                      ;
+;   10.442 ;   0.222 ; RR ; IC   ; 1      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|datab                                                                                   ;
+;   11.020 ;   0.578 ; RF ; CELL ; 2      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|combout                                                                                 ;
+;   12.217 ;   1.197 ; FF ; IC   ; 1      ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|datad                                                                               ;
+;   12.733 ;   0.516 ; FF ; CELL ; 59     ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|combout                                                                             ;
+;   13.538 ;   0.805 ; FF ; IC   ; 1      ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|datad                                                                                   ;
+;   13.913 ;   0.375 ; FR ; CELL ; 25     ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|combout                                                                                 ;
+;   15.010 ;   1.097 ; RR ; IC   ; 1      ; LABCELL_X40_Y11_N39        ; emu|arcade|engine|u_prog|full_addr[3]_NEW450|datad                                                                              ;
+;   15.498 ;   0.488 ; RF ; CELL ; 2      ; LABCELL_X40_Y11_N39        ; emu|arcade|engine|u_prog|full_addr[3]_NEW450|combout                                                                            ;
+;   15.498 ;   0.000 ; FF ; IC   ; 1      ; FF_X40_Y11_N40             ; emu|arcade|engine|u_prog|full_addr[3]~DUPLICATE|d                                                                               ;
+;   15.761 ;   0.263 ; FF ; CELL ; 1      ; FF_X40_Y11_N40             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[3]~DUPLICATE                                          ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                                ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                                                   ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; 9.500    ; 9.500    ;    ;      ;        ;                            ; latch edge time                                                                           ;
+; 17.590   ; 8.090    ;    ;      ;        ;                            ; clock path                                                                                ;
+;   9.500  ;   0.000  ;    ;      ;        ;                            ; source latency                                                                            ;
+;   9.500  ;   0.000  ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                              ;
+;   9.500  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                      ;
+;   10.261 ;   0.761  ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                      ;
+;   11.785 ;   1.524  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]       ;
+;   12.093 ;   0.308  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout         ;
+;   12.093 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                ;
+;   11.942 ;   -0.151 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                ;
+;   11.942 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0] ;
+;   13.410 ;   1.468  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk    ;
+;   13.978 ;   0.568  ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk             ;
+;   14.270 ;   0.292  ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk            ;
+;   16.186 ;   1.916  ; RR ; IC   ; 1      ; FF_X40_Y11_N40             ; emu|arcade|engine|u_prog|full_addr[3]~DUPLICATE|clk                                       ;
+;   16.688 ;   0.502  ; RR ; CELL ; 1      ; FF_X40_Y11_N40             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[3]~DUPLICATE    ;
+;   17.590 ;   0.902  ;    ;      ;        ;                            ; clock pessimism removed                                                                   ;
+; 17.390   ; -0.200   ;    ;      ;        ;                            ; clock uncertainty                                                                         ;
+; 17.390   ; 0.000    ;    ; uTsu ; 1      ; FF_X40_Y11_N40             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[3]~DUPLICATE    ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #3: Setup slack is 1.629 
+===============================================================================
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                                                                          ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Property            ; Value                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; From Node           ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; To Node             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[7]                                                    ;
+; Launch Clock        ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Latch Clock         ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Max Delay Exception ; 9.500                                                                                                                           ;
+; Data Arrival Time   ; 15.762                                                                                                                          ;
+; Data Required Time  ; 17.391                                                                                                                          ;
+; Slack               ; 1.629                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------------------+
+; Statistics                                                                                        ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Property                            ; Value  ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Setup Relationship (from Max Delay) ; 9.500  ;       ;             ;            ;        ;        ;
+; Clock Skew                          ; -0.492 ;       ;             ;            ;        ;        ;
+; Data Delay                          ; 7.179  ;       ;             ;            ;        ;        ;
+; Number of Logic Levels              ;        ; 5     ;             ;            ;        ;        ;
+; Physical Delays                     ;        ;       ;             ;            ;        ;        ;
+;  Arrival Path                       ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.660       ; 54         ; 0.000  ; 2.332  ;
+;    Cell                             ;        ; 6     ; 3.923       ; 46         ; 0.185  ; 1.747  ;
+;   Data                              ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.407       ; 61         ; 0.000  ; 1.197  ;
+;    Cell                             ;        ; 7     ; 2.772       ; 39         ; 0.000  ; 0.578  ;
+;    uTco                             ;        ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path                      ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.008       ; 55         ; 0.000  ; 1.916  ;
+;    Cell                             ;        ; 5     ; 3.332       ; 45         ; 0.292  ; 1.468  ;
+;    PLL Compensation                 ;        ; 1     ; -0.151      ; 0          ; -0.151 ; -0.151 ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                                                                      ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                   ; Element                                                                                                                         ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                            ; launch edge time                                                                                                                ;
+; 8.583    ; 8.583   ;    ;      ;        ;                            ; clock path                                                                                                                      ;
+;   0.000  ;   0.000 ;    ;      ;        ;                            ; source latency                                                                                                                  ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                                                                    ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                                                            ;
+;   0.761  ;   0.761 ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                                                            ;
+;   2.470  ;   1.709 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]                                             ;
+;   2.803  ;   0.333 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout                                               ;
+;   2.803  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                                                      ;
+;   2.988  ;   0.185 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                                                      ;
+;   2.988  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0]                                       ;
+;   4.735  ;   1.747 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+;   5.354  ;   0.619 ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk                                                   ;
+;   5.672  ;   0.318 ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk                                                  ;
+;   8.004  ;   2.332 ; RR ; IC   ; 1      ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|clk                                                 ;
+;   8.583  ;   0.579 ; RR ; CELL ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; 15.762   ; 7.179   ;    ;      ;        ;                            ; data path                                                                                                                       ;
+;   8.583  ;   0.000 ;    ; uTco ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+;   8.583  ;   0.000 ; FF ; CELL ; 82     ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|q                                                   ;
+;   9.672  ;   1.089 ; FF ; IC   ; 1      ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|datab                                                        ;
+;   10.220 ;   0.548 ; FR ; CELL ; 22     ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|combout                                                      ;
+;   10.442 ;   0.222 ; RR ; IC   ; 1      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|datab                                                                                   ;
+;   11.020 ;   0.578 ; RF ; CELL ; 2      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|combout                                                                                 ;
+;   12.217 ;   1.197 ; FF ; IC   ; 1      ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|datad                                                                               ;
+;   12.733 ;   0.516 ; FF ; CELL ; 59     ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|combout                                                                             ;
+;   13.538 ;   0.805 ; FF ; IC   ; 1      ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|datad                                                                                   ;
+;   13.913 ;   0.375 ; FR ; CELL ; 25     ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|combout                                                                                 ;
+;   15.007 ;   1.094 ; RR ; IC   ; 1      ; LABCELL_X40_Y11_N48        ; emu|arcade|engine|u_prog|full_addr[7]_NEW486|datac                                                                              ;
+;   15.496 ;   0.489 ; RF ; CELL ; 2      ; LABCELL_X40_Y11_N48        ; emu|arcade|engine|u_prog|full_addr[7]_NEW486|combout                                                                            ;
+;   15.496 ;   0.000 ; FF ; IC   ; 1      ; FF_X40_Y11_N50             ; emu|arcade|engine|u_prog|full_addr[7]|d                                                                                         ;
+;   15.762 ;   0.266 ; FF ; CELL ; 1      ; FF_X40_Y11_N50             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[7]                                                    ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                                ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                                                   ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; 9.500    ; 9.500    ;    ;      ;        ;                            ; latch edge time                                                                           ;
+; 17.591   ; 8.091    ;    ;      ;        ;                            ; clock path                                                                                ;
+;   9.500  ;   0.000  ;    ;      ;        ;                            ; source latency                                                                            ;
+;   9.500  ;   0.000  ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                              ;
+;   9.500  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                      ;
+;   10.261 ;   0.761  ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                      ;
+;   11.785 ;   1.524  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]       ;
+;   12.093 ;   0.308  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout         ;
+;   12.093 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                ;
+;   11.942 ;   -0.151 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                ;
+;   11.942 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0] ;
+;   13.410 ;   1.468  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk    ;
+;   13.978 ;   0.568  ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk             ;
+;   14.270 ;   0.292  ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk            ;
+;   16.186 ;   1.916  ; RR ; IC   ; 1      ; FF_X40_Y11_N50             ; emu|arcade|engine|u_prog|full_addr[7]|clk                                                 ;
+;   16.689 ;   0.503  ; RR ; CELL ; 1      ; FF_X40_Y11_N50             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[7]              ;
+;   17.591 ;   0.902  ;    ;      ;        ;                            ; clock pessimism removed                                                                   ;
+; 17.391   ; -0.200   ;    ;      ;        ;                            ; clock uncertainty                                                                         ;
+; 17.391   ; 0.000    ;    ; uTsu ; 1      ; FF_X40_Y11_N50             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[7]              ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #4: Setup slack is 1.630 
+===============================================================================
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                                                                          ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Property            ; Value                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; From Node           ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; To Node             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[16]~DUPLICATE                                         ;
+; Launch Clock        ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Latch Clock         ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Max Delay Exception ; 9.500                                                                                                                           ;
+; Data Arrival Time   ; 15.760                                                                                                                          ;
+; Data Required Time  ; 17.390                                                                                                                          ;
+; Slack               ; 1.630                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------------------+
+; Statistics                                                                                        ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Property                            ; Value  ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Setup Relationship (from Max Delay) ; 9.500  ;       ;             ;            ;        ;        ;
+; Clock Skew                          ; -0.493 ;       ;             ;            ;        ;        ;
+; Data Delay                          ; 7.177  ;       ;             ;            ;        ;        ;
+; Number of Logic Levels              ;        ; 5     ;             ;            ;        ;        ;
+; Physical Delays                     ;        ;       ;             ;            ;        ;        ;
+;  Arrival Path                       ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.660       ; 54         ; 0.000  ; 2.332  ;
+;    Cell                             ;        ; 6     ; 3.923       ; 46         ; 0.185  ; 1.747  ;
+;   Data                              ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.409       ; 61         ; 0.000  ; 1.197  ;
+;    Cell                             ;        ; 7     ; 2.768       ; 39         ; 0.000  ; 0.578  ;
+;    uTco                             ;        ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path                      ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.008       ; 55         ; 0.000  ; 1.916  ;
+;    Cell                             ;        ; 5     ; 3.331       ; 45         ; 0.292  ; 1.468  ;
+;    PLL Compensation                 ;        ; 1     ; -0.151      ; 0          ; -0.151 ; -0.151 ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                                                                      ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                   ; Element                                                                                                                         ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                            ; launch edge time                                                                                                                ;
+; 8.583    ; 8.583   ;    ;      ;        ;                            ; clock path                                                                                                                      ;
+;   0.000  ;   0.000 ;    ;      ;        ;                            ; source latency                                                                                                                  ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                                                                    ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                                                            ;
+;   0.761  ;   0.761 ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                                                            ;
+;   2.470  ;   1.709 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]                                             ;
+;   2.803  ;   0.333 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout                                               ;
+;   2.803  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                                                      ;
+;   2.988  ;   0.185 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                                                      ;
+;   2.988  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0]                                       ;
+;   4.735  ;   1.747 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+;   5.354  ;   0.619 ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk                                                   ;
+;   5.672  ;   0.318 ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk                                                  ;
+;   8.004  ;   2.332 ; RR ; IC   ; 1      ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|clk                                                 ;
+;   8.583  ;   0.579 ; RR ; CELL ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; 15.760   ; 7.177   ;    ;      ;        ;                            ; data path                                                                                                                       ;
+;   8.583  ;   0.000 ;    ; uTco ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+;   8.583  ;   0.000 ; FF ; CELL ; 82     ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|q                                                   ;
+;   9.672  ;   1.089 ; FF ; IC   ; 1      ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|datab                                                        ;
+;   10.220 ;   0.548 ; FR ; CELL ; 22     ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|combout                                                      ;
+;   10.442 ;   0.222 ; RR ; IC   ; 1      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|datab                                                                                   ;
+;   11.020 ;   0.578 ; RF ; CELL ; 2      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|combout                                                                                 ;
+;   12.217 ;   1.197 ; FF ; IC   ; 1      ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|datad                                                                               ;
+;   12.733 ;   0.516 ; FF ; CELL ; 59     ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|combout                                                                             ;
+;   13.538 ;   0.805 ; FF ; IC   ; 1      ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|datad                                                                                   ;
+;   13.913 ;   0.375 ; FR ; CELL ; 25     ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|combout                                                                                 ;
+;   15.009 ;   1.096 ; RR ; IC   ; 1      ; LABCELL_X40_Y11_N45        ; emu|arcade|engine|u_prog|full_addr[16]_NEW456|datad                                                                             ;
+;   15.497 ;   0.488 ; RF ; CELL ; 2      ; LABCELL_X40_Y11_N45        ; emu|arcade|engine|u_prog|full_addr[16]_NEW456|combout                                                                           ;
+;   15.497 ;   0.000 ; FF ; IC   ; 1      ; FF_X40_Y11_N46             ; emu|arcade|engine|u_prog|full_addr[16]~DUPLICATE|d                                                                              ;
+;   15.760 ;   0.263 ; FF ; CELL ; 1      ; FF_X40_Y11_N46             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[16]~DUPLICATE                                         ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                                ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                                                   ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; 9.500    ; 9.500    ;    ;      ;        ;                            ; latch edge time                                                                           ;
+; 17.590   ; 8.090    ;    ;      ;        ;                            ; clock path                                                                                ;
+;   9.500  ;   0.000  ;    ;      ;        ;                            ; source latency                                                                            ;
+;   9.500  ;   0.000  ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                              ;
+;   9.500  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                      ;
+;   10.261 ;   0.761  ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                      ;
+;   11.785 ;   1.524  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]       ;
+;   12.093 ;   0.308  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout         ;
+;   12.093 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                ;
+;   11.942 ;   -0.151 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                ;
+;   11.942 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0] ;
+;   13.410 ;   1.468  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk    ;
+;   13.978 ;   0.568  ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk             ;
+;   14.270 ;   0.292  ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk            ;
+;   16.186 ;   1.916  ; RR ; IC   ; 1      ; FF_X40_Y11_N46             ; emu|arcade|engine|u_prog|full_addr[16]~DUPLICATE|clk                                      ;
+;   16.688 ;   0.502  ; RR ; CELL ; 1      ; FF_X40_Y11_N46             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[16]~DUPLICATE   ;
+;   17.590 ;   0.902  ;    ;      ;        ;                            ; clock pessimism removed                                                                   ;
+; 17.390   ; -0.200   ;    ;      ;        ;                            ; clock uncertainty                                                                         ;
+; 17.390   ; 0.000    ;    ; uTsu ; 1      ; FF_X40_Y11_N46             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[16]~DUPLICATE   ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #5: Setup slack is 1.632 
+===============================================================================
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                                                                          ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Property            ; Value                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; From Node           ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; To Node             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[2]                                                    ;
+; Launch Clock        ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Latch Clock         ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+; Max Delay Exception ; 9.500                                                                                                                           ;
+; Data Arrival Time   ; 15.759                                                                                                                          ;
+; Data Required Time  ; 17.391                                                                                                                          ;
+; Slack               ; 1.632                                                                                                                           ;
++---------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------------------+
+; Statistics                                                                                        ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Property                            ; Value  ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+; Setup Relationship (from Max Delay) ; 9.500  ;       ;             ;            ;        ;        ;
+; Clock Skew                          ; -0.492 ;       ;             ;            ;        ;        ;
+; Data Delay                          ; 7.176  ;       ;             ;            ;        ;        ;
+; Number of Logic Levels              ;        ; 5     ;             ;            ;        ;        ;
+; Physical Delays                     ;        ;       ;             ;            ;        ;        ;
+;  Arrival Path                       ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.660       ; 54         ; 0.000  ; 2.332  ;
+;    Cell                             ;        ; 6     ; 3.923       ; 46         ; 0.185  ; 1.747  ;
+;   Data                              ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.404       ; 61         ; 0.000  ; 1.197  ;
+;    Cell                             ;        ; 7     ; 2.772       ; 39         ; 0.000  ; 0.578  ;
+;    uTco                             ;        ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path                      ;        ;       ;             ;            ;        ;        ;
+;   Clock                             ;        ;       ;             ;            ;        ;        ;
+;    IC                               ;        ; 6     ; 4.008       ; 55         ; 0.000  ; 1.916  ;
+;    Cell                             ;        ; 5     ; 3.332       ; 45         ; 0.292  ; 1.468  ;
+;    PLL Compensation                 ;        ; 1     ; -0.151      ; 0          ; -0.151 ; -0.151 ;
++-------------------------------------+--------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                                                                      ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                   ; Element                                                                                                                         ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                            ; launch edge time                                                                                                                ;
+; 8.583    ; 8.583   ;    ;      ;        ;                            ; clock path                                                                                                                      ;
+;   0.000  ;   0.000 ;    ;      ;        ;                            ; source latency                                                                                                                  ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                                                                    ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                                                            ;
+;   0.761  ;   0.761 ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                                                            ;
+;   2.470  ;   1.709 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]                                             ;
+;   2.803  ;   0.333 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout                                               ;
+;   2.803  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                                                      ;
+;   2.988  ;   0.185 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                                                      ;
+;   2.988  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0]                                       ;
+;   4.735  ;   1.747 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk                                          ;
+;   5.354  ;   0.619 ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk                                                   ;
+;   5.672  ;   0.318 ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk                                                  ;
+;   8.004  ;   2.332 ; RR ; IC   ; 1      ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|clk                                                 ;
+;   8.583  ;   0.579 ; RR ; CELL ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+; 15.759   ; 7.176   ;    ;      ;        ;                            ; data path                                                                                                                       ;
+;   8.583  ;   0.000 ;    ; uTco ; 1      ; FF_X46_Y10_N44             ; emu:emu|ml_jt:arcade|jtframe_sdram_bank:profile[0].ctrl|jtframe_sdram_bank_mux:u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE ;
+;   8.583  ;   0.000 ; FF ; CELL ; 82     ; FF_X46_Y10_N44             ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[9]_OTERM2692_OTERM3380~DUPLICATE|q                                                   ;
+;   9.672  ;   1.089 ; FF ; IC   ; 1      ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|datab                                                        ;
+;   10.220 ;   0.548 ; FR ; CELL ; 22     ; LABCELL_X40_Y10_N6         ; emu|arcade|profile[0].ctrl|u_mux|fifo_addr[14]_NEW_REG2679_NEW3209|combout                                                      ;
+;   10.442 ;   0.222 ; RR ; IC   ; 1      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|datab                                                                                   ;
+;   11.020 ;   0.578 ; RF ; CELL ; 2      ; LABCELL_X40_Y10_N45        ; emu|arcade|profile[0].ctrl|u_mux|Mux4~0|combout                                                                                 ;
+;   12.217 ;   1.197 ; FF ; IC   ; 1      ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|datad                                                                               ;
+;   12.733 ;   0.516 ; FF ; CELL ; 59     ; LABCELL_X46_Y12_N9         ; emu|arcade|profile[0].ctrl|u_core|always0~0|combout                                                                             ;
+;   13.538 ;   0.805 ; FF ; IC   ; 1      ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|datad                                                                                   ;
+;   13.913 ;   0.375 ; FR ; CELL ; 25     ; LABCELL_X45_Y10_N42        ; emu|arcade|profile[0].ctrl|u_core|ack~0|combout                                                                                 ;
+;   15.004 ;   1.091 ; RR ; IC   ; 1      ; LABCELL_X40_Y11_N54        ; emu|arcade|engine|u_prog|full_addr[2]_NEW446|datac                                                                              ;
+;   15.493 ;   0.489 ; RF ; CELL ; 2      ; LABCELL_X40_Y11_N54        ; emu|arcade|engine|u_prog|full_addr[2]_NEW446|combout                                                                            ;
+;   15.493 ;   0.000 ; FF ; IC   ; 1      ; FF_X40_Y11_N56             ; emu|arcade|engine|u_prog|full_addr[2]|d                                                                                         ;
+;   15.759 ;   0.266 ; FF ; CELL ; 1      ; FF_X40_Y11_N56             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[2]                                                    ;
++----------+---------+----+------+--------+----------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                                ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                                                   ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+; 9.500    ; 9.500    ;    ;      ;        ;                            ; latch edge time                                                                           ;
+; 17.591   ; 8.091    ;    ;      ;        ;                            ; clock path                                                                                ;
+;   9.500  ;   0.000  ;    ;      ;        ;                            ; source latency                                                                            ;
+;   9.500  ;   0.000  ;    ;      ; 1      ; PIN_Y13                    ; FPGA_CLK2_50                                                                              ;
+;   9.500  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|i                                                                      ;
+;   10.261 ;   0.761  ; RR ; CELL ; 3      ; IOIBUF_X56_Y0_N1           ; FPGA_CLK2_50~input|o                                                                      ;
+;   11.785 ;   1.524  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkin[2]       ;
+;   12.093 ;   0.308  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|REFCLK_SELECT|clkout         ;
+;   12.093 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|refclkin                ;
+;   11.942 ;   -0.151 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]                ;
+;   11.942 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|vco0ph[0] ;
+;   13.410 ;   1.468  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y21_N1 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk    ;
+;   13.978 ;   0.568  ; RR ; IC   ; 1      ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|inclk             ;
+;   14.270 ;   0.292  ; RR ; CELL ; 2816   ; CLKCTRL_G0                 ; emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|divclk[0]~CLKENA0|outclk            ;
+;   16.186 ;   1.916  ; RR ; IC   ; 1      ; FF_X40_Y11_N56             ; emu|arcade|engine|u_prog|full_addr[2]|clk                                                 ;
+;   16.689 ;   0.503  ; RR ; CELL ; 1      ; FF_X40_Y11_N56             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[2]              ;
+;   17.591 ;   0.902  ;    ;      ;        ;                            ; clock pessimism removed                                                                   ;
+; 17.391   ; -0.200   ;    ;      ;        ;                            ; clock uncertainty                                                                         ;
+; 17.391   ; 0.000    ;    ; uTsu ; 1      ; FF_X40_Y11_N56             ; emu:emu|ml_jt:arcade|jtsdram_checker:engine|jtsdram_prog:u_prog|full_addr[2]              ;
++----------+----------+----+------+--------+----------------------------+-------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+

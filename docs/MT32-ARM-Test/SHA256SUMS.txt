@@ -1,0 +1,14 @@
+7de2d8adef69155304e11bf691d956e5e3cf71ac0a42ed61ee8080185a71e638  Scripts/MT32_ARM_Test.sh
+145a2ab1333be0322875b50047fd8eb8b1e41072f3e2830590a2f48cb6463ed2  docs/MT32-ARM-Test/LEIA-ME.md
+28be72f7ebc5ee6cd98896e8a37855b50248d9b5167269b047d71d0fd03cdc9a  docs/MT32-ARM-Test/Munt-AUTHORS.txt
+36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89  docs/MT32-ARM-Test/Munt-COPYING.LESSER.txt
+ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6  docs/MT32-ARM-Test/Munt-COPYING.txt
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  docs/MT32-ARM-Test/source/LICENSE
+f5bc415d6d34bee640fda61f563745e867b227ff91984eda30d1426d60926b21  docs/MT32-ARM-Test/source/munt-2.8.4.tar.gz
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  docs/MT32-ARM-Test/source/native/player/LICENSE
+bc657b507f39035415ce951d4bb0f9cc127742b5aaf777e2575d077f2eb07141  docs/MT32-ARM-Test/source/native/player/src/midifile.c
+36d78aae91eb045942c843f78db3b10b175162a7ec7df06e4d51911c0cd5d3d4  docs/MT32-ARM-Test/source/native/player/src/midifile.h
+7de2d8adef69155304e11bf691d956e5e3cf71ac0a42ed61ee8080185a71e638  docs/MT32-ARM-Test/source/tools/MT32_ARM_Test.sh
+4f8689e1fc464467d6e0190a52ea213f63faccc7cdb85ee2054bbcdc0e9640a2  docs/MT32-ARM-Test/source/tools/build_mt32_probe.sh
+acd4411722e94220bbc1c4f8b563b46ba1b8ed0f6247e9fb41b81b3a552cf631  docs/MT32-ARM-Test/source/tools/mt32_arm_probe.c
+c7e3e158cc2b9b1d23c5ebc75b28dab7887446c6a06dc2b9399a8e5afdc0c46a  games/AudioLab/MT32-ARM-Test/mt32-arm-test
