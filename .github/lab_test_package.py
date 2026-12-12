@@ -84,7 +84,20 @@ def install(root):
         require(not (set(payload)&set(files)),'package collision')
         payload.update(files)
     require(identities==set(approved),'missing approved Lab')
-    allowed={root/p for p in approved.values()}
+    # Keep the original ZIPs, identities and qualifications immutable. Only the
+    # public RBF destinations change, at the maintainer's request (2026-12-12).
+    # The suffix records the actual build date, not the catalogue edit date.
+    legacy='_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.7_RC1_20261211.rbf'
+    require(len(payload[legacy])==2857632 and sha(payload[legacy])=='fc8f70dc3604dd0286f177d9072557c8c526f10fa45b61c0db984a9d06b90627','retired 0.7 identity')
+    aliases={
+        '_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.8_RC1_VGA_20261211.rbf':'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_Single_RAM_20261211.rbf',
+        '_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.8_RC1_Dual_20261211.rbf':'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_Dual_RAM_20261211.rbf',
+    }
+    require(len(set(aliases.values()))==len(aliases) and not (set(aliases.values()) & set(payload)), 'public Lab destination collision')
+    del payload[legacy] # Retire the launcher only; historical archive/evidence remain.
+    for original,public in aliases.items():
+        payload[public]=payload.pop(original)
+    allowed={root/aliases.get(p,p) for p in approved.values() if p!=legacy}
     utilities=root/'_Enhanced SNAC+LLAPI/_Utilities'
     for p in utilities.iterdir() if utilities.exists() else ():
         if p.suffix.lower()=='.rbf' and p.name.lower().startswith(('display_lab_','memory_lab_')):
@@ -97,5 +110,5 @@ def install(root):
     for k,v in payload.items():
         p=root/k;p.parent.mkdir(parents=True,exist_ok=True)
         if not p.exists(): p.write_bytes(v)
-    print('PASS:',len(approved),'explicitly approved experimental Lab packages, original timing reports and source installed;',len(payload),'files')
+    print('PASS:',len(approved),'verified historical/current Lab packages; 3 active RBFs, original reports and source installed;',len(payload),'files')
 if __name__=='__main__': install(Path(sys.argv[1]).resolve())
