@@ -783,12 +783,12 @@ JOTEGO_ENHANCED
         --archive .github/Controller-Lab-1.2.0-20261211.zip \
         --sha256-file .github/Controller-Lab-1.2.0-20261211.zip.sha256 \
         --target "${1}" || exit 1
-    # Audio Lab 0.3.1 experimental: identical qualified RBF, ARM ASM/NEON,
+    # Audio Lab 0.4.0 experimental: Demoscene Studio, qualified FPGA + ARM,
     # original SID tests, GeneralUser GS and standalone MT-32 ARM diagnostic.
     python3 .github/audio_lab_package.py install \
-        --archive .github/Audio-Lab-0.3.1-20261212.zip \
-        --sha256 2503b8199927fc5ef712c4b90fa5de1b310fe4338ff6127887a6b4330fc9c5d5 \
-        --source e169935dd034fdc54a5be0c812fc2665356866fe \
+        --archive .github/Audio-Lab-0.4.0-20261212.zip \
+        --sha256 ac802f2bc840e7cc6d09047555f08aaa6bf679d5752687adec5c418ff8a3567a \
+        --source 13170231ceb39016d43a97b92057bdafe85ade9c \
         --target "${1}" || exit 1
     python3 .github/audio_lab_extras.py \
         --archive .github/Audio-Lab-Extras-20261211.zip \
