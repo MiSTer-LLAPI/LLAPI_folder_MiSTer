@@ -8,6 +8,17 @@ Run Update All with LLAPI enabled, then open **Scripts → Audio Lab**. Includes
 
 [Manual SD package](.github/Audio-Lab-0.3.0-20261211.zip?raw=1) | [Extras: SF2, SID tests and MT-32 diagnostic](.github/Audio-Lab-Extras-20261211.zip?raw=1) | [Release record](.github/releases/Audio-Lab-0.3.0-20261211.md)
 
+## Memory Lab 0.8 RC1 (experimental)
+
+Open **Enhanced SNAC+LLAPI > Utilities** and select the dated core matching the installed hardware:
+
+| Menu core | Approved file | Hardware restriction |
+| --- | --- | --- |
+| Memory Lab Single RAM | `Memory_Lab_Single_RAM_v0.8_RC1_20261211.rbf` | VGA/HDMI, primary SDRAM only. Never load with a second SDRAM physically installed on the shared GPIO. |
+| Memory Lab Dual RAM | `Memory_Lab_Dual_RAM_v0.8_RC1_20261211.rbf` | HDMI, Dual RAM. Never load with an analog I/O board occupying the shared GPIO. |
+
+Both files are byte-identical to their original qualified 0.8 RC1 CI binaries. Only the catalogue names changed; the original date, archives, source and qualification evidence remain. The 0.7 RC1 executable is retired from the active catalogue; its original package and evidence remain archived. Update All cleanup on an individual SD card depends on the downloader's deletion policy. No physical validation is claimed.
+
 ## Controller Lab 1.1.3
 
 **Compilation, simulation, all five timing categories and local package checks

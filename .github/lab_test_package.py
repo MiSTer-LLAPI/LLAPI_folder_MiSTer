@@ -84,18 +84,41 @@ def install(root):
         require(not (set(payload)&set(files)),'package collision')
         payload.update(files)
     require(identities==set(approved),'missing approved Lab')
-    allowed={root/p for p in approved.values()}
+    # Keep all original package identities, hashes and evidence immutable.
+    # Only the public menu paths change; retire the 0.7 executable, not its evidence.
+    old_prefix='_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_'
+    destinations={
+        old_prefix+'v0.7_RC1_20261211.rbf':None,
+        old_prefix+'v0.8_RC1_VGA_20261211.rbf':old_prefix+'Single_RAM_v0.8_RC1_20261211.rbf',
+        old_prefix+'v0.8_RC1_Dual_20261211.rbf':old_prefix+'Dual_RAM_v0.8_RC1_20261211.rbf',
+    }
+    require(set(destinations)<=set(payload),'missing migration source')
+    retired={k:payload.pop(k) for k in destinations}
+    for old,new in destinations.items():
+        if new is not None:
+            require(new not in payload,'destination collision')
+            payload[new]=retired[old]
+    require(root.is_dir(),'missing target')
+    allowed={root/p for p in set(payload)|set(retired) if p.endswith('.rbf')}
     utilities=root/'_Enhanced SNAC+LLAPI/_Utilities'
+    require(not utilities.is_symlink() and all(not x.is_symlink() for x in utilities.parents),'symlink utilities')
     for p in utilities.iterdir() if utilities.exists() else ():
         if p.suffix.lower()=='.rbf' and p.name.lower().startswith(('display_lab_','memory_lab_')):
             require(p in allowed,'unexpected duplicate Lab')
-    require(root.is_dir(),'missing target')
-    for k,v in payload.items():
+    # Validate all existing files before any write or removal. Exact old copies
+    # are eligible for migration; never delete a foreign or modified core.
+    for k,v in {**payload,**retired}.items():
         p=root/k
         require(not p.is_symlink() and all(not x.is_symlink() for x in p.parents),'symlink target')
-        require(not p.exists() or (p.is_file() and p.read_bytes()==v),'refuse to overwrite: '+k)
+        require(not p.exists() or (p.is_file() and p.read_bytes()==v),'refuse to overwrite or retire: '+k)
+    for old,new in destinations.items():
+        if new is not None:
+            require(not ((root/old).exists() and (root/new).exists()),'duplicate old and new Lab')
     for k,v in payload.items():
         p=root/k;p.parent.mkdir(parents=True,exist_ok=True)
         if not p.exists(): p.write_bytes(v)
-    print('PASS:',len(approved),'explicitly approved experimental Lab packages, original timing reports and source installed;',len(payload),'files')
+    for k in retired:
+        p=root/k
+        if p.exists(): p.unlink()
+    print('PASS:',len(approved),'original qualified Lab packages verified;',len(payload),'active files; Memory Lab 0.7 RBF retired, evidence retained')
 if __name__=='__main__': install(Path(sys.argv[1]).resolve())
