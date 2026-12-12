@@ -2,11 +2,11 @@
 
 This repository distributes classic MiSTer-LLAPI cores in `_LLAPI` and Enhanced cores in `_Enhanced SNAC+LLAPI`.
 
-## Audio Lab 0.3.1 (experimental)
+## Audio Lab 0.4.0 Demoscene Studio (experimental)
 
-Run Update All with LLAPI enabled, then open **Scripts → Audio Lab**. Includes MOD, General MIDI, MT32-Pi, five-band EQ, Demo Info (F7), reSIDfp HQ/Fast and SIDLite (Single, Dual and Triple SID). Start with **Demos → SID Tests**; use SIDLite first and compare HQ/Fast. GeneralUser GS 2.0.3 is supplied with its original license and will not overwrite an existing bank. **Scripts → MT32 ARM Test** is an independent offline diagnostic, not yet an integrated synthesizer; supply your own ROMs for actual synthesis. No third-party copyrighted songs or commercial ROMs are included. 0.3.1 adds a larger MOD audio reserve, demoscene EQ peak meters, playback diagnostics, and bit-exact ARM DSP/NEON optimizations. Host and Cortex-A9 emulation tests pass; physical performance and stutter resolution remain unverified. The FPGA binary is unchanged from the qualified 0.2.0 release.
+Run Update All with LLAPI enabled, then open **Scripts → Audio Lab**. Includes MOD, General MIDI, MT32-Pi, five-band EQ, Demo Info (F7), reSIDfp HQ/Fast and SIDLite (Single, Dual and Triple SID). Start with **Demos → SID Tests**; use SIDLite first and compare HQ/Fast. GeneralUser GS 2.0.3 is supplied with its original license and will not overwrite an existing bank. **Scripts → MT32 ARM Test** is an independent offline diagnostic, not yet an integrated synthesizer; supply your own ROMs for actual synthesis. No third-party copyrighted songs or commercial ROMs are included. 0.4.0 adds F8 Visualizer: real 32-band ARM PCM FFT, stereo scopes, RMS and phase correlation, three profiles and themes, plus a nine-row tracker with instrument names. The spectrum is pre-EQ MOD/SID PCM, not FPGA MIDI/MT32-Pi audio. Version is visible on all seven pages; F12 identifies FPGA firmware 0.2.1 separately. Host, ARM and FPGA timing checks pass. Physical performance and stutter resolution remain unverified.
 
-[Manual SD package](.github/Audio-Lab-0.3.1-20261212.zip?raw=1) | [Extras: SF2, SID tests and MT-32 diagnostic](.github/Audio-Lab-Extras-20261211.zip?raw=1) | [Release record](.github/releases/Audio-Lab-0.3.1-20261212.md)
+[Manual SD package](.github/Audio-Lab-0.4.0-20261212.zip?raw=1) | [Extras: SF2, SID tests and MT-32 diagnostic](.github/Audio-Lab-Extras-20261211.zip?raw=1) | [Release record](.github/releases/Audio-Lab-0.4.0-20261212.md)
 
 ## Controller Lab 1.1.3
 
