@@ -1,0 +1,129 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 145436171247,
+      "run_id": 47446201549,
+      "workflow_name": "Astrocade LLAPI 1.2 default-on experimental build",
+      "head_branch": "feature/llapi12-default-on",
+      "run_url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/actions/runs/47446201549",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWHVFsM8AAAAh3Kvb7w",
+      "head_sha": "8eb049ed4a7aebf7331dc04c85e9e5c8906ca1d0",
+      "url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/actions/jobs/145436171247",
+      "html_url": "https://github.com/MiSTer-LLAPI/Astrocade_MiSTer/actions/runs/47446201549/job/145436171247",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T23:22:25Z",
+      "started_at": "2026-12-04T23:22:28Z",
+      "completed_at": "2026-12-04T23:34:56Z",
+      "name": "validate-and-compile",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T23:22:29Z",
+          "completed_at": "2026-12-04T23:22:31Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T23:22:31Z",
+          "completed_at": "2026-12-04T23:22:36Z"
+        },
+        {
+          "name": "Install functional verification tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T23:22:36Z",
+          "completed_at": "2026-12-04T23:23:05Z"
+        },
+        {
+          "name": "Verify build evidence rejection gates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T23:23:05Z",
+          "completed_at": "2026-12-04T23:23:06Z"
+        },
+        {
+          "name": "Verify default-on Bally, analog dial, native inputs and serial CDC",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T23:23:06Z",
+          "completed_at": "2026-12-04T23:24:57Z"
+        },
+        {
+          "name": "Require the latest official upstream before preparing the compiler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T23:24:57Z",
+          "completed_at": "2026-12-04T23:24:57Z"
+        },
+        {
+          "name": "Compile Astrocade and retain original and multicorner evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T23:24:57Z",
+          "completed_at": "2026-12-04T23:34:48Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T23:34:48Z",
+          "completed_at": "2026-12-04T23:34:50Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T23:34:50Z",
+          "completed_at": "2026-12-04T23:34:51Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T23:34:51Z",
+          "completed_at": "2026-12-04T23:34:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T23:34:53Z",
+          "completed_at": "2026-12-04T23:34:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T23:34:53Z",
+          "completed_at": "2026-12-04T23:34:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/check-runs/145436171247",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000018580,
+      "runner_name": "GitHub Actions 1000018580",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

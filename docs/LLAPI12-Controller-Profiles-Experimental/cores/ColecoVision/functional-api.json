@@ -1,0 +1,20 @@
+{
+  "id": 15823394920,
+  "name": "ColecoVision-functional-evidence",
+  "size_in_bytes": 87676,
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/ColecoVision_MiSTer/actions/artifacts/15823394920",
+  "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/ColecoVision_MiSTer/actions/artifacts/15823394920/zip",
+  "expired": false,
+  "created_at": "2026-12-04T08:53:36Z",
+  "expires_at": "2027-03-04T08:52:19Z",
+  "updated_at": "2026-12-04T08:53:36Z",
+  "digest": "sha256:eb4954f7a8548851d3f943bac9e9839a838a77e405c72f951f522109d757cf4b",
+  "workflow_run": {
+    "id": 47301317918,
+    "repository_id": 877895666,
+    "head_repository_id": 877895666,
+    "head_branch": "feature/llapi12-controller-profiles",
+    "head_sha": "01d9247c974dafd3d560962f8fb463d86b16430d"
+  },
+  "local_archive": "ColecoVision-functional-run47301317918.zip"
+}

@@ -1,0 +1,47 @@
+{
+  "system": "Linux",
+  "machine": "x86_64",
+  "kernel": "7.0.0-1018-aws",
+  "cpu_count": 4,
+  "disk_total_bytes": 154894188544,
+  "disk_free_bytes": 84878905344,
+  "limits": {
+    "RLIMIT_AS": [
+      -1,
+      -1
+    ],
+    "RLIMIT_DATA": [
+      -1,
+      -1
+    ],
+    "RLIMIT_STACK": [
+      16777216,
+      -1
+    ],
+    "RLIMIT_CORE": [
+      -1,
+      -1
+    ]
+  },
+  "linux_files": {
+    "/proc/meminfo": "MemTotal:       16078388 kB\nMemFree:         3851012 kB\nMemAvailable:   14313732 kB\nBuffers:          156844 kB\nCached:         10107348 kB\nSwapCached:            0 kB\nActive:           711640 kB\nInactive:        9793680 kB\nActive(anon):     296096 kB\nInactive(anon):        0 kB\nActive(file):     415544 kB\nInactive(file):  9793680 kB\nUnevictable:       45604 kB\nMlocked:           43728 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1956 kB\nWriteback:             0 kB\nAnonPages:        286732 kB\nMapped:           398232 kB\nShmem:             46284 kB\nKReclaimable:     590108 kB\nSlab:             734212 kB\nSReclaimable:     590108 kB\nSUnreclaim:       144104 kB\nKernelStack:        5064 kB\nPageTables:         7732 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     8039192 kB\nCommitted_AS:    2548488 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       24608 kB\nVmallocChunk:          0 kB\nPercpu:             2464 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:          295980 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      147888 kB\nDirectMap2M:     3747840 kB\nDirectMap1G:    12582912 kB\n",
+    "/proc/self/limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            16777216             unlimited            bytes     \nMax core file size        unlimited            unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             unlimited            unlimited            processes \nMax open files            65536                65536                files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         unlimited            unlimited            bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       55554                55554                signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+    "/sys/fs/cgroup/memory.max": "max\n",
+    "/sys/fs/cgroup/memory.current": "18550784\n",
+    "/sys/fs/cgroup/memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  },
+  "network_interfaces": [
+    {
+      "name": "docker0",
+      "has_nonzero_mac": true
+    },
+    {
+      "name": "enp39s0",
+      "has_nonzero_mac": true
+    },
+    {
+      "name": "lo",
+      "has_nonzero_mac": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": 15934726343,
+  "node_id": "MDg6QXJ0aWZhY3QxNTkzNDcyNjM0Mw==",
+  "name": "GX4000-LLAPI12-functional-evidence",
+  "size_in_bytes": 148322,
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/GX4000_MiSTer/actions/artifacts/15934726343",
+  "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/GX4000_MiSTer/actions/artifacts/15934726343/zip",
+  "expired": false,
+  "digest": "sha256:7523992b4341bb80a7fea6a8b3ba26620b56ac3a77f5a3c1547761400fd21d1e",
+  "created_at": "2026-12-05T13:23:00Z",
+  "updated_at": "2026-12-05T13:23:00Z",
+  "expires_at": "2027-03-05T12:54:13Z",
+  "workflow_run": {
+    "id": 47522102254,
+    "repository_id": 1484080941,
+    "head_repository_id": 1484080941,
+    "head_branch": "feature/llapi12-upstream-20261205",
+    "head_sha": "f379c20de4630031ba55635d766306dd2891df76"
+  }
+}

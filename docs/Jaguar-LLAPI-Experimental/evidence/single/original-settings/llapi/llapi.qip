@@ -1,0 +1,9 @@
+# Digital LLAPI bridge; include only from the dedicated LLAPI projects.
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/llapi_protocol.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/jaguar_llapi_decode.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/jaguar_llapi_port_snapshot.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/jaguar_llapi_snapshot_cdc.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/jaguar_llapi_input_compose.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) rtl/jaguar_llapi_bridge.sv]
+# Additional physical net bounds; the original platform/core SDC is retained.
+set_global_assignment -name SDC_FILE [file join $::quartus(qip_path) constraints.sdc]

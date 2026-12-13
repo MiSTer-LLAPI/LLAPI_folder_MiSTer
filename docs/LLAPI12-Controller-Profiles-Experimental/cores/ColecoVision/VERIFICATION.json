@@ -1,0 +1,155 @@
+{
+  "verified_at": "2026-12-04T09:05:27.423198+00:00",
+  "revision": "ColecoVision",
+  "source_commit": "01d9247c974dafd3d560962f8fb463d86b16430d",
+  "source_tree": "77abf9c60eaab0c650970c3a6509caa34f4293ad",
+  "run_id": "47301317918",
+  "artifact_id": 15825442471,
+  "artifact_sha256": "6abc989737d1b0f39d492a2693cabb2af2416730965c5e9581ee8f3a71479fff",
+  "source_hashes_verified": 150,
+  "report_hashes_verified": 42,
+  "original_report_hashes_verified": 11,
+  "compiled_settings_verified": 27,
+  "compiler_metadata_changes": {
+    "ColecoVision.qsf": {
+      "source_sha256": "d2d7c31fae9f8a71a8350bcf2323146f06cee4aa0dd0fa814b24145744421bec",
+      "compiled_settings_sha256": "e3ad475dd6f8259522fef9894ec8fe3f4842086de87254c4a8d56de2e08a256f",
+      "before": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"17.0.2 Lite Edition\""
+      ],
+      "after": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"20.1.1 Lite Edition\""
+      ],
+      "only_change": "Quartus LAST_QUARTUS_VERSION metadata and line-ending serialization"
+    }
+  },
+  "original_report_freshness": {
+    "output_files/ColecoVision.flow.rpt": true,
+    "output_files/ColecoVision.fit.smsg": true,
+    "output_files/ColecoVision.pin": true,
+    "output_files/ColecoVision.map.smsg": true,
+    "output_files/ColecoVision.fit.summary": true,
+    "output_files/ColecoVision.map.summary": true,
+    "output_files/ColecoVision.sta.summary": true,
+    "output_files/ColecoVision.sta.rpt": true,
+    "output_files/ColecoVision.fit.rpt": true,
+    "output_files/ColecoVision.asm.rpt": true,
+    "output_files/ColecoVision.map.rpt": true
+  },
+  "original_outcomes": {
+    "compile_returncode": 0,
+    "compile_success": true,
+    "rbf_generated": true,
+    "five_category_timing_passed": true,
+    "compile_and_timing_passed": true,
+    "physical_cdc_passed": false,
+    "candidate_accepted": false,
+    "stable_accepted": false,
+    "physical_cdc_status": "pending_full_path_all_corner_analysis",
+    "hardware_validation": "pending",
+    "runtime_clock_modes_sta": "pending",
+    "error": null
+  },
+  "experimental_binary_verified": true,
+  "driver_compilation_evidence": {
+    "version": "1.2",
+    "path": "llapi/rtl/llapi_protocol.sv",
+    "sha256": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "wrapper_sha256": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+    "map_report_sha256": "65048f055e76aecaf58d68d7fb35974f09a877e5ffe9180c3bd1de76a8a9b10f",
+    "compiled_source_rows": [
+      [
+        "llapi/rtl/llapi_protocol.sv",
+        "yes",
+        "User SystemVerilog HDL File",
+        "/core/llapi/rtl/llapi_protocol.sv",
+        ""
+      ],
+      [
+        "llapi/rtl/llapi_controller_port.sv",
+        "yes",
+        "User SystemVerilog HDL File",
+        "/core/llapi/rtl/llapi_controller_port.sv",
+        ""
+      ]
+    ],
+    "enhanced_hierarchy_nodes": [
+      "|sys_top|emu:emu|coleco_llapi_bridge:llapi_bridge|llapi_controller_port:port[0].driver|LLAPI_Enhanced:protocol",
+      "|sys_top|emu:emu|coleco_llapi_bridge:llapi_bridge|llapi_controller_port:port[1].driver|LLAPI_Enhanced:protocol"
+    ],
+    "adapter_hierarchy_nodes": [
+      "|sys_top|emu:emu|coleco_llapi_bridge:llapi_bridge|llapi_controller_port:port[0].driver",
+      "|sys_top|emu:emu|coleco_llapi_bridge:llapi_bridge|llapi_controller_port:port[1].driver"
+    ],
+    "legacy_driver_in_compiled_set": false
+  },
+  "functional_source_hashes_verified": 9,
+  "functional_evidence": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/ColecoVision-01d9247c974d/functional/functional/VALIDATION.json",
+  "functional_artifact_sha256": "eb4954f7a8548851d3f943bac9e9839a838a77e405c72f951f522109d757cf4b",
+  "original_compile_errors": [],
+  "sdc_load_errors": [],
+  "timing_analyzer_completed_successfully": true,
+  "compile_flow_completed": true,
+  "timing_worst_slack_ns": {
+    "hold": 0.245,
+    "minimum pulse width": 1.122,
+    "recovery": 3.378,
+    "removal": 0.952,
+    "setup": 0.59
+  },
+  "timing_original": {
+    "accepted": true,
+    "report": "/core/llapi-reports/build/original-reports/output_files/ColecoVision.sta.rpt",
+    "required_categories": [
+      "hold",
+      "minimum pulse width",
+      "recovery",
+      "removal",
+      "setup"
+    ],
+    "report_sha256": "41691b5254679295374c58f911ecd327ce1d35f62cec7a530d540514b5bb2435",
+    "all_reported_rows": [
+      [
+        "setup",
+        0.59
+      ],
+      [
+        "hold",
+        0.245
+      ],
+      [
+        "recovery",
+        3.378
+      ],
+      [
+        "removal",
+        0.952
+      ],
+      [
+        "minimum pulse width",
+        1.122
+      ]
+    ],
+    "worst_slack_ns": {
+      "hold": 0.245,
+      "minimum pulse width": 1.122,
+      "recovery": 3.378,
+      "removal": 0.952,
+      "setup": 0.59
+    }
+  },
+  "rbf": {
+    "path": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/ColecoVision-01d9247c974d/build/experimental/ColecoVision.rbf",
+    "bytes": 2801944,
+    "sha256": "fbfde8f260acf64e753458bd6662681f8bf5cc65c3687a28495f3b70ab3a397f"
+  },
+  "limitations": [
+    "Full-core timing uses the original project clock and operating-condition settings.",
+    "SAC spinner and physical analog calibration remain pending.",
+    "Scoped 8 ns net constraints are not full-path, all-corner physical CDC acceptance.",
+    "Synthetic controller/axis fixtures are not physical adapter captures."
+  ],
+  "ready_for_experimental_handoff": true,
+  "build_receipt": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/ColecoVision-01d9247c974d/build/BUILD.json",
+  "original_build_archive": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/ColecoVision-01d9247c974d/ColecoVision-build-run47301317918.zip"
+}

@@ -1,0 +1,146 @@
+{
+  "lab": "Memory",
+  "version": "1.0 XSD",
+  "variant": "vga",
+  "source": "9ac37f767a59a3f94dfc4d757da7e72f6c99550b",
+  "validation_source": "e2a4c4797cd67596a7bf6945f603062eed5239d8",
+  "hardware_verified": false,
+  "simulation_passed": true,
+  "timing_passed": true,
+  "tns_zero": true,
+  "rows": 164,
+  "run": 49157810143,
+  "seed": 9,
+  "attempt": 1,
+  "artifact_id": 16694713804,
+  "artifact_sha256": "dbe54c94c679d9fdbb01af1a3be6d50a39bd0d6922a114a07173a592543ff411",
+  "worst_slack_ns": {
+    "Hold": 0.035,
+    "Minimum Pulse Width": 0.748,
+    "Recovery": 1.151,
+    "Removal": 0.131,
+    "Setup": 0.244
+  },
+  "files": {
+    "_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v1.0_XSD_Single_RAM_20261213.rbf": {
+      "bytes": 2877828,
+      "sha256": "5dc1ed6d9e8a402df275dc0f0bc756c496440d41f238269447f2e0be4e967949"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/MISTER_LICENSE": {
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/README.md": {
+      "bytes": 4111,
+      "sha256": "ebd07867324c7a201495ee0182e14a281e75704c6a0854add9edbe3a5d9b5257"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.asm.rpt": {
+      "bytes": 3836,
+      "sha256": "9c3899b54f5418b1c0c595bbe3e5276ee0905047ad8e898c3b321a3336a09fc6"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.fit.rpt": {
+      "bytes": 5459901,
+      "sha256": "eb96dc4fcc3d1a42c8d8b5c3cc98e460a51f54922b4f6f26ada29dc8550b1e2c"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.fit.summary": {
+      "bytes": 681,
+      "sha256": "d2982fde41b328b6d9440328be5d5096ed05230a9423ec489c7821e1cdd438f8"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.flow.rpt": {
+      "bytes": 14068,
+      "sha256": "90a29aec2be476c66ee5330727cf40477667d57e40027f788768b01865b875b0"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.map.rpt": {
+      "bytes": 2636969,
+      "sha256": "6532082b6471c0c4706bbed884b5802e96505b4264dcc96937c54385b8b3de62"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.map.summary": {
+      "bytes": 516,
+      "sha256": "1eaf12d67eb1693aa6d2e90eb338864d6e0fac1c417ba081523a3f2c950c1e20"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.pin": {
+      "bytes": 79539,
+      "sha256": "c2ed6a7cccb0afb149c9707dd15bc1c718423e7c3886ad3de3bec23da58496b8"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.qsf": {
+      "bytes": 4084,
+      "sha256": "60b7c35c2e9e7f0045207b400d8862a821e3e6908c213aabaeab5c87510390fa"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.sta.rpt": {
+      "bytes": 933833,
+      "sha256": "b6eb97320a7e90da62e340da5db8c116564b67dfeacae70067fdaf8430121619"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/Memory_Lab.sta.summary": {
+      "bytes": 20896,
+      "sha256": "0d2daca78e47c3fc150200423dd8ef1f594db1d251f79187cf13e555fdccc182"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/bus-margins.tsv": {
+      "bytes": 1808,
+      "sha256": "ae555e1e1a31064200978290cb5c22f1c13213d9a2794c1bc75a0b62e0a6c1b7"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/bus-sta.log": {
+      "bytes": 20344,
+      "sha256": "55f4fc0b52f0079bc724f4fbb738ed06a057626c603e3df12f444405c6610291"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/ci-artifact.sha256": {
+      "bytes": 122,
+      "sha256": "7a62b37db2d81f72a306642fa88ee6601926fe887a525a72e0896af460ddceaa"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/compile.log": {
+      "bytes": 207821,
+      "sha256": "b5253df16186b8523868846c744bc153082c947b3f30814b2f8790a895f015dc"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/extra-sta.log": {
+      "bytes": 323033,
+      "sha256": "d229fe768026d2f2a40dec218c95276f5cfddbadeedc35f36d382ead8931bfb5"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/files.qip": {
+      "bytes": 1944,
+      "sha256": "4eb250bd25ed0d24efa9c096a13849e5ec8db56281bea4fc32327c3f704fe65d"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/hashes.sha256": {
+      "bytes": 294,
+      "sha256": "56c1ac91f832f2d95afc4584e65851b3ea352e84775bb96bd2c1cf6c34c59696"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/identity.txt": {
+      "bytes": 57,
+      "sha256": "a581c1152164d4fba4334343d02b51329e8d7de0296ff9851e2d5776095a566f"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/offline-audit.txt": {
+      "bytes": 905,
+      "sha256": "6462fbdf1d68860af8e6f000917a75f0ebc9d87ba72f40eb0befc7a2ceef46ee"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/simulation-pair.log": {
+      "bytes": 2348,
+      "sha256": "0d062d6dd6dbcbd298c06a56c6c0791eb82cb4d4166b3a8f0f4a45ecf78e068c"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/sta.log": {
+      "bytes": 380690,
+      "sha256": "766576801006525d1cd9d46532b4f2ae77e1437657201f21e770b63cb8534319"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/staged.sha256": {
+      "bytes": 1917,
+      "sha256": "f190b8f42e66a551b1717862b66823f37a6fe9979ef6125ac89100904cec9512"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/timing-gate.txt": {
+      "bytes": 280,
+      "sha256": "0033d3787258fc24e13a70a2f41ac6175ac95b51c480dcb0e9b01b209dd9f4b8"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/evidence/variant.txt": {
+      "bytes": 4,
+      "sha256": "1d5616fac8518db65d3de98ab9077eef4724c686bfe3a283eb282eb7d64dcf9a"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/source/Memory-Lab-1.0-XSD-XDS-Source.zip": {
+      "bytes": 160248,
+      "sha256": "cd0e2ed4c7ba85a3fb87345e589552fc38108dd56f38f67102127bc37e1681dd"
+    },
+    "docs/Memory-Lab/20261213-9ac37f767a59-xsd/source/Memory-Lab-1.0-XSD-XDS-Tests.zip": {
+      "bytes": 70165,
+      "sha256": "795a015e3213a863866e309dbcb4452e95e0ddfd5e426a777babd3db876d370b"
+    }
+  }
+}

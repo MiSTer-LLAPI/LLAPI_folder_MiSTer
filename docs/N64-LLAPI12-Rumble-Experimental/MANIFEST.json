@@ -1,0 +1,734 @@
+{
+  "channel": "experimental",
+  "date": "20261203",
+  "driver_sha256": "b03acafd0f92f50ce86f5c838a8c5bf5f6a4474bab43e2cb3181b28a9aadaf02",
+  "driver_version": "1.2",
+  "files": {
+    "documents/DRIVER_LICENSE.txt": {
+      "bytes": 1223,
+      "sha256": "15417a6d4dc4a7a74a7111b76dbe913b2138a592d7e7893930117f0a7bdc0e2d"
+    },
+    "documents/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "documents/README.md": {
+      "bytes": 3089,
+      "sha256": "e0bd70991d9baed8e4490e5549b7dd435681b7eb3cd2cdb934bb71dac0308568"
+    },
+    "normal/binary/N64_LLAPI12_RUMBLE_cf16882c_EXPERIMENTAL.rbf": {
+      "bytes": 3891556,
+      "sha256": "33ad732ebd6c7189063277c6e635c9c2d16aa89e2f1de2ad7ce46db2016ce53d"
+    },
+    "normal/reports/BUILD.json": {
+      "bytes": 31770,
+      "sha256": "2efb60799aa4a38e1be05adba901498807cdf8637216e11fc4abd6d3a1e164e0"
+    },
+    "normal/reports/TIMING.json": {
+      "bytes": 5480,
+      "sha256": "1b0ee8fa5c071ff53e53ef2e460e0b46b83c4e6ed84fedfd44aa577f56db8579"
+    },
+    "normal/reports/compile-reports/N64.asm.rpt": {
+      "bytes": 3618,
+      "sha256": "d9149a470d27d0fadab4838448078dbce21b799bb62222258135d413a0bff911"
+    },
+    "normal/reports/compile-reports/N64.done": {
+      "bytes": 25,
+      "sha256": "f3a6eca9975b35d97d18e20754aac3ea7ec206574e10c9309a927719f72c33dd"
+    },
+    "normal/reports/compile-reports/N64.fit.rpt": {
+      "bytes": 10509277,
+      "sha256": "80e0327eed38b19f70602d496f0ace6eb38df12a54a0d5983d9bbb257ea97829"
+    },
+    "normal/reports/compile-reports/N64.fit.smsg": {
+      "bytes": 1964,
+      "sha256": "549ff8b9b51b35c822dfcd78b209c599e780d23f9335fd0bee0a916766165a2c"
+    },
+    "normal/reports/compile-reports/N64.fit.summary": {
+      "bytes": 675,
+      "sha256": "51ea89d218233d495e0ab3f4b7a92becf9d93dbe31f22c45fce965ef9310f2b4"
+    },
+    "normal/reports/compile-reports/N64.flow.rpt": {
+      "bytes": 14752,
+      "sha256": "fce600c7169e6d80291cf9337358731787b456280a0ba33873d9c39c8a1f5082"
+    },
+    "normal/reports/compile-reports/N64.map.rpt": {
+      "bytes": 4686184,
+      "sha256": "61a79fd3770bf21d9504387a157975ae3e628fd04d8695bf766020fdcc61f36a"
+    },
+    "normal/reports/compile-reports/N64.map.smsg": {
+      "bytes": 15466,
+      "sha256": "1262fb0c922617b2f0db23a85fe2b3822595973f17e03f4d4ea322922d300299"
+    },
+    "normal/reports/compile-reports/N64.map.summary": {
+      "bytes": 510,
+      "sha256": "fa311589e2d1e8ddacb7a3a2359580c63c55c57d4e69c7aa31d05b60d2ceffaa"
+    },
+    "normal/reports/compile-reports/N64.pin": {
+      "bytes": 79532,
+      "sha256": "b71eb60f9550bf95afac36617ca8e2c661197db9b8aa81a6f3c2a16baaa7638e"
+    },
+    "normal/reports/compile-reports/N64.sta.rpt": {
+      "bytes": 734426,
+      "sha256": "a15f98bfdea449508cf3809b00b136bca1fc3f84f5f866ee5a071554cc17bb9b"
+    },
+    "normal/reports/compile-reports/N64.sta.summary": {
+      "bytes": 4706,
+      "sha256": "45c25013a378ed33adcb2fcf2aaa55afad556d38b3e8c65ea47f01206e73a4d5"
+    },
+    "normal/reports/compile.original.log": {
+      "bytes": 898308,
+      "sha256": "ac9a166e3eb8977f913cbe786ffc3b289e198d9ff88efcc9912df701c9df1a53"
+    },
+    "normal/reports/compiled-settings/N64.qpf": {
+      "bytes": 50,
+      "sha256": "754db13bc709ca899ee93d541b44e622c53df3682f17dbd118d10f7873721537"
+    },
+    "normal/reports/compiled-settings/N64.qsf": {
+      "bytes": 3679,
+      "sha256": "5233c1d44be0034ecf2e03abafa7d6e66115624852b6a9565a354830a63af2dc"
+    },
+    "normal/reports/compiled-settings/N64.sdc": {
+      "bytes": 2027,
+      "sha256": "0807246c63debb98e33d1e4904be64fe7e8acd8435229f79fc5599ae7c5c73af"
+    },
+    "normal/reports/compiled-settings/N64_assignment_defaults.qdf": {
+      "bytes": 55243,
+      "sha256": "d403f0ae0de9bf63c77acd3cb403dc4d43cb601ca439699656f029b3cbddf73a"
+    },
+    "normal/reports/compiled-settings/build_id.v": {
+      "bytes": 27,
+      "sha256": "35ad0467812a78275e4e9831c8916607e4beeac1810d8abb96d9e1f300d45c02"
+    },
+    "normal/reports/compiled-settings/files.qip": {
+      "bytes": 691,
+      "sha256": "7ac420c6a36de93b469968f9bc0c636813e2c377b76851ec6bab076b45c8c3bb"
+    },
+    "normal/reports/compiled-settings/rtl/N64.qip": {
+      "bytes": 6068,
+      "sha256": "8ca4333c46c2d771f7726ac9c96c098daf1dd0088182065a9e6eae064abe0ad6"
+    },
+    "normal/reports/compiled-settings/rtl/mem.qip": {
+      "bytes": 646,
+      "sha256": "3efdd011cf06786113013d797e9c956881752176c7e9c8264f228322710a18a5"
+    },
+    "normal/reports/compiled-settings/rtl/pll.qip": {
+      "bytes": 51954,
+      "sha256": "2dc3bd2e2c62977d29e2595e3a3494ff7fcc7f08f60050162c575a0e722da7a9"
+    },
+    "normal/reports/compiled-settings/rtl/pll/pll_0002.qip": {
+      "bytes": 399,
+      "sha256": "58d1281c86501f8926b2b156edeada9bc7c27c4156f456eb3568a5ba40baea0f"
+    },
+    "normal/reports/compiled-settings/rtl/pll2.qip": {
+      "bytes": 73101,
+      "sha256": "dad68ddff995427d976e061d82c056f6a8c1253a275b878cb907a88e6c7846e9"
+    },
+    "normal/reports/compiled-settings/rtl/pll2/pll2_0002.qip": {
+      "bytes": 215,
+      "sha256": "98982007f3ab51e35101065ec3e0548c993c3ecbdee27536f85f7b94749bfcc8"
+    },
+    "normal/reports/compiled-settings/sys/build_id.tcl": {
+      "bytes": 2129,
+      "sha256": "dd7c532721f85e0429fbcaa9c034d8e5b95f5d2aaab5692d55f0a639d7e2f846"
+    },
+    "normal/reports/compiled-settings/sys/pll.13.qip": {
+      "bytes": 1185,
+      "sha256": "f25f58e7c0290583f33ee0fdd729a4470cc69312686f0f1ecb95c61115d61cec"
+    },
+    "normal/reports/compiled-settings/sys/pll_audio.13.qip": {
+      "bytes": 1384,
+      "sha256": "60edce734c54e4b9f9d56f078bc797841e52c6817f4d27e0cfe77db5d77b2596"
+    },
+    "normal/reports/compiled-settings/sys/pll_audio.qip": {
+      "bytes": 55038,
+      "sha256": "278496eefe70d18f6b3ccf624c3a4595ccca74a9a6740eb4520200f1e929a236"
+    },
+    "normal/reports/compiled-settings/sys/pll_audio/pll_audio_0002.qip": {
+      "bytes": 423,
+      "sha256": "4cedd5394006286e0be61acdcbb6455f35cdf5c1488f4eb4a76b60e20eb43fb8"
+    },
+    "normal/reports/compiled-settings/sys/pll_cfg.qip": {
+      "bytes": 540,
+      "sha256": "7c1573f321012132479272242434d02058b1bcfe8d89843130ef11173a901eae"
+    },
+    "normal/reports/compiled-settings/sys/pll_hdmi.13.qip": {
+      "bytes": 1361,
+      "sha256": "625df824716313233400454bc1142615fb3a234a494225691c8a554753b1731b"
+    },
+    "normal/reports/compiled-settings/sys/pll_hdmi.qip": {
+      "bytes": 76832,
+      "sha256": "5571604010bf98858a0797a2286d2389e105d32a97b42508865b02ba4237dd0d"
+    },
+    "normal/reports/compiled-settings/sys/pll_hdmi/pll_hdmi_0002.qip": {
+      "bytes": 223,
+      "sha256": "de648286a832ee72839dd6abb444231a4238d32b2c26f29426399d2221d7bf5b"
+    },
+    "normal/reports/compiled-settings/sys/pll_q13.qip": {
+      "bytes": 380,
+      "sha256": "c2b9c95a49d9b1100b0640bbdeea1acff845b0a8cbc11a7259c0913d2c61cfa8"
+    },
+    "normal/reports/compiled-settings/sys/pll_q17.qip": {
+      "bytes": 341,
+      "sha256": "7139faf33ae28066e805f290b15401eddb092d4b7d31b529a3ce1f0213fbc90a"
+    },
+    "normal/reports/compiled-settings/sys/pll_q20.qip": {
+      "bytes": 199,
+      "sha256": "764fc95de49ab213b42d10b12919e93adf498bfd708ac8c7fc446356eaef9294"
+    },
+    "normal/reports/compiled-settings/sys/sys.qip": {
+      "bytes": 3211,
+      "sha256": "3854d7f172097e01a40037e0a82dfd1a4178391ea0964767492979216279f31d"
+    },
+    "normal/reports/compiled-settings/sys/sys.tcl": {
+      "bytes": 10940,
+      "sha256": "2c811c7cbed6766c82c5fad152e534569b8626a9f4c2c551f8f9bebb61bc6406"
+    },
+    "normal/reports/compiled-settings/sys/sys_analog.tcl": {
+      "bytes": 3014,
+      "sha256": "c84e6375325bd78299309ac3f31e109611e976b8f1b7999952e96c694fd8b669"
+    },
+    "normal/reports/compiled-settings/sys/sys_dual_sdram.tcl": {
+      "bytes": 2508,
+      "sha256": "826581b99447dd032deeaf21dc92b149a2a264d78b5c7ec3b366328751ad5c7f"
+    },
+    "normal/reports/compiled-settings/sys/sys_top.sdc": {
+      "bytes": 3565,
+      "sha256": "e1dffc544a3732619532fc97c129bb1dc98bf6fba9113319080c52530d37b7ec"
+    },
+    "normal/reports/multicorner-reports/N64.asm.rpt": {
+      "bytes": 3618,
+      "sha256": "d9149a470d27d0fadab4838448078dbce21b799bb62222258135d413a0bff911"
+    },
+    "normal/reports/multicorner-reports/N64.done": {
+      "bytes": 25,
+      "sha256": "f3a6eca9975b35d97d18e20754aac3ea7ec206574e10c9309a927719f72c33dd"
+    },
+    "normal/reports/multicorner-reports/N64.fit.rpt": {
+      "bytes": 10509277,
+      "sha256": "80e0327eed38b19f70602d496f0ace6eb38df12a54a0d5983d9bbb257ea97829"
+    },
+    "normal/reports/multicorner-reports/N64.fit.smsg": {
+      "bytes": 1964,
+      "sha256": "549ff8b9b51b35c822dfcd78b209c599e780d23f9335fd0bee0a916766165a2c"
+    },
+    "normal/reports/multicorner-reports/N64.fit.summary": {
+      "bytes": 675,
+      "sha256": "51ea89d218233d495e0ab3f4b7a92becf9d93dbe31f22c45fce965ef9310f2b4"
+    },
+    "normal/reports/multicorner-reports/N64.flow.rpt": {
+      "bytes": 15020,
+      "sha256": "9ff934fa323b6eb211396f48164b31c8509b37a6d218ad4e45e6c8770bd42b6f"
+    },
+    "normal/reports/multicorner-reports/N64.map.rpt": {
+      "bytes": 4686184,
+      "sha256": "61a79fd3770bf21d9504387a157975ae3e628fd04d8695bf766020fdcc61f36a"
+    },
+    "normal/reports/multicorner-reports/N64.map.smsg": {
+      "bytes": 15466,
+      "sha256": "1262fb0c922617b2f0db23a85fe2b3822595973f17e03f4d4ea322922d300299"
+    },
+    "normal/reports/multicorner-reports/N64.map.summary": {
+      "bytes": 510,
+      "sha256": "fa311589e2d1e8ddacb7a3a2359580c63c55c57d4e69c7aa31d05b60d2ceffaa"
+    },
+    "normal/reports/multicorner-reports/N64.pin": {
+      "bytes": 79532,
+      "sha256": "b71eb60f9550bf95afac36617ca8e2c661197db9b8aa81a6f3c2a16baaa7638e"
+    },
+    "normal/reports/multicorner-reports/N64.sta.rpt": {
+      "bytes": 2874142,
+      "sha256": "1cea38d170580d97b1811986b4cde20bb09ae288a924d07f4154b708229ba7dd"
+    },
+    "normal/reports/multicorner-reports/N64.sta.summary": {
+      "bytes": 22033,
+      "sha256": "9150cd71781718ab1091e28f10480e9a4716f44274be44b521c9191f7fcb4ba3"
+    },
+    "normal/reports/multicorner-sta.original.log": {
+      "bytes": 2315727,
+      "sha256": "1cd7458b16bc892337412099afefd1e23f78b514c9a56d82e49f523b22bd1ea7"
+    },
+    "normal/reports/original-settings/N64.qpf": {
+      "bytes": 50,
+      "sha256": "754db13bc709ca899ee93d541b44e622c53df3682f17dbd118d10f7873721537"
+    },
+    "normal/reports/original-settings/N64.qsf": {
+      "bytes": 3679,
+      "sha256": "6c1c9bbc9c3a78e36ba3d0a8a50abfe0d6d6861d4f8d5c16069dac064640020a"
+    },
+    "normal/reports/original-settings/N64.sdc": {
+      "bytes": 2027,
+      "sha256": "0807246c63debb98e33d1e4904be64fe7e8acd8435229f79fc5599ae7c5c73af"
+    },
+    "normal/reports/original-settings/files.qip": {
+      "bytes": 691,
+      "sha256": "7ac420c6a36de93b469968f9bc0c636813e2c377b76851ec6bab076b45c8c3bb"
+    },
+    "normal/reports/original-settings/rtl/N64.qip": {
+      "bytes": 6068,
+      "sha256": "8ca4333c46c2d771f7726ac9c96c098daf1dd0088182065a9e6eae064abe0ad6"
+    },
+    "normal/reports/original-settings/rtl/mem.qip": {
+      "bytes": 646,
+      "sha256": "3efdd011cf06786113013d797e9c956881752176c7e9c8264f228322710a18a5"
+    },
+    "normal/reports/original-settings/rtl/pll.qip": {
+      "bytes": 51954,
+      "sha256": "2dc3bd2e2c62977d29e2595e3a3494ff7fcc7f08f60050162c575a0e722da7a9"
+    },
+    "normal/reports/original-settings/rtl/pll/pll_0002.qip": {
+      "bytes": 399,
+      "sha256": "58d1281c86501f8926b2b156edeada9bc7c27c4156f456eb3568a5ba40baea0f"
+    },
+    "normal/reports/original-settings/rtl/pll2.qip": {
+      "bytes": 73101,
+      "sha256": "dad68ddff995427d976e061d82c056f6a8c1253a275b878cb907a88e6c7846e9"
+    },
+    "normal/reports/original-settings/rtl/pll2/pll2_0002.qip": {
+      "bytes": 215,
+      "sha256": "98982007f3ab51e35101065ec3e0548c993c3ecbdee27536f85f7b94749bfcc8"
+    },
+    "normal/reports/original-settings/sys/build_id.tcl": {
+      "bytes": 2129,
+      "sha256": "dd7c532721f85e0429fbcaa9c034d8e5b95f5d2aaab5692d55f0a639d7e2f846"
+    },
+    "normal/reports/original-settings/sys/pll.13.qip": {
+      "bytes": 1185,
+      "sha256": "f25f58e7c0290583f33ee0fdd729a4470cc69312686f0f1ecb95c61115d61cec"
+    },
+    "normal/reports/original-settings/sys/pll_audio.13.qip": {
+      "bytes": 1384,
+      "sha256": "60edce734c54e4b9f9d56f078bc797841e52c6817f4d27e0cfe77db5d77b2596"
+    },
+    "normal/reports/original-settings/sys/pll_audio.qip": {
+      "bytes": 55038,
+      "sha256": "278496eefe70d18f6b3ccf624c3a4595ccca74a9a6740eb4520200f1e929a236"
+    },
+    "normal/reports/original-settings/sys/pll_audio/pll_audio_0002.qip": {
+      "bytes": 423,
+      "sha256": "4cedd5394006286e0be61acdcbb6455f35cdf5c1488f4eb4a76b60e20eb43fb8"
+    },
+    "normal/reports/original-settings/sys/pll_cfg.qip": {
+      "bytes": 540,
+      "sha256": "7c1573f321012132479272242434d02058b1bcfe8d89843130ef11173a901eae"
+    },
+    "normal/reports/original-settings/sys/pll_hdmi.13.qip": {
+      "bytes": 1361,
+      "sha256": "625df824716313233400454bc1142615fb3a234a494225691c8a554753b1731b"
+    },
+    "normal/reports/original-settings/sys/pll_hdmi.qip": {
+      "bytes": 76832,
+      "sha256": "5571604010bf98858a0797a2286d2389e105d32a97b42508865b02ba4237dd0d"
+    },
+    "normal/reports/original-settings/sys/pll_hdmi/pll_hdmi_0002.qip": {
+      "bytes": 223,
+      "sha256": "de648286a832ee72839dd6abb444231a4238d32b2c26f29426399d2221d7bf5b"
+    },
+    "normal/reports/original-settings/sys/pll_q13.qip": {
+      "bytes": 380,
+      "sha256": "c2b9c95a49d9b1100b0640bbdeea1acff845b0a8cbc11a7259c0913d2c61cfa8"
+    },
+    "normal/reports/original-settings/sys/pll_q17.qip": {
+      "bytes": 341,
+      "sha256": "7139faf33ae28066e805f290b15401eddb092d4b7d31b529a3ce1f0213fbc90a"
+    },
+    "normal/reports/original-settings/sys/pll_q20.qip": {
+      "bytes": 199,
+      "sha256": "764fc95de49ab213b42d10b12919e93adf498bfd708ac8c7fc446356eaef9294"
+    },
+    "normal/reports/original-settings/sys/sys.qip": {
+      "bytes": 3211,
+      "sha256": "3854d7f172097e01a40037e0a82dfd1a4178391ea0964767492979216279f31d"
+    },
+    "normal/reports/original-settings/sys/sys.tcl": {
+      "bytes": 10940,
+      "sha256": "2c811c7cbed6766c82c5fad152e534569b8626a9f4c2c551f8f9bebb61bc6406"
+    },
+    "normal/reports/original-settings/sys/sys_analog.tcl": {
+      "bytes": 3014,
+      "sha256": "c84e6375325bd78299309ac3f31e109611e976b8f1b7999952e96c694fd8b669"
+    },
+    "normal/reports/original-settings/sys/sys_dual_sdram.tcl": {
+      "bytes": 2508,
+      "sha256": "826581b99447dd032deeaf21dc92b149a2a264d78b5c7ec3b366328751ad5c7f"
+    },
+    "normal/reports/original-settings/sys/sys_top.sdc": {
+      "bytes": 3565,
+      "sha256": "e1dffc544a3732619532fc97c129bb1dc98bf6fba9113319080c52530d37b7ec"
+    },
+    "normal/reports/quartus-version.original.log": {
+      "bytes": 132,
+      "sha256": "c4bd6527040c8b36197a40f734f436967a44722493c6ea43e2c19f833a75860c"
+    },
+    "turbo/binary/N64_80MHz_LLAPI12_RUMBLE_41a90ba1_EXPERIMENTAL.rbf": {
+      "bytes": 3863720,
+      "sha256": "e7f238cfa277f70d242cc1ed3bf3db5afaee9ebbe7c4d142538cb954b7436ecc"
+    },
+    "turbo/reports/BUILD.json": {
+      "bytes": 31782,
+      "sha256": "532f4a6b8aa21b9d68b19fde7e8b7223123f30f30d1f17412fa56b52bf76d245"
+    },
+    "turbo/reports/TIMING.json": {
+      "bytes": 4868,
+      "sha256": "f14476b6c032b5039f4e5d962ae26535ee0a18b349e9a5f0fd8e289b92553344"
+    },
+    "turbo/reports/compile-reports/N64.asm.rpt": {
+      "bytes": 3618,
+      "sha256": "c41b0484b5aaff260ae47e912b49cdaa0ed1411324a5122bd8ea509bd5bcb94e"
+    },
+    "turbo/reports/compile-reports/N64.done": {
+      "bytes": 25,
+      "sha256": "9b3e39f776dbca4cc3803cb33a3c6445008e8ac57539836d225f71af1e320017"
+    },
+    "turbo/reports/compile-reports/N64.fit.rpt": {
+      "bytes": 17306999,
+      "sha256": "e25b71f09715f8b2076a8cdd70c83acef0fb212014706369368158e7e657b015"
+    },
+    "turbo/reports/compile-reports/N64.fit.smsg": {
+      "bytes": 1964,
+      "sha256": "dec4555ed3f1ea374ab2e94f827325eebfb291260fa5b496c9307a0321e216b4"
+    },
+    "turbo/reports/compile-reports/N64.fit.summary": {
+      "bytes": 675,
+      "sha256": "42dba9e09f40fd55788a966747fcc1946a205f00a1fadea0aa2f6165f7e5d8cf"
+    },
+    "turbo/reports/compile-reports/N64.flow.rpt": {
+      "bytes": 14752,
+      "sha256": "cb39ca788f877e884bb87a78c65b289fc53906120e547e44f633b965edda94cf"
+    },
+    "turbo/reports/compile-reports/N64.map.rpt": {
+      "bytes": 4691390,
+      "sha256": "0c8d1079f455e2b138a8cd45b4c6a8cfb868cc4beeb3929adb40c4fddbc94780"
+    },
+    "turbo/reports/compile-reports/N64.map.smsg": {
+      "bytes": 15466,
+      "sha256": "bd1bbfcf9e0fe5403e9df89bbca5100138066e4b214d1e15992976f8116fd276"
+    },
+    "turbo/reports/compile-reports/N64.map.summary": {
+      "bytes": 510,
+      "sha256": "cc3ae40497fdb0a9e5f6d7b2c8c577b093e2eb0ed5937b14f9d145a7f11ac9c5"
+    },
+    "turbo/reports/compile-reports/N64.pin": {
+      "bytes": 79532,
+      "sha256": "b71eb60f9550bf95afac36617ca8e2c661197db9b8aa81a6f3c2a16baaa7638e"
+    },
+    "turbo/reports/compile-reports/N64.sta.rpt": {
+      "bytes": 733903,
+      "sha256": "d8932244d7c5d603a20ea6cf10f1954a6160c10feb7a9a8489d920eb27575eff"
+    },
+    "turbo/reports/compile-reports/N64.sta.summary": {
+      "bytes": 4317,
+      "sha256": "a4c8c0493c420f8f1424b650c60cab76c7ba32c15616f6e8474f757cf2dc9496"
+    },
+    "turbo/reports/compile.original.log": {
+      "bytes": 897004,
+      "sha256": "8f3e29afd33e587d4be11d5bc3c7643b599abbc28cfb3568e823c6eaecb97072"
+    },
+    "turbo/reports/compiled-settings/N64.qpf": {
+      "bytes": 50,
+      "sha256": "754db13bc709ca899ee93d541b44e622c53df3682f17dbd118d10f7873721537"
+    },
+    "turbo/reports/compiled-settings/N64.qsf": {
+      "bytes": 3680,
+      "sha256": "b4f4d54a864b170a12ad808ee3f7e0d70c37623e6a4c6b085cd175fd20cff6a3"
+    },
+    "turbo/reports/compiled-settings/N64.sdc": {
+      "bytes": 2027,
+      "sha256": "0807246c63debb98e33d1e4904be64fe7e8acd8435229f79fc5599ae7c5c73af"
+    },
+    "turbo/reports/compiled-settings/N64_assignment_defaults.qdf": {
+      "bytes": 55243,
+      "sha256": "9f3eee2441eec20ad38e6640e568f7954e56ea11fc2d708a37893cc1a9fe6d47"
+    },
+    "turbo/reports/compiled-settings/build_id.v": {
+      "bytes": 27,
+      "sha256": "35ad0467812a78275e4e9831c8916607e4beeac1810d8abb96d9e1f300d45c02"
+    },
+    "turbo/reports/compiled-settings/files.qip": {
+      "bytes": 691,
+      "sha256": "7ac420c6a36de93b469968f9bc0c636813e2c377b76851ec6bab076b45c8c3bb"
+    },
+    "turbo/reports/compiled-settings/rtl/N64.qip": {
+      "bytes": 6068,
+      "sha256": "8ca4333c46c2d771f7726ac9c96c098daf1dd0088182065a9e6eae064abe0ad6"
+    },
+    "turbo/reports/compiled-settings/rtl/mem.qip": {
+      "bytes": 646,
+      "sha256": "3efdd011cf06786113013d797e9c956881752176c7e9c8264f228322710a18a5"
+    },
+    "turbo/reports/compiled-settings/rtl/pll.qip": {
+      "bytes": 51626,
+      "sha256": "e8313251d2058fca7203a007acce47027a3322a4886a6d67391f2ff240d4fd0a"
+    },
+    "turbo/reports/compiled-settings/rtl/pll/pll_0002.qip": {
+      "bytes": 399,
+      "sha256": "58d1281c86501f8926b2b156edeada9bc7c27c4156f456eb3568a5ba40baea0f"
+    },
+    "turbo/reports/compiled-settings/rtl/pll2.qip": {
+      "bytes": 73101,
+      "sha256": "dad68ddff995427d976e061d82c056f6a8c1253a275b878cb907a88e6c7846e9"
+    },
+    "turbo/reports/compiled-settings/rtl/pll2/pll2_0002.qip": {
+      "bytes": 215,
+      "sha256": "98982007f3ab51e35101065ec3e0548c993c3ecbdee27536f85f7b94749bfcc8"
+    },
+    "turbo/reports/compiled-settings/sys/build_id.tcl": {
+      "bytes": 2129,
+      "sha256": "dd7c532721f85e0429fbcaa9c034d8e5b95f5d2aaab5692d55f0a639d7e2f846"
+    },
+    "turbo/reports/compiled-settings/sys/pll.13.qip": {
+      "bytes": 1185,
+      "sha256": "f25f58e7c0290583f33ee0fdd729a4470cc69312686f0f1ecb95c61115d61cec"
+    },
+    "turbo/reports/compiled-settings/sys/pll_audio.13.qip": {
+      "bytes": 1384,
+      "sha256": "60edce734c54e4b9f9d56f078bc797841e52c6817f4d27e0cfe77db5d77b2596"
+    },
+    "turbo/reports/compiled-settings/sys/pll_audio.qip": {
+      "bytes": 55038,
+      "sha256": "278496eefe70d18f6b3ccf624c3a4595ccca74a9a6740eb4520200f1e929a236"
+    },
+    "turbo/reports/compiled-settings/sys/pll_audio/pll_audio_0002.qip": {
+      "bytes": 423,
+      "sha256": "4cedd5394006286e0be61acdcbb6455f35cdf5c1488f4eb4a76b60e20eb43fb8"
+    },
+    "turbo/reports/compiled-settings/sys/pll_cfg.qip": {
+      "bytes": 540,
+      "sha256": "7c1573f321012132479272242434d02058b1bcfe8d89843130ef11173a901eae"
+    },
+    "turbo/reports/compiled-settings/sys/pll_hdmi.13.qip": {
+      "bytes": 1361,
+      "sha256": "625df824716313233400454bc1142615fb3a234a494225691c8a554753b1731b"
+    },
+    "turbo/reports/compiled-settings/sys/pll_hdmi.qip": {
+      "bytes": 76832,
+      "sha256": "5571604010bf98858a0797a2286d2389e105d32a97b42508865b02ba4237dd0d"
+    },
+    "turbo/reports/compiled-settings/sys/pll_hdmi/pll_hdmi_0002.qip": {
+      "bytes": 223,
+      "sha256": "de648286a832ee72839dd6abb444231a4238d32b2c26f29426399d2221d7bf5b"
+    },
+    "turbo/reports/compiled-settings/sys/pll_q13.qip": {
+      "bytes": 380,
+      "sha256": "c2b9c95a49d9b1100b0640bbdeea1acff845b0a8cbc11a7259c0913d2c61cfa8"
+    },
+    "turbo/reports/compiled-settings/sys/pll_q17.qip": {
+      "bytes": 341,
+      "sha256": "7139faf33ae28066e805f290b15401eddb092d4b7d31b529a3ce1f0213fbc90a"
+    },
+    "turbo/reports/compiled-settings/sys/pll_q20.qip": {
+      "bytes": 199,
+      "sha256": "764fc95de49ab213b42d10b12919e93adf498bfd708ac8c7fc446356eaef9294"
+    },
+    "turbo/reports/compiled-settings/sys/sys.qip": {
+      "bytes": 3211,
+      "sha256": "3854d7f172097e01a40037e0a82dfd1a4178391ea0964767492979216279f31d"
+    },
+    "turbo/reports/compiled-settings/sys/sys.tcl": {
+      "bytes": 10940,
+      "sha256": "2c811c7cbed6766c82c5fad152e534569b8626a9f4c2c551f8f9bebb61bc6406"
+    },
+    "turbo/reports/compiled-settings/sys/sys_analog.tcl": {
+      "bytes": 3014,
+      "sha256": "c84e6375325bd78299309ac3f31e109611e976b8f1b7999952e96c694fd8b669"
+    },
+    "turbo/reports/compiled-settings/sys/sys_dual_sdram.tcl": {
+      "bytes": 2508,
+      "sha256": "826581b99447dd032deeaf21dc92b149a2a264d78b5c7ec3b366328751ad5c7f"
+    },
+    "turbo/reports/compiled-settings/sys/sys_top.sdc": {
+      "bytes": 3561,
+      "sha256": "36b2e18090244956ae20eba9d23a72e5fdb21166c5dcde8a06eee434fa961835"
+    },
+    "turbo/reports/multicorner-reports/N64.asm.rpt": {
+      "bytes": 3618,
+      "sha256": "c41b0484b5aaff260ae47e912b49cdaa0ed1411324a5122bd8ea509bd5bcb94e"
+    },
+    "turbo/reports/multicorner-reports/N64.done": {
+      "bytes": 25,
+      "sha256": "9b3e39f776dbca4cc3803cb33a3c6445008e8ac57539836d225f71af1e320017"
+    },
+    "turbo/reports/multicorner-reports/N64.fit.rpt": {
+      "bytes": 17306999,
+      "sha256": "e25b71f09715f8b2076a8cdd70c83acef0fb212014706369368158e7e657b015"
+    },
+    "turbo/reports/multicorner-reports/N64.fit.smsg": {
+      "bytes": 1964,
+      "sha256": "dec4555ed3f1ea374ab2e94f827325eebfb291260fa5b496c9307a0321e216b4"
+    },
+    "turbo/reports/multicorner-reports/N64.fit.summary": {
+      "bytes": 675,
+      "sha256": "42dba9e09f40fd55788a966747fcc1946a205f00a1fadea0aa2f6165f7e5d8cf"
+    },
+    "turbo/reports/multicorner-reports/N64.flow.rpt": {
+      "bytes": 15020,
+      "sha256": "0ea1cc7b3300807b21f0fa18d41823036778038dd50fab36140745342507b06e"
+    },
+    "turbo/reports/multicorner-reports/N64.map.rpt": {
+      "bytes": 4691390,
+      "sha256": "0c8d1079f455e2b138a8cd45b4c6a8cfb868cc4beeb3929adb40c4fddbc94780"
+    },
+    "turbo/reports/multicorner-reports/N64.map.smsg": {
+      "bytes": 15466,
+      "sha256": "bd1bbfcf9e0fe5403e9df89bbca5100138066e4b214d1e15992976f8116fd276"
+    },
+    "turbo/reports/multicorner-reports/N64.map.summary": {
+      "bytes": 510,
+      "sha256": "cc3ae40497fdb0a9e5f6d7b2c8c577b093e2eb0ed5937b14f9d145a7f11ac9c5"
+    },
+    "turbo/reports/multicorner-reports/N64.pin": {
+      "bytes": 79532,
+      "sha256": "b71eb60f9550bf95afac36617ca8e2c661197db9b8aa81a6f3c2a16baaa7638e"
+    },
+    "turbo/reports/multicorner-reports/N64.sta.rpt": {
+      "bytes": 2828660,
+      "sha256": "161e4a7fd1525c6c9121f3e509fe490d402550c14cacbcebc6e71b075b0a5c49"
+    },
+    "turbo/reports/multicorner-reports/N64.sta.summary": {
+      "bytes": 20108,
+      "sha256": "1be270c4de705c83f4a6ba8d15188a988d7683523cf099ef817e4b32c0ab4a15"
+    },
+    "turbo/reports/multicorner-sta.original.log": {
+      "bytes": 2274254,
+      "sha256": "ae377a5992a531fe04ec3729d17b7f6bfadf78e9543b31c49393dbaef9377af2"
+    },
+    "turbo/reports/original-settings/N64.qpf": {
+      "bytes": 50,
+      "sha256": "754db13bc709ca899ee93d541b44e622c53df3682f17dbd118d10f7873721537"
+    },
+    "turbo/reports/original-settings/N64.qsf": {
+      "bytes": 3680,
+      "sha256": "c991b0d1c1397b9aab6d3f2b2fde4828ad54198701fabf8e65453f765a58675a"
+    },
+    "turbo/reports/original-settings/N64.sdc": {
+      "bytes": 2027,
+      "sha256": "0807246c63debb98e33d1e4904be64fe7e8acd8435229f79fc5599ae7c5c73af"
+    },
+    "turbo/reports/original-settings/files.qip": {
+      "bytes": 691,
+      "sha256": "7ac420c6a36de93b469968f9bc0c636813e2c377b76851ec6bab076b45c8c3bb"
+    },
+    "turbo/reports/original-settings/rtl/N64.qip": {
+      "bytes": 6068,
+      "sha256": "8ca4333c46c2d771f7726ac9c96c098daf1dd0088182065a9e6eae064abe0ad6"
+    },
+    "turbo/reports/original-settings/rtl/mem.qip": {
+      "bytes": 646,
+      "sha256": "3efdd011cf06786113013d797e9c956881752176c7e9c8264f228322710a18a5"
+    },
+    "turbo/reports/original-settings/rtl/pll.qip": {
+      "bytes": 51626,
+      "sha256": "e8313251d2058fca7203a007acce47027a3322a4886a6d67391f2ff240d4fd0a"
+    },
+    "turbo/reports/original-settings/rtl/pll/pll_0002.qip": {
+      "bytes": 399,
+      "sha256": "58d1281c86501f8926b2b156edeada9bc7c27c4156f456eb3568a5ba40baea0f"
+    },
+    "turbo/reports/original-settings/rtl/pll2.qip": {
+      "bytes": 73101,
+      "sha256": "dad68ddff995427d976e061d82c056f6a8c1253a275b878cb907a88e6c7846e9"
+    },
+    "turbo/reports/original-settings/rtl/pll2/pll2_0002.qip": {
+      "bytes": 215,
+      "sha256": "98982007f3ab51e35101065ec3e0548c993c3ecbdee27536f85f7b94749bfcc8"
+    },
+    "turbo/reports/original-settings/sys/build_id.tcl": {
+      "bytes": 2129,
+      "sha256": "dd7c532721f85e0429fbcaa9c034d8e5b95f5d2aaab5692d55f0a639d7e2f846"
+    },
+    "turbo/reports/original-settings/sys/pll.13.qip": {
+      "bytes": 1185,
+      "sha256": "f25f58e7c0290583f33ee0fdd729a4470cc69312686f0f1ecb95c61115d61cec"
+    },
+    "turbo/reports/original-settings/sys/pll_audio.13.qip": {
+      "bytes": 1384,
+      "sha256": "60edce734c54e4b9f9d56f078bc797841e52c6817f4d27e0cfe77db5d77b2596"
+    },
+    "turbo/reports/original-settings/sys/pll_audio.qip": {
+      "bytes": 55038,
+      "sha256": "278496eefe70d18f6b3ccf624c3a4595ccca74a9a6740eb4520200f1e929a236"
+    },
+    "turbo/reports/original-settings/sys/pll_audio/pll_audio_0002.qip": {
+      "bytes": 423,
+      "sha256": "4cedd5394006286e0be61acdcbb6455f35cdf5c1488f4eb4a76b60e20eb43fb8"
+    },
+    "turbo/reports/original-settings/sys/pll_cfg.qip": {
+      "bytes": 540,
+      "sha256": "7c1573f321012132479272242434d02058b1bcfe8d89843130ef11173a901eae"
+    },
+    "turbo/reports/original-settings/sys/pll_hdmi.13.qip": {
+      "bytes": 1361,
+      "sha256": "625df824716313233400454bc1142615fb3a234a494225691c8a554753b1731b"
+    },
+    "turbo/reports/original-settings/sys/pll_hdmi.qip": {
+      "bytes": 76832,
+      "sha256": "5571604010bf98858a0797a2286d2389e105d32a97b42508865b02ba4237dd0d"
+    },
+    "turbo/reports/original-settings/sys/pll_hdmi/pll_hdmi_0002.qip": {
+      "bytes": 223,
+      "sha256": "de648286a832ee72839dd6abb444231a4238d32b2c26f29426399d2221d7bf5b"
+    },
+    "turbo/reports/original-settings/sys/pll_q13.qip": {
+      "bytes": 380,
+      "sha256": "c2b9c95a49d9b1100b0640bbdeea1acff845b0a8cbc11a7259c0913d2c61cfa8"
+    },
+    "turbo/reports/original-settings/sys/pll_q17.qip": {
+      "bytes": 341,
+      "sha256": "7139faf33ae28066e805f290b15401eddb092d4b7d31b529a3ce1f0213fbc90a"
+    },
+    "turbo/reports/original-settings/sys/pll_q20.qip": {
+      "bytes": 199,
+      "sha256": "764fc95de49ab213b42d10b12919e93adf498bfd708ac8c7fc446356eaef9294"
+    },
+    "turbo/reports/original-settings/sys/sys.qip": {
+      "bytes": 3211,
+      "sha256": "3854d7f172097e01a40037e0a82dfd1a4178391ea0964767492979216279f31d"
+    },
+    "turbo/reports/original-settings/sys/sys.tcl": {
+      "bytes": 10940,
+      "sha256": "2c811c7cbed6766c82c5fad152e534569b8626a9f4c2c551f8f9bebb61bc6406"
+    },
+    "turbo/reports/original-settings/sys/sys_analog.tcl": {
+      "bytes": 3014,
+      "sha256": "c84e6375325bd78299309ac3f31e109611e976b8f1b7999952e96c694fd8b669"
+    },
+    "turbo/reports/original-settings/sys/sys_dual_sdram.tcl": {
+      "bytes": 2508,
+      "sha256": "826581b99447dd032deeaf21dc92b149a2a264d78b5c7ec3b366328751ad5c7f"
+    },
+    "turbo/reports/original-settings/sys/sys_top.sdc": {
+      "bytes": 3561,
+      "sha256": "36b2e18090244956ae20eba9d23a72e5fdb21166c5dcde8a06eee434fa961835"
+    },
+    "turbo/reports/quartus-version.original.log": {
+      "bytes": 132,
+      "sha256": "c4bd6527040c8b36197a40f734f436967a44722493c6ea43e2c19f833a75860c"
+    }
+  },
+  "hardware_validation": "pending",
+  "schema_version": 1,
+  "source_repository": "MiSTer-LLAPI/N64_MiSTer",
+  "stable_accepted": false,
+  "variants": {
+    "normal": {
+      "candidate_accepted": false,
+      "menu_name": "N64_LLAPI12_Rumble_Experimental_20261203.rbf",
+      "rbf": "normal/binary/N64_LLAPI12_RUMBLE_cf16882c_EXPERIMENTAL.rbf",
+      "report_root": "normal/reports",
+      "run_attempt": "1",
+      "run_id": "47183640245",
+      "source_commit": "cf16882cd4bd52642d9c3320d3f62d615c254b2f",
+      "timing_accepted": false
+    },
+    "turbo": {
+      "candidate_accepted": false,
+      "menu_name": "N64_80MHz_LLAPI12_Rumble_Experimental_20261203.rbf",
+      "rbf": "turbo/binary/N64_80MHz_LLAPI12_RUMBLE_41a90ba1_EXPERIMENTAL.rbf",
+      "report_root": "turbo/reports",
+      "run_attempt": "1",
+      "run_id": "47183768407",
+      "source_commit": "41a90ba1d386eb31d9ce291d3d96148e353765ca",
+      "timing_accepted": false
+    }
+  }
+}

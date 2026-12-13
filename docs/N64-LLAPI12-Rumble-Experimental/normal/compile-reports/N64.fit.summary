@@ -1,0 +1,20 @@
+Fitter Status : Successful - Thu Dec  3 21:08:37 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : N64
+Top-level Entity Name : sys_top
+Family : Cyclone V
+Device : 5CSEBA6U23I7
+Timing Models : Final
+Logic utilization (in ALMs) : 37,278 / 41,910 ( 89 % )
+Total registers : 35583
+Total pins : 145 / 314 ( 46 % )
+Total virtual pins : 0
+Total block memory bits : 1,321,625 / 5,662,720 ( 23 % )
+Total RAM Blocks : 231 / 553 ( 42 % )
+Total DSP Blocks : 111 / 112 ( 99 % )
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 4 / 6 ( 67 % )
+Total DLLs : 0 / 4 ( 0 % )

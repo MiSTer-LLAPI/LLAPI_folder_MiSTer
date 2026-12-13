@@ -1,0 +1,41 @@
+{
+  "accepted": false,
+  "report": "/jaguar/llapi-reports/dual/Jaguar_LLAPI.sta.rpt",
+  "required_categories": [
+    "hold",
+    "minimum pulse width",
+    "recovery",
+    "removal",
+    "setup"
+  ],
+  "report_sha256": "0f91c5861f524952e18bca3525c16dae7a3935be706f1f3cf9eac12133c27621",
+  "all_reported_rows": [
+    [
+      "setup",
+      -11.025
+    ],
+    [
+      "hold",
+      0.218
+    ],
+    [
+      "recovery",
+      1.419
+    ],
+    [
+      "removal",
+      0.907
+    ],
+    [
+      "minimum pulse width",
+      0.427
+    ]
+  ],
+  "worst_slack_ns": {
+    "hold": 0.218,
+    "minimum pulse width": 0.427,
+    "recovery": 1.419,
+    "removal": 0.907,
+    "setup": -11.025
+  }
+}

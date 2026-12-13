@@ -1,0 +1,34 @@
+PASS boot policy: stable guard, unknown readiness, stop/disable/manual cancellation, no reset rearm
+sim/tb_boot_policy09.sv:22: $finish called at 371000 (1ps)
+PASS real emu: delayed Auto capacity, one-shot automatic MemTest, primary-only, Stop/reset/restart
+sim/tb_boot_start09.sv:104: $finish called at 11860001 (1ps)
+PASS real emu boot edge case 1
+sim/tb_boot_start09.sv:80: $finish called at 8340001 (1ps)
+PASS real emu boot edge case 2
+sim/tb_boot_start09.sv:80: $finish called at 9120001 (1ps)
+PASS real emu boot edge case 3
+sim/tb_boot_start09.sv:80: $finish called at 1760001 (1ps)
+PASS real emu boot edge case 4
+sim/tb_boot_start09.sv:80: $finish called at 1080001 (1ps)
+PASS real emu boot edge case 5
+sim/tb_boot_start09.sv:80: $finish called at 8140001 (1ps)
+PASS real emu boot edge case 6
+sim/tb_boot_start09.sv:80: $finish called at 1760001 (1ps)
+PASS real emu boot edge case 7
+sim/tb_boot_start09.sv:80: $finish called at 1300001 (1ps)
+PASS real emu: delayed Auto capacity, one-shot automatic MemTest, primary-only, Stop/reset/restart
+sim/tb_boot_start09.sv:104: $finish called at 11860001 (1ps)
+PASS real emu boot edge case 1
+sim/tb_boot_start09.sv:80: $finish called at 8340001 (1ps)
+PASS real emu boot edge case 2
+sim/tb_boot_start09.sv:80: $finish called at 9120001 (1ps)
+PASS real emu boot edge case 3
+sim/tb_boot_start09.sv:80: $finish called at 1760001 (1ps)
+PASS real emu boot edge case 4
+sim/tb_boot_start09.sv:80: $finish called at 1080001 (1ps)
+PASS real emu boot edge case 5
+sim/tb_boot_start09.sv:80: $finish called at 8140001 (1ps)
+PASS real emu boot edge case 6
+sim/tb_boot_start09.sv:80: $finish called at 1760001 (1ps)
+PASS real emu boot edge case 7
+sim/tb_boot_start09.sv:80: $finish called at 1300001 (1ps)

@@ -1,0 +1,35 @@
+{
+  "sha": "8eb049ed4a7aebf7331dc04c85e9e5c8906ca1d0",
+  "node_id": "C_kwDOWHVFsNoAKDhlYjA0OWVkNGE3YWViZjczMzFkYzA0Yzg1ZTllNWM4OTA2Y2ExZDA",
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/git/commits/8eb049ed4a7aebf7331dc04c85e9e5c8906ca1d0",
+  "html_url": "https://github.com/MiSTer-LLAPI/Astrocade_MiSTer/commit/8eb049ed4a7aebf7331dc04c85e9e5c8906ca1d0",
+  "author": {
+    "name": "Rick Dangerous",
+    "email": "ricardo.filipe.saraiva@gmail.com",
+    "date": "2026-12-04T23:22:21Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-04T23:22:21Z"
+  },
+  "tree": {
+    "sha": "925912d68d968edb0b9796133fadfd133cab98f8",
+    "url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/git/trees/925912d68d968edb0b9796133fadfd133cab98f8"
+  },
+  "message": "Retry Astrocade JTAG hold closure with reviewed placement seed 2",
+  "parents": [
+    {
+      "sha": "e98d28c88e3727b288e98232bc63dc0c9194903a",
+      "url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/git/commits/e98d28c88e3727b288e98232bc63dc0c9194903a",
+      "html_url": "https://github.com/MiSTer-LLAPI/Astrocade_MiSTer/commit/e98d28c88e3727b288e98232bc63dc0c9194903a"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrE0suCRC1aQ7uu5UhlAAAV8UQACgUyb/jCA/LeYjCXYX+vi5x\nK+vQHhdZervsHLONuH70GA4hxz08ZtJgtn3uU8jc6JyOalpKGzPRSD4fMHbv+p4+\n5NKQZBFz5tF0jtxZkqAm4KRjvJQh6QvUxekB8B7RdbTOamQy/u1q6htsdMz124Cm\n5kaJ1d3zGHiaqaPlanJRBUeDLKpNYZaukTQ/bfSpKsZb16yMRb2Lvatd2v+waUER\nazhvj+32+HDGRlE4QymDNv458OoJSIwO2s2LLbOXKvCFV/0q+N8wnDN0coRm3LWi\ng8+PAma+oTcm7TIhWH6DM2sMnTziT6lxP7jGOtBSdnGLZdcUohYSKYYx31b4yv/x\nF8/ltQkl3tE57ZJVYtVFK1Qbij+Glrdh6ivB4xB22iodeerDKsSXNkoCzLxUF3tl\nF/505aH5OwSVNUsS6Frt8ztqCWYJ4sw9n3bwhT8liBsBxzmfKaOV79Cml9f8xx+p\nltTfR2OpLiGN3DjJG2f+VXCMolcSYG4xSVR+9R9CSrwPP2ifI3FxekKOQaGaIp5q\n/KVCjUD2Ggz5E0tHtFEiTK8q1PCbV4J5H6fUL50YvL7CIzYa7CEBBOGDDNTe16+o\nAcCI6Uay/zUUMShjUXDcG4OQuiz98BniViNPvIw+DobZuoD4famgDsHPmhmFwGkK\nksQX0Q3EOT6Qylj9O08n\n=Ne24\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 925912d68d968edb0b9796133fadfd133cab98f8\nparent e98d28c88e3727b288e98232bc63dc0c9194903a\nauthor Rick Dangerous <ricardo.filipe.saraiva@gmail.com> 1796426541 +0000\ncommitter GitHub <noreply@github.com> 1796426541 +0000\n\nRetry Astrocade JTAG hold closure with reviewed placement seed 2",
+    "verified_at": "2026-12-04T23:22:22Z"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "verified_at": "2026-12-03T20:02:37.906290+00:00",
+  "revision": "ColecoVision",
+  "source_commit": "5a4bbe57649de22e2c7466b55b72bf3dbecdfc40",
+  "source_tree": "066f6c28251eea16102ba1a5328ff5de826a9200",
+  "run_id": "47189075959",
+  "artifact_id": 15768796161,
+  "artifact_sha256": "f6aefb79f4bafc680bd0b325d121af0d5066b900a0dfed0babf0c776d434d16b",
+  "source_hashes_verified": 148,
+  "report_hashes_verified": 42,
+  "original_report_hashes_verified": 11,
+  "compiled_settings_verified": 27,
+  "compiler_metadata_changes": {
+    "ColecoVision.qsf": {
+      "source_sha256": "d2d7c31fae9f8a71a8350bcf2323146f06cee4aa0dd0fa814b24145744421bec",
+      "compiled_settings_sha256": "e3ad475dd6f8259522fef9894ec8fe3f4842086de87254c4a8d56de2e08a256f",
+      "before": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"17.0.2 Lite Edition\""
+      ],
+      "after": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"20.1.1 Lite Edition\""
+      ],
+      "only_change": "Quartus LAST_QUARTUS_VERSION metadata and line-ending serialization"
+    }
+  },
+  "original_report_freshness": {
+    "output_files/ColecoVision.flow.rpt": true,
+    "output_files/ColecoVision.fit.smsg": true,
+    "output_files/ColecoVision.pin": true,
+    "output_files/ColecoVision.map.smsg": true,
+    "output_files/ColecoVision.fit.summary": true,
+    "output_files/ColecoVision.map.summary": true,
+    "output_files/ColecoVision.sta.summary": true,
+    "output_files/ColecoVision.sta.rpt": true,
+    "output_files/ColecoVision.fit.rpt": true,
+    "output_files/ColecoVision.asm.rpt": true,
+    "output_files/ColecoVision.map.rpt": true
+  },
+  "original_outcomes": {
+    "compile_returncode": 0,
+    "compile_success": true,
+    "rbf_generated": true,
+    "five_category_timing_passed": true,
+    "compile_and_timing_passed": true,
+    "physical_cdc_passed": false,
+    "candidate_accepted": false,
+    "stable_accepted": false,
+    "physical_cdc_status": "pending_full_path_all_corner_analysis",
+    "hardware_validation": "pending",
+    "runtime_clock_modes_sta": "pending",
+    "error": null
+  },
+  "experimental_binary_verified": true,
+  "original_compile_errors": [],
+  "sdc_load_errors": [],
+  "timing_analyzer_completed_successfully": true,
+  "compile_flow_completed": true,
+  "timing_worst_slack_ns": {
+    "hold": 0.25,
+    "minimum pulse width": 1.122,
+    "recovery": 4.238,
+    "removal": 0.681,
+    "setup": 0.634
+  },
+  "timing_original": {
+    "accepted": true,
+    "report": "/core/llapi-reports/build/original-reports/output_files/ColecoVision.sta.rpt",
+    "required_categories": [
+      "hold",
+      "minimum pulse width",
+      "recovery",
+      "removal",
+      "setup"
+    ],
+    "report_sha256": "5d804fd5c14041b831e65e76570cbc16fc6640cb71d8c22402d8453e48b193ac",
+    "all_reported_rows": [
+      [
+        "setup",
+        0.634
+      ],
+      [
+        "hold",
+        0.25
+      ],
+      [
+        "recovery",
+        4.238
+      ],
+      [
+        "removal",
+        0.681
+      ],
+      [
+        "minimum pulse width",
+        1.122
+      ]
+    ],
+    "worst_slack_ns": {
+      "hold": 0.25,
+      "minimum pulse width": 1.122,
+      "recovery": 4.238,
+      "removal": 0.681,
+      "setup": 0.634
+    }
+  },
+  "rbf": {
+    "path": "/workspace/scratch/a7b2f860c4e3/publication_resumed/artifacts/ColecoVision-5a4bbe57649d/build/experimental/ColecoVision.rbf",
+    "bytes": 2799148,
+    "sha256": "a6003be74aa75ec9a444f6b03a37e9fef7a478737324f743d3d1292df791a32a"
+  },
+  "limitations": [
+    "Full-core timing uses the original project clock and operating-condition settings.",
+    "SAC spinner and physical analog calibration remain pending.",
+    "Scoped 8 ns net constraints are not full-path, all-corner physical CDC acceptance.",
+    "Synthetic controller/axis fixtures are not physical adapter captures."
+  ],
+  "ready_for_experimental_handoff": true,
+  "build_receipt": "/workspace/scratch/a7b2f860c4e3/publication_resumed/artifacts/ColecoVision-5a4bbe57649d/build/BUILD.json",
+  "original_build_archive": "/workspace/scratch/a7b2f860c4e3/publication_resumed/artifacts/ColecoVision-5a4bbe57649d/ColecoVision-build-run47189075959.zip"
+}

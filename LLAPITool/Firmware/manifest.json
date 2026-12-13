@@ -1,0 +1,51 @@
+{
+  "default_mode": "check-only",
+  "distribution": {
+    "channel": "controller_lab",
+    "installer_derivation": {
+      "derived_line": "CORE_PREFIX = \"_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_\"",
+      "derived_sha256": "3c170bca24efa3c99f163387124962676a49f1bbb67dbddd1c655b9600b1bf35",
+      "operation": "replace-one-exact-CORE_PREFIX-line",
+      "original_line": "CORE_PREFIX = \"_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_\"",
+      "original_sha256": "0b5ecbea2d3b24d603c7b1d8cfa676d5a9caa1b96e9bca23eaba9a0362536f6a",
+      "runtime_path": "LLAPITool/Firmware/install.py",
+      "source_path": "firmware/install/install.py"
+    },
+    "legacy_rbf_path": "_SNAC+LLAPI Enhanced/_Utilities/Controller_Lab_20261211.rbf",
+    "public_rbf_path": "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261211.rbf",
+    "schema_version": 1,
+    "version": "1.2.0"
+  },
+  "files": {
+    "LLAPITool/Firmware/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "LLAPITool/Firmware/NOTICE.md": "011ba8cab45c4e17906356ceb03c22afed845f69b8583e213f76a29eed71f87f",
+    "LLAPITool/Firmware/PROVENANCE.json": "5f7334c0f1e304aabad9994980fc41418b5196ac0fdc9173ef488c718c3a5a17",
+    "LLAPITool/Firmware/README.md": "540ffe65ff319e397bf5582373129d26ba5d6b37b798f559477d6a87b09a03a1",
+    "LLAPITool/Firmware/host/blisster_updater.py": "223d0f4f250714481ee498b71baad538d1e75ef4b0dfae3e24680c66dcb1d593",
+    "LLAPITool/Firmware/install.py": "3c170bca24efa3c99f163387124962676a49f1bbb67dbddd1c655b9600b1bf35",
+    "LLAPITool/Firmware/package/3.0.034.1.hex": "9b1069c149c2712a9e0aa020e58f7626224ff352f0e0df49b705a9a84d660a34",
+    "LLAPITool/Firmware/package/blisSTer_flash": "98260024c821b3fe7a08188c9edbe0013b88c52c5f8b39508485f3a9ac4c8b3d",
+    "LLAPITool/Firmware/reference/FIRMWARE-3.0.034.1.md": "725858782ea7574616d3c95e406ace4dd99d11a3fec172e9100a07b872f89725",
+    "LLAPITool/Firmware/reference/NOTICE.md": "3e778fbfebcdc4efad46a67656662b2d159a4bc3d64a19eefcac1d938704ac2f",
+    "LLAPITool/Firmware/reference/PROTOCOL.md": "1dd8bda7be4fea5f69bd48c68058f38796018c799c872f682fcba367d5460038",
+    "LLAPITool/Firmware/reference/UPSTREAM_LICENSE.txt": "76785e3bff01c1a5e6bcb5bde72c27489a9d70468825e762de7eb99065fbc9fc",
+    "LLAPITool/Firmware/reference/upstream-source.tar.gz": "710b16b4ee6b9a749b02ca384577d4653cabeb924ee6f4e63631ec4e62a2c943",
+    "LLAPITool/Firmware/start.sh": "c77eb54088cfc20b45da69a92443c16691750cb083302c9def22e9eaae7ba892",
+    "Scripts/llapi_tool_firmware_install.sh": "a854eb3c40ea1f8fa0e0eb84cccfcc98ba84cdb9f6b99508fc11d037d0ee0e4f",
+    "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261211.rbf": "46dcb7092f1f985224e3024359e16b2b0c17f7afbb81e96b614189c3e441cd6a"
+  },
+  "firmware_hardware_validated": false,
+  "hardware_validated": false,
+  "project": "Controller Lab Firmware",
+  "rbf_path": "_Enhanced SNAC+LLAPI/_Utilities/Controller_Lab_20261211.rbf",
+  "schema_version": 1,
+  "source_commit": "114ad68064fb8f1f6345573bcd965e9b71ed7c87",
+  "supported_core_names": [
+    "Controller Lab",
+    "LLAPI Laboratory",
+    "LLAPI Tool",
+    "BlisSTerUpdater"
+  ],
+  "target_firmware": "3.0.034.1",
+  "timing_accepted": true
+}

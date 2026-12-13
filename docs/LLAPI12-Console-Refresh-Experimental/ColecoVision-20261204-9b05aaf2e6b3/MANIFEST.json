@@ -1,0 +1,230 @@
+{
+  "cores": {
+    "ColecoVision": {
+      "artifact_ids": {
+        "build": 15893397548,
+        "functional": 15892713139
+      },
+      "build_json_sha256": "560f09f3ff2c13158f2affbc9250a294c3c6a82a9ecfcf7e71b185d4287512d9",
+      "disposition": "timing_passed_hardware_pending",
+      "excluded_source_paths": [
+        "releases/ColecoVision_20171105.rbf",
+        "releases/ColecoVision_20180305.rbf",
+        "releases/ColecoVision_20180315.rbf",
+        "releases/ColecoVision_20181128.rbf",
+        "releases/ColecoVision_20181130.rbf",
+        "releases/ColecoVision_20190106.rbf",
+        "releases/ColecoVision_20190107.rbf",
+        "releases/ColecoVision_20190307.rbf",
+        "releases/ColecoVision_20190318.rbf",
+        "releases/ColecoVision_20190711.rbf",
+        "releases/ColecoVision_20190927.rbf",
+        "releases/ColecoVision_20200510.rbf",
+        "releases/ColecoVision_20210112.rbf",
+        "releases/ColecoVision_20210211.rbf",
+        "releases/ColecoVision_20210222.rbf",
+        "releases/ColecoVision_20210225.rbf",
+        "releases/ColecoVision_20220214.rbf",
+        "releases/ColecoVision_20220524.rbf",
+        "releases/ColecoVision_20221109.rbf",
+        "releases/ColecoVision_20230227.rbf",
+        "releases/ColecoVision_20231211.rbf",
+        "releases/ColecoVision_20240502.rbf",
+        "releases/ColecoVision_20260603.rbf",
+        "releases/ColecoVision_LLAPI_20241029.rbf",
+        "releases/ColecoVision_LLAPI_20241031.rbf",
+        "releases/ColecoVision_LLAPI_20241104.rbf",
+        "releases/ColecoVision_LLAPI_20250214.rbf"
+      ],
+      "files": {
+        "build_api": "cores/ColecoVision/build-api.json",
+        "build_archive": "cores/ColecoVision/build.zip",
+        "functional_api": "cores/ColecoVision/functional-api.json",
+        "functional_archive": "cores/ColecoVision/functional.zip",
+        "jobs_api": "cores/ColecoVision/jobs-api.json",
+        "run_api": "cores/ColecoVision/run-api.json",
+        "source_archive": "cores/ColecoVision/source.tar.gz",
+        "source_commit_api": "cores/ColecoVision/source-commit-api.json",
+        "source_inventory": "cores/ColecoVision/SOURCE-INVENTORY.json",
+        "source_tree_api": "cores/ColecoVision/source-tree-api.json"
+      },
+      "legacy_llapi_commit": "01d9247c974dafd3d560962f8fb463d86b16430d",
+      "original_outcomes": {
+        "build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "candidate_accepted": false,
+        "cdc_scoped_net_bounds": {
+          "bound_ns": 8.0,
+          "expected_bounds": 102,
+          "mailbox_data_bits": 48,
+          "ports": 2
+        },
+        "changed_tracked_sources": [],
+        "compile_and_timing_passed": true,
+        "compile_returncode": 0,
+        "compile_success": true,
+        "compiler_version": {
+          "accepted": true,
+          "expected": "17.0.2 Build 602 Lite Edition",
+          "observed_version_lines": [
+            "17.0.2 Build 602 07/19/2017 SJ Lite Edition"
+          ]
+        },
+        "compiler_version_passed": true,
+        "constraints_passed": true,
+        "driver_verified": true,
+        "errors": [],
+        "expected_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "five_category_timing_passed": true,
+        "functional_evidence": {
+          "accepted": true,
+          "archived_as": "functional/VALIDATION.json",
+          "mismatched_sources": [],
+          "passed_cases": 13,
+          "receipt": "llapi-reports/functional/VALIDATION.json",
+          "receipt_sha256": "f4b6d8933ac7f395dde8e4d26956309f4cd341d17957dc15f5cb48b41b02fa53",
+          "required_cases": [
+            "cdc_inventory",
+            "guide_menu",
+            "keyboard",
+            "llapi12_port_ack0",
+            "llapi12_port_ack1",
+            "mailbox_1_7",
+            "mailbox_48_31",
+            "mailbox_48_7",
+            "native_status",
+            "profiles",
+            "serial_bridge_11719",
+            "serial_bridge_31711",
+            "source_contracts"
+          ],
+          "verified_source_files": 35
+        },
+        "functional_passed": true,
+        "generated_inputs_sha256": {
+          "build_id.v": "5a25b89f5fbacfe854742bf1f68ab32527e2bbfe1d4a3ce735599480405b4355"
+        },
+        "hardware_validation": "pending",
+        "image_pull_returncode": 0,
+        "latest_upstream_passed": true,
+        "multicorner_sta_returncode": 0,
+        "multicorner_sta_success": true,
+        "multicorner_timing_passed": true,
+        "physical_cdc_passed": false,
+        "physical_cdc_status": "pending_full_path_all_corner_analysis",
+        "publication": "not_performed",
+        "rbf_generated": true,
+        "reported_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "reviewed_qsf_change": "Only LAST_QUARTUS_VERSION: 17.0.2 Standard Edition to 17.0.2 Lite Edition; all other native bytes preserved",
+        "reviewed_source_candidate": "4f95d7d00577f43ae6ff36de42c57f735cff897b",
+        "runtime_clock_modes_sta": "pending",
+        "stable_accepted": false,
+        "synthesis_driver_verified": true,
+        "upstream_before_image_pull": {
+          "accepted": true,
+          "checked_at": "2026-12-04T21:30:50.046482+00:00",
+          "command": [
+            "git",
+            "ls-remote",
+            "--exit-code",
+            "--refs",
+            "https://github.com/MiSTer-devel/ColecoVision_MiSTer.git",
+            "refs/heads/master"
+          ],
+          "declared_provenance": {
+            "driver_version": "1.2",
+            "llapi_parent_commit": "01d9247c974dafd3d560962f8fb463d86b16430d",
+            "schema_version": 1,
+            "upstream_branch": "master",
+            "upstream_commit": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+            "upstream_repository": "MiSTer-devel/ColecoVision_MiSTer"
+          },
+          "finished_at": "2026-12-04T21:30:50.273764+00:00",
+          "manifest": "/home/runner/work/ColecoVision_MiSTer/ColecoVision_MiSTer/llapi/UPSTREAM.json",
+          "manifest_sha256": "d2fd77d256dfa8f72ec9e58067becdc1da27158c83f09154adee1801aa09a559",
+          "observed_upstream_commit": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+          "ref": "refs/heads/master",
+          "remote": "https://github.com/MiSTer-devel/ColecoVision_MiSTer.git",
+          "returncode": 0,
+          "reviewed_legacy_commit": "01d9247c974dafd3d560962f8fb463d86b16430d",
+          "reviewed_upstream_commit": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+          "schema_version": 1,
+          "stderr": "",
+          "stdout": "af4d36f3440a2b77f75944ad931f8f58622d12a6\trefs/heads/master\n",
+          "timeout_seconds": 45,
+          "upstream_repository": "MiSTer-devel/ColecoVision_MiSTer"
+        },
+        "upstream_sdc_preserved": true,
+        "version_returncode": 0
+      },
+      "rbf": {
+        "bytes": 2856988,
+        "member": "experimental/ColecoVision.rbf",
+        "menu_name": "ColecoVision_Upstream_LLAPI12_Experimental_20261204.rbf",
+        "sha256": "658e1ee1cf0ad0b6eb3e07a7b916a4a7acf6ca9e985b3d22066df8058382890e"
+      },
+      "repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+      "revision": "ColecoVision",
+      "run_attempt": "1",
+      "run_id": "47428811699",
+      "source_commit": "1525e35196f2dfbcb25159abe736af930f2d9dd1",
+      "source_tree": "216bb0b1f717c5c880b0a194b15cfb3c6e6ceb73",
+      "upstream_commit": "af4d36f3440a2b77f75944ad931f8f58622d12a6",
+      "upstream_repository": "MiSTer-devel/ColecoVision_MiSTer",
+      "validator": "coleco-build-v1",
+      "variant": "normal"
+    }
+  },
+  "date": "20261204",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "driver_version": "1.2",
+  "files": {
+    "README.pt.md": {
+      "bytes": 871,
+      "sha256": "83b4294cb9908d93e6fe742f280ce66b66f181049e1af3b5600018e7d5ade473"
+    },
+    "cores/ColecoVision/SOURCE-INVENTORY.json": {
+      "bytes": 40063,
+      "sha256": "53593ecfbc69ec6727ca5cfed89db681a296f84c89b52689e8e961226eaea5c7"
+    },
+    "cores/ColecoVision/build-api.json": {
+      "bytes": 2357,
+      "sha256": "2ebe59f1c7908e9ec554cfe8bcac303dc87f88e131d858d655b804c27c9f1a0e"
+    },
+    "cores/ColecoVision/build.zip": {
+      "bytes": 1495311,
+      "sha256": "8ec5d6ad330456c8ba2e7f36aa7d7ef2539a5f9f1cde1db245130783d3be20d5"
+    },
+    "cores/ColecoVision/functional-api.json": {
+      "bytes": 2357,
+      "sha256": "2ebe59f1c7908e9ec554cfe8bcac303dc87f88e131d858d655b804c27c9f1a0e"
+    },
+    "cores/ColecoVision/functional.zip": {
+      "bytes": 193116,
+      "sha256": "aeca03f8ea60d999f569edf87fd4d3837bb9b2169c72a0fcee6656dd4d85d5cf"
+    },
+    "cores/ColecoVision/jobs-api.json": {
+      "bytes": 3347,
+      "sha256": "62ad9afd215ad36f6bd6348db925f90de72306d6defdb1f6a0c75c401c63b71a"
+    },
+    "cores/ColecoVision/run-api.json": {
+      "bytes": 14674,
+      "sha256": "21d5e4da4d728eb35fda2690fad294ed398830ee28abf476f8db24c7fa214c9e"
+    },
+    "cores/ColecoVision/source-commit-api.json": {
+      "bytes": 1861,
+      "sha256": "58aa94aa1ac11f6d6f49fdc0d4430fbf0a17b46297a291284fd029406bf2907e"
+    },
+    "cores/ColecoVision/source-tree-api.json": {
+      "bytes": 45607,
+      "sha256": "a4d9ea52ad3eae2006d35de84036b4b25736e37ea9a905f01ed0bbc1f887c177"
+    },
+    "cores/ColecoVision/source.tar.gz": {
+      "bytes": 317862,
+      "sha256": "6ff6872de2860c772077c9e6ab63483f650064b3feec06a8802b11ba92a72d7a"
+    }
+  },
+  "hardware_validation": "pending",
+  "package": "LLAPI12-Console-Refresh-Experimental",
+  "schema_version": 1,
+  "stable_accepted": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": 15926812169,
+  "node_id": "MDg6QXJ0aWZhY3QxNTkyNjgxMjE2OQ==",
+  "name": "Vectrex-Upstream-LLAPI12-latest-upstream-evidence",
+  "size_in_bytes": 735,
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/Vectrex_MiSTer/actions/artifacts/15926812169",
+  "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/Vectrex_MiSTer/actions/artifacts/15926812169/zip",
+  "expired": false,
+  "digest": "sha256:5bdd16f0469012138b58daa4de32057fdf4a5eb8d42a40299cfdb75591c68dfb",
+  "created_at": "2026-12-05T09:49:25Z",
+  "updated_at": "2026-12-05T09:49:25Z",
+  "expires_at": "2027-03-05T09:18:05Z",
+  "workflow_run": {
+    "id": 47503534298,
+    "repository_id": 1484078859,
+    "head_repository_id": 1484078859,
+    "head_branch": "feature/llapi12-default-on",
+    "head_sha": "1c6f95dd0c83c9d7f04e769d5f9d7a0ab103fadd"
+  }
+}

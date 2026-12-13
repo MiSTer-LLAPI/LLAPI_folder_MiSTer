@@ -1,0 +1,12 @@
+PASS 145 assigned locations, 36 shared inputs without pull-up, hold or termination, 69 primary packed registers
+Setup: worst slack 0.251 ns; 0 failing rows / 32
+Hold: worst slack 0.090 ns; 0 failing rows / 32
+Recovery: worst slack 0.866 ns; 0 failing rows / 24
+Removal: worst slack 0.240 ns; 0 failing rows / 24
+Minimum Pulse Width: worst slack 0.748 ns; 0 failing rows / 52
+PASS timing gate
+PASS 164 timing rows cross-checked against the full report
+PASS primary hold minimum internal margin 0.332 ns
+PASS primary setup minimum internal margin 0.251 ns
+PASS HDMI primary trial report checks only. Physical timing remains unverified.
+SHA256 63b66d0d68605b1d524c5681f4a003b278f5bb24390afc3f93aa1b47bef99f19 Memory_Lab.rbf

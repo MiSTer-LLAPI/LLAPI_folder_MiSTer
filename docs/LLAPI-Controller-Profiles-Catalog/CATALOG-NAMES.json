@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "date": "20261204",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "renamed_variants": [
+    {
+      "archived_name": "SNES_LLAPI_Experimental_20261203.rbf",
+      "catalog_name": "SNES NTT_LLAPI_Experimental_20261203.rbf",
+      "bytes": 4456776,
+      "sha256": "866a2ee18171a15e4737233b58766bda1ea18d71960ddafa54307ee7aec912ab",
+      "source_commit": "b6c987d8ddee81c3188d8ec08baf7f9cd0b07f9f",
+      "source_run_id": "47191531939",
+      "transport": "legacy",
+      "original_package": "LLAPI-Controller-Profiles-Experimental-20261203.zip",
+      "original_package_sha256": "fa74183bad49a3c34274b72e8a3d5291c91e146388832b793b4bd4639e029703"
+    },
+    {
+      "archived_name": "SNES_LLAPI12_Experimental_20261204.rbf",
+      "catalog_name": "SNES NTT_LLAPI12_Experimental_20261204.rbf",
+      "bytes": 4461804,
+      "sha256": "d2c67d199150f87fed30f1131437f64d7495f5507bcd6fb67749e022a6114dce",
+      "source_commit": "5ab70f6d6a86ef5614d9fa6147847639dc31c4d0",
+      "source_run_id": "47301782918",
+      "transport": "1.2",
+      "original_package": "LLAPI12-Controller-Profiles-Experimental-20261204.zip",
+      "original_package_sha256": "3961500445820655dcf2423afebed31805d43f7b7d5f0748b973d9a51c29718c"
+    }
+  ],
+  "rbf_contents_changed": false,
+  "original_packages_and_evidence_changed": false,
+  "nes_preserved": true,
+  "nes_ntt_support": "A/B/Select/Start/directions; no native numeric keypad",
+  "hardware_validation": "pending",
+  "original_timing_results_preserved": true
+}

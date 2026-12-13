@@ -1,0 +1,35 @@
+{ colors: 96, tiles: 1153, locations: 6750 }
+PASS composed 01_memtest
+PASS composed 02_first_error
+PASS composed 03_timed_result
+PASS composed 04_jt_primary
+PASS 4 logical gallery frames
+/home/runner/work/MemoryLab_MiSTer/MemoryLab_MiSTer/sim/tb_visual09.sv:70: $finish called at 17324280000 (1ps)
+{ colors: 96, tiles: 1157, locations: 6750 }
+PASS composed 01_memtest
+PASS composed 02_first_error
+PASS composed 03_timed_result
+PASS composed 04_jt_primary
+PASS composed 05_dual_errors
+PASS composed 06_dual_primary
+PASS composed 07_dual_setup
+PASS composed 08_compare_results
+PASS composed 09_jt_both
+PASS composed 10_secondary_detail
+PASS 10 logical gallery frames
+/home/runner/work/MemoryLab_MiSTer/MemoryLab_MiSTer/sim/tb_visual09.sv:70: $finish called at 43310700000 (1ps)
+PASS vga 01_memtest: footer, scoped visual checks
+PASS vga 02_first_error: footer, scoped visual checks
+PASS vga 03_timed_result: footer, scoped visual checks
+PASS vga 04_jt_primary: footer, scoped visual checks
+PASS dual 01_memtest: footer, scoped visual checks
+PASS dual 02_first_error: footer, scoped visual checks
+PASS dual 03_timed_result: footer, scoped visual checks
+PASS dual 04_jt_primary: footer, scoped visual checks
+PASS dual 05_dual_errors: footer, scoped visual checks
+PASS dual 06_dual_primary: footer, scoped visual checks
+PASS dual 07_dual_setup: footer, scoped visual checks
+PASS dual 08_compare_results: footer, scoped visual checks
+PASS dual 09_jt_both: footer, scoped visual checks
+PASS dual 10_secondary_detail: footer, scoped visual checks
+PASS 14 composed logical RGB screens; complete footer, diagnostic borders and inactive-slot fields

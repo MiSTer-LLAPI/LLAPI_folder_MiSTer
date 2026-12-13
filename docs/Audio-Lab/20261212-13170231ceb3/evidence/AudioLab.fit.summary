@@ -1,0 +1,20 @@
+Fitter Status : Successful - Sat Dec 12 11:49:50 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : AudioLab
+Top-level Entity Name : sys_top
+Family : Cyclone V
+Device : 5CSEBA6U23I7
+Timing Models : Final
+Logic utilization (in ALMs) : 24,075 / 41,910 ( 57 % )
+Total registers : 36309
+Total pins : 145 / 314 ( 46 % )
+Total virtual pins : 0
+Total block memory bits : 3,115,545 / 5,662,720 ( 55 % )
+Total RAM Blocks : 468 / 553 ( 85 % )
+Total DSP Blocks : 106 / 112 ( 95 % )
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 4 / 6 ( 67 % )
+Total DLLs : 0 / 4 ( 0 % )

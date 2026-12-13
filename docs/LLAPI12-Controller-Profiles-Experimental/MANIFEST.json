@@ -1,0 +1,557 @@
+{
+  "controller_guide": "not_included",
+  "controller_type_ids": [
+    1,
+    4,
+    6,
+    11,
+    14,
+    34,
+    43,
+    47
+  ],
+  "cores": {
+    "Atari7800": {
+      "artifact_ids": {
+        "build": 15825975927,
+        "functional": 15824338541
+      },
+      "build_json_sha256": "704e5f72015bd6f1e45a2252c9500623b6bb821de8b4ad86f7cf98d385fee302",
+      "compile_job_id": 144934247175,
+      "excluded_source_paths": [
+        "releases/Atari7800_20210417.rbf",
+        "releases/Atari7800_20211128.rbf",
+        "releases/Atari7800_20220130.rbf",
+        "releases/Atari7800_20220212.rbf",
+        "releases/Atari7800_LLAPI_20220129.rbf",
+        "releases/Atari7800_LLAPI_20221005.rbf",
+        "releases/Atari7800_LLAPI_20240309.rbf",
+        "releases/Atari7800_LLAPI_20241015.rbf",
+        "releases/Atari7800_LLAPI_20241029.rbf",
+        "releases/Atari7800_LLAPI_20250209.rbf"
+      ],
+      "files": {
+        "build_api": "cores/Atari7800/build-api.json",
+        "build_archive": "cores/Atari7800/build.zip",
+        "functional_api": "cores/Atari7800/functional-api.json",
+        "functional_archive": "cores/Atari7800/functional.zip",
+        "source_archive": "cores/Atari7800/source.tar.gz",
+        "source_inventory": "cores/Atari7800/SOURCE-INVENTORY.json",
+        "source_package": "cores/Atari7800/SOURCE-PACKAGE.json",
+        "verification": "cores/Atari7800/VERIFICATION.json"
+      },
+      "original_outcomes": {
+        "candidate_accepted": false,
+        "compile_and_timing_passed": true,
+        "compile_returncode": 0,
+        "compile_success": true,
+        "error": null,
+        "five_category_timing_passed": true,
+        "hardware_validation": "pending",
+        "nominal_candidate_accepted": null,
+        "physical_cdc_passed": false,
+        "physical_cdc_status": "pending_full_path_all_corner_analysis",
+        "publication": "not_performed",
+        "rbf_generated": true,
+        "runtime_clock_modes_sta": "pending",
+        "stable_accepted": false
+      },
+      "rbf": {
+        "bytes": 3711100,
+        "member": "experimental/Atari7800.rbf",
+        "menu_name": "Atari7800_LLAPI12_Experimental_20261204.rbf",
+        "sha256": "51b34ff4720516d5f3ea53b1ce03fdeb854bf9c841422fe6e1043f446c5b15e0"
+      },
+      "repository": "MiSTer-LLAPI/Atari7800_MiSTer",
+      "revision": "Atari7800",
+      "run_attempt": "1",
+      "run_id": "47301441889",
+      "source_commit": "4d78ed9e2694b654391ef22dcf025c03ebeb7562",
+      "source_tree": "d2adabffbb96a9d52de620d0d84e29c151e49ef4",
+      "transport": "1.2",
+      "validation_job_id": 144933707511
+    },
+    "ColecoVision": {
+      "artifact_ids": {
+        "build": 15825442471,
+        "functional": 15823394920
+      },
+      "build_json_sha256": "eec7b70d1f0f2588858508e4721a297d36d767ff4492d01dce4c4467bdfcba4c",
+      "compile_job_id": 144933935742,
+      "excluded_source_paths": [
+        "releases/ColecoVision_20171105.rbf",
+        "releases/ColecoVision_20180305.rbf",
+        "releases/ColecoVision_20180315.rbf",
+        "releases/ColecoVision_20181128.rbf",
+        "releases/ColecoVision_20181130.rbf",
+        "releases/ColecoVision_20190106.rbf",
+        "releases/ColecoVision_20190107.rbf",
+        "releases/ColecoVision_20190307.rbf",
+        "releases/ColecoVision_20190318.rbf",
+        "releases/ColecoVision_20190711.rbf",
+        "releases/ColecoVision_20190927.rbf",
+        "releases/ColecoVision_20200510.rbf",
+        "releases/ColecoVision_20210112.rbf",
+        "releases/ColecoVision_20210211.rbf",
+        "releases/ColecoVision_20210222.rbf",
+        "releases/ColecoVision_20210225.rbf",
+        "releases/ColecoVision_20220214.rbf",
+        "releases/ColecoVision_20220524.rbf",
+        "releases/ColecoVision_20221109.rbf",
+        "releases/ColecoVision_20230227.rbf",
+        "releases/ColecoVision_20231211.rbf",
+        "releases/ColecoVision_20240502.rbf",
+        "releases/ColecoVision_LLAPI_20241029.rbf",
+        "releases/ColecoVision_LLAPI_20241031.rbf",
+        "releases/ColecoVision_LLAPI_20241104.rbf",
+        "releases/ColecoVision_LLAPI_20250214.rbf"
+      ],
+      "files": {
+        "build_api": "cores/ColecoVision/build-api.json",
+        "build_archive": "cores/ColecoVision/build.zip",
+        "functional_api": "cores/ColecoVision/functional-api.json",
+        "functional_archive": "cores/ColecoVision/functional.zip",
+        "source_archive": "cores/ColecoVision/source.tar.gz",
+        "source_inventory": "cores/ColecoVision/SOURCE-INVENTORY.json",
+        "source_package": "cores/ColecoVision/SOURCE-PACKAGE.json",
+        "verification": "cores/ColecoVision/VERIFICATION.json"
+      },
+      "original_outcomes": {
+        "candidate_accepted": false,
+        "compile_and_timing_passed": true,
+        "compile_returncode": 0,
+        "compile_success": true,
+        "error": null,
+        "five_category_timing_passed": true,
+        "hardware_validation": "pending",
+        "nominal_candidate_accepted": null,
+        "physical_cdc_passed": false,
+        "physical_cdc_status": "pending_full_path_all_corner_analysis",
+        "publication": "not_performed",
+        "rbf_generated": true,
+        "runtime_clock_modes_sta": "pending",
+        "stable_accepted": false
+      },
+      "rbf": {
+        "bytes": 2801944,
+        "member": "experimental/ColecoVision.rbf",
+        "menu_name": "ColecoVision_LLAPI12_Experimental_20261204.rbf",
+        "sha256": "fbfde8f260acf64e753458bd6662681f8bf5cc65c3687a28495f3b70ab3a397f"
+      },
+      "repository": "MiSTer-LLAPI/ColecoVision_MiSTer",
+      "revision": "ColecoVision",
+      "run_attempt": "1",
+      "run_id": "47301317918",
+      "source_commit": "01d9247c974dafd3d560962f8fb463d86b16430d",
+      "source_tree": "77abf9c60eaab0c650970c3a6509caa34f4293ad",
+      "transport": "1.2",
+      "validation_job_id": 144933286633
+    },
+    "NES": {
+      "artifact_ids": {
+        "build": 15826592817,
+        "functional": 15824861401
+      },
+      "build_json_sha256": "a31974ba7d1fceb2bbd627427f3c95e4a94c8ee5989e7187494c28b7a728a613",
+      "compile_job_id": 144935795648,
+      "excluded_source_paths": [
+        "releases/NES_20200212.rbf",
+        "releases/NES_20200213.rbf",
+        "releases/NES_20200307.rbf",
+        "releases/NES_20200308.rbf",
+        "releases/NES_20200519.rbf",
+        "releases/NES_20200522.rbf",
+        "releases/NES_20200526.rbf",
+        "releases/NES_20200620.rbf",
+        "releases/NES_20201102.rbf",
+        "releases/NES_20210114.rbf",
+        "releases/NES_20210210.rbf",
+        "releases/NES_20210222.rbf",
+        "releases/NES_20210225.rbf",
+        "releases/NES_20210308.rbf",
+        "releases/NES_20210430.rbf",
+        "releases/NES_20210708.rbf",
+        "releases/NES_20210910.rbf",
+        "releases/NES_20210926.rbf",
+        "releases/NES_20210927.rbf",
+        "releases/NES_20211004.rbf",
+        "releases/NES_20211018.rbf",
+        "releases/NES_20211126.rbf",
+        "releases/NES_20211214.rbf",
+        "releases/NES_20220131.rbf",
+        "releases/NES_20220201.rbf",
+        "releases/NES_20220212.rbf",
+        "releases/NES_20220712.rbf",
+        "releases/NES_20221002.rbf",
+        "releases/NES_20230223.rbf",
+        "releases/NES_20231204.rbf",
+        "releases/NES_20240408.rbf",
+        "releases/NES_20240912.rbf",
+        "releases/NES_20250618.rbf",
+        "releases/NES_20251011.rbf",
+        "releases/NES_20251013.rbf",
+        "releases/NES_LLAPI_20191014.rbf",
+        "releases/NES_LLAPI_20191113.rbf",
+        "releases/NES_LLAPI_20191117.rbf",
+        "releases/NES_LLAPI_20200212.rbf",
+        "releases/NES_LLAPI_20200307.rbf",
+        "releases/NES_LLAPI_20200308.rbf",
+        "releases/NES_LLAPI_20200519.rbf",
+        "releases/NES_LLAPI_20200523.rbf",
+        "releases/NES_LLAPI_20200620.rbf",
+        "releases/NES_LLAPI_20200828.rbf",
+        "releases/NES_LLAPI_20201101.rbf",
+        "releases/NES_LLAPI_20210115.rbf",
+        "releases/NES_LLAPI_20210222.rbf",
+        "releases/NES_LLAPI_20210301.rbf",
+        "releases/NES_LLAPI_20210305.rbf",
+        "releases/NES_LLAPI_20210430.rbf",
+        "releases/NES_LLAPI_20210708.rbf",
+        "releases/NES_LLAPI_20210910.rbf",
+        "releases/NES_LLAPI_20210926.rbf",
+        "releases/NES_LLAPI_20211010.rbf",
+        "releases/NES_LLAPI_20211108.rbf",
+        "releases/NES_LLAPI_20220205.rbf",
+        "releases/NES_LLAPI_20220326.rbf",
+        "releases/NES_LLAPI_20220401.rbf",
+        "releases/NES_LLAPI_20221003.rbf",
+        "releases/NES_LLAPI_20230424.rbf",
+        "releases/NES_LLAPI_20240220.rbf",
+        "releases/NES_LLAPI_20240307.rbf",
+        "releases/NES_LLAPI_20240601.rbf",
+        "releases/NES_LLAPI_20240822.rbf",
+        "releases/NES_LLAPI_20241111.rbf",
+        "releases/NES_LLAPI_20250124.rbf",
+        "releases/NES_LLAPI_20250206.rbf",
+        "releases/NES_LLAPI_20250226.rbf",
+        "releases/NES_LLAPI_20250712.rbf",
+        "releases/NES_LLAPI_20251206.rbf"
+      ],
+      "files": {
+        "build_api": "cores/NES/build-api.json",
+        "build_archive": "cores/NES/build.zip",
+        "functional_api": "cores/NES/functional-api.json",
+        "functional_archive": "cores/NES/functional.zip",
+        "source_archive": "cores/NES/source.tar.gz",
+        "source_inventory": "cores/NES/SOURCE-INVENTORY.json",
+        "verification": "cores/NES/VERIFICATION.json"
+      },
+      "original_outcomes": {
+        "candidate_accepted": false,
+        "compile_and_timing_passed": true,
+        "compile_returncode": 0,
+        "compile_success": true,
+        "error": null,
+        "five_category_timing_passed": true,
+        "hardware_validation": "pending",
+        "nominal_candidate_accepted": null,
+        "physical_cdc_passed": false,
+        "physical_cdc_status": "pending_full_path_all_corner_analysis",
+        "publication": "not_performed",
+        "rbf_generated": true,
+        "runtime_clock_modes_sta": "pending",
+        "stable_accepted": false
+      },
+      "rbf": {
+        "bytes": 3274732,
+        "member": "experimental/NES.rbf",
+        "menu_name": "NES_LLAPI12_Experimental_20261204.rbf",
+        "sha256": "f7b73df7c34fbff7478e36fe51de45210a5026b97d2115179fb845f73f87c7bd"
+      },
+      "repository": "MiSTer-LLAPI/NES_MiSTer",
+      "revision": "NES",
+      "run_attempt": "1",
+      "run_id": "47301808488",
+      "source_commit": "75f6800023152d1d52ab9ae38adfca64ff403f2d",
+      "source_tree": "05bc69a65b5bc5c214dcadbdbf61b753dda5f4c4",
+      "transport": "1.2",
+      "validation_job_id": 144934930631
+    },
+    "SNES": {
+      "artifact_ids": {
+        "build": 15826966497,
+        "functional": 15823109949
+      },
+      "build_json_sha256": "d908416937a8b484581bebdea126c06488d30a20c5fbbcf02db6b7f9da7dd36c",
+      "compile_job_id": 144935308418,
+      "excluded_source_paths": [
+        "releases/SNES_20191117.rbf",
+        "releases/SNES_20200106.rbf",
+        "releases/SNES_20200108.rbf",
+        "releases/SNES_20200212.rbf",
+        "releases/SNES_20200326.rbf",
+        "releases/SNES_20200511.rbf",
+        "releases/SNES_20200530.rbf",
+        "releases/SNES_20200618.rbf",
+        "releases/SNES_20200701.rbf",
+        "releases/SNES_20200908.rbf",
+        "releases/SNES_20200929.rbf",
+        "releases/SNES_20201014.rbf",
+        "releases/SNES_20201027.rbf",
+        "releases/SNES_20201106.rbf",
+        "releases/SNES_20210121.rbf",
+        "releases/SNES_20210210.rbf",
+        "releases/SNES_20210222.rbf",
+        "releases/SNES_20210225.rbf",
+        "releases/SNES_20210620.rbf",
+        "releases/SNES_20210713.rbf",
+        "releases/SNES_20211126.rbf",
+        "releases/SNES_20211214.rbf",
+        "releases/SNES_20220105.rbf",
+        "releases/SNES_20220202.rbf",
+        "releases/SNES_20220212.rbf",
+        "releases/SNES_20220326.rbf",
+        "releases/SNES_20220517.rbf",
+        "releases/SNES_20220519.rbf",
+        "releases/SNES_20220620.rbf",
+        "releases/SNES_20220624.rbf",
+        "releases/SNES_20220712.rbf",
+        "releases/SNES_20220909.rbf",
+        "releases/SNES_20230223.rbf",
+        "releases/SNES_20230803.rbf",
+        "releases/SNES_20231204.rbf",
+        "releases/SNES_20240408.rbf",
+        "releases/SNES_20240919.rbf",
+        "releases/SNES_20241228.rbf",
+        "releases/SNES_20250525.rbf",
+        "releases/SNES_20250605.rbf",
+        "releases/SNES_LLAPI_20191019.rbf",
+        "releases/SNES_LLAPI_20191113.rbf",
+        "releases/SNES_LLAPI_20200106.rbf",
+        "releases/SNES_LLAPI_20200108.rbf",
+        "releases/SNES_LLAPI_20200212.rbf",
+        "releases/SNES_LLAPI_20200326.rbf",
+        "releases/SNES_LLAPI_20200511.rbf",
+        "releases/SNES_LLAPI_20200529.rbf",
+        "releases/SNES_LLAPI_20200619.rbf",
+        "releases/SNES_LLAPI_20200701.rbf",
+        "releases/SNES_LLAPI_20200828.rbf",
+        "releases/SNES_LLAPI_20200922.rbf",
+        "releases/SNES_LLAPI_20200929.rbf",
+        "releases/SNES_LLAPI_20201014.rbf",
+        "releases/SNES_LLAPI_20201028.rbf",
+        "releases/SNES_LLAPI_20201112.rbf",
+        "releases/SNES_LLAPI_20201214.rbf",
+        "releases/SNES_LLAPI_20210121.rbf",
+        "releases/SNES_LLAPI_20210222.rbf",
+        "releases/SNES_LLAPI_20210301.rbf",
+        "releases/SNES_LLAPI_20210628.rbf",
+        "releases/SNES_LLAPI_20210713.rbf",
+        "releases/SNES_LLAPI_20220203.rbf",
+        "releases/SNES_LLAPI_20220402.rbf",
+        "releases/SNES_LLAPI_20220519.rbf",
+        "releases/SNES_LLAPI_20220620.rbf",
+        "releases/SNES_LLAPI_20220624.rbf",
+        "releases/SNES_LLAPI_20220923.rbf",
+        "releases/SNES_LLAPI_20230424.rbf",
+        "releases/SNES_LLAPI_20240221.rbf",
+        "releases/SNES_LLAPI_20240303.rbf",
+        "releases/SNES_LLAPI_20240308.rbf",
+        "releases/SNES_LLAPI_20240531.rbf",
+        "releases/SNES_LLAPI_20241015.rbf",
+        "releases/SNES_LLAPI_20241110.rbf",
+        "releases/SNES_LLAPI_20250102.rbf",
+        "releases/SNES_LLAPI_20250124.rbf",
+        "releases/SNES_LLAPI_20250201.rbf",
+        "releases/SNES_LLAPI_20250225.rbf",
+        "releases/SNES_LLAPI_20250306.rbf",
+        "releases/SNES_LLAPI_20250505.rbf",
+        "releases/SNES_LLAPI_20250712.rbf",
+        "releases/SNES_LLAPI_20250910.rbf",
+        "releases/SNES_LLAPI_20251204.rbf",
+        "releases/boot1.rom"
+      ],
+      "files": {
+        "build_api": "cores/SNES/build-api.json",
+        "build_archive": "cores/SNES/build.zip",
+        "functional_api": "cores/SNES/functional-api.json",
+        "functional_archive": "cores/SNES/functional.zip",
+        "source_archive": "cores/SNES/source.tar.gz",
+        "source_inventory": "cores/SNES/SOURCE-INVENTORY.json",
+        "verification": "cores/SNES/VERIFICATION.json"
+      },
+      "original_outcomes": {
+        "candidate_accepted": false,
+        "compile_and_timing_passed": false,
+        "compile_returncode": 0,
+        "compile_success": true,
+        "error": null,
+        "five_category_timing_passed": false,
+        "hardware_validation": "pending",
+        "nominal_candidate_accepted": null,
+        "physical_cdc_passed": false,
+        "physical_cdc_status": "pending_full_path_all_corner_analysis",
+        "publication": "not_performed",
+        "rbf_generated": true,
+        "runtime_clock_modes_sta": "pending",
+        "stable_accepted": false
+      },
+      "rbf": {
+        "bytes": 4461804,
+        "member": "experimental/SNES.rbf",
+        "menu_name": "SNES_LLAPI12_Experimental_20261204.rbf",
+        "sha256": "d2c67d199150f87fed30f1131437f64d7495f5507bcd6fb67749e022a6114dce"
+      },
+      "repository": "MiSTer-LLAPI/SNES_MiSTer",
+      "revision": "SNES",
+      "run_attempt": "1",
+      "run_id": "47301782918",
+      "source_commit": "5ab70f6d6a86ef5614d9fa6147847639dc31c4d0",
+      "source_tree": "da9a89edf9ba248a46c6dc6c70c6a5e15a9d82e3",
+      "transport": "1.2",
+      "validation_job_id": 144934844178
+    }
+  },
+  "date": "20261204",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "driver_sha256": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+  "driver_version": "1.2",
+  "files": {
+    "README.pt.md": {
+      "bytes": 5565,
+      "sha256": "8e68b413767a68790088a277cb67e2ca8105aca76e235a68fd80fd2c523dc807"
+    },
+    "cores/Atari7800/SOURCE-INVENTORY.json": {
+      "bytes": 46536,
+      "sha256": "2471b1303f89cb23fd1c2c21d9164282f1fa00e935247677f298d5ec58dd047a"
+    },
+    "cores/Atari7800/SOURCE-PACKAGE.json": {
+      "bytes": 46924,
+      "sha256": "79fe40ae0b8c5d79418f4016e76375e160fcf08f7e8252235aef31643ce0e348"
+    },
+    "cores/Atari7800/VERIFICATION.json": {
+      "bytes": 5554,
+      "sha256": "4d85c157efcb732cb0b4b9c9ae5dc2cac2bdebd1daebc7afc2f6a353d78cc8cf"
+    },
+    "cores/Atari7800/build-api.json": {
+      "bytes": 860,
+      "sha256": "0833f0164cfc907c9eace0f32291c7414b4d70d462796725dcfbebc7a1164b73"
+    },
+    "cores/Atari7800/build.zip": {
+      "bytes": 1998373,
+      "sha256": "9edf6d22eea0f5b8e126d5a9f302701b6082fc497cb6083c880663684b643783"
+    },
+    "cores/Atari7800/functional-api.json": {
+      "bytes": 838,
+      "sha256": "cdaca40257375b4cb5b44e7e086a1b861347ed45703d75a17eb3c94e04fca13b"
+    },
+    "cores/Atari7800/functional.zip": {
+      "bytes": 1383,
+      "sha256": "502c0743c550b22c843d2a96e513909e3470db0d61dca9d47dedb3c147c8e751"
+    },
+    "cores/Atari7800/source.tar.gz": {
+      "bytes": 2195332,
+      "sha256": "2bdfe322e672c244304a9c4b44d22abb9de1c2f20f5679b4e1723657d8587d6f"
+    },
+    "cores/ColecoVision/SOURCE-INVENTORY.json": {
+      "bytes": 34906,
+      "sha256": "d3f309a24e13dd4b1fcb9740fe8716b7724639bb2c02501186aec321ac1dd58f"
+    },
+    "cores/ColecoVision/SOURCE-PACKAGE.json": {
+      "bytes": 35296,
+      "sha256": "dcc11735c7960dbf2ff4d3a05772516dc44179493acd596aace850e785bd10e5"
+    },
+    "cores/ColecoVision/VERIFICATION.json": {
+      "bytes": 5758,
+      "sha256": "f89832c97502416cb699a205d0abe5c0103f6954815356a918bd73bf94e4f133"
+    },
+    "cores/ColecoVision/build-api.json": {
+      "bytes": 872,
+      "sha256": "e9f8df3393b1b2d32b1806a437a075d25eb7a240525970e59f33d87ab1287c82"
+    },
+    "cores/ColecoVision/build.zip": {
+      "bytes": 1248920,
+      "sha256": "6abc989737d1b0f39d492a2693cabb2af2416730965c5e9581ee8f3a71479fff"
+    },
+    "cores/ColecoVision/functional-api.json": {
+      "bytes": 851,
+      "sha256": "2370cf62a0d9b5ef8ae9070166426032269935c4da28daa6c38a7321eee47261"
+    },
+    "cores/ColecoVision/functional.zip": {
+      "bytes": 87676,
+      "sha256": "eb4954f7a8548851d3f943bac9e9839a838a77e405c72f951f522109d757cf4b"
+    },
+    "cores/ColecoVision/source.tar.gz": {
+      "bytes": 273717,
+      "sha256": "7f04b8b8370b59d03806422ca8f9eba90cf73c0d5b1bde04e97a117ad32e926b"
+    },
+    "cores/NES/SOURCE-INVENTORY.json": {
+      "bytes": 65512,
+      "sha256": "892d95abbc88fbed527817c04c55ff9c832e7b77273cee00a824e50a95662b19"
+    },
+    "cores/NES/VERIFICATION.json": {
+      "bytes": 4752,
+      "sha256": "b9866d1f1f73e75666af97bd850a85e2f811f3e25945f81a220f9d13c0db9955"
+    },
+    "cores/NES/build-api.json": {
+      "bytes": 1721,
+      "sha256": "e26362ef88a7109ea08adf6f3ba55e72a89c432c857cb003f362d9f6f6ed9146"
+    },
+    "cores/NES/build.zip": {
+      "bytes": 2263520,
+      "sha256": "3f7ce8a83c95310779357a0e214e21d612aff1b211039b5040673ddee688ffbf"
+    },
+    "cores/NES/functional-api.json": {
+      "bytes": 859,
+      "sha256": "28d98940d53c68cf572a643cd24133c8670bac7488d6aedd158cccbbc50c7ee8"
+    },
+    "cores/NES/functional.zip": {
+      "bytes": 1742,
+      "sha256": "9a6b2e1af10d697c0db6b73759afec1571c87ccdaa9247c585efd4d788c96e4c"
+    },
+    "cores/NES/source.tar.gz": {
+      "bytes": 590389,
+      "sha256": "64d53aadced94f8197cdb0ce37683d640c0d4f66ea77428b541d5aeb1cb5fa91"
+    },
+    "cores/SNES/SOURCE-INVENTORY.json": {
+      "bytes": 27578,
+      "sha256": "427cf70c5bf6994e867ef0f614d009ab21bdf82307508afc10c1f51eb511d21a"
+    },
+    "cores/SNES/VERIFICATION.json": {
+      "bytes": 4842,
+      "sha256": "00c3d31a889310b47bb7c54b767b7d4b652c9afb594eca04d6aaba5065217345"
+    },
+    "cores/SNES/build-api.json": {
+      "bytes": 1729,
+      "sha256": "08da157ca3b93299bbb04e001953a1e7da2a17b43535492d91bdb4f168c24320"
+    },
+    "cores/SNES/build.zip": {
+      "bytes": 2602753,
+      "sha256": "b2da4c422e3f8c37f0749555c4d761ba106dda24615218bd3a25fc0bc53f4814"
+    },
+    "cores/SNES/functional-api.json": {
+      "bytes": 864,
+      "sha256": "026a317ac26ae60e6132d8ec777ec51d71bef3444ac7e65b5b96d30638a67f9d"
+    },
+    "cores/SNES/functional.zip": {
+      "bytes": 124772,
+      "sha256": "b4bfdc2e28814c87cafb9fd2a148d91bfeca0cc6d0f9b1f9b1406821e988b8bd"
+    },
+    "cores/SNES/source.tar.gz": {
+      "bytes": 4159191,
+      "sha256": "2758fe9cffea22567a475afd741462f16b7a79faa936cb5a270a97f1505850b0"
+    }
+  },
+  "hardware_validation": "pending",
+  "package": "LLAPI12-Controller-Profiles-Experimental",
+  "preserved_previous_variants": {
+    "Atari7800": {
+      "menu_name": "Atari7800_LLAPI_Experimental_20261203.rbf",
+      "sha256": "feee4f8b0571c35ffb4a622156ce75d1cadc26435bbfaaae0db574db2e4214ad"
+    },
+    "ColecoVision": {
+      "menu_name": "ColecoVision_LLAPI_Experimental_20261203.rbf",
+      "sha256": "a6003be74aa75ec9a444f6b03a37e9fef7a478737324f743d3d1292df791a32a"
+    },
+    "NES": {
+      "menu_name": "NES_LLAPI_Experimental_20261203.rbf",
+      "sha256": "8bdeee0f89c86973ff3d56b947cb6549b84c5bcbbdf9f9c0283e035c58b0623e"
+    },
+    "SNES": {
+      "menu_name": "SNES_LLAPI_Experimental_20261203.rbf",
+      "sha256": "866a2ee18171a15e4737233b58766bda1ea18d71960ddafa54307ee7aec912ab"
+    }
+  },
+  "schema_version": 1,
+  "stable_accepted": false
+}

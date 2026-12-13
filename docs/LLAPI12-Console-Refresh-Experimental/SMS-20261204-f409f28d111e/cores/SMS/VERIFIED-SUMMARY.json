@@ -1,0 +1,82 @@
+{
+  "core": "SMS",
+  "disposition": "timing_passed_hardware_pending",
+  "limitations": [
+    "Net-delay bounds do not prove full-path, all-corner CDC acceptance.",
+    "Multicorner STA covers fitted clocks, not every runtime clock reconfiguration.",
+    "Synthetic controller tests do not establish physical adapter/controller compatibility."
+  ],
+  "multicorner_worst_slack_ns": {
+    "hold": 0.109,
+    "minimum pulse width": 1.122,
+    "recovery": 3.346,
+    "removal": 0.302,
+    "setup": 0.42
+  },
+  "native_worst_slack_ns": {
+    "hold": 0.246,
+    "minimum pulse width": 1.122,
+    "recovery": 3.346,
+    "removal": 0.747,
+    "setup": 0.622
+  },
+  "original_actions_archives_preserved": true,
+  "original_outcomes": {
+    "build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+    "candidate_accepted": false,
+    "changed_tracked_sources": [],
+    "compile_and_timing_passed": true,
+    "compile_returncode": 0,
+    "compile_success": true,
+    "compiler_version": {
+      "accepted": true,
+      "expected": "17.0.2 Build 602 Lite Edition",
+      "observed_version_lines": [
+        "17.0.2 Build 602 07/19/2017 SJ Lite Edition"
+      ]
+    },
+    "compiler_version_passed": true,
+    "constraints_passed": true,
+    "driver_verified": true,
+    "errors": [],
+    "expected_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+    "five_category_timing_passed": true,
+    "generated_inputs_sha256": {
+      "build_id.v": "5a25b89f5fbacfe854742bf1f68ab32527e2bbfe1d4a3ce735599480405b4355"
+    },
+    "hardware_validation": "pending",
+    "image_pull_returncode": 0,
+    "latest_upstream_passed": true,
+    "multicorner_sta_returncode": 0,
+    "multicorner_sta_success": true,
+    "multicorner_timing_passed": true,
+    "physical_cdc_passed": false,
+    "physical_cdc_status": "pending_full_path_all_corner_analysis",
+    "publication": "not_performed",
+    "rbf_generated": true,
+    "reported_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+    "runtime_clock_modes_sta": "pending",
+    "stable_accepted": false,
+    "synthesis_driver_verified": true,
+    "upstream_sdc_preserved": true,
+    "version_returncode": 0
+  },
+  "rbf": {
+    "bytes": 4184168,
+    "member": "experimental/SMS.rbf",
+    "menu_name": "SMS_LLAPI12_Experimental_20261204.rbf",
+    "sha256": "52ad733cae3685a7a4edd116a88a2871d41e1d7c86d41aa856abea1c422e87f3"
+  },
+  "run_id": "47425547408",
+  "source_commit": "b61fec67b3fb359f96d1980230220e3f63658da4",
+  "source_files_verified": 196,
+  "source_git_tree_verified": true,
+  "unexpanded_alternate_target_gitlinks": {
+    "mist/mist-modules": {
+      "git_commit_sha": "9bf1ea25deffe35159cec8762a4f689c1db74a8b",
+      "mode": "160000"
+    }
+  },
+  "upstream_commit": "bb77fbd8deca57e384d276e0ddb0454ee0242d32",
+  "variant": "normal"
+}

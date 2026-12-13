@@ -1,0 +1,4 @@
+# Quartus 20 selects this filename through the original sys.qip version rule.
+# Reuse the existing Quartus 17 PLL/IP bundle without changing any generated
+# HDL, parameters, frequencies or pin assignments.
+source [file join $::quartus(qip_path) pll_q17.qip]

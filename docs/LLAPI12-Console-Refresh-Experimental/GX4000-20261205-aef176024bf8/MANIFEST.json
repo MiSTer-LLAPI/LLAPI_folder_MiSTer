@@ -1,0 +1,290 @@
+{
+  "cores": {
+    "GX4000": {
+      "artifact_ids": {
+        "build": 15934476794,
+        "functional": 15934726343,
+        "native": 15934461736,
+        "upstream": 15934746496
+      },
+      "build_json_sha256": "61225b4281f3685c2902f45eea4e40595317c16cf9de517d98387559b414cdc3",
+      "disposition": "timing_passed_hardware_pending",
+      "excluded_source_paths": [],
+      "files": {
+        "build_api": "cores/GX4000/build-api.json",
+        "build_archive": "cores/GX4000/build.zip",
+        "functional_api": "cores/GX4000/functional-api.json",
+        "functional_archive": "cores/GX4000/functional.zip",
+        "jobs_api": "cores/GX4000/jobs-api.json",
+        "native_api": "cores/GX4000/native-api.json",
+        "native_archive": "cores/GX4000/native.zip",
+        "previous_candidate_ancestry_api": "cores/GX4000/previous-candidate-ancestry-api.json",
+        "run_api": "cores/GX4000/run-api.json",
+        "source_archive": "cores/GX4000/source.tar.gz",
+        "source_commit_api": "cores/GX4000/source-commit-api.json",
+        "source_inventory": "cores/GX4000/SOURCE-INVENTORY.json",
+        "source_tree_api": "cores/GX4000/source-tree-api.json",
+        "upstream_ancestry_api": "cores/GX4000/upstream-ancestry-api.json",
+        "upstream_api": "cores/GX4000/upstream-api.json",
+        "upstream_archive": "cores/GX4000/upstream.zip"
+      },
+      "launcher": {
+        "bytes": 257,
+        "menu_name": "GX4000_LLAPI12_Experimental_20261205.mgl",
+        "model": "GX4000",
+        "rbf_menu_name": "GX4000_LLAPI12_Experimental_20261205.rbf",
+        "sha256": "a26f1f83a34dcc75ce10adad5578c16cf06e6399e9628a5dea860257a306a1e9",
+        "source_path": "llapi/GX4000_LLAPI12_Experimental.mgl",
+        "source_sha256": "8850a72373d455cd0b046f9f2be69006bbf8d5f2f2a6ec8c81df698e6af56cba",
+        "transformation": "date-qualified RBF target only; original model and setname preserved"
+      },
+      "legacy_llapi_commit": null,
+      "original_outcomes": {
+        "build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "candidate_accepted": false,
+        "cdc_scoped_net_bounds": {
+          "bound_ns": 8.0,
+          "expected_bounds": 36,
+          "mailbox_data_bits": 15,
+          "ports": 2
+        },
+        "changed_tracked_sources": [],
+        "compile_and_timing_passed": true,
+        "compile_returncode": 0,
+        "compile_success": true,
+        "compiler_version": {
+          "accepted": true,
+          "expected": "17.0.2 Build 602 Lite Edition",
+          "observed_version_lines": [
+            "17.0.2 Build 602 07/19/2017 SJ Lite Edition"
+          ]
+        },
+        "compiler_version_passed": true,
+        "constraints_passed": true,
+        "controller_profile_selection": "manual",
+        "default_on": true,
+        "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+        "direct_rbf_machine_default": "native CPC; use the supplied MGL for GX4000",
+        "distribution_filename_prefix": "GX4000_LLAPI12",
+        "driver_verified": true,
+        "errors": [],
+        "expected_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "five_category_timing_passed": true,
+        "fork_compatibility": "incomplete upstream; this controller port does not resolve it",
+        "functional_evidence": {
+          "accepted": true,
+          "archived_as": "functional/VALIDATION.json",
+          "mismatched_sources": [],
+          "passed_cases": 13,
+          "receipt": "llapi-reports/functional/VALIDATION.json",
+          "receipt_sha256": "5e6fad433d3af1842f2c12685e00e9c0f5c5aff0f63dd53cff95579d79a9c41c",
+          "required_cases": [
+            "ascal_vcounter_equivalence",
+            "cdc_inventory",
+            "decode",
+            "guide_menu",
+            "mailbox_15_half31",
+            "mailbox_15_half7",
+            "native_routes",
+            "port_ack0",
+            "port_ack1",
+            "serial_half31001",
+            "serial_half7813",
+            "source_contracts",
+            "video_luma_equivalence"
+          ],
+          "verified_source_files": 50
+        },
+        "functional_passed": true,
+        "generated_inputs_sha256": {
+          "build_id.v": "c0df1296b1b0152f0edc1db72ccd0b8667435b45b33bbaf38089fdfabed349d1"
+        },
+        "guide_identity_changes_profile": false,
+        "hardware_validation": "pending",
+        "image_pull_returncode": 0,
+        "latest_upstream_passed": true,
+        "launcher_model": "GX4000",
+        "launcher_path": "llapi/GX4000_LLAPI12_Experimental.mgl",
+        "launcher_sha256": "8850a72373d455cd0b046f9f2be69006bbf8d5f2f2a6ec8c81df698e6af56cba",
+        "logic_timing_candidate": {
+          "automatic_seed_sweep": false,
+          "clocks_sdc_latency_and_priorities_changed": false,
+          "parent_multicorner_setup_slack_ns": -0.406,
+          "parent_native_setup_slack_ns": -0.288,
+          "parent_run_id": "47514361114",
+          "parent_source_commit": "7140587f8688b03800cbd0b02aae3ab9565671c6",
+          "parent_source_tree": "ef0b40af354302d79a8ad198efcf02d881076436",
+          "parent_timing_accepted": false,
+          "placement_seed": 2,
+          "result": "pending_new_build",
+          "rtl_scope": "Exact combinational Plus luma lookup substitution and integer vertical-wrap predicate reassociation"
+        },
+        "multicorner_sta_returncode": 0,
+        "multicorner_sta_success": true,
+        "multicorner_timing_passed": true,
+        "native_controller_button_order_verified": false,
+        "native_evidence": {
+          "accepted": true,
+          "archived_as": "native/NATIVE-VALIDATION.json",
+          "receipt": "llapi-reports/native/NATIVE-VALIDATION.json",
+          "receipt_sha256": "c50529f04df4f454778905cdfbb5765bf5e7ae0217d15426029e02173a7d16df",
+          "selected_benches": [
+            "sim video-color-test",
+            "sim video-output-test",
+            "sim video-presentation-test",
+            "sim ssm-dt-trace-test",
+            "sim b18-save-admission-test",
+            "sim/plus run/rom_loader_route_tests",
+            "sim/plus run/classic_rom_loader_tests",
+            "sim/plus run/rom_presence_tests",
+            "llapi/tests functional-test"
+          ]
+        },
+        "native_regressions_passed": true,
+        "osd_banner": "LLAPI 1.2 - Default On",
+        "physical_cdc_passed": false,
+        "physical_cdc_status": "pending_full_path_all_corner_analysis",
+        "placement_retry_diagnostic_run_id": "47503337170",
+        "placement_retry_from_seed": 1,
+        "placement_seed": 2,
+        "publication": "not_performed",
+        "rbf_generated": true,
+        "reported_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "reviewed_qsf_change": "Only LAST_QUARTUS_VERSION Standard-to-Lite and one explicit SEED 1-to-2 retry; all other QSF bytes preserved",
+        "reviewed_source_candidate": "new GX4000 port on selected experimental fork",
+        "runtime_clock_modes_sta": "pending",
+        "stable_accepted": false,
+        "synthesis_driver_verified": true,
+        "upstream_before_image_pull": {
+          "accepted": true,
+          "checked_at": "2026-12-05T13:01:32.399412+00:00",
+          "command": [
+            "git",
+            "ls-remote",
+            "--exit-code",
+            "--refs",
+            "https://github.com/renaudguerin/Amstrad_MiSTer.git",
+            "refs/heads/master"
+          ],
+          "declared_provenance": {
+            "driver_version": "1.2",
+            "llapi_parent_commit": null,
+            "schema_version": 1,
+            "upstream_branch": "master",
+            "upstream_commit": "665977e7cb7304fe68ea62bdd758af6640b48573",
+            "upstream_repository": "renaudguerin/Amstrad_MiSTer"
+          },
+          "finished_at": "2026-12-05T13:01:32.651971+00:00",
+          "manifest": "/home/runner/work/GX4000_MiSTer/GX4000_MiSTer/llapi/UPSTREAM.json",
+          "manifest_sha256": "24145a41cd6e82998b3872b5abd8f90a4aff8503a3afdf7606e41afa227075db",
+          "observed_upstream_commit": "665977e7cb7304fe68ea62bdd758af6640b48573",
+          "ref": "refs/heads/master",
+          "remote": "https://github.com/renaudguerin/Amstrad_MiSTer.git",
+          "returncode": 0,
+          "reviewed_legacy_commit": null,
+          "reviewed_upstream_commit": "665977e7cb7304fe68ea62bdd758af6640b48573",
+          "schema_version": 1,
+          "stderr": "",
+          "stdout": "665977e7cb7304fe68ea62bdd758af6640b48573\trefs/heads/master\n",
+          "timeout_seconds": 45,
+          "upstream_repository": "renaudguerin/Amstrad_MiSTer"
+        },
+        "upstream_sdc_preserved": true,
+        "version_returncode": 0
+      },
+      "rbf": {
+        "bytes": 3245368,
+        "member": "experimental/Amstrad.rbf",
+        "menu_name": "GX4000_LLAPI12_Experimental_20261205.rbf",
+        "sha256": "f60ce43db35ec22c7071d8cee177b7710b4b9c8847a1a6611be0cd9c72e80a3b"
+      },
+      "repository": "MiSTer-LLAPI/GX4000_MiSTer",
+      "revision": "Amstrad",
+      "run_attempt": "1",
+      "run_id": "47522102254",
+      "source_commit": "f379c20de4630031ba55635d766306dd2891df76",
+      "source_tree": "ccf2fda765d3790d829057f2b32ced82d01aa136",
+      "upstream_commit": "665977e7cb7304fe68ea62bdd758af6640b48573",
+      "upstream_repository": "renaudguerin/Amstrad_MiSTer",
+      "validator": "gx4000-upstream-build-v2",
+      "variant": "gx4000-fork"
+    }
+  },
+  "date": "20261205",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "driver_version": "1.2",
+  "files": {
+    "README.pt.md": {
+      "bytes": 2716,
+      "sha256": "3bbbc18262a2574442453abacafc83401a1c2fc791c66c62825bfb38ce1b165a"
+    },
+    "cores/GX4000/SOURCE-INVENTORY.json": {
+      "bytes": 101210,
+      "sha256": "2237d99bb9b40415c6429326245dc51503ac08278490424afc8440f136963eb6"
+    },
+    "cores/GX4000/build-api.json": {
+      "bytes": 845,
+      "sha256": "fa4940450f989a09dacad563309760d4e1252cb234d24d665562332798c9f905"
+    },
+    "cores/GX4000/build.zip": {
+      "bytes": 2393787,
+      "sha256": "df848fcc7e69d2ca3d5a09be6e825f5bd0ecc3bb9b17c6c96d33d55f0cc0d754"
+    },
+    "cores/GX4000/functional-api.json": {
+      "bytes": 826,
+      "sha256": "e0e6168010b457c52247f9f079019f7cb10c9994ac3d3a06609c53191dca3c02"
+    },
+    "cores/GX4000/functional.zip": {
+      "bytes": 148322,
+      "sha256": "7523992b4341bb80a7fea6a8b3ba26620b56ac3a77f5a3c1547761400fd21d1e"
+    },
+    "cores/GX4000/jobs-api.json": {
+      "bytes": 3533,
+      "sha256": "d496c8fab1f045b7fdb1117f07ea9ee325b6ddc458c40aa03cf4927583087843"
+    },
+    "cores/GX4000/native-api.json": {
+      "bytes": 832,
+      "sha256": "b4b952abaded6ae33ed45ee12019218daf9e55b04aa20e51842710acc8f30e7b"
+    },
+    "cores/GX4000/native.zip": {
+      "bytes": 13174,
+      "sha256": "e4d4531b33e2db06e3b89f2a8d2cfed60f3928b4041dd90924a5abcb72c7887a"
+    },
+    "cores/GX4000/previous-candidate-ancestry-api.json": {
+      "bytes": 851505,
+      "sha256": "fd1cb8134083e80cf350e80dadb24515a678968313c794a886df2a6ba430924e"
+    },
+    "cores/GX4000/run-api.json": {
+      "bytes": 13348,
+      "sha256": "9401fb26eadc66236544b993272f43e7cb041184b2a977ad40f6651dc3b4c12c"
+    },
+    "cores/GX4000/source-commit-api.json": {
+      "bytes": 2784,
+      "sha256": "8167d700c0a04714ba86caafaa8509a2c0f583bf1dbd3682085d573678a43b85"
+    },
+    "cores/GX4000/source-tree-api.json": {
+      "bytes": 111163,
+      "sha256": "233f569f8397c6c9d736458ae032dc41962fa1ef04db84ddc822eed0d8d2280f"
+    },
+    "cores/GX4000/source.tar.gz": {
+      "bytes": 3229615,
+      "sha256": "f82f0e59a2a8ab32312c3a43d24e3ba25b7285e651379392347f7e5f805259ea"
+    },
+    "cores/GX4000/upstream-ancestry-api.json": {
+      "bytes": 601322,
+      "sha256": "b5a2ea064bbd8341cfaa3e83226f02a41a02ffea026130621e4b3a4fe31a9b80"
+    },
+    "cores/GX4000/upstream-api.json": {
+      "bytes": 824,
+      "sha256": "66b3e0a3aae2ce81359600f6e12e247100bad09cf688989e58944b8da2456982"
+    },
+    "cores/GX4000/upstream.zip": {
+      "bytes": 651,
+      "sha256": "6718eeff5cc5a596f662c761b8178ed54b8014e9ddc9040ca207a3bf13f7e076"
+    }
+  },
+  "hardware_validation": "pending",
+  "package": "LLAPI12-Console-Refresh-Experimental",
+  "schema_version": 1,
+  "stable_accepted": false
+}

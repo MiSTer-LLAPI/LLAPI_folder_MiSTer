@@ -1,0 +1,41 @@
+{
+  "accepted": true,
+  "report": "/core/llapi-reports/build/original-reports/output_files/ColecoVision.sta.rpt",
+  "required_categories": [
+    "hold",
+    "minimum pulse width",
+    "recovery",
+    "removal",
+    "setup"
+  ],
+  "report_sha256": "5d804fd5c14041b831e65e76570cbc16fc6640cb71d8c22402d8453e48b193ac",
+  "all_reported_rows": [
+    [
+      "setup",
+      0.634
+    ],
+    [
+      "hold",
+      0.25
+    ],
+    [
+      "recovery",
+      4.238
+    ],
+    [
+      "removal",
+      0.681
+    ],
+    [
+      "minimum pulse width",
+      1.122
+    ]
+  ],
+  "worst_slack_ns": {
+    "hold": 0.25,
+    "minimum pulse width": 1.122,
+    "recovery": 4.238,
+    "removal": 0.681,
+    "setup": 0.634
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "core": "GX4000",
+  "disposition": "timing_passed_hardware_pending",
+  "launcher": {
+    "bytes": 257,
+    "menu_name": "GX4000_LLAPI12_Experimental_20261205.mgl",
+    "model": "GX4000",
+    "rbf_menu_name": "GX4000_LLAPI12_Experimental_20261205.rbf",
+    "sha256": "a26f1f83a34dcc75ce10adad5578c16cf06e6399e9628a5dea860257a306a1e9",
+    "source_path": "llapi/GX4000_LLAPI12_Experimental.mgl",
+    "source_sha256": "8850a72373d455cd0b046f9f2be69006bbf8d5f2f2a6ec8c81df698e6af56cba",
+    "transformation": "date-qualified RBF target only; original model and setname preserved"
+  },
+  "limitations": [
+    "Net-delay bounds do not prove full-path, all-corner CDC acceptance.",
+    "Multicorner STA covers fitted clocks, not every runtime clock reconfiguration.",
+    "Synthetic controller tests do not establish physical adapter/controller compatibility."
+  ],
+  "multicorner_worst_slack_ns": {
+    "hold": 0.103,
+    "minimum pulse width": 0.976,
+    "recovery": 4.645,
+    "removal": 0.396,
+    "setup": 0.435
+  },
+  "native_worst_slack_ns": {
+    "hold": 0.241,
+    "minimum pulse width": 0.976,
+    "recovery": 4.645,
+    "removal": 0.956,
+    "setup": 0.648
+  },
+  "original_actions_archives_preserved": true,
+  "original_outcomes": {
+    "build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+    "candidate_accepted": false,
+    "cdc_scoped_net_bounds": {
+      "bound_ns": 8.0,
+      "expected_bounds": 36,
+      "mailbox_data_bits": 15,
+      "ports": 2
+    },
+    "changed_tracked_sources": [],
+    "compile_and_timing_passed": true,
+    "compile_returncode": 0,
+    "compile_success": true,
+    "compiler_version": {
+      "accepted": true,
+      "expected": "17.0.2 Build 602 Lite Edition",
+      "observed_version_lines": [
+        "17.0.2 Build 602 07/19/2017 SJ Lite Edition"
+      ]
+    },
+    "compiler_version_passed": true,
+    "constraints_passed": true,
+    "controller_profile_selection": "manual",
+    "default_on": true,
+    "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+    "direct_rbf_machine_default": "native CPC; use the supplied MGL for GX4000",
+    "distribution_filename_prefix": "GX4000_LLAPI12",
+    "driver_verified": true,
+    "errors": [],
+    "expected_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+    "five_category_timing_passed": true,
+    "fork_compatibility": "incomplete upstream; this controller port does not resolve it",
+    "functional_evidence": {
+      "accepted": true,
+      "archived_as": "functional/VALIDATION.json",
+      "mismatched_sources": [],
+      "passed_cases": 13,
+      "receipt": "llapi-reports/functional/VALIDATION.json",
+      "receipt_sha256": "5e6fad433d3af1842f2c12685e00e9c0f5c5aff0f63dd53cff95579d79a9c41c",
+      "required_cases": [
+        "ascal_vcounter_equivalence",
+        "cdc_inventory",
+        "decode",
+        "guide_menu",
+        "mailbox_15_half31",
+        "mailbox_15_half7",
+        "native_routes",
+        "port_ack0",
+        "port_ack1",
+        "serial_half31001",
+        "serial_half7813",
+        "source_contracts",
+        "video_luma_equivalence"
+      ],
+      "verified_source_files": 50
+    },
+    "functional_passed": true,
+    "generated_inputs_sha256": {
+      "build_id.v": "c0df1296b1b0152f0edc1db72ccd0b8667435b45b33bbaf38089fdfabed349d1"
+    },
+    "guide_identity_changes_profile": false,
+    "hardware_validation": "pending",
+    "image_pull_returncode": 0,
+    "latest_upstream_passed": true,
+    "launcher_model": "GX4000",
+    "launcher_path": "llapi/GX4000_LLAPI12_Experimental.mgl",
+    "launcher_sha256": "8850a72373d455cd0b046f9f2be69006bbf8d5f2f2a6ec8c81df698e6af56cba",
+    "logic_timing_candidate": {
+      "automatic_seed_sweep": false,
+      "clocks_sdc_latency_and_priorities_changed": false,
+      "parent_multicorner_setup_slack_ns": -0.406,
+      "parent_native_setup_slack_ns": -0.288,
+      "parent_run_id": "47514361114",
+      "parent_source_commit": "7140587f8688b03800cbd0b02aae3ab9565671c6",
+      "parent_source_tree": "ef0b40af354302d79a8ad198efcf02d881076436",
+      "parent_timing_accepted": false,
+      "placement_seed": 2,
+      "result": "pending_new_build",
+      "rtl_scope": "Exact combinational Plus luma lookup substitution and integer vertical-wrap predicate reassociation"
+    },
+    "multicorner_sta_returncode": 0,
+    "multicorner_sta_success": true,
+    "multicorner_timing_passed": true,
+    "native_controller_button_order_verified": false,
+    "native_evidence": {
+      "accepted": true,
+      "archived_as": "native/NATIVE-VALIDATION.json",
+      "receipt": "llapi-reports/native/NATIVE-VALIDATION.json",
+      "receipt_sha256": "c50529f04df4f454778905cdfbb5765bf5e7ae0217d15426029e02173a7d16df",
+      "selected_benches": [
+        "sim video-color-test",
+        "sim video-output-test",
+        "sim video-presentation-test",
+        "sim ssm-dt-trace-test",
+        "sim b18-save-admission-test",
+        "sim/plus run/rom_loader_route_tests",
+        "sim/plus run/classic_rom_loader_tests",
+        "sim/plus run/rom_presence_tests",
+        "llapi/tests functional-test"
+      ]
+    },
+    "native_regressions_passed": true,
+    "osd_banner": "LLAPI 1.2 - Default On",
+    "physical_cdc_passed": false,
+    "physical_cdc_status": "pending_full_path_all_corner_analysis",
+    "placement_retry_diagnostic_run_id": "47503337170",
+    "placement_retry_from_seed": 1,
+    "placement_seed": 2,
+    "publication": "not_performed",
+    "rbf_generated": true,
+    "reported_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+    "reviewed_qsf_change": "Only LAST_QUARTUS_VERSION Standard-to-Lite and one explicit SEED 1-to-2 retry; all other QSF bytes preserved",
+    "reviewed_source_candidate": "new GX4000 port on selected experimental fork",
+    "runtime_clock_modes_sta": "pending",
+    "stable_accepted": false,
+    "synthesis_driver_verified": true,
+    "upstream_before_image_pull": {
+      "accepted": true,
+      "checked_at": "2026-12-05T13:01:32.399412+00:00",
+      "command": [
+        "git",
+        "ls-remote",
+        "--exit-code",
+        "--refs",
+        "https://github.com/renaudguerin/Amstrad_MiSTer.git",
+        "refs/heads/master"
+      ],
+      "declared_provenance": {
+        "driver_version": "1.2",
+        "llapi_parent_commit": null,
+        "schema_version": 1,
+        "upstream_branch": "master",
+        "upstream_commit": "665977e7cb7304fe68ea62bdd758af6640b48573",
+        "upstream_repository": "renaudguerin/Amstrad_MiSTer"
+      },
+      "finished_at": "2026-12-05T13:01:32.651971+00:00",
+      "manifest": "/home/runner/work/GX4000_MiSTer/GX4000_MiSTer/llapi/UPSTREAM.json",
+      "manifest_sha256": "24145a41cd6e82998b3872b5abd8f90a4aff8503a3afdf7606e41afa227075db",
+      "observed_upstream_commit": "665977e7cb7304fe68ea62bdd758af6640b48573",
+      "ref": "refs/heads/master",
+      "remote": "https://github.com/renaudguerin/Amstrad_MiSTer.git",
+      "returncode": 0,
+      "reviewed_legacy_commit": null,
+      "reviewed_upstream_commit": "665977e7cb7304fe68ea62bdd758af6640b48573",
+      "schema_version": 1,
+      "stderr": "",
+      "stdout": "665977e7cb7304fe68ea62bdd758af6640b48573\trefs/heads/master\n",
+      "timeout_seconds": 45,
+      "upstream_repository": "renaudguerin/Amstrad_MiSTer"
+    },
+    "upstream_sdc_preserved": true,
+    "version_returncode": 0
+  },
+  "rbf": {
+    "bytes": 3245368,
+    "member": "experimental/Amstrad.rbf",
+    "menu_name": "GX4000_LLAPI12_Experimental_20261205.rbf",
+    "sha256": "f60ce43db35ec22c7071d8cee177b7710b4b9c8847a1a6611be0cd9c72e80a3b"
+  },
+  "run_id": "47522102254",
+  "source_commit": "f379c20de4630031ba55635d766306dd2891df76",
+  "source_files_verified": 427,
+  "source_git_tree_verified": true,
+  "unexpanded_alternate_target_gitlinks": {},
+  "upstream_commit": "665977e7cb7304fe68ea62bdd758af6640b48573",
+  "variant": "gx4000-fork"
+}

@@ -1,0 +1,20 @@
+{
+  "id": 15769205898,
+  "name": "Intv_LLAPI-functional-evidence",
+  "size_in_bytes": 143155,
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/Intv_MiSTer/actions/artifacts/15769205898",
+  "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/Intv_MiSTer/actions/artifacts/15769205898/zip",
+  "expired": false,
+  "created_at": "2026-12-03T20:14:51Z",
+  "expires_at": "2027-03-03T20:11:01Z",
+  "updated_at": "2026-12-03T20:14:51Z",
+  "digest": "sha256:fc800a753a0fcf6473fd576a098bac41cc0672bda191e6eb40c8a0aa455a9777",
+  "workflow_run": {
+    "id": 47193160122,
+    "repository_id": 1482585150,
+    "head_repository_id": 1482585150,
+    "head_branch": "feature/llapi-controller-profiles",
+    "head_sha": "6c973094f73e5472239ed70ef658b050a56aab91"
+  },
+  "local_archive": "functional.zip"
+}

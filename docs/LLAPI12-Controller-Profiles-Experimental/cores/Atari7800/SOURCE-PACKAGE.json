@@ -1,0 +1,1227 @@
+{
+  "repository": "MiSTer-LLAPI/Atari7800_MiSTer",
+  "source_commit": "4d78ed9e2694b654391ef22dcf025c03ebeb7562",
+  "source_tree": "d2adabffbb96a9d52de620d0d84e29c151e49ef4",
+  "archive": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/Atari7800-4d78ed9e2694/source-without-historical-releases.tar.gz",
+  "archive_bytes": 2195332,
+  "archive_sha256": "2bdfe322e672c244304a9c4b44d22abb9de1c2f20f5679b4e1723657d8587d6f",
+  "included_files": {
+    ".github/workflows/llapi-controller-profiles.yml": {
+      "mode": "100644",
+      "git_blob": "040ce2a8045e53927a0cf97aaf39df8e68e6a66f",
+      "bytes": 2448,
+      "sha256": "f184b14392bb373ce0dd85f0ca678840f61e26c373c0cf64d99835961d16b49a"
+    },
+    ".gitignore": {
+      "mode": "100644",
+      "git_blob": "ef7febf2e7bbc8ec673153f79ab16fbbffed6a62",
+      "bytes": 313,
+      "sha256": "6d93b30b15f8ce8620b65b6f5c14d0f9fdf337a1dcb6ce26c0dfb748e218632d"
+    },
+    "Atari7800.qpf": {
+      "mode": "100644",
+      "git_blob": "c0227069e62991b994f73a9d71d0376f355edfd7",
+      "bytes": 1369,
+      "sha256": "126bd58af3c6cd369f2b59aabfeb03d65b2d2e92149388c7104965195ad181e1"
+    },
+    "Atari7800.qsf": {
+      "mode": "100644",
+      "git_blob": "c682eeed7eb060951581642c7beac389ed1d85b7",
+      "bytes": 3391,
+      "sha256": "0666564487b6350ea893e5900e88c892f79ec11e39856b8540ac7e0165780c94"
+    },
+    "Atari7800.sdc": {
+      "mode": "100644",
+      "git_blob": "0aaf1d454a38e27691d80e1d6b6909032fc2f453",
+      "bytes": 363,
+      "sha256": "c0830661d4b4e63985ab673400203165903ba433217da29fe5176fdc38946f06"
+    },
+    "Atari7800.srf": {
+      "mode": "100644",
+      "git_blob": "e1eaa3410dab813ac40b5be7b915a535d9e2d623",
+      "bytes": 4618,
+      "sha256": "76bcc0abeea3cbec573ed13273ae7b4e89ede7c7f711511672269a95ad785501"
+    },
+    "Atari7800.sv": {
+      "mode": "100644",
+      "git_blob": "1e56afbb52c6e2cae1635747781b40ddf31e571b",
+      "bytes": 46666,
+      "sha256": "67542470f03bcdc35ef334d4262ac0519feee69353e50d1777a50d5e427b1a56"
+    },
+    "LICENSE": {
+      "mode": "100644",
+      "git_blob": "fe463e0f7888bbf8b82e42d55f5743508ddafb7e",
+      "bytes": 19347,
+      "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+    },
+    "README.md": {
+      "mode": "100644",
+      "git_blob": "36a48905fba731501475bc9c1848d9de1b5958e2",
+      "bytes": 4550,
+      "sha256": "54bd5136c19fb9919bbf3d9d043d71c7234514d08d31b63cd87e51fb87f89c62"
+    },
+    "assets/7800title.bin": {
+      "mode": "100644",
+      "git_blob": "c857e72555f406d14da65f6a7408a25496afe547",
+      "bytes": 16384,
+      "sha256": "d825056b8c21ce1e835809fd64d1d8cbdf57231346623580a646a71322156ba2"
+    },
+    "assets/A7800_NTSC_COOL_FINAL2021.pal": {
+      "mode": "100644",
+      "git_blob": "a7a0339e69bffd3c6c406c8eed6f19d0e397c64d",
+      "bytes": 768,
+      "sha256": "3996f387b963ab75649824238449df92fe9f376ab65314db5a6920733a019f47"
+    },
+    "assets/A7800_NTSC_HOT_FINAL2021.pal": {
+      "mode": "100644",
+      "git_blob": "9eee300621aebbf7e1aef20733cf2376aa70c386",
+      "bytes": 768,
+      "sha256": "ca1283c948049459fd25decb8bf6625d8d8b94cc605009e364c6478d2713b3cb"
+    },
+    "assets/A7800_NTSC_WARM_FINAL2021.pal": {
+      "mode": "100644",
+      "git_blob": "90feb18377f1efa9da62723b5bc8d503942e61f2",
+      "bytes": 768,
+      "sha256": "33a1eef89c3b9cf22a4fd68f0c794337b25e90604387ae5921467e41a103bffb"
+    },
+    "assets/A7800_PAL_COOL_FINAL2021.pal": {
+      "mode": "100644",
+      "git_blob": "5df61415a0a0ec9fc4446b4f283fc3841e8d8785",
+      "bytes": 768,
+      "sha256": "e3b4773fcdbc59d3626cd7030e3ff21ab9c4c6b10b20723083de1f4c4f3cd23d"
+    },
+    "assets/A7800_PAL_HOT_FINAL2021.pal": {
+      "mode": "100644",
+      "git_blob": "b13c7eba3297814d9543e4bd744e6b5003a7d876",
+      "bytes": 768,
+      "sha256": "5c774340b851bcca9f67cacec83095a091d3f62f82b1b1a2d3285e44ae3172c4"
+    },
+    "assets/A7800_PAL_WARM_FINAL2021.pal": {
+      "mode": "100644",
+      "git_blob": "17135749f527936599f8f9bc47de5a8797017490",
+      "bytes": 768,
+      "sha256": "f56a1685b7e3bfc2ed67d82752c9ca0065233d5a88b2cef4068159ac397584f1"
+    },
+    "assets/bin2mif.py": {
+      "mode": "100644",
+      "git_blob": "42d4db642beec5ec91082505e36580c38cd3ace7",
+      "bytes": 3912,
+      "sha256": "4141a410bba24ed073942dd11cefb8e53a0402326863b27b4698b5fa84883f29"
+    },
+    "assets/makemif.sh": {
+      "mode": "100644",
+      "git_blob": "5eb484aea95f6aadc33a47dd74e59568a92ec639",
+      "bytes": 585,
+      "sha256": "49673f66aebe35ab093e172283da90724ac71b5611944d5b38957b1e6722015e"
+    },
+    "assets/not_supported.bin": {
+      "mode": "100644",
+      "git_blob": "9c3c5ca78b4abaf022e8208fae136bc9a0ef1734",
+      "bytes": 2048,
+      "sha256": "21140eaf8dab520165d3120f98970655c7ae9b6519377982656e7a8f1bc2e156"
+    },
+    "assets/paddle_lut.c": {
+      "mode": "100644",
+      "git_blob": "5b19fc05854b8ab04b154e7b926eb0371b0dc452",
+      "bytes": 399,
+      "sha256": "46438eac09fe374a5646703f377e6f201c2cd8ec80aa1c9ab61b0a893d9b9b12"
+    },
+    "clean.bat": {
+      "mode": "100644",
+      "git_blob": "a682fcca97f549c1fb813e4b183b99ccbd148eed",
+      "bytes": 627,
+      "sha256": "4e7017ad794dbe719335cfab70c2d5ae603da18c42c5628d1efdf31a8a38ea2c"
+    },
+    "docs/7800rom.asm": {
+      "mode": "100644",
+      "git_blob": "969a330e41946d0cdec3682e26134b28c4bdd79f",
+      "bytes": 56904,
+      "sha256": "a51900fc4cddd5c50c4febabef4a72cba5be2b90ea072d782e9034c31858676e"
+    },
+    "docs/7800source.asm": {
+      "mode": "100644",
+      "git_blob": "3fc508bef14b594d1c412fda7e8b8e31f36514e8",
+      "bytes": 56015,
+      "sha256": "0b45eb841e98d5fa4041237ecd93aa4f188eea3326a26e231ce5a1d357e7d08c"
+    },
+    "docs/F15_Atari7800.pdf": {
+      "mode": "100644",
+      "git_blob": "1a7002073fab50b23ce1aa6801c56bb4454cde47",
+      "bytes": 2045437,
+      "sha256": "543c31bcaa8124a6af86fa08d33cbb0dccd2f4a4bb839078467fdf0ba6ef52bf"
+    },
+    "docs/debug.txt": {
+      "mode": "100644",
+      "git_blob": "10edc6f2c2b66814bfbba6786f69855b4429dd34",
+      "bytes": 8390,
+      "sha256": "5610484cc4bfae4ab0f12e9a6ac067f434c9f83a33020c40fb97fe70568d42d0"
+    },
+    "docs/debug_saved.txt": {
+      "mode": "100644",
+      "git_blob": "acf79a0f4f412d7a7c198b3e2c2fa843f231a99d",
+      "bytes": 7691,
+      "sha256": "085bc363a00d394c4a7216bfe3e134a885341c520d358877b9988d82e6d724a4"
+    },
+    "docs/states.txt": {
+      "mode": "100644",
+      "git_blob": "7750b121d7c2e5abfa71e2f73d8d185d7af5ffcc",
+      "bytes": 9187,
+      "sha256": "6fd5dcc404368966c4db32c5aaefe05b5d3e4118f1debc491d5f389906bd2fc5"
+    },
+    "files.qip": {
+      "mode": "100644",
+      "git_blob": "4d31b439ebcb6220119f352088d696ee453dc6d0",
+      "bytes": 3724,
+      "sha256": "1aa735aa215dd22b74c3fa5cd8399f3bb1b7f14afaad716293ee8584b0caf371"
+    },
+    "llapi/CONTROLLER_PROFILES.md": {
+      "mode": "100644",
+      "git_blob": "b3a2b7d18b414ed4f2495777c41eb4adf664c5e8",
+      "bytes": 13798,
+      "sha256": "2813221b5f7014b83281f0743e11069a2dc87c5d262d186afcf78bb7f10dc6ff"
+    },
+    "llapi/build_candidate.py": {
+      "mode": "100644",
+      "git_blob": "9cc23f0405cbef7b1c2b3b0a7f8708835e8c1b74",
+      "bytes": 10443,
+      "sha256": "31767936ad98c20fb5ba17981225a4c3475a5687525f03cc0b0e585a73479d1d"
+    },
+    "llapi/rtl/llapi_controller_port.sv": {
+      "mode": "100644",
+      "git_blob": "9afad93063eaec3c703fb907232f56a47d52206f",
+      "bytes": 2202,
+      "sha256": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75"
+    },
+    "llapi/rtl/llapi_protocol.sv": {
+      "mode": "100644",
+      "git_blob": "7a3c8540b5c94921c2ae21f92e9becbf337236a3",
+      "bytes": 33207,
+      "sha256": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a"
+    },
+    "llapi/tests/llapi_test_peer.sv": {
+      "mode": "100644",
+      "git_blob": "e1de4a8a28ce214ce138f1e05c3fef0eeb78e897",
+      "bytes": 2431,
+      "sha256": "dd01fb3c54b78aad27de09fd83f7cfb5fc7376b4eb82b10fd5522eb0b5ce6b77"
+    },
+    "llapi/tests/run_tests.py": {
+      "mode": "100644",
+      "git_blob": "01b17ca4150e32b80c78d95488ec6ec18c1d0807",
+      "bytes": 5120,
+      "sha256": "ad2d0caa9d392ec3825208edda64618efc539a16c759931c8c362a2ce7e806ca"
+    },
+    "llapi/tests/tb_atari_profiles.sv": {
+      "mode": "100644",
+      "git_blob": "7870709fb8c5b72ceb4d77782dd516bf6e1eb4c9",
+      "bytes": 11508,
+      "sha256": "4e8759ddade8e9a9ac08e2d4ab5b7c5268e3d5f069b184e30fca0d3689d78e22"
+    },
+    "llapi/tests/tb_atari_serial.sv": {
+      "mode": "100644",
+      "git_blob": "055f3e5e0eb054c25c6c559e55cde19a6c0dfd9b",
+      "bytes": 5904,
+      "sha256": "16d91a3dfbff4c63018cf869c2e899b243ff24c173957b21569360db422ca53d"
+    },
+    "llapi/tests/tb_llapi12_port.sv": {
+      "mode": "100644",
+      "git_blob": "23e989d6f401afcf9367592eb9d177f4a8508103",
+      "bytes": 6744,
+      "sha256": "38e551c7ba626255b8b1b6797834e6a1ba77f9195f83fc6b1127515854692eb3"
+    },
+    "llapi/tests/tb_snapshot_cdc.sv": {
+      "mode": "100644",
+      "git_blob": "705fbd2ffc65ec7495f62902211763411be3d71f",
+      "bytes": 2331,
+      "sha256": "f547391f5883f95b42caaf0000e8dbe13985e61d07c87cc2c96feba890656400"
+    },
+    "llapi/tests/test_build_gates.py": {
+      "mode": "100644",
+      "git_blob": "06945e409839f1c417aab54bfda7987d34945ec0",
+      "bytes": 9079,
+      "sha256": "e268445cee0d951e1a34eee5bbb2714334be377a2eac4f743d8d138e838f9002"
+    },
+    "llapi/tests/test_cdc_constraints.tcl": {
+      "mode": "100644",
+      "git_blob": "654f60375b0ffb8be9cdb2c2717508bba5bcb007",
+      "bytes": 2757,
+      "sha256": "a6a05e74aac8f33e66173606c9c96b191c9e7a409ef8da0e48bd40ec95967234"
+    },
+    "rtl/EEPROM_24LC256.sv": {
+      "mode": "100644",
+      "git_blob": "b652641e48b109c8a763c585faadafc9f0d62a3f",
+      "bytes": 3755,
+      "sha256": "018fec705c351cfa515231847d7365650ee3df4791754db9117e575eee686f74"
+    },
+    "rtl/Maria/DMA.sv": {
+      "mode": "100644",
+      "git_blob": "3f243360880bd024d6c00df09243c3cc5522b57f",
+      "bytes": 17402,
+      "sha256": "d86608b30af23821ef252cdff61c93f8effdd0e25fab18f06111fa831df1c8fc"
+    },
+    "rtl/Maria/control.sv": {
+      "mode": "100644",
+      "git_blob": "55e667537c01728b9fbfc602fa38359538de10d2",
+      "bytes": 4142,
+      "sha256": "bf0ffb5bf06c3a9938140e5c2d56ef022316b5cad9072ac800e9bc1be8d4936d"
+    },
+    "rtl/Maria/line_ram.sv": {
+      "mode": "100644",
+      "git_blob": "0d190946da3d63b274e368b4b0816bec1d269556",
+      "bytes": 7696,
+      "sha256": "491f5ed77e18b295cde4546b745420ff5cd4591d1d961637ffd95ffa12b48447"
+    },
+    "rtl/Maria/maria.qip": {
+      "mode": "100644",
+      "git_blob": "c81a45c53db4f23b296c28fce05ee0687f094803",
+      "bytes": 453,
+      "sha256": "5897c8e306da18da8f29e4bb063c084421e91b09c660ca24a93af9bdc9630a9a"
+    },
+    "rtl/Maria/maria.sv": {
+      "mode": "100644",
+      "git_blob": "e080f5833f830b4fd0aa8245a45a436290b442ef",
+      "bytes": 8588,
+      "sha256": "2069171f3fbfdfe067fd6bdcaf355936440c5d7fbb209f065526b4685ab372a7"
+    },
+    "rtl/Maria/video_sync.sv": {
+      "mode": "100644",
+      "git_blob": "5bd31ac296d0ad8fa5eab2ccde736833ecac046f",
+      "bytes": 6267,
+      "sha256": "cfa7caf057629c700ad824f9678ffa0bfeee2995701ab55fcdd4705e572c8216"
+    },
+    "rtl/Pokey/Pokey.qip": {
+      "mode": "100644",
+      "git_blob": "9f127edd972951cb3cc8755c3563cb550d6288c8",
+      "bytes": 1114,
+      "sha256": "97883cf3220d591cc547a01f1ec5ade7be065748e06e61c175eebe6481cb69a5"
+    },
+    "rtl/Pokey/complete_address_decoder.vhdl": {
+      "mode": "100644",
+      "git_blob": "e7a18b3126c03806dd762181a7bd9dd83b4b2e45",
+      "bytes": 1551,
+      "sha256": "977bd90aeaeda072de9656fe744c95d016f39bf616af8a20125cfe48df4ce903"
+    },
+    "rtl/Pokey/delay_line.vhdl": {
+      "mode": "100644",
+      "git_blob": "c67ada0d6b3c95c006e7aa0ae7d6c3c7c25c8694",
+      "bytes": 1449,
+      "sha256": "8ba80702221573222512456437993aae1728a86fac526e1415eb104491901ce0"
+    },
+    "rtl/Pokey/latch_delay_line.vhdl": {
+      "mode": "100644",
+      "git_blob": "296a6c4ab30567b6cbffb81c235785b56bac069f",
+      "bytes": 1710,
+      "sha256": "b6b78e0be50c5d983aa99cf7c50df722fc57b5e743a771a51c44f03bc44cac8a"
+    },
+    "rtl/Pokey/pokey.vhdl": {
+      "mode": "100644",
+      "git_blob": "c5a93cf41b8196e94f2140d77348cee02164d7b5",
+      "bytes": 40256,
+      "sha256": "2a9ae693f5e7df2e40726694c718b045805d24171a161b2c1434aa42bd5725e3"
+    },
+    "rtl/Pokey/pokey_countdown_timer.vhdl": {
+      "mode": "100644",
+      "git_blob": "fd7c1dc3920e1f94c850fe87a397fbd52eb0bdf2",
+      "bytes": 2555,
+      "sha256": "0f184e29a9af66e3975ad1d29c84e1127247a2968b19026768d03d3590bd91e5"
+    },
+    "rtl/Pokey/pokey_keyboard_scanner.vhdl": {
+      "mode": "100644",
+      "git_blob": "5ce97b135c135574a95f18956a9d731e2c939902",
+      "bytes": 6220,
+      "sha256": "c016032a7f54b950633d62fbf2a386e2f908fd707e896b591ad8041d273870f8"
+    },
+    "rtl/Pokey/pokey_noise_filter.vhdl": {
+      "mode": "100644",
+      "git_blob": "9c00918c99a8b0bc630534474e6b26e140846d36",
+      "bytes": 1790,
+      "sha256": "80914e1e62498a2d934e0a2beb0b3c9082ba4709fbd218f40670cedfa104bb2d"
+    },
+    "rtl/Pokey/pokey_poly_17_9.vhdl": {
+      "mode": "100644",
+      "git_blob": "964168fffed0b6963af6de660ca0ea4d2137c773",
+      "bytes": 2254,
+      "sha256": "6f3b870663dc7f266221919b36ac5f6d6b3afa110d32649f66831e362a8686e2"
+    },
+    "rtl/Pokey/pokey_poly_4.vhdl": {
+      "mode": "100644",
+      "git_blob": "76ff2b1907e14e2d27d4a440d2dff89a7173e0d7",
+      "bytes": 1267,
+      "sha256": "e62b9a75adac3a12aadd0c579fdecd7a2cec5ca3185e2394854d90d37a3a1ec4"
+    },
+    "rtl/Pokey/pokey_poly_5.vhdl": {
+      "mode": "100644",
+      "git_blob": "e64b9324b36a4b74e31664bcf32543497c2638ec",
+      "bytes": 1266,
+      "sha256": "41cf2ffc747b7d1fa478b44830e1b1a613e0bdad5bae1cdc73c6a79f9ce5c5e5"
+    },
+    "rtl/Pokey/synchronizer.vhdl": {
+      "mode": "100644",
+      "git_blob": "e84b5360d81047dfa1cf2e0d12e788778395761a",
+      "bytes": 946,
+      "sha256": "3f6baf07411c8935f5878cf30f1ce7a76bdfbb05a4eedcf059029e2b62a837b6"
+    },
+    "rtl/Pokey/syncreset_enable_divider.vhd": {
+      "mode": "100644",
+      "git_blob": "998e8958c842056a50a271dfef8e786b2ffe4426",
+      "bytes": 2225,
+      "sha256": "710075aff06234714e3e7fbe6c28e0a3e0ff14524861d767bde0995939fbc7f3"
+    },
+    "rtl/RIOT/M6532.sv": {
+      "mode": "100644",
+      "git_blob": "3b08cf62d7dc51064506acc30eb754ea2bd7a7f2",
+      "bytes": 4886,
+      "sha256": "8b8a7d6a05bd80552e12f05e675078b57ad5d059dd4decd9dfb5275f58deb3dd"
+    },
+    "rtl/TIA.sv": {
+      "mode": "100644",
+      "git_blob": "b83ab96719039b5c34689afe4c513bfb6a42bd63",
+      "bytes": 52801,
+      "sha256": "38366def1dbeeb5d393846e06915313b0862c548757ab366dd73f6d938a6fc9a"
+    },
+    "rtl/ar.mif": {
+      "mode": "100644",
+      "git_blob": "b473162dda04f75331d09e8f9aebb419f3b213e4",
+      "bytes": 30525,
+      "sha256": "a23c8d0610a73bff523f91e7e1a40288e2e0328855e55a575d2cad397896cf11"
+    },
+    "rtl/atari_llapi_cdc.sdc": {
+      "mode": "100644",
+      "git_blob": "c9be7c9705c9e18975a970b64ef30f7e4e107c24",
+      "bytes": 3054,
+      "sha256": "4e89907cae2256601f61ce229875835717a8b1ff249fd57f548371a5435acc74"
+    },
+    "rtl/atari_llapi_controls.sv": {
+      "mode": "100644",
+      "git_blob": "d7714451c254a2a2b61657d90251e0d51e4471a7",
+      "bytes": 4388,
+      "sha256": "51c142c7cf78a5df7dfd25dd4f2ef4573060e3c2b5fcb8b8a01d356d63f1830c"
+    },
+    "rtl/atari_llapi_decode.sv": {
+      "mode": "100644",
+      "git_blob": "bdca30536f23d29d20ed170cb9f1190073baaf73",
+      "bytes": 4689,
+      "sha256": "f550d58057e9e2e7f6a3d0474a8d3ddb0ea71bc9f4887499c4d0eee6b71c6e54"
+    },
+    "rtl/atari_llapi_keypad.sv": {
+      "mode": "100644",
+      "git_blob": "b79aca59db70b4823175cb17d5d3c7b3302f557a",
+      "bytes": 876,
+      "sha256": "fb2d49bfca986393c70bdecf995562e969590cf752c6c27f70f6dc88e18f889c"
+    },
+    "rtl/banks2600.sv": {
+      "mode": "100644",
+      "git_blob": "c82ce707de36d69d85ed047214c1381a930fd657",
+      "bytes": 29614,
+      "sha256": "424d117d3e9ff525af4dbba59ef040c6373149366b97ea80cd32a45fe0e5de41"
+    },
+    "rtl/bram.vhd": {
+      "mode": "100644",
+      "git_blob": "83cb21114941923219e41b65465d534422ead30a",
+      "bytes": 6693,
+      "sha256": "bd9f98ca6bdf1e685eb4173d152bf7f5ce15ffa490b5d792149f820ffa72c18d"
+    },
+    "rtl/cart.sv": {
+      "mode": "100644",
+      "git_blob": "7e9966f035b769c71803e3910caae42865e72886",
+      "bytes": 16093,
+      "sha256": "0cabd6aaa3eb2bbfb7b34b8460f1bb561dafed24d6b70c885629bc05e20b3e70"
+    },
+    "rtl/cart2600.sv": {
+      "mode": "100644",
+      "git_blob": "a599f4cb669967044d1cf1bd9791f863b9c670ea",
+      "bytes": 13829,
+      "sha256": "333490a169818fbff2ad4c453fd4fd6322e93e0ee23f347221f272b95bda92c4"
+    },
+    "rtl/cofi.sv": {
+      "mode": "100644",
+      "git_blob": "1d4d50e9f1248cc5f97a9adefac9bce5673f8f9c",
+      "bytes": 1465,
+      "sha256": "11006b1d7eb45c32ee3ed902c96ae0fe49bf068886309339eb2c979d58e52810"
+    },
+    "rtl/detect2600.sv": {
+      "mode": "100644",
+      "git_blob": "cb6cbeaf16fdc6ca74cdc6cb1250c2e88054bee6",
+      "bytes": 26802,
+      "sha256": "2052550ce4ca3b59083d7bb454bec54eaa08b74e4791fc8e44f327f129d26eba"
+    },
+    "rtl/dpram.vhd": {
+      "mode": "100644",
+      "git_blob": "69d4c5fb04e14279eebfe5423e45edb7cc7d4636",
+      "bytes": 3851,
+      "sha256": "c090c74e26b5aaf897d31cdc447199c8079a75e47eafd95b4ec48f91eee72a5a"
+    },
+    "rtl/jt51/deprecated/jt51_sh2.v": {
+      "mode": "100644",
+      "git_blob": "3154491436ff39c884dbad8c24a7e93d0b8d63ad",
+      "bytes": 1431,
+      "sha256": "3a286be057e4224830f6f21b0d7cfe9b0fd1236a79b67438a8d1dcecc30c1448"
+    },
+    "rtl/jt51/filter/jt51_dac2.v": {
+      "mode": "100644",
+      "git_blob": "99069d29730aacadcfbda1dce7123bd9cef69d5c",
+      "bytes": 1548,
+      "sha256": "4d885c6eebf1f5fb8fb25d531b6206711b18a79600ba5d14b6de6d4ab910476b"
+    },
+    "rtl/jt51/filter/jt51_fir.v": {
+      "mode": "100644",
+      "git_blob": "c0b6c1bba5ca7f6479230d8921c199fdb77416ba",
+      "bytes": 4410,
+      "sha256": "4f8fa82b4422d306c5e8e39eac52ffa2ec35a5871433493b1fb2740ccbe4b7e4"
+    },
+    "rtl/jt51/filter/jt51_fir4.v": {
+      "mode": "100644",
+      "git_blob": "b343f4d5933061c9b7e88e84e66339cf853b090d",
+      "bytes": 2143,
+      "sha256": "86366e6894d7e3bc04e351e6617f7f771f637a90902def074caf5f5acb9d87da"
+    },
+    "rtl/jt51/filter/jt51_fir8.v": {
+      "mode": "100644",
+      "git_blob": "256cf052c275db5b0f4c61110f6e2bd5182b3b29",
+      "bytes": 3047,
+      "sha256": "499824da72696e17cba3b667c3012eb28cb9c6e359d7c9542ecdbd3fe2022a8c"
+    },
+    "rtl/jt51/filter/jt51_fir_ram.v": {
+      "mode": "100644",
+      "git_blob": "377321ecc0e26212a322151a101b8af9838f6359",
+      "bytes": 1194,
+      "sha256": "b4f9b07965950908aaefc6925fad706179efdeb997b32fa9187e91ff99929e4b"
+    },
+    "rtl/jt51/filter/jt51_interpol.v": {
+      "mode": "100644",
+      "git_blob": "d9d2980994ccc9baf29ff587a0262176650a7ce4",
+      "bytes": 3666,
+      "sha256": "90c6472e81d5f5b7205cfc5c104f5503807b0dd97c353f36d3a34d5a177009b2"
+    },
+    "rtl/jt51/filter/jt51_sincf.v": {
+      "mode": "100644",
+      "git_blob": "f1fea5b767614bfe84ff3b9af321d5868ec40d89",
+      "bytes": 1342,
+      "sha256": "a4d4737f3a38bf5da7b27da60bc766c4021c7bb003f5309eff6bd1d06c2c333c"
+    },
+    "rtl/jt51/jt51.qip": {
+      "mode": "100644",
+      "git_blob": "53387d7a6c654428c42224b60ac3d2d66b87ab90",
+      "bytes": 2068,
+      "sha256": "7070e9ab19ab5a386a5c77f0f5885613ea0b69b477ee38878871a2df1f284477"
+    },
+    "rtl/jt51/jt51.v": {
+      "mode": "100644",
+      "git_blob": "f0e92d469588cf3d4afa049bd3d4058993194b10",
+      "bytes": 10400,
+      "sha256": "e4284c6e276f10e2dbc703b13ff4f558ce45bc45ac86dfd891daaab5e6073c63"
+    },
+    "rtl/jt51/jt51_acc.v": {
+      "mode": "100644",
+      "git_blob": "3b601d4f3b1350b2ce553988e754ee47aa977e60",
+      "bytes": 4425,
+      "sha256": "00957cb54f7116bbb639a11231dc82a2966c30d4d42ea0d082667700d7b04fe1"
+    },
+    "rtl/jt51/jt51_csr_ch.v": {
+      "mode": "100644",
+      "git_blob": "a4f38009ab84509c231f3207652257efb7336898",
+      "bytes": 2056,
+      "sha256": "581c32aa27b62dabfd88ea21e9262ff7fa76442aadf3e07f7e8ca065b58a6afc"
+    },
+    "rtl/jt51/jt51_csr_op.v": {
+      "mode": "100644",
+      "git_blob": "013681224d4b5ec35e1fd8f2eb8a8b01514cd25a",
+      "bytes": 3231,
+      "sha256": "b129bf97cc155bc0e4312287af79b2c7985852ef65c1768f23ffa31badd5b648"
+    },
+    "rtl/jt51/jt51_eg.v": {
+      "mode": "100644",
+      "git_blob": "bfa44e7520495d08c77cdae29b74c5813e714a99",
+      "bytes": 12950,
+      "sha256": "1d2d6647168b35bf1bcc7247555627e0f21b142b68287be895a7534c9de9a40f"
+    },
+    "rtl/jt51/jt51_exp2lin.v": {
+      "mode": "100644",
+      "git_blob": "39f559dd0fd2282d9ac9c4a4d26ea74d05b3822d",
+      "bytes": 1210,
+      "sha256": "4a26b1de6fec374005d5d6b208686560e31f7ddb8659e7749641ebde951738e3"
+    },
+    "rtl/jt51/jt51_exprom.v": {
+      "mode": "100644",
+      "git_blob": "f3742b594c8bc655b640593979dd0d9bc415ad21",
+      "bytes": 3365,
+      "sha256": "b0214663fd302fb319ab809b356f08e048b40cb4991b4618ccec4fd2f87b2068"
+    },
+    "rtl/jt51/jt51_kon.v": {
+      "mode": "100644",
+      "git_blob": "b9865d27fa74cb808f78c323e0fd7dc63da4d22c",
+      "bytes": 1740,
+      "sha256": "e1bb08fe65a53d2dc871459cc91e4beeec9efb9e839b3a39a941fa27ac19ba0f"
+    },
+    "rtl/jt51/jt51_lfo.v": {
+      "mode": "100644",
+      "git_blob": "b48bc416f9e0116c88805433b7eca712f40d671d",
+      "bytes": 6553,
+      "sha256": "adf9dfea86c4b36a20239886310b2c73903f4fe7f24871a66cf818010f36e750"
+    },
+    "rtl/jt51/jt51_lin2exp.v": {
+      "mode": "100644",
+      "git_blob": "75d408ed1112727c20d81059229a919c435a7558",
+      "bytes": 2116,
+      "sha256": "c4351ea7711364ab394ab510326111dc5047f4e57830bddef15163cbc4dcb98e"
+    },
+    "rtl/jt51/jt51_mmr.v": {
+      "mode": "100644",
+      "git_blob": "ca53f14a899318c2b29be9b365f9c7fe04be565a",
+      "bytes": 12419,
+      "sha256": "fa864ddaeb4a201fa126addd9c5d78ee0c797fabed0ef920b157b4f4c69b875b"
+    },
+    "rtl/jt51/jt51_mod.v": {
+      "mode": "100644",
+      "git_blob": "a7346ba877a0d6041b4071ed4b50e6012371cde6",
+      "bytes": 1933,
+      "sha256": "1a04fe51a56756a98b577547bbd95cf984283288f2da2e4946d75063a69d357c"
+    },
+    "rtl/jt51/jt51_noise.v": {
+      "mode": "100644",
+      "git_blob": "1f7d78f6359c1fc6aea536a50739816d3a409f2b",
+      "bytes": 2828,
+      "sha256": "87b70082becc58ece4c223ea5ed01b0c0bc0b05ae95ace9b498768429232f360"
+    },
+    "rtl/jt51/jt51_noise_lfsr.v": {
+      "mode": "100644",
+      "git_blob": "4b6a47f569f129dff930b522b48238894e463669",
+      "bytes": 1258,
+      "sha256": "6b58949a51dbfe8c96f19eac3aa84aaace7fcc5cc4e1902c084a93d3d1c4da91"
+    },
+    "rtl/jt51/jt51_op.v": {
+      "mode": "100644",
+      "git_blob": "2995a055826fb9a2f1a4fa175c31e3b70412f974",
+      "bytes": 10708,
+      "sha256": "029cdf338b12901cc00c32160549fff34217cf8228d8ff80f3953d9d65fce1a9"
+    },
+    "rtl/jt51/jt51_pg.v": {
+      "mode": "100644",
+      "git_blob": "d73d4109273e0c426eee8e03f20f0bf8f5819df0",
+      "bytes": 9109,
+      "sha256": "101d3173b13b2c82b968ed3fc7d70784be9318de5357dd77ce5ed46b181f32a5"
+    },
+    "rtl/jt51/jt51_phinc_rom.v": {
+      "mode": "100644",
+      "git_blob": "d9ebc972d1ceba1800561f8db99b5b7dbc76d4b9",
+      "bytes": 66279,
+      "sha256": "41fefe0b9bc9a3b71a036d12d723666e4b588c57625228eee278f9704a6f53b1"
+    },
+    "rtl/jt51/jt51_phrom.v": {
+      "mode": "100644",
+      "git_blob": "802f9743cb8e8a793743c98ddf3f70ae7675b284",
+      "bytes": 3350,
+      "sha256": "20339e4ac59e1627a9900d1bb913d1ac5bef39be2e306dcacb280b2cad147c2d"
+    },
+    "rtl/jt51/jt51_pm.v": {
+      "mode": "100644",
+      "git_blob": "150d633c6f1d927d775800b010b5e4940d404aae",
+      "bytes": 2867,
+      "sha256": "4daec8a0d2f19cc09d90f60f97c3a91cdf5300508cc6c7749ead2a2ff4df82c4"
+    },
+    "rtl/jt51/jt51_reg.v": {
+      "mode": "100644",
+      "git_blob": "3dd627ca9edc7b1b5454c39c59b6692a743f090f",
+      "bytes": 8387,
+      "sha256": "15676bd781be75995b3307628e1213d4c118de6bd54d3b2a5d3d3e21410bc13c"
+    },
+    "rtl/jt51/jt51_sh.v": {
+      "mode": "100644",
+      "git_blob": "8b2335a5b3f1b8ba833f0df0ab3f8e9c44ce5f7d",
+      "bytes": 1423,
+      "sha256": "de2cc62e240bfc0304d49ef73b007159c1624c7a32c7a60492459a7f0d4e4960"
+    },
+    "rtl/jt51/jt51_timers.v": {
+      "mode": "100644",
+      "git_blob": "4da103ca6abf097c379bed834414fc367ecc81c2",
+      "bytes": 3300,
+      "sha256": "d3dde1f2bf09b129b70627462af4f7d0721f3598a3c1ec2fc8441e396fae865b"
+    },
+    "rtl/lightgun.sv": {
+      "mode": "100644",
+      "git_blob": "d359dd9baab7997723b45f30a35cc7b58409abd8",
+      "bytes": 3173,
+      "sha256": "9821bb0f2df4f5e6a511ef55c9f0be4af361992f09ffc8c200d92c30383328d1"
+    },
+    "rtl/llapi_snapshot_cdc.sv": {
+      "mode": "100644",
+      "git_blob": "60c2034d29f8bddc4ce314623b05b12f5f0cab24",
+      "bytes": 4162,
+      "sha256": "61662b80ef6d7a51223404987e2c27553b188b25dda7994c23c8094574ba3fcc"
+    },
+    "rtl/mem0.mif": {
+      "mode": "100644",
+      "git_blob": "bd728e5bb741f3456aea03b1e2b862d18182bf5e",
+      "bytes": 257854,
+      "sha256": "e070917864a283383d0e4d518352da8419ca8c15c8a93c0c64c3d245e112465d"
+    },
+    "rtl/mem4.mif": {
+      "mode": "100644",
+      "git_blob": "263f2f2992c804661abb99b0720355a0ce0684de",
+      "bytes": 61245,
+      "sha256": "b89ab5a1c6f244821fc8131c4abf209f19b7f7298e4bf95518285e3e200c4262"
+    },
+    "rtl/mouse_st.sv": {
+      "mode": "100644",
+      "git_blob": "7234ee1d4dcc8f8afea43c06a000965931a13699",
+      "bytes": 10644,
+      "sha256": "6b9d23e286bb7ab20e9cb7f226e85b340c08055d3df1143795d4c275c2e59dde"
+    },
+    "rtl/ooo.mif": {
+      "mode": "100644",
+      "git_blob": "a63bd2b95ae279605378c20dd068001c323b23b7",
+      "bytes": 30525,
+      "sha256": "a58d6de8ad9de0d815b928954650da840145bab1b70eaf941b3af28b812ce7b1"
+    },
+    "rtl/paddles.sv": {
+      "mode": "100644",
+      "git_blob": "bb1f0708baa40876de2e60583435a85c388930bf",
+      "bytes": 23309,
+      "sha256": "34dfe5ebb087238f3a940133da81f48dc2b215631b720ec9162df517d7f7070f"
+    },
+    "rtl/palettes/NCOOL.mif": {
+      "mode": "100644",
+      "git_blob": "a84ee43cfaa1ee1b4082c5dfb655830593c8666c",
+      "bytes": 4669,
+      "sha256": "7a354303da1eba1db2c5c183cae86899eaaa7979ee3ab3e99e4e89a4c086e5f0"
+    },
+    "rtl/palettes/NHOT.mif": {
+      "mode": "100644",
+      "git_blob": "15cb18eacf7d2e89db62641475dc31b87ad573c6",
+      "bytes": 4669,
+      "sha256": "2037e47829266481d5bfa78d025e48ac162c00815ec076dbf0e33b89fb81be64"
+    },
+    "rtl/palettes/NWARM.mif": {
+      "mode": "100644",
+      "git_blob": "211e49dad4838eea5691f5ccff7456a75d860cea",
+      "bytes": 4669,
+      "sha256": "df04fc4010b840d886380d3470e03169caaa2e2cc40cca25494097aaf7f25e73"
+    },
+    "rtl/palettes/PCOOL.mif": {
+      "mode": "100644",
+      "git_blob": "20771a4321a3520daf64baf9f4a915130e8a93df",
+      "bytes": 4669,
+      "sha256": "db841f1d8229913fcf69e64c4ec335cee6fb72a2410afdb6bf03f5da39a4c07a"
+    },
+    "rtl/palettes/PHOT.mif": {
+      "mode": "100644",
+      "git_blob": "250813e03c31c9a5c76b420cb2380bef3407c340",
+      "bytes": 4669,
+      "sha256": "b605e5a6521e2282b2c3e3a359ee1c3d871002499b81e1e66e07b3714b077b26"
+    },
+    "rtl/palettes/PWARM.mif": {
+      "mode": "100644",
+      "git_blob": "ca6f03ac3355be52e9ec7fcdb95cc1eeab37c1d6",
+      "bytes": 4669,
+      "sha256": "50d249234032f83f77529c0d0c8604a25a62feb7d03a3b0549703e315a450297"
+    },
+    "rtl/pll.qip": {
+      "mode": "100644",
+      "git_blob": "40c29fbdebe279db1712eef424d712eb4b941f11",
+      "bytes": 51630,
+      "sha256": "fecb9b619b00b20581a55c4d90d6aff8921304bf6d1b2d861d2a86fef94d6e7f"
+    },
+    "rtl/pll.v": {
+      "mode": "100644",
+      "git_blob": "64e8243c19ebe721ed2d78cb9b60bf8c3adbd655",
+      "bytes": 17234,
+      "sha256": "54c78147d4ca9db12d395b05d8f0ae3dfe82745b7b7af067e5955fff7643877d"
+    },
+    "rtl/pll/pll_0002.qip": {
+      "mode": "100644",
+      "git_blob": "9f8ded1ff64443c344932befaaffa2162591714d",
+      "bytes": 399,
+      "sha256": "58d1281c86501f8926b2b156edeada9bc7c27c4156f456eb3568a5ba40baea0f"
+    },
+    "rtl/pll/pll_0002.v": {
+      "mode": "100644",
+      "git_blob": "99c27f8d31e8fd56cb4a4fb2515901025406accc",
+      "bytes": 2199,
+      "sha256": "08f90c751bf94a7bf1b31824012a55f1bf3484b7024ba8ee992a3eae9b7075ce"
+    },
+    "rtl/ps2_keyboard.vhdl": {
+      "mode": "100644",
+      "git_blob": "708e715e87059a7b91ab3affc4a10e1b615d2c84",
+      "bytes": 8159,
+      "sha256": "b1afbc5420d1023eb1b392e95bce44d3df804af9b7719830c754002d10683167"
+    },
+    "rtl/ps2_to_pokey.vhdl": {
+      "mode": "100644",
+      "git_blob": "f15a553fe2c75d536121c06987b5745d7065350e",
+      "bytes": 9472,
+      "sha256": "51f52f0495aaa2e2c2de45f2390741d5ba1acc74d7a1a3b2acebc1667c26e77c"
+    },
+    "rtl/sdram.sv": {
+      "mode": "100644",
+      "git_blob": "f8d20736dd7a3276a3f0c0086c6a1c41734ada08",
+      "bytes": 8304,
+      "sha256": "c669250b2ca4fbad4256bdadb170e6e0cabc071cf341e3a4f0488754e6ff7051"
+    },
+    "rtl/souper.v": {
+      "mode": "100644",
+      "git_blob": "a4c81c16f09c2e53468865916d520aae61cd6bec",
+      "bytes": 10166,
+      "sha256": "4dee77c38e89c43097ca966d1ab4f062df6a0136591d21c18db15983e6a0fa14"
+    },
+    "rtl/t65/T65.vhd": {
+      "mode": "100644",
+      "git_blob": "20555f6160b6c8e73f2601f2a086b9a7ae7296c7",
+      "bytes": 25439,
+      "sha256": "1b28f63ce82638a759adbeba0c67c7004dd36204fade8f2440447f70b0765f75"
+    },
+    "rtl/t65/T65_ALU.vhd": {
+      "mode": "100644",
+      "git_blob": "2b67ea46c11f30b192adc0a8f104197729bbf36c",
+      "bytes": 9894,
+      "sha256": "1304187f21eb8ae25c577c91196e2140687a375420d6a589518d57e888931b3b"
+    },
+    "rtl/t65/T65_MCode.vhd": {
+      "mode": "100644",
+      "git_blob": "f55641486c6d44c09fb7cfb912027dbfdf86fba4",
+      "bytes": 45512,
+      "sha256": "0d47fea0d54fd8445a50f175e6351cb42129adc021ea36231e58ef20019cc3a9"
+    },
+    "rtl/t65/T65_Pack.vhd": {
+      "mode": "100644",
+      "git_blob": "63b119b4acb5a12980a5d1d98d9806e232d51264",
+      "bytes": 5279,
+      "sha256": "717e1c2e09466495c15309e1d37d6386c8ec7f7f3757cf3e6837562a6467bdfb"
+    },
+    "rtl/t65/t65.qip": {
+      "mode": "100644",
+      "git_blob": "b165455fbfa9bc07059bcefaeb003a882889b59e",
+      "bytes": 335,
+      "sha256": "24388045927aa6b4ca33dff0f1f01ad13aece004bf98a63cecbf6d24dff605ff"
+    },
+    "rtl/top.sv": {
+      "mode": "100644",
+      "git_blob": "331072065356e51e9bc25186258b2ed14d370b49",
+      "bytes": 17136,
+      "sha256": "5ae494f2b9691e1a67173e92b4d72e183ccb340abfb24b7eba1c0001b74beb3a"
+    },
+    "rtl/video_mux.sv": {
+      "mode": "100644",
+      "git_blob": "0de78154f4074cc767f81334934255bc8fc26512",
+      "bytes": 7037,
+      "sha256": "17a438a182fe945b3dbd9cdd3efa6d0748314ea3aa0ef9a5da7177f4f1c00b0d"
+    },
+    "sys/alsa.sv": {
+      "mode": "100644",
+      "git_blob": "90343893eac82574438c6dbdc0881d2a3d9048fa",
+      "bytes": 3798,
+      "sha256": "74943b658cd3f4adc5b74c72f225fb42b95122a1c5e453df860a4c6a9bf72fc9"
+    },
+    "sys/arcade_video.v": {
+      "mode": "100644",
+      "git_blob": "8388fda9f1166dd03263c7e3af30f04088e228c2",
+      "bytes": 8268,
+      "sha256": "f02e25a8b608577326caacb89af42727373484285c5e27b09227c832fd7b6d52"
+    },
+    "sys/ascal.vhd": {
+      "mode": "100644",
+      "git_blob": "7ac95a604802004c14630d09af28f7895cf485a0",
+      "bytes": 91133,
+      "sha256": "12e17ef4346101b9a2f7dd091d016d33c84585bf443dfb11da109f83dc690c32"
+    },
+    "sys/audio_out.v": {
+      "mode": "100644",
+      "git_blob": "0f748e008f3873695be5c7323591bdd0891b20ea",
+      "bytes": 4504,
+      "sha256": "565dd9badb00052dbd324e70f7ab66e8c6ecd0c5c2791aebffe477a2c0669363"
+    },
+    "sys/build_id.tcl": {
+      "mode": "100644",
+      "git_blob": "b43b9d926855ff6b33ad8bab1880f243672c972e",
+      "bytes": 2202,
+      "sha256": "148dc6a8124d36ac2898a45d085960cc05178a76d7297fde8877925fc0a74e88"
+    },
+    "sys/ddr_svc.sv": {
+      "mode": "100644",
+      "git_blob": "abcd4faf948c03df363b42154fa3e21416d4a033",
+      "bytes": 2554,
+      "sha256": "cc67cf6aa9ac17f181498f44f86bf05e80189bb13ce70b3cc16657e035abf794"
+    },
+    "sys/f2sdram_safe_terminator.sv": {
+      "mode": "100644",
+      "git_blob": "07085d7e570a72d311e36b3be354fcbff161d730",
+      "bytes": 8142,
+      "sha256": "605cd81a43eb94eb34b4917455e7a4a2dbd87b2616ab8a026fb24f3cd9664d86"
+    },
+    "sys/gamma_corr.sv": {
+      "mode": "100644",
+      "git_blob": "321b83f7e1a7e52d6997e59a67eeac8ae4c5d849",
+      "bytes": 3186,
+      "sha256": "2754944c6fe05d921374d1fecc26621782520b3bc6fbf600ca561e9f37c7af88"
+    },
+    "sys/hdmi_config.sv": {
+      "mode": "100644",
+      "git_blob": "4a0a13d304bbd3662895072c9b13e4f014f25801",
+      "bytes": 7375,
+      "sha256": "19b637f16859a1fe326f4e060c4ee974a4e3a1bc6fe4cdee0fed4a4f23a70b0f"
+    },
+    "sys/hps_io.sv": {
+      "mode": "100644",
+      "git_blob": "92cdf77cd136edbea23ac2036be83698a0f7a6a7",
+      "bytes": 26664,
+      "sha256": "1182da0710483a1030687c12e6601025a5293ab90f2eb15cdf5fdea38ea4c275"
+    },
+    "sys/hq2x.sv": {
+      "mode": "100644",
+      "git_blob": "f5fcc712bea537a137f6152bc73afce1f423acb5",
+      "bytes": 10537,
+      "sha256": "2146b69cf63c26a4b41407e9ac1b4462db4d7e3ea6d8a99f31ba12712d68f975"
+    },
+    "sys/i2c.v": {
+      "mode": "100644",
+      "git_blob": "6da6a144dcf8ac509cd892fc24c1392f6d9ceebc",
+      "bytes": 2269,
+      "sha256": "09bd7ebd5d84fb57f6a9d569e5214f3154c49e55826c15bd78884f3c781fec5b"
+    },
+    "sys/i2s.v": {
+      "mode": "100644",
+      "git_blob": "7d4517bac6625a9fa104a862e7327122ebf8c9b4",
+      "bytes": 839,
+      "sha256": "927d2aea6797fb837f383e5e8a3259609e132ed24883127240ab21601f467efa"
+    },
+    "sys/iir_filter.v": {
+      "mode": "100644",
+      "git_blob": "a5336e9842d4c233da11ef2412f44bf2c7750b43",
+      "bytes": 5446,
+      "sha256": "c860abb26b2e79c9966a4e7edab53f8c6e7fb6e73892257e527611daee5e8b35"
+    },
+    "sys/ltc2308.sv": {
+      "mode": "100644",
+      "git_blob": "4d3ccc1590057222ba6c461bf89443a31672952e",
+      "bytes": 3568,
+      "sha256": "825fa1197c8e9f31c19c2fef1b01693133fb7df3cfb2dd831f2848a98fc6899c"
+    },
+    "sys/math.sv": {
+      "mode": "100644",
+      "git_blob": "1cf327fd99e92b10a56a707f179ee41d35da5f2b",
+      "bytes": 1956,
+      "sha256": "74d7501a41886b0990cae4815b2583867bee1e0af9baebfae09d0581b30f96b3"
+    },
+    "sys/mcp23009.sv": {
+      "mode": "100644",
+      "git_blob": "82eaf37f140d4fc60c227d3913d0ff5fac5ea43e",
+      "bytes": 1825,
+      "sha256": "f168485e0b64c0545060f25b858c9f1c12b57024ce441754bb6a0cb0e9072e3f"
+    },
+    "sys/mt32pi.sv": {
+      "mode": "100644",
+      "git_blob": "cafa880892fd187ddc82565e87cdc598dcc02082",
+      "bytes": 5967,
+      "sha256": "298147936fd96f5c80c33c1566d6c807f7937eb6b0205a64ca2e4c77df8c60b0"
+    },
+    "sys/osd.v": {
+      "mode": "100644",
+      "git_blob": "c354f6f6823e4fba227633f6d7b3e45d51107e4c",
+      "bytes": 7645,
+      "sha256": "68ec08401a6ddaf68c95a2e976b9085b77f0002d5b64ffed7454055dbcc48062"
+    },
+    "sys/pll.13.qip": {
+      "mode": "100644",
+      "git_blob": "a6a1dcaac8744322564374b6f03f92a7c521d394",
+      "bytes": 1185,
+      "sha256": "f25f58e7c0290583f33ee0fdd729a4470cc69312686f0f1ecb95c61115d61cec"
+    },
+    "sys/pll_audio.13.qip": {
+      "mode": "100644",
+      "git_blob": "e9879310f3d6ba7cf34eccb4c49ab061cbfbf1ee",
+      "bytes": 1384,
+      "sha256": "60edce734c54e4b9f9d56f078bc797841e52c6817f4d27e0cfe77db5d77b2596"
+    },
+    "sys/pll_audio.qip": {
+      "mode": "100644",
+      "git_blob": "abb013b6b477818cc81bead119edaa3a2b77e310",
+      "bytes": 55038,
+      "sha256": "278496eefe70d18f6b3ccf624c3a4595ccca74a9a6740eb4520200f1e929a236"
+    },
+    "sys/pll_audio.v": {
+      "mode": "100644",
+      "git_blob": "e96b2483bd00eeda1e7ee93ad7455b9c928dbb86",
+      "bytes": 17061,
+      "sha256": "82118b01e3c3ba8bed269b9eed7cf06bf6af69e028e40f2c4c184de0d7b9f227"
+    },
+    "sys/pll_audio/pll_audio_0002.qip": {
+      "mode": "100644",
+      "git_blob": "dadd4b80566d3caaeae55becbd990dc3ce65f8d7",
+      "bytes": 423,
+      "sha256": "4cedd5394006286e0be61acdcbb6455f35cdf5c1488f4eb4a76b60e20eb43fb8"
+    },
+    "sys/pll_audio/pll_audio_0002.v": {
+      "mode": "100644",
+      "git_blob": "37eea13ceac4ea3d116318842cfa7b9e0a691d21",
+      "bytes": 2074,
+      "sha256": "8625d01bb2581a56358afe4380e539524a1c8bc7661b97a8b1c94216ac19984d"
+    },
+    "sys/pll_cfg.qip": {
+      "mode": "100644",
+      "git_blob": "0b560f9ddf57c738df6feecabb12d15c53a991c7",
+      "bytes": 540,
+      "sha256": "7c1573f321012132479272242434d02058b1bcfe8d89843130ef11173a901eae"
+    },
+    "sys/pll_cfg.v": {
+      "mode": "100644",
+      "git_blob": "0adc36f26727d8fbda1a080758ce2bc1f017e2fd",
+      "bytes": 4627,
+      "sha256": "e07ae93193537830b3bc9029465e763a6bfe354c25b7e7747eeeb4094b08ad10"
+    },
+    "sys/pll_cfg/altera_pll_reconfig_core.v": {
+      "mode": "100644",
+      "git_blob": "a9e2b8c01788133d1588c5c1b160bf509b6c63b8",
+      "bytes": 85094,
+      "sha256": "9058d2c68e9cb0b1b6b3ab5487daad8aeaf04461e162aba317857dd133329189"
+    },
+    "sys/pll_cfg/altera_pll_reconfig_top.v": {
+      "mode": "100644",
+      "git_blob": "843c9705bede6a3fb6fbe2ef9326a5241dd648d5",
+      "bytes": 14825,
+      "sha256": "34c11c19e6bf3797d2db2e41314ce802f5a01041265ce943b54e7f20eb2027c9"
+    },
+    "sys/pll_cfg/pll_cfg.v": {
+      "mode": "100644",
+      "git_blob": "2a2f07857dcb80dcbaeb8e38cab46cff53605fbf",
+      "bytes": 4541,
+      "sha256": "89750669762947128e105736d82384587f1cf8ac2f9965090e483c20f7624d59"
+    },
+    "sys/pll_cfg/pll_cfg_hdmi.v": {
+      "mode": "100644",
+      "git_blob": "1912c2af7e44aa3fb813acabc0fd7dc00a2bb8e7",
+      "bytes": 51491,
+      "sha256": "d3874dda124af03656054fa1ae1ee70f1a4d3cea6d4670795a5168325bb6760a"
+    },
+    "sys/pll_hdmi.13.qip": {
+      "mode": "100644",
+      "git_blob": "76def897abe8746151c912b68adee3174f1d04fc",
+      "bytes": 1361,
+      "sha256": "625df824716313233400454bc1142615fb3a234a494225691c8a554753b1731b"
+    },
+    "sys/pll_hdmi.qip": {
+      "mode": "100644",
+      "git_blob": "be34aeb27eeab50edfa0f60d96941d6001d48bd2",
+      "bytes": 76832,
+      "sha256": "5571604010bf98858a0797a2286d2389e105d32a97b42508865b02ba4237dd0d"
+    },
+    "sys/pll_hdmi.v": {
+      "mode": "100644",
+      "git_blob": "0cefd2546624c2ae252348963be192c39f7342ee",
+      "bytes": 17805,
+      "sha256": "499561547c1045a46f1137558e2bab83d8e026e5d32669b5c5779a264b7ed676"
+    },
+    "sys/pll_hdmi/pll_hdmi_0002.qip": {
+      "mode": "100644",
+      "git_blob": "3cb7073d8d9c972ae7f002d9017c0029efc202cd",
+      "bytes": 223,
+      "sha256": "de648286a832ee72839dd6abb444231a4238d32b2c26f29426399d2221d7bf5b"
+    },
+    "sys/pll_hdmi/pll_hdmi_0002.v": {
+      "mode": "100644",
+      "git_blob": "9347c76021f035efafef82e1ca3381451dd0d4a6",
+      "bytes": 6483,
+      "sha256": "27c77f35c89e97994477801f83edf3c7e9c5b9e57df49864434d300c40e9f1f7"
+    },
+    "sys/pll_hdmi_adj.vhd": {
+      "mode": "100644",
+      "git_blob": "67287cb3f521e7ab8f3945eb0be4978166146413",
+      "bytes": 11988,
+      "sha256": "ae18c82eef2f6b9c7783c68ac272d03f570eb1bdaddce14a1908c351da51a71b"
+    },
+    "sys/pll_q13.qip": {
+      "mode": "100644",
+      "git_blob": "78e7e402c9e980735d4505b76de8e89549b86129",
+      "bytes": 380,
+      "sha256": "c2b9c95a49d9b1100b0640bbdeea1acff845b0a8cbc11a7259c0913d2c61cfa8"
+    },
+    "sys/pll_q17.qip": {
+      "mode": "100644",
+      "git_blob": "85cc84b0f4df4735f234c52dd3e799cde1bf3874",
+      "bytes": 341,
+      "sha256": "7139faf33ae28066e805f290b15401eddb092d4b7d31b529a3ce1f0213fbc90a"
+    },
+    "sys/pll_q20.qip": {
+      "mode": "100644",
+      "git_blob": "92131288a672b29b9ff743e793665e4827fb9eae",
+      "bytes": 258,
+      "sha256": "e75f9c07fd5df8a3f9147519566423eaa0a20f85b23612def66f21597b38737d"
+    },
+    "sys/scandoubler.v": {
+      "mode": "100644",
+      "git_blob": "81e7c3f4e62d7214186ccffa48856494e6a7005d",
+      "bytes": 4697,
+      "sha256": "d36181c5fde9df0a504c547e23f60bcf201420052ada2682f081b00fd9485e6b"
+    },
+    "sys/scanlines.v": {
+      "mode": "100644",
+      "git_blob": "43f890f148d3a642f403f611792efe8f253b022d",
+      "bytes": 1441,
+      "sha256": "1fc7ac5359fd224a3fc06388f7671e07bf57cf6a39f35803a265661c56c564d4"
+    },
+    "sys/sd_card.sv": {
+      "mode": "100644",
+      "git_blob": "c98316bc3f295769114a967163ae2f1f4052af7a",
+      "bytes": 12475,
+      "sha256": "51cf295f90f54bcab70a4c3f5176d6be80fdf2379e4351cb0def98c0273aeef3"
+    },
+    "sys/shadowmask.sv": {
+      "mode": "100644",
+      "git_blob": "572679c2fcc4bd8193c760751f82fa9b872f2b9b",
+      "bytes": 3617,
+      "sha256": "88429d137b4ce9f6538a052f03d874604f46decf6d69b3fc824cc795efcf3193"
+    },
+    "sys/sigma_delta_dac.v": {
+      "mode": "100644",
+      "git_blob": "d0d6be0877b42623605939845c343f9a4ee97fa9",
+      "bytes": 934,
+      "sha256": "352d31dd185bce14d9d1e8a4999fbb5f2b5b2e42b048bdc9f4b828119cc5127a"
+    },
+    "sys/spdif.v": {
+      "mode": "100644",
+      "git_blob": "eee2b0817641c83bd46c5919150be54f98a4dd8c",
+      "bytes": 9218,
+      "sha256": "a617bba332c4611caf81ba585b8f6828c7899aec5f81664a870f10419cb9b451"
+    },
+    "sys/sys.qip": {
+      "mode": "100644",
+      "git_blob": "ced8e8bd6c86db26131924457c12ccf88ed1627f",
+      "bytes": 3211,
+      "sha256": "3854d7f172097e01a40037e0a82dfd1a4178391ea0964767492979216279f31d"
+    },
+    "sys/sys.tcl": {
+      "mode": "100644",
+      "git_blob": "93b624757c3cc4a525a2bad16d234090a29ed0f6",
+      "bytes": 11160,
+      "sha256": "49ecdef370caf939db8f102ce161c1a5d8083c125c21589a93143833cadd43e8"
+    },
+    "sys/sys_analog.tcl": {
+      "mode": "100644",
+      "git_blob": "692043f8c9de847c7b68c2277579c207bded9d9a",
+      "bytes": 3085,
+      "sha256": "e4cbfd22985fa046b546c0cfc626fccf773d9098b7c6a595f8bea66d67d25203"
+    },
+    "sys/sys_dual_sdram.tcl": {
+      "mode": "100644",
+      "git_blob": "cf90eab8b045ed4deaa26a059cb51e19a5be0026",
+      "bytes": 2559,
+      "sha256": "4f41376069b2070079d8ba4ae4a722c8ecfe3ca4b99798d0bdd8cda986b5ad5b"
+    },
+    "sys/sys_top.sdc": {
+      "mode": "100644",
+      "git_blob": "ac213341f99911be515798d6eec5cd3ca8b2d072",
+      "bytes": 3638,
+      "sha256": "9c975aff0a05b115e4bcabb63d0e62c83b53957895e1c1920b304e8ed9054183"
+    },
+    "sys/sys_top.v": {
+      "mode": "100644",
+      "git_blob": "5b2084625efd9ae381b983bd78fe26a4b0a57263",
+      "bytes": 43606,
+      "sha256": "f89e447d07f39157f131fe7b342462323dcac31301f12887d9978672c60e7b6a"
+    },
+    "sys/sysmem.sv": {
+      "mode": "100644",
+      "git_blob": "8c17e868502c1768cff70f48aebe427ba88e0527",
+      "bytes": 16222,
+      "sha256": "9f8cf78563cc31beb7dfc6d7048c51ba536ff4f1f9f640b4ff9f8d574456c94e"
+    },
+    "sys/vga_out.sv": {
+      "mode": "100644",
+      "git_blob": "41606354e37c98111138446aa13c7870244db89d",
+      "bytes": 2042,
+      "sha256": "02a533c3dfd547afddea2946019ecc79bbe9c27bb6128c0999fa5fc9e78f8108"
+    },
+    "sys/video_cleaner.sv": {
+      "mode": "100644",
+      "git_blob": "4c057a834197df0bbf6dfda4ecf94efbaea9eb64",
+      "bytes": 1900,
+      "sha256": "44b986d9bf8412e56bf8e4eae3dc87e04b4c378e58ec6119de5a8aed320e3572"
+    },
+    "sys/video_freak.sv": {
+      "mode": "100644",
+      "git_blob": "4348ee2f7a7819ba5ed01b5bc11aa8be2a3194a5",
+      "bytes": 7972,
+      "sha256": "1c331bd8aee90bd722e8d9e400a8305de73392cb00cae256b8fb710e4fc2d478"
+    },
+    "sys/video_freezer.sv": {
+      "mode": "100644",
+      "git_blob": "cfbdf22cf98c4ce69aac6bc4812c029f81823aa3",
+      "bytes": 2828,
+      "sha256": "f016d25480a8492744265f8da8164d50b01da09477f0101d0a212af65f96072f"
+    },
+    "sys/video_mixer.sv": {
+      "mode": "100644",
+      "git_blob": "e53e1c06e53e3ff953b02398486b50202e8b8129",
+      "bytes": 4715,
+      "sha256": "31ed2c917bd6680b4d60328e71a4f28015bd5fcec21e15b290eacec88971167d"
+    },
+    "sys/yc_out.sv": {
+      "mode": "100644",
+      "git_blob": "984fc379afed7c038061be50ae95302e250fab18",
+      "bytes": 10111,
+      "sha256": "c52d7bfcc8dbc5a0cda2b3117172cbba790fb97b7de61722ddac205f6ec8bc20"
+    }
+  },
+  "excluded_files": {
+    "releases/Atari7800_20210417.rbf": {
+      "mode": "100644",
+      "git_blob": "cb917d1d83f107606f3b8229d5724f0424d3c080",
+      "bytes": 3313208,
+      "sha256": "888fec46e2fe962774fe553ee744cc9c5179692dcd20b7f427efaa2fd249550c"
+    },
+    "releases/Atari7800_20211128.rbf": {
+      "mode": "100644",
+      "git_blob": "9fbef5671675c05e00e5e4419e2fd846d0c6abf0",
+      "bytes": 3601752,
+      "sha256": "3ddfa3a2bca20a22c0735b3d719800214e621df824ebbfbe9f897f9abab37d37"
+    },
+    "releases/Atari7800_20220130.rbf": {
+      "mode": "100644",
+      "git_blob": "e61fedc5d8d17e2f3654544e8d20c146ae94c48e",
+      "bytes": 3663884,
+      "sha256": "4cc6fb761514a75a26b93f40a4b9d0eab177a68bdc82268f8ee42ef422bba8ac"
+    },
+    "releases/Atari7800_20220212.rbf": {
+      "mode": "100644",
+      "git_blob": "a75a961bb1eb863c495f48b0c6ac649cebf943d9",
+      "bytes": 3650340,
+      "sha256": "0514e9487c3a7a0c280b6e82e67ca2473c4a670312d908d03467e18835083833"
+    },
+    "releases/Atari7800_LLAPI_20220129.rbf": {
+      "mode": "100644",
+      "git_blob": "2e996ea3322715fd8e00a22fc90fd41eaf6d46ce",
+      "bytes": 3622256,
+      "sha256": "687fdd8b51d3486393cbf1ff081141e2e1abea5584ccfb55742f73ce29f5b144"
+    },
+    "releases/Atari7800_LLAPI_20221005.rbf": {
+      "mode": "100644",
+      "git_blob": "06023d6d2d4147001ac635dafc757eed316396a4",
+      "bytes": 3675012,
+      "sha256": "841773e28506f60249daa4a1e05250d0cce646f4030e3fa8c2eabb16111645bc"
+    },
+    "releases/Atari7800_LLAPI_20240309.rbf": {
+      "mode": "100644",
+      "git_blob": "cbcae5481329b7fe287d9691d4c7ebd61ab96add",
+      "bytes": 3663704,
+      "sha256": "f9d2b1c9f3ecee40c0e2c0dc96c47fa7f1225dfad4cb1a0f5ffc69f4be9a206d"
+    },
+    "releases/Atari7800_LLAPI_20241015.rbf": {
+      "mode": "100644",
+      "git_blob": "21683fa7fca156cf1a79d21925150a3826729ac0",
+      "bytes": 3666084,
+      "sha256": "a962bee4c5ed18598be0c0b71a193cba235ceaa4f0486ee9f605958891080fa1"
+    },
+    "releases/Atari7800_LLAPI_20241029.rbf": {
+      "mode": "100644",
+      "git_blob": "23c00d3a85824a773f25080274374290fbd883a1",
+      "bytes": 3641536,
+      "sha256": "1783317bce6db7f37d770f518dd1f32414fa4b4cd315b1a105bae8c98015c32d"
+    },
+    "releases/Atari7800_LLAPI_20250209.rbf": {
+      "mode": "100644",
+      "git_blob": "285a2f27aac709216846f55ef300aa6121e3299b",
+      "bytes": 3683332,
+      "sha256": "19bc6bee80260296af5576405ecc8cb3948854424ffbecedf08b2879f937e516"
+    }
+  },
+  "exclusion_reason": "Only historical releases/ files omitted; all source, configuration, ROM inputs and tests retained byte-exact. Full inventory and snapshot retained separately.",
+  "full_snapshot_sha256": "d2cdcd51d24d7d1cd7d1da57821553d9a28f959da9d10b4f794656b708a0d03b",
+  "archive_root": "Atari7800-4d78ed9e2694b654391ef22dcf025c03ebeb7562"
+}

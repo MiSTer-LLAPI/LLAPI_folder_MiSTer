@@ -1,0 +1,78 @@
+----------------
+; Command Info ;
+----------------
+Report Path: Found 1 paths. Longest delay is 3.723 
+
+Tcl Command:
+    report_path -append -show_routing -file /jaguar/llapi-reports/single/cdc/corner0_token_physical_paths.rpt -from [get_registers {emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port?0?.transfer|request}] -to [get_registers {emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port?0?.transfer|request_meta}] -npaths 1
+
+Options:
+    -from [get_registers {emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port?0?.transfer|request}] 
+    -to [get_registers {emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port?0?.transfer|request_meta}] 
+    -npaths 1 
+    -show_routing 
+    -file_name "/jaguar/llapi-reports/single/cdc/corner0_token_physical_paths.rpt" 
+    -append 
+
+Delay Model:
+    Slow 1100mV 100C Model
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                                                                                                       ;
++-------+---------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+; Delay ; From Node                                                                                   ; To Node                                                                                          ;
++-------+---------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+; 3.723 ; emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port[0].transfer|request ; emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port[0].transfer|request_meta ;
++-------+---------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+
+Path #1: Delay is 3.723
+===============================================================================
++--------------------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                                 ;
++-----------+--------------------------------------------------------------------------------------------------+
+; Property  ; Value                                                                                            ;
++-----------+--------------------------------------------------------------------------------------------------+
+; From Node ; emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port[0].transfer|request      ;
+; To Node   ; emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port[0].transfer|request_meta ;
+; Delay     ; 3.723                                                                                            ;
++-----------+--------------------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------+
+; Statistics                                                                        ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Data Delay             ; 3.723 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;       ; 0     ;             ;            ;       ;       ;
+; Physical Delays        ;       ;       ;             ;            ;       ;       ;
+;  IC                    ;       ; 1     ; 0.001       ; 0          ; 0.001 ; 0.001 ;
+;  Cell                  ;       ; 2     ; 0.615       ; 17         ; 0.000 ; 0.615 ;
+;  Routing Element       ;       ; 12    ; 3.107       ; 83         ; 0.056 ; 0.480 ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                                             ;
++---------+---------+----+------+--------+-----------------------------------+--------------------------------------------------------------------------------------------------+
+; Total   ; Incr    ; RF ; Type ; Fanout ; Location                          ; Element                                                                                          ;
++---------+---------+----+------+--------+-----------------------------------+--------------------------------------------------------------------------------------------------+
+; 3.723   ; 3.723   ;    ;      ;        ;                                   ; data path                                                                                        ;
+;   0.000 ;   0.000 ;    ;      ; 1      ; FF_X75_Y20_N26                    ; emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port[0].transfer|request      ;
+;   0.000 ;   0.000 ; FF ; CELL ; 6      ; FF_X75_Y20_N26                    ; emu|llapi_bridge|port[0].transfer|request|q                                                      ;
+;   0.056 ;   0.056 ;    ; RE   ; 2      ; FF_X75_Y20_N26                    ; ARRIAV_FF                                                                                        ;
+;   0.144 ;   0.088 ;    ; RE   ; 2      ; LE_BUFFER_X75_Y20_N0_I17          ; LE_BUFFER                                                                                        ;
+;   0.350 ;   0.206 ;    ; RE   ; 1      ; C2_X74_Y21_N0_I0                  ; V_SEG2                                                                                           ;
+;   0.571 ;   0.221 ;    ; RE   ; 1      ; C2_X74_Y23_N0_I0                  ; V_SEG2                                                                                           ;
+;   0.790 ;   0.219 ;    ; RE   ; 1      ; C2_X74_Y25_N0_I0                  ; V_SEG2                                                                                           ;
+;   1.170 ;   0.380 ;    ; RE   ; 1      ; R6_X69_Y26_N0_I39                 ; H_SEG6                                                                                           ;
+;   1.530 ;   0.360 ;    ; RE   ; 1      ; R6_X63_Y26_N0_I33                 ; H_SEG6                                                                                           ;
+;   1.917 ;   0.387 ;    ; RE   ; 1      ; R6_X58_Y26_N0_I30                 ; H_SEG6                                                                                           ;
+;   2.397 ;   0.480 ;    ; RE   ; 1      ; R6_X52_Y26_N0_I33                 ; H_SEG6                                                                                           ;
+;   2.750 ;   0.353 ;    ; RE   ; 1      ; R6_X47_Y26_N0_I39                 ; H_SEG6                                                                                           ;
+;   2.980 ;   0.230 ;    ; RE   ; 1      ; LOCAL_INTERCONNECT_X50_Y26_N0_I44 ; LAB_LINE                                                                                         ;
+;   3.107 ;   0.127 ;    ; RE   ; 1      ; BLOCK_INPUT_MUX_X50_Y26_N0_I78    ; LEIM_INPUT                                                                                       ;
+;   3.108 ;   0.001 ; FF ; IC   ; 1      ; FF_X50_Y26_N59                    ; emu|llapi_bridge|port[0].transfer|request_meta|asdata                                            ;
+;   3.723 ;   0.615 ; FF ; CELL ; 1      ; FF_X50_Y26_N59                    ; emu:emu|jaguar_llapi_bridge:llapi_bridge|jaguar_llapi_snapshot_cdc:port[0].transfer|request_meta ;
++---------+---------+----+------+--------+-----------------------------------+--------------------------------------------------------------------------------------------------+
+
+

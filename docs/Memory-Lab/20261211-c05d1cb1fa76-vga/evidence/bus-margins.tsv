@@ -1,0 +1,17 @@
+index	model	degrees_C	slot	path_group	check	slack_ns	from	to
+0	slow	100	1	from_input	setup	0.244	emu:emu|ml_pads:pad_bus1|captured[8]	emu:emu|ml_pads:pad_bus1|sampled[8]
+0	slow	100	1	to_output	setup	0.610	emu:emu|ml_pads:pad_bus1|next_oe	emu:emu|ml_pads:pad_bus1|pin_oe~_Duplicate_9
+0	slow	100	1	from_input	hold	2.150	emu:emu|ml_pads:pad_bus1|captured[3]	emu:emu|ml_pads:pad_bus1|sampled[3]
+0	slow	100	1	to_output	hold	1.086	emu:emu|ml_pads:pad_bus1|next_data[12]	emu:emu|ml_pads:pad_bus1|pin_data[12]
+1	slow	-40	1	from_input	setup	0.272	emu:emu|ml_pads:pad_bus1|captured[8]	emu:emu|ml_pads:pad_bus1|sampled[8]
+1	slow	-40	1	to_output	setup	0.823	emu:emu|ml_pads:pad_bus1|next_oe	emu:emu|ml_pads:pad_bus1|pin_oe~_Duplicate_9
+1	slow	-40	1	from_input	hold	2.134	emu:emu|ml_pads:pad_bus1|captured[3]	emu:emu|ml_pads:pad_bus1|sampled[3]
+1	slow	-40	1	to_output	hold	0.948	emu:emu|ml_pads:pad_bus1|next_data[12]	emu:emu|ml_pads:pad_bus1|pin_data[12]
+2	fast	100	1	from_input	setup	3.062	emu:emu|ml_pads:pad_bus1|captured[8]	emu:emu|ml_pads:pad_bus1|sampled[8]
+2	fast	100	1	to_output	setup	2.891	emu:emu|ml_pads:pad_bus1|next_addr[6]	emu:emu|ml_pads:pad_bus1|pin_a[6]
+2	fast	100	1	from_input	hold	1.050	emu:emu|ml_pads:pad_bus1|captured[3]	emu:emu|ml_pads:pad_bus1|sampled[3]
+2	fast	100	1	to_output	hold	0.555	emu:emu|ml_pads:pad_bus1|next_data[12]	emu:emu|ml_pads:pad_bus1|pin_data[12]
+3	fast	-40	1	from_input	setup	3.245	emu:emu|ml_pads:pad_bus1|captured[8]	emu:emu|ml_pads:pad_bus1|sampled[8]
+3	fast	-40	1	to_output	setup	3.459	emu:emu|ml_pads:pad_bus1|next_oe	emu:emu|ml_pads:pad_bus1|pin_oe~_Duplicate_9
+3	fast	-40	1	from_input	hold	0.982	emu:emu|ml_pads:pad_bus1|captured[3]	emu:emu|ml_pads:pad_bus1|sampled[3]
+3	fast	-40	1	to_output	hold	0.412	emu:emu|ml_pads:pad_bus1|next_data[12]	emu:emu|ml_pads:pad_bus1|pin_data[12]

@@ -1,0 +1,27 @@
+PASS Single 36 unique routes match pinned framework and RC3 Fitter table
+PASS Dual 36 unique routes match pinned framework and RC3 Fitter table
+PASS staged pinned framework with one shared header, one MCP reader and separate RAM2 data/OE
+PASS 145 top-level signals, 109 common names, 36 shared inouts and physical SCL/SDA readback
+PASS X1 seed 10, 36 dedicated input ports, no secondary output path
+PASS 23 X1 source, ROM and assignment hashes match CI
+PASS isolated X1 menu and input-only header checks
+PASS X1 case 0, 32 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS X1 case 1, 64 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS X1 case 2, 128 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS X1 case 3, 128 MiB, 159 MHz, automatic starts=1 frequencies=9, 2 clean reduced sweeps
+PASS X1 case 4, 128 MiB, 150 MHz, automatic starts=1 frequencies=3, 2 clean reduced sweeps
+PASS X1 case 5, 128 MiB, 167 MHz, automatic starts=0 frequencies=1, 2 clean reduced sweeps
+PASS X1 case 6 blocked explicit Start, F12 warnings=010
+PASS X1 case 7 blocked explicit Start, F12 warnings=001
+PASS X1 case 8 blocked explicit Start, F12 warnings=000
+PASS X1 case 9, 128 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS X1 case 10, 128 MiB, 150 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS X1 case 11 blocked explicit Start, F12 warnings=010
+PASS X1 case 12 blocked explicit Start, F12 warnings=100
+PASS keyless switch and Stop across pending request, reset restore and truncated Test
+PASS keyless case 0 run 1, 128 MiB / first 32 MiB, 96 MHz PLL=1921 period_ps=10416 writes=151 reads=205 mask=0, 36 high-Z
+PASS keyless case 0 run 2, 128 MiB / first 32 MiB, 48 MHz PLL=960 period_ps=20834 writes=151 reads=204 mask=0, 36 high-Z
+PASS keyless 96 to 48 to MemTest Auto 167 MHz, primary write without Start
+PASS keyless case 0 same menu and view stable, Stop retained across reset
+PASS keyless case 1 run 1, 128 MiB / first 32 MiB, 48 MHz PLL=960 period_ps=20834 writes=151 reads=204 mask=0, 36 high-Z
+PASS keyless case 1 same menu and view stable, Stop retained across reset

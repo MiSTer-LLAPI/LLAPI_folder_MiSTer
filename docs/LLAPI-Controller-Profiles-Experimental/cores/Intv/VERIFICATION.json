@@ -1,0 +1,96 @@
+{
+  "verified_at": "2026-12-03T20:33:24.729286+00:00",
+  "revision": "Intv_LLAPI",
+  "source_commit": "6c973094f73e5472239ed70ef658b050a56aab91",
+  "source_tree": "0363025a92983070961bc2d9bccc377e1ede9a48",
+  "run_id": 47193160122,
+  "artifact_id": 15770997524,
+  "artifact_sha256": "1c50896ded75017e4e3071c02aefec40a1af5443ad8b574d0416e7737a80ace5",
+  "source_hashes_verified": 119,
+  "report_hashes_verified": 54,
+  "original_report_hashes_verified": 11,
+  "compiled_settings_verified": 32,
+  "compiler_metadata_changes": {
+    "Intv_LLAPI.qsf": {
+      "before": [],
+      "after": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"20.1.1 Lite Edition\""
+      ],
+      "only_change": "LAST_QUARTUS_VERSION metadata, materialized inherited sys_top, and line-ending serialization"
+    }
+  },
+  "original_outcomes": {
+    "compile_returncode": 0,
+    "compile_success": true,
+    "rbf_generated": true,
+    "five_category_timing_passed": true,
+    "physical_cdc_passed": false,
+    "nominal_candidate_accepted": false,
+    "stable_accepted": false,
+    "hardware_validation": "pending",
+    "runtime_clock_modes_sta": "pending",
+    "error": null
+  },
+  "experimental_binary_verified": true,
+  "build_receipt": "/workspace/scratch/a7b2f860c4e3/publication_resumed/native_artifacts/Intv/47193160122/build/BUILD.json",
+  "original_build_archive": "/workspace/scratch/a7b2f860c4e3/publication_resumed/native_artifacts/Intv/47193160122/build.zip",
+  "timing_worst_slack_ns": {
+    "hold": 0.246,
+    "minimum pulse width": 1.122,
+    "recovery": 3.99,
+    "removal": 0.91,
+    "setup": 0.58
+  },
+  "timing_original": {
+    "accepted": true,
+    "report": "/core/llapi-reports/build/original-reports/output_files/Intv_LLAPI.sta.rpt",
+    "required_categories": [
+      "hold",
+      "minimum pulse width",
+      "recovery",
+      "removal",
+      "setup"
+    ],
+    "report_sha256": "31b5ef6c82f3283d4c8df79bc3bc29ccf386659ffabe9a5f7d12bbe77398589b",
+    "all_reported_rows": [
+      [
+        "setup",
+        0.58
+      ],
+      [
+        "hold",
+        0.246
+      ],
+      [
+        "recovery",
+        3.99
+      ],
+      [
+        "removal",
+        0.91
+      ],
+      [
+        "minimum pulse width",
+        1.122
+      ]
+    ],
+    "worst_slack_ns": {
+      "hold": 0.246,
+      "minimum pulse width": 1.122,
+      "recovery": 3.99,
+      "removal": 0.91,
+      "setup": 0.58
+    }
+  },
+  "rbf": {
+    "path": "/workspace/scratch/a7b2f860c4e3/publication_resumed/native_artifacts/Intv/47193160122/build/experimental/Intv_LLAPI.rbf",
+    "bytes": 3278968,
+    "sha256": "e13dc616d36fb9469843b6eab5a3940df440318702b600bc4b5a6b07915fbc9a"
+  },
+  "limitations": [
+    "Full-core timing and physical CDC are checked only at the fitted nominal clocks.",
+    "Intellivision runtime PAL 48 MHz requires separate full-core timing coverage.",
+    "Native full-core STA keeps its original corner settings; CDC checks every available corner.",
+    "Synthetic controller/axis fixtures are not physical adapter captures."
+  ]
+}
