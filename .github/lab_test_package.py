@@ -71,6 +71,52 @@ def verify_x1(meta,files,q,evidence,qsf):
             re.findall(r'^PASS X1 case (\d+)',sim,re.M)==[str(i) for i in range(13)] and
             'PASS keyless 96 to 48 to MemTest Auto 167 MHz, primary write without Start' in sim,'X1 startup and bank simulations')
 
+# Experimental XSD and XDS are fixed pinouts. Admit the two audited images together.
+# (source, variant) -> (version, attempt, artifact ID, CI digest, distribution digest)
+PAIR={
+    ('9ac37f767a59a3f94dfc4d757da7e72f6c99550b','vga'): (
+        '1.0 XSD',1,16694713804,
+        'dbe54c94c679d9fdbb01af1a3be6d50a39bd0d6922a114a07173a592543ff411',
+        'f1295dd7f1f2ed9126ab2e24e63e8eab52c46082dedacb0a7aefbed785b90a92'),
+    ('9ac37f767a59a3f94dfc4d757da7e72f6c99550b','dual'): (
+        '1.0 XDS',1,16694663266,
+        '05dc06bd6189b470723c680599b4ec1cc2ce26fde87499ef3d24080c181c3a36',
+        'ec6adf851dc760d8d6d14fa20d1ee41386985123c4bd08519affa67d60509725'),
+}
+
+def verify_pair(meta,files,q,evidence):
+    source,variant=q['source'],q['variant']
+    version,attempt,artifact,digest,archive=PAIR[(source,variant)]
+    require(q['version']==version and meta['sha256']==archive,'fixed pinout distribution identity')
+    require(q['artifact_id']==artifact and q['artifact_sha256']==digest,'fixed pinout CI artifact')
+    require(files[evidence+'ci-artifact.sha256'].decode().split()[0]==digest,'fixed pinout artifact digest')
+    label='XSD' if variant=='vga' else 'XDS'
+    packing=69 if variant=='vga' else 136
+    audit=files[evidence+'offline-audit.txt'].decode().splitlines()
+    require(f'PASS {label} {source} run {q["run"]} attempt {attempt} seed {q["seed"]}' in audit and
+            'SHA256 '+sha(files[meta['core']])+' Memory_Lab.rbf' in audit and
+            'PASS 672 package positions and 145 user I/O directions and electrical settings' in audit and
+            f'PASS {variant}: 145/145 physical pin locations; {packing}/{packing} I/O registers' in audit and
+            f'PASS {q["rows"]} timing rows cross-checked against the full report' in audit,'fixed pinout fit audit')
+    staged=files[evidence+'staged.sha256'].decode().splitlines()
+    require(f'PASS {len(staged)} staged hashes and project settings' in audit,'project hashes')
+    sim=files[evidence+'simulation-pair.log'].decode().splitlines()
+    require(sim and all(line.startswith('PASS '+label+' ') for line in sim) and
+            any('keyless' in line for line in sim),'fixed pinout simulation')
+    if variant=='dual':
+        require('PASS XDS 20 tri-state outputs, 16 registered DQ enables with weak pull-ups' in audit and
+                all(any(line.startswith(f'PASS XDS Dual case {i} ') for line in sim) for i in range(16)),'Dual consent checks')
+    else:
+        require(all(any(line.startswith(f'PASS XSD VGA case {i},') for line in sim) for i in (0,1)),'VGA scan checks')
+    src=[raw for name,raw in files.items() if name.endswith('/source/Memory-Lab-1.0-XSD-XDS-Source.zip')]
+    require(len(src)==1,'fixed pinout source archive')
+    with zipfile.ZipFile(io.BytesIO(src[0])) as z:
+        require(z.comment.decode()==source and z.testzip() is None,'fixed pinout source revision')
+    tests=[raw for name,raw in files.items() if name.endswith('/source/Memory-Lab-1.0-XSD-XDS-Tests.zip')]
+    require(len(tests)==1,'fixed pinout tests archive')
+    with zipfile.ZipFile(io.BytesIO(tests[0])) as z:
+        require(z.comment.decode()==q['validation_source'] and z.testzip() is None,'fixed pinout tests revision')
+
 def install(root):
     here=Path(__file__).resolve().parent
     records=json.loads((here/'lab_test_packages.json').read_text())
@@ -86,6 +132,8 @@ def install(root):
         ('Memory','f24bd9e09db7bf688f5ee7a200731d6e4e352edf','vga'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.9_RC3_Single_RAM_20261212.rbf',
         ('Memory','f24bd9e09db7bf688f5ee7a200731d6e4e352edf','dual'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.9_RC3_Dual_RAM_20261212.rbf',
         ('Memory','709dc2a1817db051ec770d5e8191e473e97a29b7','x1-hdmi-primary'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v1.0_X1_HDMI_RAM1_EXP_20261213.rbf',
+        ('Memory','9ac37f767a59a3f94dfc4d757da7e72f6c99550b','vga'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v1.0_XSD_Single_RAM_20261213.rbf',
+        ('Memory','9ac37f767a59a3f94dfc4d757da7e72f6c99550b','dual'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v1.0_XDS_Dual_RAM_20261213.rbf',
     }
     require(len(records)==len(approved),'package count')
     payload={};identities=set()
@@ -105,18 +153,24 @@ def install(root):
                 ('f24bd9e09db7bf688f5ee7a200731d6e4e352edf','vga'): (49011306638,9,2755160,'4cb524c7b33810a2575684b892252383212e6837cbb26da75579de8872a24438','sys_analog.tcl','sys_dual_sdram.tcl'),
                 ('f24bd9e09db7bf688f5ee7a200731d6e4e352edf','dual'): (49011310343,8,2869736,'867ea13c40f3d87edb8bfdb3e81704a7535f6514da7810b21bfe43d8ee12f04e','sys_dual_sdram.tcl','sys_analog.tcl'),
                 ('709dc2a1817db051ec770d5e8191e473e97a29b7','x1-hdmi-primary'): (49117674981,10,2839248,'63b66d0d68605b1d524c5681f4a003b278f5bb24390afc3f93aa1b47bef99f19','x1.tcl','sys_dual_sdram.tcl'),
+                ('9ac37f767a59a3f94dfc4d757da7e72f6c99550b','vga'): (49157810143,9,2877828,'5dc1ed6d9e8a402df275dc0f0bc756c496440d41f238269447f2e0be4e967949','sys_analog.tcl','sys_dual_sdram.tcl'),
+                ('9ac37f767a59a3f94dfc4d757da7e72f6c99550b','dual'): (49157810143,8,3014744,'07cdfb36e33d2835e9b5189d034817d4e92e51303de26a3d88351363287aba52','sys_dual_sdram.tcl','sys_analog.tcl'),
             }
             run,seed,size,digest,pins,other=expected[(identity[1],variant)]
-            require(q['run']==run and q['seed']==seed and q['attempt']==1,'variant CI identity')
+            pair=PAIR.get((identity[1],variant))
+            attempt=pair[1] if pair else 1
+            require(q['run']==run and q['seed']==seed and q['attempt']==attempt,'variant CI identity')
             require(len(files[meta['core']])==size and sha(files[meta['core']])==digest,'variant RBF identity')
             evidence=str(PurePosixPath(meta['qual']).parent)+'/'
-            require(files[evidence+'identity.txt'].decode().strip()==f'{q["source"]} {run} 1 {seed}','CI receipt')
+            require(files[evidence+'identity.txt'].decode().strip()==f'{q["source"]} {run} {attempt} {seed}','CI receipt')
             require(files[evidence+'variant.txt'].decode().strip()==variant,'variant receipt')
             qsf=files[evidence+'Memory_Lab.qsf'].decode()
             require('source sys/'+pins in qsf and 'source sys/'+other not in qsf,'physical pin template')
             require(('pad_bus2' in qsf)==(variant=='dual'),'secondary pin placement')
             require(re.search(r'^set_global_assignment -name SEED '+str(seed)+r'\s*$',qsf,re.M),'QSF seed')
-            if variant=='x1-hdmi-primary':
+            if pair:
+                verify_pair(meta,files,q,evidence)
+            elif variant=='x1-hdmi-primary':
                 verify_x1(meta,files,q,evidence,qsf)
             else:
                 require('PASS VGA 15/31 kHz raster pixel equivalence' in files[evidence+'simulation-vga08.log'].decode(),'VGA regression')
@@ -150,23 +204,20 @@ def install(root):
         require(not (set(payload)&set(files)),'package collision')
         payload.update(files)
     require(identities==set(approved),'missing approved Lab')
-    # X1 reuses the unmodified framework already distributed with RC3.
+    # X1, XSD and XDS start from the same upstream archive as RC3.
     framework='docs/Memory-Lab/20261212-f24bd9e09db7-vga/source/MemTest-86f89561.tar.gz'
-    require(sha(payload[framework])=='fbddbab09afb3abc81683f5182a7ee3a129c90cb62dd70403ad5605958d7e2e0','X1 pinned framework')
-    # Keep the original ZIPs, identities and qualifications immutable. Only the
-    # public RBF destinations change, at the maintainer's request (2026-12-12).
-    # The suffix records the actual build date, not the catalogue edit date.
+    require(sha(payload[framework])=='fbddbab09afb3abc81683f5182a7ee3a129c90cb62dd70403ad5605958d7e2e0','Memory Lab pinned framework')
+    # The oldest archived image predates the per-variant RBF check.
     legacy='_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.7_RC1_20261211.rbf'
     require(len(payload[legacy])==2857632 and sha(payload[legacy])=='fc8f70dc3604dd0286f177d9072557c8c526f10fa45b61c0db984a9d06b90627','retired 0.7 identity')
-    aliases={
-        '_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.8_RC1_VGA_20261211.rbf':'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_Single_RAM_20261211.rbf',
-        '_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.8_RC1_Dual_20261211.rbf':'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_Dual_RAM_20261211.rbf',
-    }
-    require(len(set(aliases.values()))==len(aliases) and not (set(aliases.values()) & set(payload)), 'public Lab destination collision')
-    del payload[legacy] # Retire the launcher only; historical archive/evidence remain.
-    for original,public in aliases.items():
-        payload[public]=payload.pop(original)
-    allowed={root/aliases.get(p,p) for p in approved.values() if p!=legacy}
+    # Keep the existing source, evidence and ZIPs. Start from the approved
+    # package paths before any historical aliases and omit retired launchers.
+    active={approved[('Memory',source,variant)] for source,variant in PAIR}
+    retired={path for (lab,_,_),path in approved.items() if lab=='Memory'}-active
+    require(len(active)==2 and len(retired)==8,'Memory Lab launcher inventory')
+    for path in retired:
+        del payload[path]
+    allowed={root/p for p in set(approved.values())-retired}
     utilities=root/'_Enhanced SNAC+LLAPI/_Utilities'
     for p in utilities.iterdir() if utilities.exists() else ():
         if p.suffix.lower()=='.rbf' and p.name.lower().startswith(('display_lab_','memory_lab_')):
