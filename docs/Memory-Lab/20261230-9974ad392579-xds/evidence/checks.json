@@ -1,0 +1,14 @@
+{
+  "DDIO_ns": {
+    "hhold": 0.773,
+    "hsetup": 0.439,
+    "lhold": 0.903,
+    "lsetup": 2.332
+  },
+  "arcs": 512,
+  "pins": 75,
+  "sha256": "40efabffbbe329989f0562d9ef40e06b4aa86a656f9ee09bb7711fdefd918e9b",
+  "source": "9974ad3925794fbd73a185759233b4e8423400043760acd6fc267c84b357072a",
+  "variant": "XDS",
+  "version": "1.2 RC2"
+}

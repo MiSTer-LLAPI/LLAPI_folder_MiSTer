@@ -1,0 +1,20 @@
+{
+  "id": 15901232780,
+  "node_id": "MDg6QXJ0aWZhY3QxNTkwMTIzMjc4MA==",
+  "name": "Astrocade-Upstream-LLAPI12-original-reports-and-experimental-rbf",
+  "size_in_bytes": 1383939,
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/actions/artifacts/15901232780",
+  "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/actions/artifacts/15901232780/zip",
+  "expired": false,
+  "digest": "sha256:6fcb8db82198b2bf568c300493a989704409f62efd9817cee55b43bcd4f9fba6",
+  "created_at": "2026-12-04T23:34:53Z",
+  "updated_at": "2026-12-04T23:34:53Z",
+  "expires_at": "2027-03-04T23:22:25Z",
+  "workflow_run": {
+    "id": 47446201549,
+    "repository_id": 1484080560,
+    "head_repository_id": 1484080560,
+    "head_branch": "feature/llapi12-default-on",
+    "head_sha": "8eb049ed4a7aebf7331dc04c85e9e5c8906ca1d0"
+  }
+}

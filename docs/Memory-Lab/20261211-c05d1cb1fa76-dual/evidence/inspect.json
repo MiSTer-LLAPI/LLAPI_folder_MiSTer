@@ -1,0 +1,76 @@
+{
+  "errors": [],
+  "warnings": [
+    "Review unconstrained paths and external I/O delays for both SDRAM buses. An STA pass does not validate board timing.",
+    "The compiled PLL model does not qualify all runtime reconfigurations. Test clocks, phase and memory modules on hardware."
+  ],
+  "sha256": {
+    "Memory_Lab.sta.rpt": "e2822f9ed9b8f74f727fa7a5b170308a595387dcb9e21c4573c7426397cc0e4b",
+    "Memory_Lab.sta.summary": "de80fabbbf7077db94bfd6a2dc9a5c703581201bf89ccc88af02bf69608c5bc2",
+    "Memory_Lab.fit.rpt": "81a62d6a0f08f2dac0b9bdc220565f3bc9ad0d41d2e4e8608d6d9d7ee91ee131",
+    "Memory_Lab.fit.summary": "bae37035d704842cdbcdaf8603789ff6c9556f272dd973bf323bed86177d9249",
+    "Memory_Lab.rbf": "4db6c8d17be8777a90946c3cfac907fc0dfa243a204f1fdedf886ead4b8f807e",
+    "compile.log": "5ab198cf5a381796180047284b8723052f16581dcecfed5c1a9468078f51c70f",
+    "sta.log": "47d9acfc325156b1cc952859e5c6d7170aa59d8a45ab81abdcce51ddd5687484"
+  },
+  "rbf_bytes": 2851116,
+  "compression_ratio": "2",
+  "fitter_seeds": [
+    "8"
+  ],
+  "summary_rows": 164,
+  "raw_rows": 164,
+  "timing_ns": {
+    "Setup": {
+      "worst_slack": "0.279",
+      "worst_model": "Slow 1100mV 100C",
+      "clock": "emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk",
+      "rows": 32,
+      "failed": 0,
+      "worst_tns": "0.000"
+    },
+    "Hold": {
+      "worst_slack": "0.075",
+      "worst_model": "Slow 1100mV -40C",
+      "clock": "pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk",
+      "rows": 32,
+      "failed": 0,
+      "worst_tns": "0.000"
+    },
+    "Recovery": {
+      "worst_slack": "0.516",
+      "worst_model": "Slow 1100mV 100C",
+      "clock": "emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk",
+      "rows": 24,
+      "failed": 0,
+      "worst_tns": "0.000"
+    },
+    "Removal": {
+      "worst_slack": "0.321",
+      "worst_model": "Fast 1100mV -40C",
+      "clock": "emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk",
+      "rows": 24,
+      "failed": 0,
+      "worst_tns": "0.000"
+    },
+    "Minimum Pulse Width": {
+      "worst_slack": "0.748",
+      "worst_model": "Slow 1100mV 100C",
+      "clock": "emu|clock_unit|pll|pll_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]",
+      "rows": 52,
+      "failed": 0,
+      "worst_tns": "0.000"
+    }
+  },
+  "constraint_notices": [
+    "46. Unconstrained Paths Summary",
+    "48. Unconstrained Input Ports",
+    "49. Unconstrained Output Ports",
+    "50. Unconstrained Input Ports",
+    "51. Unconstrained Output Ports",
+    "; Unconstrained Paths Summary ;",
+    "; Unconstrained Clocks ; 0 ; 0 ;",
+    "; Unconstrained Input Ports ; 35 ; 35 ;"
+  ],
+  "status": "PASS"
+}

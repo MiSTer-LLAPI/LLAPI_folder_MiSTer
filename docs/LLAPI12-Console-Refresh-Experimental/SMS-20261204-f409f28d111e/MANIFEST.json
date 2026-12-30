@@ -1,0 +1,179 @@
+{
+  "cores": {
+    "SMS": {
+      "artifact_ids": {
+        "build": 15891178175,
+        "functional": 15891030716
+      },
+      "build_json_sha256": "27193be587c7ad61ce465b98c602ba5f44b54fc5e7b2694cb48a70c051b72990",
+      "disposition": "timing_passed_hardware_pending",
+      "excluded_source_paths": [
+        "releases/SMS_20200309.rbf",
+        "releases/SMS_20200511.rbf",
+        "releases/SMS_20200602.rbf",
+        "releases/SMS_20200819.rbf",
+        "releases/SMS_20210106.rbf",
+        "releases/SMS_20210210.rbf",
+        "releases/SMS_20210211.rbf",
+        "releases/SMS_20210222.rbf",
+        "releases/SMS_20210225.rbf",
+        "releases/SMS_20210910.rbf",
+        "releases/SMS_20210926.rbf",
+        "releases/SMS_20210930.rbf",
+        "releases/SMS_20220214.rbf",
+        "releases/SMS_20220326.rbf",
+        "releases/SMS_20220620.rbf",
+        "releases/SMS_20221014.rbf",
+        "releases/SMS_20230225.rbf",
+        "releases/SMS_20231204.rbf",
+        "releases/SMS_20240418.rbf",
+        "releases/SMS_20260603.rbf",
+        "releases/SMS_20260823.rbf",
+        "releases/SMS_LLAPI_20191002.rbf",
+        "releases/SMS_LLAPI_20191113.rbf",
+        "releases/SMS_LLAPI_20200308.rbf",
+        "releases/SMS_LLAPI_20200511.rbf",
+        "releases/SMS_LLAPI_20200602.rbf",
+        "releases/SMS_LLAPI_20200820.rbf",
+        "releases/SMS_LLAPI_20200828.rbf",
+        "releases/SMS_LLAPI_20210115.rbf",
+        "releases/SMS_LLAPI_20210222.rbf",
+        "releases/SMS_LLAPI_20210301.rbf",
+        "releases/SMS_LLAPI_20210926.rbf",
+        "releases/SMS_LLAPI_20211010.rbf",
+        "releases/SMS_LLAPI_20220206.rbf",
+        "releases/SMS_LLAPI_20220402.rbf",
+        "releases/SMS_LLAPI_20220620.rbf",
+        "releases/SMS_LLAPI_20220925.rbf",
+        "releases/SMS_LLAPI_20221015.rbf",
+        "releases/SMS_LLAPI_20221105.rbf",
+        "releases/SMS_LLAPI_20240226.rbf",
+        "releases/SMS_LLAPI_20240312.rbf",
+        "releases/SMS_LLAPI_20240531.rbf",
+        "releases/SMS_LLAPI_20250215.rbf"
+      ],
+      "files": {
+        "build_api": "cores/SMS/build-api.json",
+        "build_archive": "cores/SMS/build.zip",
+        "functional_api": "cores/SMS/functional-api.json",
+        "functional_archive": "cores/SMS/functional.zip",
+        "jobs_api": "cores/SMS/jobs-api.json",
+        "run_api": "cores/SMS/run-api.json",
+        "source_archive": "cores/SMS/source.tar.gz",
+        "source_commit_api": "cores/SMS/source-commit-api.json",
+        "source_inventory": "cores/SMS/SOURCE-INVENTORY.json",
+        "source_tree_api": "cores/SMS/source-tree-api.json"
+      },
+      "legacy_llapi_commit": "de92ad2b4a40391d41eacb5e0ce681fa9ef27e47",
+      "original_outcomes": {
+        "build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "candidate_accepted": false,
+        "changed_tracked_sources": [],
+        "compile_and_timing_passed": true,
+        "compile_returncode": 0,
+        "compile_success": true,
+        "compiler_version": {
+          "accepted": true,
+          "expected": "17.0.2 Build 602 Lite Edition",
+          "observed_version_lines": [
+            "17.0.2 Build 602 07/19/2017 SJ Lite Edition"
+          ]
+        },
+        "compiler_version_passed": true,
+        "constraints_passed": true,
+        "driver_verified": true,
+        "errors": [],
+        "expected_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "five_category_timing_passed": true,
+        "generated_inputs_sha256": {
+          "build_id.v": "5a25b89f5fbacfe854742bf1f68ab32527e2bbfe1d4a3ce735599480405b4355"
+        },
+        "hardware_validation": "pending",
+        "image_pull_returncode": 0,
+        "latest_upstream_passed": true,
+        "multicorner_sta_returncode": 0,
+        "multicorner_sta_success": true,
+        "multicorner_timing_passed": true,
+        "physical_cdc_passed": false,
+        "physical_cdc_status": "pending_full_path_all_corner_analysis",
+        "publication": "not_performed",
+        "rbf_generated": true,
+        "reported_build_image": "raetro/quartus@sha256:55442b161163dc7723e3d4917ce046fcb682478365fe9320756c9a4ae7d7d4ce",
+        "runtime_clock_modes_sta": "pending",
+        "stable_accepted": false,
+        "synthesis_driver_verified": true,
+        "upstream_sdc_preserved": true,
+        "version_returncode": 0
+      },
+      "rbf": {
+        "bytes": 4184168,
+        "member": "experimental/SMS.rbf",
+        "menu_name": "SMS_LLAPI12_Experimental_20261204.rbf",
+        "sha256": "52ad733cae3685a7a4edd116a88a2871d41e1d7c86d41aa856abea1c422e87f3"
+      },
+      "repository": "MiSTer-LLAPI/SMS_MiSTer",
+      "revision": "SMS",
+      "run_attempt": "1",
+      "run_id": "47425547408",
+      "source_commit": "b61fec67b3fb359f96d1980230220e3f63658da4",
+      "source_tree": "56aab2fbc6fc801b36803d9d7f2cbd9ddc148331",
+      "upstream_commit": "bb77fbd8deca57e384d276e0ddb0454ee0242d32",
+      "upstream_repository": "MiSTer-devel/SMS_MiSTer",
+      "validator": "sms-build-v1",
+      "variant": "normal"
+    }
+  },
+  "date": "20261204",
+  "destination": "_SNAC+LLAPI Enhanced/_Experimental",
+  "driver_version": "1.2",
+  "files": {
+    "README.pt.md": {
+      "bytes": 844,
+      "sha256": "3c48038506da34f0839a9c7c7493c6e957724085624b447178db2d6a615589df"
+    },
+    "cores/SMS/SOURCE-INVENTORY.json": {
+      "bytes": 56103,
+      "sha256": "19e79832bce6229f4dcbcef491df63208fd2f0a26bcf2c318d475462cae89b32"
+    },
+    "cores/SMS/build-api.json": {
+      "bytes": 2248,
+      "sha256": "f0db99fe30b9e66f6cf257cb2a5a9dd1a8f17d2a366220ac70b12825e41102da"
+    },
+    "cores/SMS/build.zip": {
+      "bytes": 2344280,
+      "sha256": "8985e824fd94ef7a69328f6de348a2ac084669207775b79e5d940ee6337e22d5"
+    },
+    "cores/SMS/functional-api.json": {
+      "bytes": 2248,
+      "sha256": "f0db99fe30b9e66f6cf257cb2a5a9dd1a8f17d2a366220ac70b12825e41102da"
+    },
+    "cores/SMS/functional.zip": {
+      "bytes": 125194,
+      "sha256": "62f77759046e171639fd149998e4966df179b6239a047e5b8fe320048b442c9e"
+    },
+    "cores/SMS/jobs-api.json": {
+      "bytes": 4980,
+      "sha256": "e43cbe4d6aee1de2fc368bf2e6321c07bd93f781ff26cbc35962a3ac94e507fb"
+    },
+    "cores/SMS/run-api.json": {
+      "bytes": 13308,
+      "sha256": "4e088be0da731d8fd13321ecc34f181cc13515e26167b52d9bdc430363267f2d"
+    },
+    "cores/SMS/source-commit-api.json": {
+      "bytes": 2743,
+      "sha256": "20adeb2fe04e270b321cd66a9774a6d7e14ec797571fe79ba619c443a3b9b090"
+    },
+    "cores/SMS/source-tree-api.json": {
+      "bytes": 60868,
+      "sha256": "ef2b7215ec745e9d77232f57fda3a7c433da89dad23e90762d4ec8f857176fd7"
+    },
+    "cores/SMS/source.tar.gz": {
+      "bytes": 397873,
+      "sha256": "522b09a746ae9ffb506123c7bf9d1e0ff66f311602dd80f07daa88aadf667f58"
+    }
+  },
+  "hardware_validation": "pending",
+  "package": "LLAPI12-Console-Refresh-Experimental",
+  "schema_version": 1,
+  "stable_accepted": false
+}

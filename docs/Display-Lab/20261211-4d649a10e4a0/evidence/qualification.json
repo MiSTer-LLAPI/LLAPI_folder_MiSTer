@@ -1,0 +1,67 @@
+{
+  "artifact": 16444712996,
+  "artifact_sha256": "0d50aedbb8966e2b925909eca36ef13efe2793208ceae720ac94eddd2de32921",
+  "files": {
+    "_Enhanced SNAC+LLAPI/_Utilities/Display_Lab_20261211.rbf": {
+      "bytes": 2679360,
+      "sha256": "582ee0ea0879a51c5c46d359af0ac48b45c142f135f76bafa15baf6b704673e6"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/FONT_LICENSE": {
+      "bytes": 1089,
+      "sha256": "a1a182773c23bf77acb9b241523e8ac77a3f882aebc01410e0aeb0673aa858a8"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/MISTER_LICENSE": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/README.md": {
+      "bytes": 223,
+      "sha256": "cfadabda5920ec42890769b493213bca7a7d75bccebfc6a458c28013139ea3df"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/evidence/DisplayLab.fit.summary": {
+      "bytes": 680,
+      "sha256": "0a67808a7dcd4a059792cd5060c7e7a1416fd734d3706c3d36f18a6feb3c65be"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/evidence/DisplayLab.sta.rpt": {
+      "bytes": 831206,
+      "sha256": "fce8e78c78764bc6bb5bdd221575f24fdb864273040edf99099ed328a9e4458d"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/evidence/DisplayLab.sta.summary": {
+      "bytes": 16372,
+      "sha256": "679471366b2b9a101eae8bc70a44a66965384cac7bc216c246219325b50e0d79"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/evidence/simulation.log": {
+      "bytes": 420,
+      "sha256": "bc2f6fce0347a0756fba24dacc215977771fd6bb94972bb0595593f178c66ddd"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/evidence/timing-gate.txt": {
+      "bytes": 280,
+      "sha256": "bbea49f5b689bb7511a111e99de65cfff37dd5fca1535b7fe3e4cd8d9102a9a6"
+    },
+    "docs/Display-Lab/20261211-4d649a10e4a0/source/DisplayLab-sources.tar.gz": {
+      "bytes": 207336,
+      "sha256": "98da74da46590b61321dd077ee475756513bc67b139a2fef765297799ca6e875"
+    }
+  },
+  "hardware_verified": false,
+  "lab": "Display",
+  "rows": 132,
+  "run": 48622804755,
+  "simulation_passed": true,
+  "source": "4d649a10e4a0a3a6c23e72161a8e6cd6a05c8737",
+  "template": "d6324f239f43d3b357ddcd82326e10533e32af6e",
+  "timing_passed": true,
+  "tns_zero": true,
+  "version": "0.2",
+  "worst_slack_ns": {
+    "Hold": 0.078,
+    "Minimum Pulse Width": 1.122,
+    "Recovery": 3.79,
+    "Removal": 0.315,
+    "Setup": 0.028
+  }
+}

@@ -1,0 +1,19 @@
+PASS 27 staged hashes and project settings
+PASS 164 timing rows cross-checked against the full report
+PASS 22 synthesis inputs and variant-specific fitted logic
+PASS 672 package positions and 145 user I/O directions and electrical settings
+PASS XDS 20 tri-state outputs, 16 registered DQ enables with weak pull-ups
+Setup: worst slack 0.233 ns; 0 failing rows / 32
+Hold: worst slack 0.088 ns; 0 failing rows / 32
+Recovery: worst slack 0.575 ns; 0 failing rows / 24
+Removal: worst slack 0.354 ns; 0 failing rows / 24
+Minimum Pulse Width: worst slack 0.748 ns; 0 failing rows / 52
+PASS timing gate
+PASS dual: 145/145 physical pin locations; 136/136 I/O registers
+  SDRAM 1 hold: 0.239 ns (internal paths)
+  SDRAM 1 setup: 0.279 ns (internal paths)
+  SDRAM 2 hold: 0.168 ns (internal paths)
+  SDRAM 2 setup: 0.313 ns (internal paths)
+PASS offline artifact audit; physical qualification remains pending
+PASS XDS 9ac37f767a59a3f94dfc4d757da7e72f6c99550b run 49157810143 attempt 1 seed 8
+SHA256 07cdfb36e33d2835e9b5189d034817d4e92e51303de26a3d88351363287aba52 Memory_Lab.rbf

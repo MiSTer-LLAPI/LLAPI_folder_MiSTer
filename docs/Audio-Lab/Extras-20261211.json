@@ -1,0 +1,126 @@
+{
+  "channel": "experimental",
+  "files": {
+    "Scripts/MT32_ARM_Test.sh": {
+      "bytes": 2504,
+      "sha256": "7de2d8adef69155304e11bf691d956e5e3cf71ac0a42ed61ee8080185a71e638"
+    },
+    "docs/Audio-Lab/0.3.0-RELEASE.txt": {
+      "bytes": 525,
+      "sha256": "7e8641a7daff2757121344da2e199e5679e97ab9153b2d74054387a3dd581788"
+    },
+    "docs/Audio-Lab/GeneralUser-GS-LICENSE.txt": {
+      "bytes": 2317,
+      "sha256": "7b32efefdf95ce38a043799f0659853ddc00fbaa14d8c50f0aca16b9b8b405be"
+    },
+    "docs/Audio-Lab/GeneralUser-GS-README.txt": {
+      "bytes": 341,
+      "sha256": "217b7a9a477d28cf74cd139a957f15be7dfd0cb75a88c5479d450350d34f29da"
+    },
+    "docs/Audio-Lab/SID-TESTS-README.txt": {
+      "bytes": 404,
+      "sha256": "d315b235c03e3f8ad803daecce4008fe26e17c2cd09f7f5e754b8c50f0ac1701"
+    },
+    "docs/MT32-ARM-Test/LEIA-ME.md": {
+      "bytes": 5522,
+      "sha256": "145a2ab1333be0322875b50047fd8eb8b1e41072f3e2830590a2f48cb6463ed2"
+    },
+    "docs/MT32-ARM-Test/Munt-AUTHORS.txt": {
+      "bytes": 3760,
+      "sha256": "28be72f7ebc5ee6cd98896e8a37855b50248d9b5167269b047d71d0fd03cdc9a"
+    },
+    "docs/MT32-ARM-Test/Munt-COPYING.LESSER.txt": {
+      "bytes": 26434,
+      "sha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89"
+    },
+    "docs/MT32-ARM-Test/Munt-COPYING.txt": {
+      "bytes": 17987,
+      "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6"
+    },
+    "docs/MT32-ARM-Test/SHA256SUMS.txt": {
+      "bytes": 1523,
+      "sha256": "6dc4698a9d50e373bb257b0f29ac43a7cba79b569c227c251a7d01b70371e8c3"
+    },
+    "docs/MT32-ARM-Test/source/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "docs/MT32-ARM-Test/source/munt-2.8.4.tar.gz": {
+      "bytes": 638306,
+      "sha256": "f5bc415d6d34bee640fda61f563745e867b227ff91984eda30d1426d60926b21"
+    },
+    "docs/MT32-ARM-Test/source/native/player/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "docs/MT32-ARM-Test/source/native/player/src/midifile.c": {
+      "bytes": 17218,
+      "sha256": "bc657b507f39035415ce951d4bb0f9cc127742b5aaf777e2575d077f2eb07141"
+    },
+    "docs/MT32-ARM-Test/source/native/player/src/midifile.h": {
+      "bytes": 1530,
+      "sha256": "36d78aae91eb045942c843f78db3b10b175162a7ec7df06e4d51911c0cd5d3d4"
+    },
+    "docs/MT32-ARM-Test/source/tools/MT32_ARM_Test.sh": {
+      "bytes": 2504,
+      "sha256": "7de2d8adef69155304e11bf691d956e5e3cf71ac0a42ed61ee8080185a71e638"
+    },
+    "docs/MT32-ARM-Test/source/tools/build_mt32_probe.sh": {
+      "bytes": 1498,
+      "sha256": "4f8689e1fc464467d6e0190a52ea213f63faccc7cdb85ee2054bbcdc0e9640a2"
+    },
+    "docs/MT32-ARM-Test/source/tools/mt32_arm_probe.c": {
+      "bytes": 6539,
+      "sha256": "acd4411722e94220bbc1c4f8b563b46ba1b8ed0f6247e9fb41b81b3a552cf631"
+    },
+    "games/AudioLab/Demos/SID Tests/Dual SID.sid": {
+      "bytes": 384,
+      "sha256": "e24fe46002307d123d5956c30085422efd51322abc53c2daa903f93e552adf3d"
+    },
+    "games/AudioLab/Demos/SID Tests/Dual SID.sid.demo.a8": {
+      "bytes": 77188,
+      "sha256": "362ebd39aca7c389d5204ea7bfd7dbeafc1be4ad3481aec3d817ad66a712c38c"
+    },
+    "games/AudioLab/Demos/SID Tests/Dual SID.sid.demo.txt": {
+      "bytes": 364,
+      "sha256": "b8ec1f4aa56714abd0132be3c0ff232f84e034de35409c1cb9274047824b785b"
+    },
+    "games/AudioLab/Demos/SID Tests/Single SID.sid": {
+      "bytes": 384,
+      "sha256": "3e9601b75e6a55d37f6db759694523a7f48cda350efb82e8a325e53fab07ca71"
+    },
+    "games/AudioLab/Demos/SID Tests/Single SID.sid.demo.a8": {
+      "bytes": 77188,
+      "sha256": "723ec3f9f0363c5cc7c245027e0ccbea1ebd0add52bfcd840ad595845a8fde5b"
+    },
+    "games/AudioLab/Demos/SID Tests/Single SID.sid.demo.txt": {
+      "bytes": 366,
+      "sha256": "c5c7d886e50a98a47af8f641be5528747f5bbbec184e614e06eae0effa18f427"
+    },
+    "games/AudioLab/Demos/SID Tests/Triple SID.sid": {
+      "bytes": 384,
+      "sha256": "c440674bdcb1b1696eeb23926a339f68805249fb47b58a82179cc54fdc46b795"
+    },
+    "games/AudioLab/Demos/SID Tests/Triple SID.sid.demo.a8": {
+      "bytes": 77188,
+      "sha256": "bb1b98075092b0838817abee4951453ed4f81c9727922d083bc579279557399a"
+    },
+    "games/AudioLab/Demos/SID Tests/Triple SID.sid.demo.txt": {
+      "bytes": 366,
+      "sha256": "7823c32d7ec1721eb77e63f71bd08e532b045733bc82591d1478563712d6cf0e"
+    },
+    "games/AudioLab/MT32-ARM-Test/mt32-arm-test": {
+      "bytes": 1122520,
+      "sha256": "c7e3e158cc2b9b1d23c5ebc75b28dab7887446c6a06dc2b9399a8e5afdc0c46a"
+    },
+    "games/AudioLab/SoundFonts/GeneralUser-GS.sf2": {
+      "bytes": 32319396,
+      "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe"
+    }
+  },
+  "hardware_verified": false,
+  "mt32_source": "36d84e1ac592a1048afadd7c0bcb4f16e8026175",
+  "schema": 1,
+  "sid_source": "fe81a7f6ba8ba837e48f4c9ec1f82463caac6bbb",
+  "version": "0.3.0"
+}

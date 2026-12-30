@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Source before Analysis & Synthesis/Fitter, only in the dedicated LLAPI variant.
+# Standard/Lite settings: see the provenance in report_cdc.tcl.  The original
+# project's global optimization settings remain unchanged outside this module.
+foreach setting {
+    PHYSICAL_SYNTHESIS_REGISTER_RETIMING
+    PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION
+    PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING
+} {
+    set_instance_assignment -name $setting OFF -entity jaguar_llapi_snapshot_cdc -to {*}
+}
+
+# Protect only live payload FFs. Bits 24..31 are constant zero and deliberately
+# are not preserved: report_cdc.tcl checks that exact, hash-bound exemption.
+set llapi_cdc_preserved {request acknowledge ack_meta ack_sync request_meta request_sync dst_valid}
+for {set bit 0} {$bit <= 23} {incr bit} {
+    lappend llapi_cdc_preserved [format {holding[%d]} $bit]
+    lappend llapi_cdc_preserved [format {dst_joystick[%d]} $bit]
+}
+lappend llapi_cdc_preserved {holding[32]}
+foreach node $llapi_cdc_preserved {
+    set_instance_assignment -name PRESERVE_REGISTER ON -entity jaguar_llapi_snapshot_cdc -to $node
+    set_instance_assignment -name DONT_MERGE_REGISTER ON -entity jaguar_llapi_snapshot_cdc -to $node
+}
+# FORCED applies to the first FF of each two-stage chain, not the whole design.
+foreach node {ack_meta request_meta} {
+    set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION FORCED -entity jaguar_llapi_snapshot_cdc -to $node
+}
+unset llapi_cdc_preserved
+unset setting
+unset node
+unset bit

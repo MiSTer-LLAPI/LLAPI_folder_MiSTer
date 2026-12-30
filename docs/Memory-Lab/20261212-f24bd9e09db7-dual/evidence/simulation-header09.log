@@ -1,0 +1,8 @@
+{ colors: 96, tiles: 1153, locations: 6750 }
+PASS          12 composed header captures
+/home/runner/work/MemoryLab_MiSTer/MemoryLab_MiSTer/sim/tb_header09.sv:38: $finish called at 513240000 (1ps)
+{ colors: 96, tiles: 1157, locations: 6750 }
+PASS          12 composed header captures
+/home/runner/work/MemoryLab_MiSTer/MemoryLab_MiSTer/sim/tb_header09.sv:38: $finish called at 513240000 (1ps)
+PASS SD: 12 composed headers; exact static and dynamic glyphs, no overlap
+PASS DS: 12 composed headers; exact static and dynamic glyphs, no overlap

@@ -1,0 +1,20 @@
+Fitter Status : Successful - Sun Dec 13 21:30:52 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : Memory_Lab
+Top-level Entity Name : sys_top
+Family : Cyclone V
+Device : 5CSEBA6U23I7
+Timing Models : Final
+Logic utilization (in ALMs) : 13,132 / 41,910 ( 31 % )
+Total registers : 18951
+Total pins : 145 / 314 ( 46 % )
+Total virtual pins : 0
+Total block memory bits : 1,079,991 / 5,662,720 ( 19 % )
+Total RAM Blocks : 147 / 553 ( 27 % )
+Total DSP Blocks : 33 / 112 ( 29 % )
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 4 / 6 ( 67 % )
+Total DLLs : 0 / 4 ( 0 % )

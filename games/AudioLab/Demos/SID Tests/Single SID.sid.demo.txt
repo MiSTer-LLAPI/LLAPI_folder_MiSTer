@@ -1,0 +1,9 @@
+title=Single SID Test
+group=Audio Lab
+platform=Commodore 64 / PSID
+music=Original diagnostic
+year=2026
+description=Original 1-chip diagnostic with two subtunes. Use the engine selector and listen for changes.
+description_pt=Teste original de 1 chip(s) SID com duas subtunes. Compara os motores.
+image_credit=Original Audio Lab test card
+source=Audio Lab fixtures.py

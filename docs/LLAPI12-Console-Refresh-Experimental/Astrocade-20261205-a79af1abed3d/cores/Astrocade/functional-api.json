@@ -1,0 +1,20 @@
+{
+  "id": 15901387045,
+  "node_id": "MDg6QXJ0aWZhY3QxNTkwMTM4NzA0NQ==",
+  "name": "Astrocade-Upstream-LLAPI12-functional-evidence",
+  "size_in_bytes": 183024,
+  "url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/actions/artifacts/15901387045",
+  "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/Astrocade_MiSTer/actions/artifacts/15901387045/zip",
+  "expired": false,
+  "digest": "sha256:2c793913307b09c9cd12d0955d7fedf2fc8a84b012df1854bd9ff34187bdd592",
+  "created_at": "2026-12-04T23:34:49Z",
+  "updated_at": "2026-12-04T23:34:49Z",
+  "expires_at": "2027-03-04T23:22:25Z",
+  "workflow_run": {
+    "id": 47446201549,
+    "repository_id": 1484080560,
+    "head_repository_id": 1484080560,
+    "head_branch": "feature/llapi12-default-on",
+    "head_sha": "8eb049ed4a7aebf7331dc04c85e9e5c8906ca1d0"
+  }
+}

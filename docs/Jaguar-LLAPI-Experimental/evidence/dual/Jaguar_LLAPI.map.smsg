@@ -1,0 +1,64 @@
+Info (10281): Verilog HDL Declaration information at pll_cfg_hdmi.v(91): object "LOCKED" differs only in case from object "locked" in the same scope File: /jaguar/sys/pll_cfg/pll_cfg_hdmi.v Line: 91
+Info (10281): Verilog HDL Declaration information at altera_pll_reconfig_core.v(112): object "LOCKED" differs only in case from object "locked" in the same scope File: /jaguar/sys/pll_cfg/altera_pll_reconfig_core.v Line: 112
+Info (10281): Verilog HDL Declaration information at altera_pll_reconfig_core.v(1901): object "dps_done" differs only in case from object "DPS_DONE" in the same scope File: /jaguar/sys/pll_cfg/altera_pll_reconfig_core.v Line: 1901
+Info (10281): Verilog HDL Declaration information at altera_pll_reconfig_core.v(1893): object "dps_changed" differs only in case from object "DPS_CHANGED" in the same scope File: /jaguar/sys/pll_cfg/altera_pll_reconfig_core.v Line: 1893
+Info (10281): Verilog HDL Declaration information at sys_top.v(189): object "BTN_USER" differs only in case from object "btn_user" in the same scope File: /jaguar/sys/sys_top.v Line: 189
+Info (10281): Verilog HDL Declaration information at sys_top.v(188): object "BTN_OSD" differs only in case from object "btn_osd" in the same scope File: /jaguar/sys/sys_top.v Line: 188
+Info (10281): Verilog HDL Declaration information at sys_top.v(325): object "ARX" differs only in case from object "arx" in the same scope File: /jaguar/sys/sys_top.v Line: 325
+Info (10281): Verilog HDL Declaration information at sys_top.v(325): object "ARY" differs only in case from object "ary" in the same scope File: /jaguar/sys/sys_top.v Line: 325
+Info (10281): Verilog HDL Declaration information at sys_top.v(38): object "HDMI_TX_CLK" differs only in case from object "hdmi_tx_clk" in the same scope File: /jaguar/sys/sys_top.v Line: 38
+Info (10281): Verilog HDL Declaration information at sys_top.v(845): object "FB_EN" differs only in case from object "fb_en" in the same scope File: /jaguar/sys/sys_top.v Line: 845
+Info (10281): Verilog HDL Declaration information at sys_top.v(846): object "FB_FMT" differs only in case from object "fb_fmt" in the same scope File: /jaguar/sys/sys_top.v Line: 846
+Info (10281): Verilog HDL Declaration information at sys_top.v(847): object "FB_WIDTH" differs only in case from object "fb_width" in the same scope File: /jaguar/sys/sys_top.v Line: 847
+Info (10281): Verilog HDL Declaration information at sys_top.v(848): object "FB_HEIGHT" differs only in case from object "fb_height" in the same scope File: /jaguar/sys/sys_top.v Line: 848
+Info (10281): Verilog HDL Declaration information at sys_top.v(849): object "FB_BASE" differs only in case from object "fb_base" in the same scope File: /jaguar/sys/sys_top.v Line: 849
+Info (10281): Verilog HDL Declaration information at sys_top.v(850): object "FB_STRIDE" differs only in case from object "fb_stride" in the same scope File: /jaguar/sys/sys_top.v Line: 850
+Info (10281): Verilog HDL Declaration information at hq2x.sv(304): object "A" differs only in case from object "a" in the same scope File: /jaguar/sys/hq2x.sv Line: 304
+Info (10281): Verilog HDL Declaration information at hq2x.sv(305): object "B" differs only in case from object "b" in the same scope File: /jaguar/sys/hq2x.sv Line: 305
+Info (10281): Verilog HDL Declaration information at hq2x.sv(306): object "D" differs only in case from object "d" in the same scope File: /jaguar/sys/hq2x.sv Line: 306
+Info (10281): Verilog HDL Declaration information at hq2x.sv(303): object "E" differs only in case from object "e" in the same scope File: /jaguar/sys/hq2x.sv Line: 303
+Info (10281): Verilog HDL Declaration information at hq2x.sv(308): object "H" differs only in case from object "h" in the same scope File: /jaguar/sys/hq2x.sv Line: 308
+Info (10281): Verilog HDL Declaration information at hq2x.sv(307): object "F" differs only in case from object "f" in the same scope File: /jaguar/sys/hq2x.sv Line: 307
+Info (10281): Verilog HDL Declaration information at scandoubler.v(26): object "hq2x" differs only in case from object "Hq2x" in the same scope File: /jaguar/sys/scandoubler.v Line: 26
+Warning (10720): Verilog HDL or VHDL warning at sys/video_mixer.sv(17): MESSAGE_ON or MESSAGE_OFF directive cannot process the non-HDL message ID 12161. File: /jaguar/sys/video_mixer.sv Line: 17
+Info (10281): Verilog HDL Declaration information at video_freak.sv(33): object "SCALE" differs only in case from object "scale" in the same scope File: /jaguar/sys/video_freak.sv Line: 33
+Warning (10268): Verilog HDL information at video_freak.sv(173): always construct contains both blocking and non-blocking assignments File: /jaguar/sys/video_freak.sv Line: 173
+Info (10281): Verilog HDL Declaration information at arcade_video.v(31): object "clk_video" differs only in case from object "CLK_VIDEO" in the same scope File: /jaguar/sys/arcade_video.v Line: 31
+Info (10281): Verilog HDL Declaration information at arcade_video.v(185): object "FB_EN" differs only in case from object "fb_en" in the same scope File: /jaguar/sys/arcade_video.v Line: 185
+Info (10281): Verilog HDL Declaration information at yc_out.sv(72): object "C" differs only in case from object "c" in the same scope File: /jaguar/sys/yc_out.sv Line: 72
+Warning (10268): Verilog HDL information at Jaguar.sv(466): always construct contains both blocking and non-blocking assignments File: /jaguar/Jaguar.sv Line: 466
+Info (10281): Verilog HDL Declaration information at emu_ports.vh(20): object "VIDEO_ARX" differs only in case from object "video_arx" in the same scope File: /jaguar/sys/emu_ports.vh Line: 20
+Info (10281): Verilog HDL Declaration information at emu_ports.vh(21): object "VIDEO_ARY" differs only in case from object "video_ary" in the same scope File: /jaguar/sys/emu_ports.vh Line: 21
+Info (10281): Verilog HDL Declaration information at emu_ports.vh(80): object "BUTTONS" differs only in case from object "buttons" in the same scope File: /jaguar/sys/emu_ports.vh Line: 80
+Info (10281): Verilog HDL Declaration information at emu_ports.vh(6): object "RESET" differs only in case from object "reset" in the same scope File: /jaguar/sys/emu_ports.vh Line: 6
+Info (10281): Verilog HDL Declaration information at emu_ports.vh(26): object "VGA_HS" differs only in case from object "vga_hs" in the same scope File: /jaguar/sys/emu_ports.vh Line: 26
+Info (10281): Verilog HDL Declaration information at emu_ports.vh(27): object "VGA_VS" differs only in case from object "vga_vs" in the same scope File: /jaguar/sys/emu_ports.vh Line: 27
+Info (10281): Verilog HDL Declaration information at emu_ports.vh(23): object "VGA_R" differs only in case from object "vga_r" in the same scope File: /jaguar/sys/emu_ports.vh Line: 23
+Info (10281): Verilog HDL Declaration information at emu_ports.vh(24): object "VGA_G" differs only in case from object "vga_g" in the same scope File: /jaguar/sys/emu_ports.vh Line: 24
+Info (10281): Verilog HDL Declaration information at emu_ports.vh(25): object "VGA_B" differs only in case from object "vga_b" in the same scope File: /jaguar/sys/emu_ports.vh Line: 25
+Warning (10268): Verilog HDL information at butch.v(1076): always construct contains both blocking and non-blocking assignments File: /jaguar/rtl/Butch/butch.v Line: 1076
+Info (10281): Verilog HDL Declaration information at gamedrive.v(16): object "ADDR_BASE" differs only in case from object "addr_base" in the same scope File: /jaguar/rtl/gamedrive.v Line: 16
+Info (10281): Verilog HDL Declaration information at gamedrive.v(17): object "ADDR_CMD" differs only in case from object "addr_cmd" in the same scope File: /jaguar/rtl/gamedrive.v Line: 17
+Info (10281): Verilog HDL Declaration information at gamedrive.v(18): object "ADDR_DATA" differs only in case from object "addr_data" in the same scope File: /jaguar/rtl/gamedrive.v Line: 18
+Info (10281): Verilog HDL Declaration information at gamedrive.v(19): object "ADDR_DATA8" differs only in case from object "addr_data8" in the same scope File: /jaguar/rtl/gamedrive.v Line: 19
+Warning (10268): Verilog HDL information at cd_stream.sv(277): always construct contains both blocking and non-blocking assignments File: /jaguar/rtl/cd_stream.sv Line: 277
+Warning (10268): Verilog HDL information at save_slot.sv(57): always construct contains both blocking and non-blocking assignments File: /jaguar/rtl/save_slot.sv Line: 57
+Warning (10273): Verilog HDL warning at sdram_dual.sv(200): extended using "x" or "z" File: /jaguar/rtl/mem/sdram_dual.sv Line: 200
+Info (10281): Verilog HDL Declaration information at llapi_protocol.sv(112): object "ENABLE" differs only in case from object "enable" in the same scope File: /jaguar/llapi/rtl/llapi_protocol.sv Line: 112
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[9]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[8]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[7]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[6]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[5]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[4]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[3]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[32]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[2]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[1]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[15]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[14]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[13]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[12]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[11]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[10]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175
+Warning (12161): Node "emu:emu|hps_io:hps_io|EXT_BUS[0]" is stuck at GND because node is in wire loop and does not have a source File: /jaguar/sys/hps_io.sv Line: 175

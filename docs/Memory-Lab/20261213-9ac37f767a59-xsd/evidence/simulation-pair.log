@@ -1,0 +1,28 @@
+PASS XSD case 0, 32 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XSD case 1, 64 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XSD case 2, 128 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XSD case 3, 128 MiB, 159 MHz, automatic starts=1 frequencies=9, 2 clean reduced sweeps
+PASS XSD case 4, 128 MiB, 150 MHz, automatic starts=1 frequencies=3, 2 clean reduced sweeps
+PASS XSD case 5, 128 MiB, 167 MHz, automatic starts=0 frequencies=1, 2 clean reduced sweeps
+PASS XSD case 6 blocked explicit Start, F12 warnings=010
+PASS XSD case 7 blocked explicit Start, F12 warnings=001
+PASS XSD case 8 blocked explicit Start, F12 warnings=000
+PASS XSD case 9, 128 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XSD case 10, 128 MiB, 150 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XSD case 11 blocked explicit Start, F12 warnings=010
+PASS XSD case 12 blocked explicit Start, F12 warnings=100
+PASS XSD case 13 Manual Enter starts and restarts, Space stops, releases inert
+PASS XSD case 14 Manual pad A starts and restarts, B stops, held buttons inert
+PASS XSD case 15 Auto, F12 modifier and menu readback, Space, A, Enter, B
+PASS XSD case 16 size mismatch blocks both Enter and pad A
+PASS XSD case 17 Space cancels pending Auto, explicit Enter starts once
+PASS XSD VGA case 0, HS period 1718 clocks, 10 lines, 14400 active clocks, RGB24 and vetoes
+PASS XSD VGA case 1, HS period 859 clocks, 10 lines, 7200 active clocks, RGB24 and vetoes
+PASS XSD keyless switch and Stop across pending request, reset restore and truncated Test
+PASS XSD keyless case 0 run 1, 128 MiB / first 32 MiB, 96 MHz PLL=1921 period_ps=10416 writes=151 reads=205 mask=0, VGA profile
+PASS XSD keyless case 0 run 2, 128 MiB / first 32 MiB, 48 MHz PLL=960 period_ps=20834 writes=151 reads=204 mask=0, VGA profile
+PASS XSD keyless 96 to 48 to MemTest Auto 167 MHz, primary write without Start
+PASS XSD keyless case 0 same menu and view stable, Stop retained across reset
+PASS XSD keyless case 1 run 1, 128 MiB / first 32 MiB, 48 MHz PLL=960 period_ps=20834 writes=151 reads=204 mask=0, VGA profile
+PASS XSD keyless case 1 same menu and view stable, Stop retained across reset
+PASS XSD 3 frames, label, controller/keyboard, 48/96 MHz and last failure

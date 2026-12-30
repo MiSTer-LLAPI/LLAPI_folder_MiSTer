@@ -1,0 +1,12 @@
+Setup: worst slack 0.256 ns; 0 failing rows / 32
+Hold: worst slack 0.086 ns; 0 failing rows / 32
+Recovery: worst slack 0.473 ns; 0 failing rows / 24
+Removal: worst slack 0.315 ns; 0 failing rows / 24
+Minimum Pulse Width: worst slack 0.748 ns; 0 failing rows / 52
+PASS timing gate
+PASS dual: 145/145 physical pin locations; 136/136 I/O registers
+  SDRAM 1 hold: 0.275 ns (internal paths)
+  SDRAM 1 setup: 0.279 ns (internal paths)
+  SDRAM 2 hold: 0.262 ns (internal paths)
+  SDRAM 2 setup: 0.318 ns (internal paths)
+PASS offline artifact audit; physical qualification remains pending

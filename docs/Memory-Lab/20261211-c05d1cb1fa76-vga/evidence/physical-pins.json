@@ -1,0 +1,23 @@
+{
+  "AE17": "VGA_R[0]",
+  "AE20": "VGA_R[1]",
+  "AF20": "VGA_R[2]",
+  "AH18": "VGA_R[3]",
+  "AH19": "VGA_R[4]",
+  "AF21": "VGA_R[5]",
+  "AE19": "VGA_G[0]",
+  "AG15": "VGA_G[1]",
+  "AF18": "VGA_G[2]",
+  "AG18": "VGA_G[3]",
+  "AG19": "VGA_G[4]",
+  "AG20": "VGA_G[5]",
+  "AG21": "VGA_B[0]",
+  "AA20": "VGA_B[1]",
+  "AE22": "VGA_B[2]",
+  "AF22": "VGA_B[3]",
+  "AH23": "VGA_B[4]",
+  "AH21": "VGA_B[5]",
+  "AH22": "VGA_HS",
+  "AG24": "VGA_VS",
+  "AH27": "VGA_EN"
+}

@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "id": 15826592817,
+      "name": "NES-original-build-reports-and-experimental-rbf",
+      "size_in_bytes": 2263520,
+      "url": "https://api.github.com/repos/MiSTer-LLAPI/NES_MiSTer/actions/artifacts/15826592817",
+      "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/NES_MiSTer/actions/artifacts/15826592817/zip",
+      "expired": false,
+      "created_at": "2026-12-04T09:23:14Z",
+      "expires_at": "2027-03-04T08:55:41Z",
+      "updated_at": "2026-12-04T09:23:14Z",
+      "digest": "sha256:3f7ce8a83c95310779357a0e214e21d612aff1b211039b5040673ddee688ffbf",
+      "workflow_run": {
+        "id": 47301808488,
+        "repository_id": 208917092,
+        "head_repository_id": 208917092,
+        "head_branch": "feature/llapi12-controller-profiles",
+        "head_sha": "75f6800023152d1d52ab9ae38adfca64ff403f2d"
+      }
+    },
+    {
+      "id": 15824861401,
+      "name": "NES-functional-evidence",
+      "size_in_bytes": 1742,
+      "url": "https://api.github.com/repos/MiSTer-LLAPI/NES_MiSTer/actions/artifacts/15824861401",
+      "archive_download_url": "https://api.github.com/repos/MiSTer-LLAPI/NES_MiSTer/actions/artifacts/15824861401/zip",
+      "expired": false,
+      "created_at": "2026-12-04T08:57:25Z",
+      "expires_at": "2027-03-04T08:55:41Z",
+      "updated_at": "2026-12-04T08:57:25Z",
+      "digest": "sha256:9a6b2e1af10d697c0db6b73759afec1571c87ccdaa9247c585efd4d788c96e4c",
+      "workflow_run": {
+        "id": 47301808488,
+        "repository_id": 208917092,
+        "head_repository_id": 208917092,
+        "head_branch": "feature/llapi12-controller-profiles",
+        "head_sha": "75f6800023152d1d52ab9ae38adfca64ff403f2d"
+      }
+    }
+  ]
+}

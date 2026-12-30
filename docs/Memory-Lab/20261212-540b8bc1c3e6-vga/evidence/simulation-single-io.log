@@ -1,0 +1,2 @@
+PASS 512 binary cases; 384 disabled (all 32 output-capable pins Z in the logic model), 128 analog
+LIMIT: stale/unknown mode is not fail-safe physical presence evidence.

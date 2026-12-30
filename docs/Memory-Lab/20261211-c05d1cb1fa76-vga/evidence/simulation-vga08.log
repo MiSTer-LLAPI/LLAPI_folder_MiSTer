@@ -1,0 +1,8 @@
+{ colors: 96, tiles: 1161, locations: 6750 }
+PASS VGA: 48 MHz, 96 MHz, MemTest, reserved index, stale dual/secondary controls, primary writes, Start/Stop
+sim/tb_vga08.sv:65: $finish called at 11191580000 (1ps)
+PASS video 720x240, 225917 ticks per frame, mode 2, state 2
+/home/runner/work/MemoryLab_MiSTer/MemoryLab_MiSTer/sim/tb_video.sv:110: $finish called at 33468544336 (1ps)
+PASS video 720x480, 450975 ticks per frame, mode 2, state 2
+/home/runner/work/MemoryLab_MiSTer/MemoryLab_MiSTer/sim/tb_video.sv:110: $finish called at 33436582268 (1ps)
+PASS VGA 15/31 kHz raster pixel equivalence, 720x240 / 720x480

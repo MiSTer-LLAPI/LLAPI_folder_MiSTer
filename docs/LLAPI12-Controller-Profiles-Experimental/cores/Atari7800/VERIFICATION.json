@@ -1,0 +1,155 @@
+{
+  "verified_at": "2026-12-04T09:12:51.345009+00:00",
+  "revision": "Atari7800",
+  "source_commit": "4d78ed9e2694b654391ef22dcf025c03ebeb7562",
+  "source_tree": "d2adabffbb96a9d52de620d0d84e29c151e49ef4",
+  "run_id": "47301441889",
+  "artifact_id": 15825975927,
+  "artifact_sha256": "9edf6d22eea0f5b8e126d5a9f302701b6082fc497cb6083c880663684b643783",
+  "source_hashes_verified": 202,
+  "report_hashes_verified": 44,
+  "original_report_hashes_verified": 11,
+  "compiled_settings_verified": 29,
+  "compiler_metadata_changes": {
+    "Atari7800.qsf": {
+      "source_sha256": "0666564487b6350ea893e5900e88c892f79ec11e39856b8540ac7e0165780c94",
+      "compiled_settings_sha256": "d6e23752ba87b1761cd5a8f62aecf2111444640017b2267812f6bdd00ec3a2ff",
+      "before": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"17.0.2 Lite Edition\""
+      ],
+      "after": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"20.1.1 Lite Edition\""
+      ],
+      "only_change": "Quartus LAST_QUARTUS_VERSION metadata and line-ending serialization"
+    }
+  },
+  "original_report_freshness": {
+    "output_files/Atari7800.sta.summary": true,
+    "output_files/Atari7800.sta.rpt": true,
+    "output_files/Atari7800.fit.rpt": true,
+    "output_files/Atari7800.fit.smsg": true,
+    "output_files/Atari7800.asm.rpt": true,
+    "output_files/Atari7800.map.summary": true,
+    "output_files/Atari7800.flow.rpt": true,
+    "output_files/Atari7800.fit.summary": true,
+    "output_files/Atari7800.map.rpt": true,
+    "output_files/Atari7800.pin": true,
+    "output_files/Atari7800.map.smsg": true
+  },
+  "original_outcomes": {
+    "compile_returncode": 0,
+    "compile_success": true,
+    "rbf_generated": true,
+    "five_category_timing_passed": true,
+    "compile_and_timing_passed": true,
+    "physical_cdc_passed": false,
+    "candidate_accepted": false,
+    "stable_accepted": false,
+    "physical_cdc_status": "pending_full_path_all_corner_analysis",
+    "hardware_validation": "pending",
+    "runtime_clock_modes_sta": "pending",
+    "error": null
+  },
+  "experimental_binary_verified": true,
+  "driver_compilation_evidence": {
+    "version": "1.2",
+    "path": "llapi/rtl/llapi_protocol.sv",
+    "sha256": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "wrapper_sha256": "c049811ae75104598d4872e109aef84447cbd41024aec600795968194fb48e75",
+    "map_report_sha256": "638ebf2940c484479f64e1457f590a1796e7358102f0cb620c2a339d2b34c6c0",
+    "compiled_source_rows": [
+      [
+        "llapi/rtl/llapi_protocol.sv",
+        "yes",
+        "User SystemVerilog HDL File",
+        "/core/llapi/rtl/llapi_protocol.sv",
+        ""
+      ],
+      [
+        "llapi/rtl/llapi_controller_port.sv",
+        "yes",
+        "User SystemVerilog HDL File",
+        "/core/llapi/rtl/llapi_controller_port.sv",
+        ""
+      ]
+    ],
+    "enhanced_hierarchy_nodes": [
+      "|sys_top|emu:emu|llapi_controller_port:llapi2|LLAPI_Enhanced:protocol",
+      "|sys_top|emu:emu|llapi_controller_port:llapi|LLAPI_Enhanced:protocol"
+    ],
+    "adapter_hierarchy_nodes": [
+      "|sys_top|emu:emu|llapi_controller_port:llapi",
+      "|sys_top|emu:emu|llapi_controller_port:llapi2"
+    ],
+    "legacy_driver_in_compiled_set": false
+  },
+  "functional_source_hashes_verified": 9,
+  "functional_evidence": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/Atari7800-4d78ed9e2694/functional/functional/VALIDATION.json",
+  "functional_artifact_sha256": "502c0743c550b22c843d2a96e513909e3470db0d61dca9d47dedb3c147c8e751",
+  "original_compile_errors": [],
+  "sdc_load_errors": [],
+  "timing_analyzer_completed_successfully": true,
+  "compile_flow_completed": true,
+  "timing_worst_slack_ns": {
+    "hold": 0.182,
+    "minimum pulse width": 1.091,
+    "recovery": 4.326,
+    "removal": 0.528,
+    "setup": 0.329
+  },
+  "timing_original": {
+    "accepted": true,
+    "report": "/core/llapi-reports/build/original-reports/output_files/Atari7800.sta.rpt",
+    "required_categories": [
+      "hold",
+      "minimum pulse width",
+      "recovery",
+      "removal",
+      "setup"
+    ],
+    "report_sha256": "d7e3e20103c7532bb828c65befc860d3d0817a508345d9aaaff40afe6ec0ff37",
+    "all_reported_rows": [
+      [
+        "setup",
+        0.329
+      ],
+      [
+        "hold",
+        0.182
+      ],
+      [
+        "recovery",
+        4.326
+      ],
+      [
+        "removal",
+        0.528
+      ],
+      [
+        "minimum pulse width",
+        1.091
+      ]
+    ],
+    "worst_slack_ns": {
+      "hold": 0.182,
+      "minimum pulse width": 1.091,
+      "recovery": 4.326,
+      "removal": 0.528,
+      "setup": 0.329
+    }
+  },
+  "rbf": {
+    "path": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/Atari7800-4d78ed9e2694/build/experimental/Atari7800.rbf",
+    "bytes": 3711100,
+    "sha256": "51b34ff4720516d5f3ea53b1ce03fdeb854bf9c841422fe6e1043f446c5b15e0"
+  },
+  "limitations": [
+    "Full-core timing uses the original project clock and operating-condition settings.",
+    "Runtime clock modes and physical paddle/controller calibration remain pending.",
+    "Scoped 8 ns net constraints are not full-path, all-corner physical CDC acceptance.",
+    "Synthetic controller/axis fixtures are not physical adapter captures."
+  ],
+  "ready_for_experimental_handoff": true,
+  "build_receipt": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/Atari7800-4d78ed9e2694/build/BUILD.json",
+  "original_build_archive": "/workspace/scratch/a7b2f860c4e3/migration_llapi12/artifacts/Atari7800-4d78ed9e2694/Atari7800-build-run47301441889.zip"
+}

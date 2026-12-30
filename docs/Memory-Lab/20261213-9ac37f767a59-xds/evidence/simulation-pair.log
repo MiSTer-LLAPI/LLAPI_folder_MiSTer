@@ -1,0 +1,42 @@
+PASS XDS case 0, 32 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XDS case 1, 64 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XDS case 2, 128 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XDS case 3, 128 MiB, 159 MHz, automatic starts=1 frequencies=9, 2 clean reduced sweeps
+PASS XDS case 4, 128 MiB, 150 MHz, automatic starts=1 frequencies=3, 2 clean reduced sweeps
+PASS XDS case 5, 128 MiB, 167 MHz, automatic starts=0 frequencies=1, 2 clean reduced sweeps
+PASS XDS case 6 blocked explicit Start, F12 warnings=010
+PASS XDS case 7 blocked explicit Start, F12 warnings=001
+PASS XDS case 9, 128 MiB, 167 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XDS case 10, 128 MiB, 150 MHz, automatic starts=1 frequencies=1, 2 clean reduced sweeps
+PASS XDS case 11 blocked explicit Start, F12 warnings=010
+PASS XDS case 12 blocked explicit Start, F12 warnings=100
+PASS XDS case 13 Manual Enter starts and restarts, Space stops, releases inert
+PASS XDS case 14 Manual pad A starts and restarts, B stops, held buttons inert
+PASS XDS case 15 Auto, F12 modifier and menu readback, Space, A, Enter, B
+PASS XDS case 16 size mismatch blocks both Enter and pad A
+PASS XDS case 17 Space cancels pending Auto, explicit Enter starts once
+PASS XDS Dual case 0 32 + 32 MiB, sweeps and revoke 0, 36 high-Z
+PASS XDS Dual case 1 32 + 64 MiB, sweeps and revoke 1, 36 high-Z
+PASS XDS Dual case 2 32 + 128 MiB, sweeps and revoke 2, 36 high-Z
+PASS XDS Dual case 3 64 + 32 MiB, sweeps and revoke 0, 36 high-Z
+PASS XDS Dual case 4 64 + 64 MiB, sweeps and revoke 1, 36 high-Z
+PASS XDS Dual case 5 64 + 128 MiB, sweeps and revoke 2, 36 high-Z
+PASS XDS Dual case 6 128 + 32 MiB, sweeps and revoke 0, 36 high-Z
+PASS XDS Dual case 7 128 + 64 MiB, sweeps and revoke 1, 36 high-Z
+PASS XDS Dual case 8 128 + 128 MiB, sweeps and revoke 2, 36 high-Z
+PASS XDS Dual case 9 denied, 36 passive pins, no starts
+PASS XDS Dual case 10 denied, 36 passive pins, no starts
+PASS XDS Dual case 11 denied, 36 passive pins, no starts
+PASS XDS Dual case 12 denied, 36 passive pins, no starts
+PASS XDS Dual case 13 denied, 36 passive pins, no starts
+PASS XDS Dual case 14 denied, 36 passive pins, no starts
+PASS XDS Dual case 15 denied, 36 passive pins, no starts
+PASS XDS keyless switch and Stop across pending request, reset restore and truncated Test
+PASS XDS keyless case 0 run 1, 128 MiB / first 32 MiB, 96 MHz PLL=1921 period_ps=10416 writes=151 reads=205 mask=0, 36 high-Z
+PASS XDS keyless case 0 run 2, 128 MiB / first 32 MiB, 48 MHz PLL=960 period_ps=20834 writes=151 reads=204 mask=0, 36 high-Z
+PASS XDS keyless 96 to 48 to MemTest Auto 167 MHz, primary write without Start
+PASS XDS keyless case 0 same menu and view stable, Stop retained across reset
+PASS XDS keyless case 1 run 1, 128 MiB / first 32 MiB, 48 MHz PLL=960 period_ps=20834 writes=151 reads=204 mask=0, 36 high-Z
+PASS XDS keyless case 1 same menu and view stable, Stop retained across reset
+PASS XDS keyless Manual, secondary, both, reserved bank target and Stop on selection blocked
+PASS XDS 6 frames, label, controller/keyboard, 48/96 MHz and last failure

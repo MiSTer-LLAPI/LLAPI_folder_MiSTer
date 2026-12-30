@@ -1,0 +1,185 @@
+{
+  "lab": "Memory",
+  "version": "0.9 RC3",
+  "variant": "vga",
+  "source": "f24bd9e09db7bf688f5ee7a200731d6e4e352edf",
+  "hardware_verified": false,
+  "simulation_passed": true,
+  "timing_passed": true,
+  "tns_zero": true,
+  "rows": 164,
+  "run": 49011306638,
+  "seed": 9,
+  "attempt": 1,
+  "artifact_id": 16634470925,
+  "artifact_sha256": "7a8b380237805cb323dfbd793b46cebd61f6c5fb72568c70730372d6a9a26d05",
+  "worst_slack_ns": {
+    "Setup": 0.019,
+    "Hold": 0.081,
+    "Recovery": 1.109,
+    "Removal": 0.274,
+    "Minimum Pulse Width": 0.748
+  },
+  "files": {
+    "_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v0.9_RC3_Single_RAM_20261212.rbf": {
+      "bytes": 2755160,
+      "sha256": "4cb524c7b33810a2575684b892252383212e6837cbb26da75579de8872a24438"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/MISTER_LICENSE": {
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/README.md": {
+      "bytes": 1639,
+      "sha256": "22a44937ef5187f32186bfd787b30a41df889bdee892a558fff72ce7e7572317"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/Memory_Lab.asm.rpt": {
+      "bytes": 3836,
+      "sha256": "be3c97e9b4e485217ed654802f6d0cfa85130855f58bc053ff0604efab0e6c0b"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/Memory_Lab.fit.rpt": {
+      "bytes": 4416589,
+      "sha256": "232dc00c6f1d1017aabebfbe1a3a7c460c8be6024f1a1e14a8ada917243b9332"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/Memory_Lab.fit.summary": {
+      "bytes": 681,
+      "sha256": "9da3b44f208dcac1073761712feb6de78ec4b8d90d01e5be2d2de07bfc64caf7"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/Memory_Lab.flow.rpt": {
+      "bytes": 14068,
+      "sha256": "25e238ac208b59fbb21085607224b87be2a35015b7400963c59354755f1dd92f"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/Memory_Lab.map.rpt": {
+      "bytes": 2606897,
+      "sha256": "74bb5cac5b717441ce4c783d1382fdfcafc31b1277deb8a0c3fd3f689f92e50b"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/Memory_Lab.map.summary": {
+      "bytes": 516,
+      "sha256": "e198744644049c5c1a93842498ed21a575114239abe0b698a3b3403a075027d9"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/Memory_Lab.qsf": {
+      "bytes": 4084,
+      "sha256": "60b7c35c2e9e7f0045207b400d8862a821e3e6908c213aabaeab5c87510390fa"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/Memory_Lab.sta.rpt": {
+      "bytes": 924235,
+      "sha256": "6740b9fd8ab096155a276052b3d9295bb368240ad505ff6e10eb59014344ad0f"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/Memory_Lab.sta.summary": {
+      "bytes": 20896,
+      "sha256": "4b65b9f24a9161a8c23b9397784de2d5d14df82bbdee19b802fc7fc873e932a4"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/artifact-audit.txt": {
+      "bytes": 495,
+      "sha256": "a8f779e38531ecb9c8e59971025d6f0593454b343c63cb88892118244e058190"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/bus-margins.tsv": {
+      "bytes": 1779,
+      "sha256": "d1350bae0e4afe090d04cdbe6ac886329451058868fd8ba7b1c19c68f3352749"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/bus-sta.log": {
+      "bytes": 20472,
+      "sha256": "921e9d72040ea196b1b76abfc5470eb89ed049b52ca024378f71fc2e0e556550"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/ci-artifact.sha256": {
+      "bytes": 143,
+      "sha256": "455a0567656880d08573f32cfb574c0e203a3faf8b8974da97add7553004cfe5"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/compile.log": {
+      "bytes": 206384,
+      "sha256": "cfdf204b52e0764783f9535bd7485a5bff5409e6ea58ca13484c0e99897a9098"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/extra-sta.log": {
+      "bytes": 222537,
+      "sha256": "d445bf95796ca61fe43c2d2509846756ed57aafae35dc51c8fd71d7b77215977"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/fixed-detail.txt": {
+      "bytes": 80286,
+      "sha256": "13199f30bc97199970e2aa0bddd2c203d4bd9ff0e36a896551c54a02b7dbd712"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/hashes.sha256": {
+      "bytes": 294,
+      "sha256": "13b0d3c780da8ba6dbd4be4a972492b0bc1ed8cd04043bf3d0406e22ff143ef9"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/identity.txt": {
+      "bytes": 57,
+      "sha256": "4e1a94087cb68557093a4a183e55870db50d1f1e07ce5d8c34e3cf9deace95dc"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/inspect.json": {
+      "bytes": 2772,
+      "sha256": "dd2471348aef5d3d6ad4b71937e2430293faf442cfc3cbfc1d0d296d95cce4bd"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/offline-audit.txt": {
+      "bytes": 495,
+      "sha256": "a8f779e38531ecb9c8e59971025d6f0593454b343c63cb88892118244e058190"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/physical-pins.json": {
+      "bytes": 3359,
+      "sha256": "939820cbf3419d6f0a62f3dd27e0b136a585893edffbf131c49a2f4860994913"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/simulation-06.log": {
+      "bytes": 2809,
+      "sha256": "fcf8396f3d47bbe0364bb06605b4246c4c7f91b1454a3ccc32568f345f87952c"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/simulation-boot09.log": {
+      "bytes": 1739,
+      "sha256": "c808bce706d8d8b68529d9967958c4ad6b85e151603d4402919bca339652c17c"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/simulation-clock-color.log": {
+      "bytes": 827,
+      "sha256": "de034823b0006364616b377ae542ae5179980b8efdc0f52773d988835c5380f4"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/simulation-header09.log": {
+      "bytes": 540,
+      "sha256": "27b1cd18fe8fc46f758f8656830d0b514810bc8979e9a4f7ed9f54f2ee72ca16"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/simulation-single-io.log": {
+      "bytes": 169,
+      "sha256": "fc5aaf8f6b738cfc96e46a12b330604c41e04cc1689faa3d34256e53ce36a5b7"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/simulation-vga08.log": {
+      "bytes": 611,
+      "sha256": "a36f9466cb601d1f50049e94bffe691ecb3f9149a2f29da0d026b143607fbfed"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/simulation-visual09.log": {
+      "bytes": 1638,
+      "sha256": "5c379b1800e17d9cbf1723a73b881321c92bd93a1ebd2e000f981d1ded121fb8"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/simulation.log": {
+      "bytes": 8478,
+      "sha256": "b13595eeb392560b088e578cb1f6f1419f6c826f4cd406b644f834c80423b029"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/sta.log": {
+      "bytes": 371312,
+      "sha256": "b463643accacccef31a86d3fe8f19679e169b5cd52166fbaf51e4c30c13267e6"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/timing-gate.txt": {
+      "bytes": 280,
+      "sha256": "bff7e8f074cb3eea6980dfbb8da7be5b4bbe0159fb26597b712b5fca827ceef9"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/variant.txt": {
+      "bytes": 4,
+      "sha256": "1d5616fac8518db65d3de98ab9077eef4724c686bfe3a283eb282eb7d64dcf9a"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/worst-hold.txt": {
+      "bytes": 21672,
+      "sha256": "29e2109591d9373db549c35c7a512dc83cf4f65ec663347e533138548587474e"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/evidence/worst-setup.txt": {
+      "bytes": 64574,
+      "sha256": "758e8ee1870d05b19bb309a59e3fdb5dfc222e41ae5a4cbd863a5b5d84202ce7"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/source/MemTest-86f89561.tar.gz": {
+      "bytes": 11939032,
+      "sha256": "fbddbab09afb3abc81683f5182a7ee3a129c90cb62dd70403ad5605958d7e2e0"
+    },
+    "docs/Memory-Lab/20261212-f24bd9e09db7-vga/source/Memory-Lab-0.9-RC3-Source.zip": {
+      "bytes": 280661,
+      "sha256": "45259539a41808ea298b207a43cba656317912f38c5f5a96fe47e47414aafbf9"
+    }
+  }
+}

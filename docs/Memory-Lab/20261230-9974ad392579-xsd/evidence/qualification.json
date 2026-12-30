@@ -1,0 +1,88 @@
+{
+  "board_checks": "pending",
+  "files": {
+    "_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v1.2_RC2_XSD_Single_RAM_20261230.rbf": {
+      "bytes": 2882244,
+      "sha256": "e4158162359337e5502f1c7f1667696f741aaec4504bfb850fb1137904af66c0"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/COPYING": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/COPYING.v2": {
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/README.md": {
+      "bytes": 8878,
+      "sha256": "df5af5033fd7177a72521d4eadb0a74343af86ccb025bd656e662ece13807a7a"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/Memory_Lab.fit.summary": {
+      "bytes": 681,
+      "sha256": "cf42f1d5a48bc42b234efde90f53ff99b61fa79bca5d25da6fef909a2d835034"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/Memory_Lab.pin": {
+      "bytes": 79539,
+      "sha256": "c2ed6a7cccb0afb149c9707dd15bc1c718423e7c3886ad3de3bec23da58496b8"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/Memory_Lab.qsf": {
+      "bytes": 4084,
+      "sha256": "ec9ddd5112326a00392dbc8915dd7a589120ecf14e0566add42721c963a8d8d0"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/Memory_Lab.sta.rpt": {
+      "bytes": 939905,
+      "sha256": "ba168a278f00808d1cc8bbe282b13ebaabc3a272ffe5c5dc2d0d2ff3ee3725e4"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/Memory_Lab.sta.summary": {
+      "bytes": 20896,
+      "sha256": "431a15a4a8dbab1292c3f251e94003ee5ce652e189af44c843ec6e63ee04b011"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/build-inputs.sha256": {
+      "bytes": 8823,
+      "sha256": "6a117bef406e466e7d08621ad9078b7e49f0280f32c24eb318bf871b58f367eb"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/checks.json": {
+      "bytes": 337,
+      "sha256": "a390e1815a68e9dcf97dfc4d9bf35487d9b2220a519c8507d3274b2772c010d3"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/phase-audit.txt": {
+      "bytes": 40559,
+      "sha256": "41b33989f57cc03ed2ddcbbd0d4d2bc50e8fdc7eb114b8dde3636954f572d0da"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/placed.txt": {
+      "bytes": 1693,
+      "sha256": "304c9f6ef4b6cecf4c6f89258359ee60e9e9cb29014621dbefd6b0a57cf16c2d"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/simulation.log": {
+      "bytes": 21908,
+      "sha256": "681e76f694399f0fedfd282a200f53f1b45fd7af92c1744f7af6ed51ef9d1975"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/evidence/variant.txt": {
+      "bytes": 4,
+      "sha256": "1d5616fac8518db65d3de98ab9077eef4724c686bfe3a283eb282eb7d64dcf9a"
+    },
+    "docs/Memory-Lab/20261230-9974ad392579-xsd/source/MemoryLab-1.2-RC2-Sources.zip": {
+      "bytes": 718226,
+      "sha256": "9974ad3925794fbd73a185759233b4e8423400043760acd6fc267c84b357072a"
+    }
+  },
+  "hardware_verified": false,
+  "lab": "Memory",
+  "report_note": "Internal timing only. Local build paths have been made relative. Hardware qualification remains incomplete.",
+  "rows": 164,
+  "seed": 6,
+  "simulation_passed": true,
+  "source": "9974ad3925794fbd73a185759233b4e8423400043760acd6fc267c84b357072a",
+  "source_format": "SHA256 of source zip",
+  "timing_passed": true,
+  "tns_zero": true,
+  "variant": "vga",
+  "version": "1.2 RC2",
+  "worst_slack_ns": {
+    "Hold": 0.04,
+    "Minimum Pulse Width": 0.748,
+    "Recovery": 0.914,
+    "Removal": 0.378,
+    "Setup": 0.435
+  }
+}

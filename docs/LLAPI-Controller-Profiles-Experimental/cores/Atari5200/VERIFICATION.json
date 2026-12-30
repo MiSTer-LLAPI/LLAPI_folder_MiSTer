@@ -1,0 +1,96 @@
+{
+  "verified_at": "2026-12-03T20:25:30.665121+00:00",
+  "revision": "Atari5200_LLAPI",
+  "source_commit": "bb3181f40ffea3da94f3931116894a9cdd24c772",
+  "source_tree": "7b2503b3ebdd1a5d79b5a60932743c54373e1925",
+  "run_id": 47193176080,
+  "artifact_id": 15770911212,
+  "artifact_sha256": "31663b2c5927cd12e1a810394912b1c3ffbc30260d954c2704823e0ba73df0ad",
+  "source_hashes_verified": 263,
+  "report_hashes_verified": 55,
+  "original_report_hashes_verified": 11,
+  "compiled_settings_verified": 33,
+  "compiler_metadata_changes": {
+    "Atari5200_LLAPI.qsf": {
+      "before": [],
+      "after": [
+        "set_global_assignment -name LAST_QUARTUS_VERSION \"20.1.1 Lite Edition\""
+      ],
+      "only_change": "LAST_QUARTUS_VERSION metadata, materialized inherited sys_top, and line-ending serialization"
+    }
+  },
+  "original_outcomes": {
+    "compile_returncode": 0,
+    "compile_success": true,
+    "rbf_generated": true,
+    "five_category_timing_passed": true,
+    "physical_cdc_passed": false,
+    "nominal_candidate_accepted": false,
+    "stable_accepted": false,
+    "hardware_validation": "pending",
+    "runtime_clock_modes_sta": "pending",
+    "error": null
+  },
+  "experimental_binary_verified": true,
+  "build_receipt": "/workspace/scratch/a7b2f860c4e3/publication_resumed/native_artifacts/Atari5200/47193176080/build/BUILD.json",
+  "original_build_archive": "/workspace/scratch/a7b2f860c4e3/publication_resumed/native_artifacts/Atari5200/47193176080/build.zip",
+  "timing_worst_slack_ns": {
+    "hold": 0.249,
+    "minimum pulse width": 1.091,
+    "recovery": 3.234,
+    "removal": 0.678,
+    "setup": 0.436
+  },
+  "timing_original": {
+    "accepted": true,
+    "report": "/core/llapi-reports/build/original-reports/output_files/Atari5200_LLAPI.sta.rpt",
+    "required_categories": [
+      "hold",
+      "minimum pulse width",
+      "recovery",
+      "removal",
+      "setup"
+    ],
+    "report_sha256": "b8815ac1c7000ccb81f04f708885387b2b6caf609e8a26868a6cfe8b6a2a2b36",
+    "all_reported_rows": [
+      [
+        "setup",
+        0.436
+      ],
+      [
+        "hold",
+        0.249
+      ],
+      [
+        "recovery",
+        3.234
+      ],
+      [
+        "removal",
+        0.678
+      ],
+      [
+        "minimum pulse width",
+        1.091
+      ]
+    ],
+    "worst_slack_ns": {
+      "hold": 0.249,
+      "minimum pulse width": 1.091,
+      "recovery": 3.234,
+      "removal": 0.678,
+      "setup": 0.436
+    }
+  },
+  "rbf": {
+    "path": "/workspace/scratch/a7b2f860c4e3/publication_resumed/native_artifacts/Atari5200/47193176080/build/experimental/Atari5200_LLAPI.rbf",
+    "bytes": 2817708,
+    "sha256": "c3b7681c5920570ddbac8a8539987f99bd4558e3e534ff3e466becbd6067057e"
+  },
+  "limitations": [
+    "Full-core timing and physical CDC are checked only at the fitted nominal clocks.",
+    "Atari 5200 alternate NTSC rates require separate full-core timing coverage.",
+    "Native full-core STA keeps its original corner settings; CDC checks every available corner.",
+    "Synthetic controller/axis fixtures are not physical adapter captures."
+  ]
+}

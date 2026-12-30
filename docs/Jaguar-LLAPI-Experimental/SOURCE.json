@@ -1,0 +1,43 @@
+{
+  "source_repository": "MiSTer-LLAPI/Jaguar_MiSTer",
+  "source_commit": "243a28de9dd2d75f96528f3336bac78291ad2e0d",
+  "source_url": "https://github.com/MiSTer-LLAPI/Jaguar_MiSTer/tree/243a28de9dd2d75f96528f3336bac78291ad2e0d",
+  "run_id": "47082542982",
+  "run_attempt": "1",
+  "run_url": "https://github.com/MiSTer-LLAPI/Jaguar_MiSTer/actions/runs/47082542982",
+  "build_image": "jotego/jtcore20@sha256:a0397645aeac483f90718c89e5fd491c4889db6e4202bcba7f7f7770e14beb6b",
+  "maintainer_experimental_authorization_date": "2026-12-03",
+  "distribution_folder": "_SNAC+LLAPI Enhanced/_Experimental",
+  "original_artifacts": {
+    "single": {
+      "artifact_id": 15708594900,
+      "artifact_name": "Jaguar-LLAPI-single-original-build-reports",
+      "zip_sha256": "1e9c0bccbf794f314c4ee1192698100c1922d7269727b39df7cb3994c1598252",
+      "zip_bytes": 2597875,
+      "api_digest": "sha256:1e9c0bccbf794f314c4ee1192698100c1922d7269727b39df7cb3994c1598252",
+      "head_sha": "243a28de9dd2d75f96528f3336bac78291ad2e0d",
+      "artifact_url": "https://github.com/MiSTer-LLAPI/Jaguar_MiSTer/actions/runs/47082542982/artifacts/15708594900"
+    },
+    "dual": {
+      "artifact_id": 15712181236,
+      "artifact_name": "Jaguar-LLAPI-dual-original-build-reports",
+      "zip_sha256": "79584cff07bc6f533a9e9dcaeed69d8ab8340bd0243f04b048737c3d4f1ffd72",
+      "zip_bytes": 2583084,
+      "api_digest": "sha256:79584cff07bc6f533a9e9dcaeed69d8ab8340bd0243f04b048737c3d4f1ffd72",
+      "head_sha": "243a28de9dd2d75f96528f3336bac78291ad2e0d",
+      "artifact_url": "https://github.com/MiSTer-LLAPI/Jaguar_MiSTer/actions/runs/47082542982/artifacts/15712181236"
+    }
+  },
+  "small_cdc_fixture_artifact": {
+    "artifact_id": 15707936791,
+    "zip_sha256": "d5d887983fa855688b4d8b06ba1dfef53ffa68f8528f2e6f3af1b285f1a021b0",
+    "scope": "Isolated fitted bridge; does not establish full Jaguar CDC acceptance.",
+    "included_receipts": [
+      "evidence/cdc-toolchain/SMOKE.json",
+      "evidence/cdc-toolchain/cdc/CDC.json",
+      "evidence/cdc-toolchain/RESULT.md"
+    ]
+  },
+  "verification": "Both downloaded artifact ZIP digests match the GitHub API. Verified single: 281 source hashes and 117 report hashes; dual: 281 source hashes and 117 report hashes, against the pinned source commit and original archives, together with all extracted bytes/inventories, settings, RBF sizes and hashes.",
+  "archive_layout": "Retained RBF files are renamed at the ZIP root to the final experimental menu names. They are not duplicated beneath evidence/*/experimental/. All original report, log, configuration and receipt files are preserved byte for byte. Original BUILD.json filenames, binary hashes, accepted=false and publication=not_performed describe the build stage and are retained unchanged."
+}

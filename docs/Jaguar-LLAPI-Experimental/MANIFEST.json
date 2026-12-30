@@ -1,0 +1,1284 @@
+{
+  "schema_version": 1,
+  "channel": "experimental",
+  "source_repository": "MiSTer-LLAPI/Jaguar_MiSTer",
+  "source_commit": "243a28de9dd2d75f96528f3336bac78291ad2e0d",
+  "run_id": "47082542982",
+  "run_attempt": "1",
+  "controller_profile": 3,
+  "driver_version": "1.2",
+  "hardware_validation": "pending",
+  "stable_accepted": false,
+  "variants": {
+    "single": {
+      "revision": "Jaguar_LLAPI_Single",
+      "menu_name": "Jaguar_LLAPI_Single_Experimental_20261203.rbf",
+      "cdc_status": "incomplete",
+      "worst_slack_ns": {
+        "hold": 0.24,
+        "minimum pulse width": 0.427,
+        "recovery": 2.007,
+        "removal": 0.73,
+        "setup": -11.687
+      },
+      "files": {
+        "rbf": {
+          "path": "Jaguar_LLAPI_Single_Experimental_20261203.rbf",
+          "bytes": 4423500,
+          "sha256": "b37c31c76856f17f3875fad2829f04d2a85b2fb414977eeef57b95e3737aa337"
+        },
+        "build": {
+          "path": "evidence/single/BUILD.json",
+          "bytes": 49647,
+          "sha256": "6e8a190edc4866b22d49cce542fe0cf076eff0597076c4ac08f8891605a555da"
+        },
+        "timing": {
+          "path": "evidence/single/TIMING.json",
+          "bytes": 688,
+          "sha256": "8bd360c74571c5160195906fdfab03741ab6861206b4e8e8028b370b188c6e2e"
+        },
+        "cdc": {
+          "path": "evidence/single/cdc/CDC.json",
+          "bytes": 2638,
+          "sha256": "a13cc29a6d117a8968dcfa85b3c10de39f970d1d1a31faa97ce1ea8758695819"
+        },
+        "sta": {
+          "path": "evidence/single/Jaguar_LLAPI_Single.sta.rpt",
+          "bytes": 343760,
+          "sha256": "133f5381d824d65c9d172513905411f6ed41c874fea0691c9d1b375c5549a1cb"
+        }
+      }
+    },
+    "dual": {
+      "revision": "Jaguar_LLAPI",
+      "menu_name": "Jaguar_LLAPI_DS_Experimental_20261203.rbf",
+      "cdc_status": "incomplete",
+      "worst_slack_ns": {
+        "hold": 0.218,
+        "minimum pulse width": 0.427,
+        "recovery": 1.419,
+        "removal": 0.907,
+        "setup": -11.025
+      },
+      "files": {
+        "rbf": {
+          "path": "Jaguar_LLAPI_DS_Experimental_20261203.rbf",
+          "bytes": 3953388,
+          "sha256": "41756d946ee3e35c437bff1e137ce7fb48157e4c952446a8367a91f1ef335db8"
+        },
+        "build": {
+          "path": "evidence/dual/BUILD.json",
+          "bytes": 49519,
+          "sha256": "71e964b721ffa43a8c57615f79665451c1ece65eccf92d10024f764d3fd7618d"
+        },
+        "timing": {
+          "path": "evidence/dual/TIMING.json",
+          "bytes": 683,
+          "sha256": "29cc727c127faa922bfab982e3ec03cc5e0fea0ce31cb3dd3f05d05f276490f5"
+        },
+        "cdc": {
+          "path": "evidence/dual/cdc/CDC.json",
+          "bytes": 2621,
+          "sha256": "98d258eca5837498ec9d75e786c4fd0a6e0a03733fb9abd19805fd42896f088c"
+        },
+        "sta": {
+          "path": "evidence/dual/Jaguar_LLAPI.sta.rpt",
+          "bytes": 359917,
+          "sha256": "0f91c5861f524952e18bca3525c16dae7a3935be706f1f3cf9eac12133c27621"
+        }
+      }
+    }
+  },
+  "documents": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "README.md": {
+      "path": "README.md",
+      "bytes": 5179,
+      "sha256": "4a39f6851fb5228e5a02c093b858373ecb299a60aa3cf5b876bbce4d364fc9b4"
+    },
+    "SOURCE.json": {
+      "path": "SOURCE.json",
+      "bytes": 2780,
+      "sha256": "66db90f08e3f60ac281c9127e8f0212c04f0891544468680e0bf0124e040c8f9"
+    },
+    "evidence/INDEPENDENT_EVIDENCE_REVIEW.json": {
+      "path": "evidence/INDEPENDENT_EVIDENCE_REVIEW.json",
+      "bytes": 2589,
+      "sha256": "a2d3c91af01071f64e7723b9d09ef29e91bbebd8f223c59c00ac01abf7ee2940"
+    },
+    "evidence/cdc-toolchain/RESULT.md": {
+      "path": "evidence/cdc-toolchain/RESULT.md",
+      "bytes": 521,
+      "sha256": "73d18958aba1c8c402deb9035e86c7cce800d3748cd7df3419f2bee6a2a1a7ab"
+    },
+    "evidence/cdc-toolchain/SMOKE.json": {
+      "path": "evidence/cdc-toolchain/SMOKE.json",
+      "bytes": 315561,
+      "sha256": "446331c5501bf74c54210110cd5ac3986ba25697a4587f96e32532b0890f7853"
+    },
+    "evidence/cdc-toolchain/cdc/CDC.json": {
+      "path": "evidence/cdc-toolchain/cdc/CDC.json",
+      "bytes": 222698,
+      "sha256": "6a0e1f83fb132fc71d13cef106d6e2904658a4f9cdd71d5f8b9f0e75aa4dde83"
+    },
+    "evidence/dual/Jaguar_LLAPI.asm.rpt": {
+      "path": "evidence/dual/Jaguar_LLAPI.asm.rpt",
+      "bytes": 4403,
+      "sha256": "2861500061722672b5ad60c2edae9ab3b5bb23d23ae1ac2dac8b3ef8f659e5bc"
+    },
+    "evidence/dual/Jaguar_LLAPI.done": {
+      "path": "evidence/dual/Jaguar_LLAPI.done",
+      "bytes": 25,
+      "sha256": "b8302a8d865fd1b693243d0c4999a2623b378ce401cab5da1e2dda11108e7190"
+    },
+    "evidence/dual/Jaguar_LLAPI.fit.rpt": {
+      "path": "evidence/dual/Jaguar_LLAPI.fit.rpt",
+      "bytes": 10824163,
+      "sha256": "35f122e0ffbc6dc5c4d09e9de56b68e1f2f20a6ff44c0a666812b317f8559882"
+    },
+    "evidence/dual/Jaguar_LLAPI.fit.smsg": {
+      "path": "evidence/dual/Jaguar_LLAPI.fit.smsg",
+      "bytes": 1016,
+      "sha256": "36b0afd4b615db389246885177313c435fc81fadbe97bce7bfa1aade4846b82b"
+    },
+    "evidence/dual/Jaguar_LLAPI.fit.summary": {
+      "path": "evidence/dual/Jaguar_LLAPI.fit.summary",
+      "bytes": 683,
+      "sha256": "f5b268a5dfcb8a045f3674c4f0b1d19fc399be58998dc49ec67b4a9e05a25f9f"
+    },
+    "evidence/dual/Jaguar_LLAPI.flow.rpt": {
+      "path": "evidence/dual/Jaguar_LLAPI.flow.rpt",
+      "bytes": 14395,
+      "sha256": "30e846031cefc356938a5814cea0196bdddd1a2feeba3d677bb76e7da5f0aad4"
+    },
+    "evidence/dual/Jaguar_LLAPI.map.rpt": {
+      "path": "evidence/dual/Jaguar_LLAPI.map.rpt",
+      "bytes": 3479277,
+      "sha256": "8747a6c82d3eeadb03c6c7b55b74e7f2de5fea3098dc722e3334ece0f2e26fb1"
+    },
+    "evidence/dual/Jaguar_LLAPI.map.smsg": {
+      "path": "evidence/dual/Jaguar_LLAPI.map.smsg",
+      "bytes": 11554,
+      "sha256": "7343b2a5af8f167a55c704adb9ba60afbce3527cedb2a8c4facb8933e49b3bf3"
+    },
+    "evidence/dual/Jaguar_LLAPI.map.summary": {
+      "path": "evidence/dual/Jaguar_LLAPI.map.summary",
+      "bytes": 518,
+      "sha256": "06e44030e7207bc24355eb022e1f0c817a0b900b7e7dcda22125447e0ef578f3"
+    },
+    "evidence/dual/Jaguar_LLAPI.pin": {
+      "path": "evidence/dual/Jaguar_LLAPI.pin",
+      "bytes": 79541,
+      "sha256": "f3670e170cf01edd6a465efd8ab736d3c02609fbec2a613ce16cfef27c75934c"
+    },
+    "evidence/dual/Jaguar_LLAPI.sta.summary": {
+      "path": "evidence/dual/Jaguar_LLAPI.sta.summary",
+      "bytes": 3961,
+      "sha256": "293244feeeaa3e2891b1a50cdfff3491261f62d57d252dd38479d58cbce3f772"
+    },
+    "evidence/dual/cdc.original.log": {
+      "path": "evidence/dual/cdc.original.log",
+      "bytes": 14396,
+      "sha256": "d2a8da046e742685af4e6c51f661837d015a24d195765cea1cdd1c701e23348d"
+    },
+    "evidence/dual/cdc/clocks.rpt": {
+      "path": "evidence/dual/cdc/clocks.rpt",
+      "bytes": 9215,
+      "sha256": "4c50b7dd9bbb09d0e8859a92c6f004f7f8d84aad7db82b881244f734ddc4368c"
+    },
+    "evidence/dual/cdc/core_setup_top50.rpt": {
+      "path": "evidence/dual/cdc/core_setup_top50.rpt",
+      "bytes": 901560,
+      "sha256": "8f5620d3f29528b6b787a9f3a04628902b13aa0c5c66e8eff067e5ed584f14f7"
+    },
+    "evidence/dual/cdc/corner0_token_physical_paths.rpt": {
+      "path": "evidence/dual/cdc/corner0_token_physical_paths.rpt",
+      "bytes": 9200,
+      "sha256": "0ec8b430432c211c4b3f195dac07a97302768110db90514067e59080b056feec"
+    },
+    "evidence/dual/cdc/failure.txt": {
+      "path": "evidence/dual/cdc/failure.txt",
+      "bytes": 1222,
+      "sha256": "c695d66c3ebd46e3908988dbd4a1de484f5c0dba858a2da945f15c5d00ae60dd"
+    },
+    "evidence/dual/cdc/mapped_register_inventory.txt": {
+      "path": "evidence/dual/cdc/mapped_register_inventory.txt",
+      "bytes": 81716,
+      "sha256": "53dee3c8cdebea104f1888962d032212c0f2096dfe93b89018a61d7c72d42161"
+    },
+    "evidence/dual/compile.original.log": {
+      "path": "evidence/dual/compile.original.log",
+      "bytes": 382806,
+      "sha256": "86940f6dd239ad80293642da87919eabc852ddad8667119229e9aaca5a4f61d6"
+    },
+    "evidence/dual/compiled-settings/Jaguar.qpf": {
+      "path": "evidence/dual/compiled-settings/Jaguar.qpf",
+      "bytes": 55,
+      "sha256": "5c930f4b4efca374e3a8866966d82b9d18de12b96eca4ca4330a678eb942ce1a"
+    },
+    "evidence/dual/compiled-settings/Jaguar.qsf": {
+      "path": "evidence/dual/compiled-settings/Jaguar.qsf",
+      "bytes": 3930,
+      "sha256": "9725c6f5102efa9831e146e0dbcfb080bbc6b0cb121b4bf5c7931567cd88121a"
+    },
+    "evidence/dual/compiled-settings/Jaguar.sdc": {
+      "path": "evidence/dual/compiled-settings/Jaguar.sdc",
+      "bytes": 543,
+      "sha256": "c7b2373a9c3b196dd298198ee626d2fba1f21340a5ba38d4a38018790710ac30"
+    },
+    "evidence/dual/compiled-settings/Jaguar_LLAPI.qpf": {
+      "path": "evidence/dual/compiled-settings/Jaguar_LLAPI.qpf",
+      "bytes": 59,
+      "sha256": "f375f7ca82816e7c9879392c55bfbee0bc66915e0f098f444bbdc3743eb3ba1a"
+    },
+    "evidence/dual/compiled-settings/Jaguar_LLAPI.qsf": {
+      "path": "evidence/dual/compiled-settings/Jaguar_LLAPI.qsf",
+      "bytes": 997,
+      "sha256": "4b9a65653f5ee63ce282e07293776012fdec395ec4270b059432c4d5411c6499"
+    },
+    "evidence/dual/compiled-settings/Jaguar_LLAPI_Single.qpf": {
+      "path": "evidence/dual/compiled-settings/Jaguar_LLAPI_Single.qpf",
+      "bytes": 66,
+      "sha256": "a10987f22b67ff3ceff6b346ef25be9a86eaba2a451a63fef97411c42f1e7373"
+    },
+    "evidence/dual/compiled-settings/Jaguar_LLAPI_Single.qsf": {
+      "path": "evidence/dual/compiled-settings/Jaguar_LLAPI_Single.qsf",
+      "bytes": 881,
+      "sha256": "632ec47118b39497c99170442f9ec935113e8bb281b334114387db66cc09559f"
+    },
+    "evidence/dual/compiled-settings/Jaguar_LLAPI_assignment_defaults.qdf": {
+      "path": "evidence/dual/compiled-settings/Jaguar_LLAPI_assignment_defaults.qdf",
+      "bytes": 55243,
+      "sha256": "c17711fb922a9840ec6e2674240b585fb34fa20f89b0d5585f6ff978538ca2a4"
+    },
+    "evidence/dual/compiled-settings/Jaguar_Single.qpf": {
+      "path": "evidence/dual/compiled-settings/Jaguar_Single.qpf",
+      "bytes": 62,
+      "sha256": "849250888b04f87b040207be1c40bb89e0eb9c94681e5ec64bf4d291c1e9b3c2"
+    },
+    "evidence/dual/compiled-settings/Jaguar_Single.qsf": {
+      "path": "evidence/dual/compiled-settings/Jaguar_Single.qsf",
+      "bytes": 3937,
+      "sha256": "91056ecf1f589da245ebe817214f4f0481b7a5bf13836d0f9d96f403cb8d2a51"
+    },
+    "evidence/dual/compiled-settings/Jaguar_Single.sdc": {
+      "path": "evidence/dual/compiled-settings/Jaguar_Single.sdc",
+      "bytes": 543,
+      "sha256": "c7b2373a9c3b196dd298198ee626d2fba1f21340a5ba38d4a38018790710ac30"
+    },
+    "evidence/dual/compiled-settings/build_id.v": {
+      "path": "evidence/dual/compiled-settings/build_id.v",
+      "bytes": 27,
+      "sha256": "35ad0467812a78275e4e9831c8916607e4beeac1810d8abb96d9e1f300d45c02"
+    },
+    "evidence/dual/compiled-settings/files.qip": {
+      "path": "evidence/dual/compiled-settings/files.qip",
+      "bytes": 1231,
+      "sha256": "27bd9897acb27b11b18d18aa2878dcd5a0468a8d06c7a8e2ed4a5d4a4a5224e3"
+    },
+    "evidence/dual/compiled-settings/files_Single.qip": {
+      "path": "evidence/dual/compiled-settings/files_Single.qip",
+      "bytes": 1238,
+      "sha256": "3713dd6978d6eec6f9b1b3427630f002acaba1455f31a866d5ff5a77d0018895"
+    },
+    "evidence/dual/compiled-settings/llapi/cdc_assignments.qsf": {
+      "path": "evidence/dual/compiled-settings/llapi/cdc_assignments.qsf",
+      "bytes": 1537,
+      "sha256": "d3c00073340a35e31b41148a8c0c283ca17f2e354950c2ff0417eb98061fcf30"
+    },
+    "evidence/dual/compiled-settings/llapi/constraints.sdc": {
+      "path": "evidence/dual/compiled-settings/llapi/constraints.sdc",
+      "bytes": 5866,
+      "sha256": "ff4beae67e6befe43761f92efd81c07eedf6b3d5455a3fb34812308a0960346e"
+    },
+    "evidence/dual/compiled-settings/llapi/llapi.qip": {
+      "path": "evidence/dual/compiled-settings/llapi/llapi.qip",
+      "bytes": 893,
+      "sha256": "2bc5953a08daf90d5510ed7dc905be81f514256ffd35607b6e7864908f8b563c"
+    },
+    "evidence/dual/compiled-settings/llapi/report_cdc.tcl": {
+      "path": "evidence/dual/compiled-settings/llapi/report_cdc.tcl",
+      "bytes": 26365,
+      "sha256": "f3a57d59167c922e68611204479f027fd9a1576bf796c457442bcaec810156f7"
+    },
+    "evidence/dual/compiled-settings/llapi/tests/test_cdc_api.tcl": {
+      "path": "evidence/dual/compiled-settings/llapi/tests/test_cdc_api.tcl",
+      "bytes": 11683,
+      "sha256": "b58f95cad69f9cd8c06610dad07da4804870142c5e5bb29c430f02dd42ace7a0"
+    },
+    "evidence/dual/compiled-settings/old/Jaguar.sdc": {
+      "path": "evidence/dual/compiled-settings/old/Jaguar.sdc",
+      "bytes": 1625,
+      "sha256": "094b277de4c457d0bafc865e1a3814df737d5d751ac7bd0d1aea701f82c0b279"
+    },
+    "evidence/dual/compiled-settings/rtl/Butch/butch.qip": {
+      "path": "evidence/dual/compiled-settings/rtl/Butch/butch.qip",
+      "bytes": 170,
+      "sha256": "9bc163ee27c09fd16c7ef605a77f8a9e60c1abaaf23d6ef83458392c88e4041e"
+    },
+    "evidence/dual/compiled-settings/rtl/Jerry/jerry.qip": {
+      "path": "evidence/dual/compiled-settings/rtl/Jerry/jerry.qip",
+      "bytes": 1442,
+      "sha256": "81d15713aa135cd0d216d03ce91b5f360f41834c5bcb387eb9ba2ed2dbe665cf"
+    },
+    "evidence/dual/compiled-settings/rtl/Tom/tom.qip": {
+      "path": "evidence/dual/compiled-settings/rtl/Tom/tom.qip",
+      "bytes": 4447,
+      "sha256": "2e56e1268ae48e0119066c5a385b3b8c7ae24f82ae27c835eadb57b00c3abea7"
+    },
+    "evidence/dual/compiled-settings/rtl/fx68k/fx68k.qip": {
+      "path": "evidence/dual/compiled-settings/rtl/fx68k/fx68k.qip",
+      "bytes": 367,
+      "sha256": "0ea4e42ad8a4fec528ce18acaa32e7040e90f08f5fa2b8b734588a1169d75a3d"
+    },
+    "evidence/dual/compiled-settings/rtl/fx68k/fx68k.sdc": {
+      "path": "evidence/dual/compiled-settings/rtl/fx68k/fx68k.sdc",
+      "bytes": 442,
+      "sha256": "e29f7de9a002ca65d10cabfbba4715881a4d30722ceadd6b25ce80e95726b545"
+    },
+    "evidence/dual/compiled-settings/rtl/jaguar.qip": {
+      "path": "evidence/dual/compiled-settings/rtl/jaguar.qip",
+      "bytes": 445,
+      "sha256": "74646d20b51c5cd68c5b8f8b6a83d9debe3f7780fdae330a82b7d58f2eee744f"
+    },
+    "evidence/dual/compiled-settings/rtl/jaguar_common/jaguar_common.qip": {
+      "path": "evidence/dual/compiled-settings/rtl/jaguar_common/jaguar_common.qip",
+      "bytes": 2209,
+      "sha256": "cc1b21fbdcf577b2b1bd25a3dd3c0128c9255b6cceca5dba8b9477b3dcea2185"
+    },
+    "evidence/dual/compiled-settings/rtl/pll.qip": {
+      "path": "evidence/dual/compiled-settings/rtl/pll.qip",
+      "bytes": 51602,
+      "sha256": "5d40e98e5b2bdb98df61ce7048696e891505fefab48dece019e563c8b4d7109d"
+    },
+    "evidence/dual/compiled-settings/rtl/pll/pll_0002.qip": {
+      "path": "evidence/dual/compiled-settings/rtl/pll/pll_0002.qip",
+      "bytes": 297,
+      "sha256": "98c91540a36e672f25f071bfaae965b8c9f60c679db4fbe226578c8c78c5052a"
+    },
+    "evidence/dual/compiled-settings/sys/build_id.tcl": {
+      "path": "evidence/dual/compiled-settings/sys/build_id.tcl",
+      "bytes": 2202,
+      "sha256": "148dc6a8124d36ac2898a45d085960cc05178a76d7297fde8877925fc0a74e88"
+    },
+    "evidence/dual/compiled-settings/sys/pll.13.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll.13.qip",
+      "bytes": 1185,
+      "sha256": "f25f58e7c0290583f33ee0fdd729a4470cc69312686f0f1ecb95c61115d61cec"
+    },
+    "evidence/dual/compiled-settings/sys/pll_audio.13.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_audio.13.qip",
+      "bytes": 1384,
+      "sha256": "60edce734c54e4b9f9d56f078bc797841e52c6817f4d27e0cfe77db5d77b2596"
+    },
+    "evidence/dual/compiled-settings/sys/pll_audio.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_audio.qip",
+      "bytes": 55038,
+      "sha256": "278496eefe70d18f6b3ccf624c3a4595ccca74a9a6740eb4520200f1e929a236"
+    },
+    "evidence/dual/compiled-settings/sys/pll_audio/pll_audio_0002.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_audio/pll_audio_0002.qip",
+      "bytes": 423,
+      "sha256": "4cedd5394006286e0be61acdcbb6455f35cdf5c1488f4eb4a76b60e20eb43fb8"
+    },
+    "evidence/dual/compiled-settings/sys/pll_cfg.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_cfg.qip",
+      "bytes": 540,
+      "sha256": "7c1573f321012132479272242434d02058b1bcfe8d89843130ef11173a901eae"
+    },
+    "evidence/dual/compiled-settings/sys/pll_hdmi.13.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_hdmi.13.qip",
+      "bytes": 1361,
+      "sha256": "625df824716313233400454bc1142615fb3a234a494225691c8a554753b1731b"
+    },
+    "evidence/dual/compiled-settings/sys/pll_hdmi.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_hdmi.qip",
+      "bytes": 76832,
+      "sha256": "5571604010bf98858a0797a2286d2389e105d32a97b42508865b02ba4237dd0d"
+    },
+    "evidence/dual/compiled-settings/sys/pll_hdmi/pll_hdmi_0002.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_hdmi/pll_hdmi_0002.qip",
+      "bytes": 223,
+      "sha256": "de648286a832ee72839dd6abb444231a4238d32b2c26f29426399d2221d7bf5b"
+    },
+    "evidence/dual/compiled-settings/sys/pll_q13.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_q13.qip",
+      "bytes": 380,
+      "sha256": "c2b9c95a49d9b1100b0640bbdeea1acff845b0a8cbc11a7259c0913d2c61cfa8"
+    },
+    "evidence/dual/compiled-settings/sys/pll_q17.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_q17.qip",
+      "bytes": 341,
+      "sha256": "7139faf33ae28066e805f290b15401eddb092d4b7d31b529a3ce1f0213fbc90a"
+    },
+    "evidence/dual/compiled-settings/sys/pll_q20.qip": {
+      "path": "evidence/dual/compiled-settings/sys/pll_q20.qip",
+      "bytes": 258,
+      "sha256": "e75f9c07fd5df8a3f9147519566423eaa0a20f85b23612def66f21597b38737d"
+    },
+    "evidence/dual/compiled-settings/sys/sys.qip": {
+      "path": "evidence/dual/compiled-settings/sys/sys.qip",
+      "bytes": 3306,
+      "sha256": "246a7032e993b5e0591d22122921fd919e55dc49441fe6b2ee2b80e98fd40f84"
+    },
+    "evidence/dual/compiled-settings/sys/sys.tcl": {
+      "path": "evidence/dual/compiled-settings/sys/sys.tcl",
+      "bytes": 11160,
+      "sha256": "e9ab2b7c89b4347854810387550a65458aa3ec9de1bd26ad74328d73376f6a88"
+    },
+    "evidence/dual/compiled-settings/sys/sys_analog.tcl": {
+      "path": "evidence/dual/compiled-settings/sys/sys_analog.tcl",
+      "bytes": 3085,
+      "sha256": "e4cbfd22985fa046b546c0cfc626fccf773d9098b7c6a595f8bea66d67d25203"
+    },
+    "evidence/dual/compiled-settings/sys/sys_dual_sdram.tcl": {
+      "path": "evidence/dual/compiled-settings/sys/sys_dual_sdram.tcl",
+      "bytes": 2559,
+      "sha256": "4f41376069b2070079d8ba4ae4a722c8ecfe3ca4b99798d0bdd8cda986b5ad5b"
+    },
+    "evidence/dual/compiled-settings/sys/sys_top.sdc": {
+      "path": "evidence/dual/compiled-settings/sys/sys_top.sdc",
+      "bytes": 3642,
+      "sha256": "0a5fa4015b82ad7ce38e56d1ae4aadea6209af59c5dd9eff56a11139cf16ce86"
+    },
+    "evidence/dual/experimental/BUILD.json": {
+      "path": "evidence/dual/experimental/BUILD.json",
+      "bytes": 49519,
+      "sha256": "71e964b721ffa43a8c57615f79665451c1ece65eccf92d10024f764d3fd7618d"
+    },
+    "evidence/dual/experimental/JAGUAR-LICENSE.txt": {
+      "path": "evidence/dual/experimental/JAGUAR-LICENSE.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "evidence/dual/experimental/README.md": {
+      "path": "evidence/dual/experimental/README.md",
+      "bytes": 5690,
+      "sha256": "df9ef31d9827d8a8a06edd7994bd27a844fbb859a1bc4b3e4dfec122099cd1ad"
+    },
+    "evidence/dual/original-settings/Jaguar.qpf": {
+      "path": "evidence/dual/original-settings/Jaguar.qpf",
+      "bytes": 55,
+      "sha256": "5c930f4b4efca374e3a8866966d82b9d18de12b96eca4ca4330a678eb942ce1a"
+    },
+    "evidence/dual/original-settings/Jaguar.qsf": {
+      "path": "evidence/dual/original-settings/Jaguar.qsf",
+      "bytes": 3930,
+      "sha256": "9725c6f5102efa9831e146e0dbcfb080bbc6b0cb121b4bf5c7931567cd88121a"
+    },
+    "evidence/dual/original-settings/Jaguar.sdc": {
+      "path": "evidence/dual/original-settings/Jaguar.sdc",
+      "bytes": 543,
+      "sha256": "c7b2373a9c3b196dd298198ee626d2fba1f21340a5ba38d4a38018790710ac30"
+    },
+    "evidence/dual/original-settings/Jaguar_LLAPI.qpf": {
+      "path": "evidence/dual/original-settings/Jaguar_LLAPI.qpf",
+      "bytes": 59,
+      "sha256": "f375f7ca82816e7c9879392c55bfbee0bc66915e0f098f444bbdc3743eb3ba1a"
+    },
+    "evidence/dual/original-settings/Jaguar_LLAPI.qsf": {
+      "path": "evidence/dual/original-settings/Jaguar_LLAPI.qsf",
+      "bytes": 873,
+      "sha256": "d77726ef20db44fc4556e923ffee6f42d62a6c4952160b8feefb644e20bac96e"
+    },
+    "evidence/dual/original-settings/Jaguar_LLAPI_Single.qpf": {
+      "path": "evidence/dual/original-settings/Jaguar_LLAPI_Single.qpf",
+      "bytes": 66,
+      "sha256": "a10987f22b67ff3ceff6b346ef25be9a86eaba2a451a63fef97411c42f1e7373"
+    },
+    "evidence/dual/original-settings/Jaguar_LLAPI_Single.qsf": {
+      "path": "evidence/dual/original-settings/Jaguar_LLAPI_Single.qsf",
+      "bytes": 881,
+      "sha256": "632ec47118b39497c99170442f9ec935113e8bb281b334114387db66cc09559f"
+    },
+    "evidence/dual/original-settings/Jaguar_Single.qpf": {
+      "path": "evidence/dual/original-settings/Jaguar_Single.qpf",
+      "bytes": 62,
+      "sha256": "849250888b04f87b040207be1c40bb89e0eb9c94681e5ec64bf4d291c1e9b3c2"
+    },
+    "evidence/dual/original-settings/Jaguar_Single.qsf": {
+      "path": "evidence/dual/original-settings/Jaguar_Single.qsf",
+      "bytes": 3937,
+      "sha256": "91056ecf1f589da245ebe817214f4f0481b7a5bf13836d0f9d96f403cb8d2a51"
+    },
+    "evidence/dual/original-settings/Jaguar_Single.sdc": {
+      "path": "evidence/dual/original-settings/Jaguar_Single.sdc",
+      "bytes": 543,
+      "sha256": "c7b2373a9c3b196dd298198ee626d2fba1f21340a5ba38d4a38018790710ac30"
+    },
+    "evidence/dual/original-settings/files.qip": {
+      "path": "evidence/dual/original-settings/files.qip",
+      "bytes": 1231,
+      "sha256": "27bd9897acb27b11b18d18aa2878dcd5a0468a8d06c7a8e2ed4a5d4a4a5224e3"
+    },
+    "evidence/dual/original-settings/files_Single.qip": {
+      "path": "evidence/dual/original-settings/files_Single.qip",
+      "bytes": 1238,
+      "sha256": "3713dd6978d6eec6f9b1b3427630f002acaba1455f31a866d5ff5a77d0018895"
+    },
+    "evidence/dual/original-settings/llapi/cdc_assignments.qsf": {
+      "path": "evidence/dual/original-settings/llapi/cdc_assignments.qsf",
+      "bytes": 1537,
+      "sha256": "d3c00073340a35e31b41148a8c0c283ca17f2e354950c2ff0417eb98061fcf30"
+    },
+    "evidence/dual/original-settings/llapi/constraints.sdc": {
+      "path": "evidence/dual/original-settings/llapi/constraints.sdc",
+      "bytes": 5866,
+      "sha256": "ff4beae67e6befe43761f92efd81c07eedf6b3d5455a3fb34812308a0960346e"
+    },
+    "evidence/dual/original-settings/llapi/llapi.qip": {
+      "path": "evidence/dual/original-settings/llapi/llapi.qip",
+      "bytes": 893,
+      "sha256": "2bc5953a08daf90d5510ed7dc905be81f514256ffd35607b6e7864908f8b563c"
+    },
+    "evidence/dual/original-settings/llapi/report_cdc.tcl": {
+      "path": "evidence/dual/original-settings/llapi/report_cdc.tcl",
+      "bytes": 26365,
+      "sha256": "f3a57d59167c922e68611204479f027fd9a1576bf796c457442bcaec810156f7"
+    },
+    "evidence/dual/original-settings/llapi/tests/test_cdc_api.tcl": {
+      "path": "evidence/dual/original-settings/llapi/tests/test_cdc_api.tcl",
+      "bytes": 11683,
+      "sha256": "b58f95cad69f9cd8c06610dad07da4804870142c5e5bb29c430f02dd42ace7a0"
+    },
+    "evidence/dual/original-settings/old/Jaguar.sdc": {
+      "path": "evidence/dual/original-settings/old/Jaguar.sdc",
+      "bytes": 1625,
+      "sha256": "094b277de4c457d0bafc865e1a3814df737d5d751ac7bd0d1aea701f82c0b279"
+    },
+    "evidence/dual/original-settings/rtl/Butch/butch.qip": {
+      "path": "evidence/dual/original-settings/rtl/Butch/butch.qip",
+      "bytes": 170,
+      "sha256": "9bc163ee27c09fd16c7ef605a77f8a9e60c1abaaf23d6ef83458392c88e4041e"
+    },
+    "evidence/dual/original-settings/rtl/Jerry/jerry.qip": {
+      "path": "evidence/dual/original-settings/rtl/Jerry/jerry.qip",
+      "bytes": 1442,
+      "sha256": "81d15713aa135cd0d216d03ce91b5f360f41834c5bcb387eb9ba2ed2dbe665cf"
+    },
+    "evidence/dual/original-settings/rtl/Tom/tom.qip": {
+      "path": "evidence/dual/original-settings/rtl/Tom/tom.qip",
+      "bytes": 4447,
+      "sha256": "2e56e1268ae48e0119066c5a385b3b8c7ae24f82ae27c835eadb57b00c3abea7"
+    },
+    "evidence/dual/original-settings/rtl/fx68k/fx68k.qip": {
+      "path": "evidence/dual/original-settings/rtl/fx68k/fx68k.qip",
+      "bytes": 367,
+      "sha256": "0ea4e42ad8a4fec528ce18acaa32e7040e90f08f5fa2b8b734588a1169d75a3d"
+    },
+    "evidence/dual/original-settings/rtl/fx68k/fx68k.sdc": {
+      "path": "evidence/dual/original-settings/rtl/fx68k/fx68k.sdc",
+      "bytes": 442,
+      "sha256": "e29f7de9a002ca65d10cabfbba4715881a4d30722ceadd6b25ce80e95726b545"
+    },
+    "evidence/dual/original-settings/rtl/jaguar.qip": {
+      "path": "evidence/dual/original-settings/rtl/jaguar.qip",
+      "bytes": 445,
+      "sha256": "74646d20b51c5cd68c5b8f8b6a83d9debe3f7780fdae330a82b7d58f2eee744f"
+    },
+    "evidence/dual/original-settings/rtl/jaguar_common/jaguar_common.qip": {
+      "path": "evidence/dual/original-settings/rtl/jaguar_common/jaguar_common.qip",
+      "bytes": 2209,
+      "sha256": "cc1b21fbdcf577b2b1bd25a3dd3c0128c9255b6cceca5dba8b9477b3dcea2185"
+    },
+    "evidence/dual/original-settings/rtl/pll.qip": {
+      "path": "evidence/dual/original-settings/rtl/pll.qip",
+      "bytes": 51602,
+      "sha256": "5d40e98e5b2bdb98df61ce7048696e891505fefab48dece019e563c8b4d7109d"
+    },
+    "evidence/dual/original-settings/rtl/pll/pll_0002.qip": {
+      "path": "evidence/dual/original-settings/rtl/pll/pll_0002.qip",
+      "bytes": 297,
+      "sha256": "98c91540a36e672f25f071bfaae965b8c9f60c679db4fbe226578c8c78c5052a"
+    },
+    "evidence/dual/original-settings/sys/build_id.tcl": {
+      "path": "evidence/dual/original-settings/sys/build_id.tcl",
+      "bytes": 2202,
+      "sha256": "148dc6a8124d36ac2898a45d085960cc05178a76d7297fde8877925fc0a74e88"
+    },
+    "evidence/dual/original-settings/sys/pll.13.qip": {
+      "path": "evidence/dual/original-settings/sys/pll.13.qip",
+      "bytes": 1185,
+      "sha256": "f25f58e7c0290583f33ee0fdd729a4470cc69312686f0f1ecb95c61115d61cec"
+    },
+    "evidence/dual/original-settings/sys/pll_audio.13.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_audio.13.qip",
+      "bytes": 1384,
+      "sha256": "60edce734c54e4b9f9d56f078bc797841e52c6817f4d27e0cfe77db5d77b2596"
+    },
+    "evidence/dual/original-settings/sys/pll_audio.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_audio.qip",
+      "bytes": 55038,
+      "sha256": "278496eefe70d18f6b3ccf624c3a4595ccca74a9a6740eb4520200f1e929a236"
+    },
+    "evidence/dual/original-settings/sys/pll_audio/pll_audio_0002.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_audio/pll_audio_0002.qip",
+      "bytes": 423,
+      "sha256": "4cedd5394006286e0be61acdcbb6455f35cdf5c1488f4eb4a76b60e20eb43fb8"
+    },
+    "evidence/dual/original-settings/sys/pll_cfg.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_cfg.qip",
+      "bytes": 540,
+      "sha256": "7c1573f321012132479272242434d02058b1bcfe8d89843130ef11173a901eae"
+    },
+    "evidence/dual/original-settings/sys/pll_hdmi.13.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_hdmi.13.qip",
+      "bytes": 1361,
+      "sha256": "625df824716313233400454bc1142615fb3a234a494225691c8a554753b1731b"
+    },
+    "evidence/dual/original-settings/sys/pll_hdmi.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_hdmi.qip",
+      "bytes": 76832,
+      "sha256": "5571604010bf98858a0797a2286d2389e105d32a97b42508865b02ba4237dd0d"
+    },
+    "evidence/dual/original-settings/sys/pll_hdmi/pll_hdmi_0002.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_hdmi/pll_hdmi_0002.qip",
+      "bytes": 223,
+      "sha256": "de648286a832ee72839dd6abb444231a4238d32b2c26f29426399d2221d7bf5b"
+    },
+    "evidence/dual/original-settings/sys/pll_q13.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_q13.qip",
+      "bytes": 380,
+      "sha256": "c2b9c95a49d9b1100b0640bbdeea1acff845b0a8cbc11a7259c0913d2c61cfa8"
+    },
+    "evidence/dual/original-settings/sys/pll_q17.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_q17.qip",
+      "bytes": 341,
+      "sha256": "7139faf33ae28066e805f290b15401eddb092d4b7d31b529a3ce1f0213fbc90a"
+    },
+    "evidence/dual/original-settings/sys/pll_q20.qip": {
+      "path": "evidence/dual/original-settings/sys/pll_q20.qip",
+      "bytes": 258,
+      "sha256": "e75f9c07fd5df8a3f9147519566423eaa0a20f85b23612def66f21597b38737d"
+    },
+    "evidence/dual/original-settings/sys/sys.qip": {
+      "path": "evidence/dual/original-settings/sys/sys.qip",
+      "bytes": 3306,
+      "sha256": "246a7032e993b5e0591d22122921fd919e55dc49441fe6b2ee2b80e98fd40f84"
+    },
+    "evidence/dual/original-settings/sys/sys.tcl": {
+      "path": "evidence/dual/original-settings/sys/sys.tcl",
+      "bytes": 11160,
+      "sha256": "e9ab2b7c89b4347854810387550a65458aa3ec9de1bd26ad74328d73376f6a88"
+    },
+    "evidence/dual/original-settings/sys/sys_analog.tcl": {
+      "path": "evidence/dual/original-settings/sys/sys_analog.tcl",
+      "bytes": 3085,
+      "sha256": "e4cbfd22985fa046b546c0cfc626fccf773d9098b7c6a595f8bea66d67d25203"
+    },
+    "evidence/dual/original-settings/sys/sys_dual_sdram.tcl": {
+      "path": "evidence/dual/original-settings/sys/sys_dual_sdram.tcl",
+      "bytes": 2559,
+      "sha256": "4f41376069b2070079d8ba4ae4a722c8ecfe3ca4b99798d0bdd8cda986b5ad5b"
+    },
+    "evidence/dual/original-settings/sys/sys_top.sdc": {
+      "path": "evidence/dual/original-settings/sys/sys_top.sdc",
+      "bytes": 3642,
+      "sha256": "0a5fa4015b82ad7ce38e56d1ae4aadea6209af59c5dd9eff56a11139cf16ce86"
+    },
+    "evidence/dual/quartus-version.original.log": {
+      "path": "evidence/dual/quartus-version.original.log",
+      "bytes": 132,
+      "sha256": "c4bd6527040c8b36197a40f734f436967a44722493c6ea43e2c19f833a75860c"
+    },
+    "evidence/dual/runtime-after.json": {
+      "path": "evidence/dual/runtime-after.json",
+      "bytes": 3965,
+      "sha256": "d4f39c2126f27086022502e43b2f6f4b1e8322eeb0f286b06af3b9f0cf82fee6"
+    },
+    "evidence/dual/runtime-before.json": {
+      "path": "evidence/dual/runtime-before.json",
+      "bytes": 3964,
+      "sha256": "67d1c87d3000dfd7e617cbe6a23fb7b09604a85803474f4aabab467555d13e6d"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.asm.rpt": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.asm.rpt",
+      "bytes": 4606,
+      "sha256": "00e8190db8689b3682e496a86cd2825f5d442635e563d204a9a5b931d8ef9a4f"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.done": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.done",
+      "bytes": 25,
+      "sha256": "35bc728d5b482e2892e4332170780c0d162a2d36678fd5b67f3b351c70c34807"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.fit.rpt": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.fit.rpt",
+      "bytes": 10435703,
+      "sha256": "f9edadcc6637ce3bc77432c120129922332cb7e7c8f200360baeee163a409044"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.fit.smsg": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.fit.smsg",
+      "bytes": 1016,
+      "sha256": "36b0afd4b615db389246885177313c435fc81fadbe97bce7bfa1aade4846b82b"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.fit.summary": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.fit.summary",
+      "bytes": 690,
+      "sha256": "dff762c31f3032699ec2b24e7822c3484fbf29ceb5c507a95fb4df0e99cbeec2"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.flow.rpt": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.flow.rpt",
+      "bytes": 14367,
+      "sha256": "e62bf204daa2c2368ef835327d9b325ea6312bf2409a804e6104e2e158f9e0a0"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.map.rpt": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.map.rpt",
+      "bytes": 3393600,
+      "sha256": "c50f18573e764ea52eed6dc7cf1ad2976ab8a32611d444d7320362ea65a3af31"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.map.smsg": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.map.smsg",
+      "bytes": 13561,
+      "sha256": "f034b1972aad92f37a3bcf8b658968efab1f30766817aea05d064146c9e12dbe"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.map.summary": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.map.summary",
+      "bytes": 525,
+      "sha256": "9c6d4b094b0048c019d56736ce7a8ac9f58b45c195e3b9535197bb954375041f"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.pin": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.pin",
+      "bytes": 79548,
+      "sha256": "38c64dd9edace33efeefeb13714905fa65e18a47296aeac2cc8e1f1c8a8c6a81"
+    },
+    "evidence/single/Jaguar_LLAPI_Single.sta.summary": {
+      "path": "evidence/single/Jaguar_LLAPI_Single.sta.summary",
+      "bytes": 3961,
+      "sha256": "a826308c4bc5979b3e7db204242bbb4b968f74a3e380784cc83fa85494988ca6"
+    },
+    "evidence/single/cdc.original.log": {
+      "path": "evidence/single/cdc.original.log",
+      "bytes": 11544,
+      "sha256": "3cba4d9601669469ee081ec2e463bcaec29c668a38b2691bc5b0c771d46f005b"
+    },
+    "evidence/single/cdc/clocks.rpt": {
+      "path": "evidence/single/cdc/clocks.rpt",
+      "bytes": 9215,
+      "sha256": "4c50b7dd9bbb09d0e8859a92c6f004f7f8d84aad7db82b881244f734ddc4368c"
+    },
+    "evidence/single/cdc/core_setup_top50.rpt": {
+      "path": "evidence/single/cdc/core_setup_top50.rpt",
+      "bytes": 907918,
+      "sha256": "963c669fddb39ffbd13213034e8debe868e16321ffa51f6da9872b64ccf2144e"
+    },
+    "evidence/single/cdc/corner0_token_physical_paths.rpt": {
+      "path": "evidence/single/cdc/corner0_token_physical_paths.rpt",
+      "bytes": 8648,
+      "sha256": "cdc924037697484e73f89069cd5694f31263adf5ef516b78af80a68011bdbbca"
+    },
+    "evidence/single/cdc/failure.txt": {
+      "path": "evidence/single/cdc/failure.txt",
+      "bytes": 1222,
+      "sha256": "c695d66c3ebd46e3908988dbd4a1de484f5c0dba858a2da945f15c5d00ae60dd"
+    },
+    "evidence/single/cdc/mapped_register_inventory.txt": {
+      "path": "evidence/single/cdc/mapped_register_inventory.txt",
+      "bytes": 81716,
+      "sha256": "712350d0fce69b33c32eb8e5c6212437c824770cf1da946331c6055f76aaeb8c"
+    },
+    "evidence/single/compile.original.log": {
+      "path": "evidence/single/compile.original.log",
+      "bytes": 348652,
+      "sha256": "717181670fee7e6448d46198059fbc953fac7c954f5668f78d01b6f582ebfb9e"
+    },
+    "evidence/single/compiled-settings/Jaguar.qpf": {
+      "path": "evidence/single/compiled-settings/Jaguar.qpf",
+      "bytes": 55,
+      "sha256": "5c930f4b4efca374e3a8866966d82b9d18de12b96eca4ca4330a678eb942ce1a"
+    },
+    "evidence/single/compiled-settings/Jaguar.qsf": {
+      "path": "evidence/single/compiled-settings/Jaguar.qsf",
+      "bytes": 3930,
+      "sha256": "9725c6f5102efa9831e146e0dbcfb080bbc6b0cb121b4bf5c7931567cd88121a"
+    },
+    "evidence/single/compiled-settings/Jaguar.sdc": {
+      "path": "evidence/single/compiled-settings/Jaguar.sdc",
+      "bytes": 543,
+      "sha256": "c7b2373a9c3b196dd298198ee626d2fba1f21340a5ba38d4a38018790710ac30"
+    },
+    "evidence/single/compiled-settings/Jaguar_LLAPI.qpf": {
+      "path": "evidence/single/compiled-settings/Jaguar_LLAPI.qpf",
+      "bytes": 59,
+      "sha256": "f375f7ca82816e7c9879392c55bfbee0bc66915e0f098f444bbdc3743eb3ba1a"
+    },
+    "evidence/single/compiled-settings/Jaguar_LLAPI.qsf": {
+      "path": "evidence/single/compiled-settings/Jaguar_LLAPI.qsf",
+      "bytes": 873,
+      "sha256": "d77726ef20db44fc4556e923ffee6f42d62a6c4952160b8feefb644e20bac96e"
+    },
+    "evidence/single/compiled-settings/Jaguar_LLAPI_Single.qpf": {
+      "path": "evidence/single/compiled-settings/Jaguar_LLAPI_Single.qpf",
+      "bytes": 66,
+      "sha256": "a10987f22b67ff3ceff6b346ef25be9a86eaba2a451a63fef97411c42f1e7373"
+    },
+    "evidence/single/compiled-settings/Jaguar_LLAPI_Single.qsf": {
+      "path": "evidence/single/compiled-settings/Jaguar_LLAPI_Single.qsf",
+      "bytes": 1005,
+      "sha256": "539603ccc76b44d5f99457260a2f8fd315e44f84a4c6eb3e6a922c9c97ab4f81"
+    },
+    "evidence/single/compiled-settings/Jaguar_LLAPI_Single_assignment_defaults.qdf": {
+      "path": "evidence/single/compiled-settings/Jaguar_LLAPI_Single_assignment_defaults.qdf",
+      "bytes": 55243,
+      "sha256": "8982cadd70c158f9c3c586a8a807d4274ffc69080d05a3dadd781cfc10729d58"
+    },
+    "evidence/single/compiled-settings/Jaguar_Single.qpf": {
+      "path": "evidence/single/compiled-settings/Jaguar_Single.qpf",
+      "bytes": 62,
+      "sha256": "849250888b04f87b040207be1c40bb89e0eb9c94681e5ec64bf4d291c1e9b3c2"
+    },
+    "evidence/single/compiled-settings/Jaguar_Single.qsf": {
+      "path": "evidence/single/compiled-settings/Jaguar_Single.qsf",
+      "bytes": 3937,
+      "sha256": "91056ecf1f589da245ebe817214f4f0481b7a5bf13836d0f9d96f403cb8d2a51"
+    },
+    "evidence/single/compiled-settings/Jaguar_Single.sdc": {
+      "path": "evidence/single/compiled-settings/Jaguar_Single.sdc",
+      "bytes": 543,
+      "sha256": "c7b2373a9c3b196dd298198ee626d2fba1f21340a5ba38d4a38018790710ac30"
+    },
+    "evidence/single/compiled-settings/build_id.v": {
+      "path": "evidence/single/compiled-settings/build_id.v",
+      "bytes": 27,
+      "sha256": "35ad0467812a78275e4e9831c8916607e4beeac1810d8abb96d9e1f300d45c02"
+    },
+    "evidence/single/compiled-settings/files.qip": {
+      "path": "evidence/single/compiled-settings/files.qip",
+      "bytes": 1231,
+      "sha256": "27bd9897acb27b11b18d18aa2878dcd5a0468a8d06c7a8e2ed4a5d4a4a5224e3"
+    },
+    "evidence/single/compiled-settings/files_Single.qip": {
+      "path": "evidence/single/compiled-settings/files_Single.qip",
+      "bytes": 1238,
+      "sha256": "3713dd6978d6eec6f9b1b3427630f002acaba1455f31a866d5ff5a77d0018895"
+    },
+    "evidence/single/compiled-settings/llapi/cdc_assignments.qsf": {
+      "path": "evidence/single/compiled-settings/llapi/cdc_assignments.qsf",
+      "bytes": 1537,
+      "sha256": "d3c00073340a35e31b41148a8c0c283ca17f2e354950c2ff0417eb98061fcf30"
+    },
+    "evidence/single/compiled-settings/llapi/constraints.sdc": {
+      "path": "evidence/single/compiled-settings/llapi/constraints.sdc",
+      "bytes": 5866,
+      "sha256": "ff4beae67e6befe43761f92efd81c07eedf6b3d5455a3fb34812308a0960346e"
+    },
+    "evidence/single/compiled-settings/llapi/llapi.qip": {
+      "path": "evidence/single/compiled-settings/llapi/llapi.qip",
+      "bytes": 893,
+      "sha256": "2bc5953a08daf90d5510ed7dc905be81f514256ffd35607b6e7864908f8b563c"
+    },
+    "evidence/single/compiled-settings/llapi/report_cdc.tcl": {
+      "path": "evidence/single/compiled-settings/llapi/report_cdc.tcl",
+      "bytes": 26365,
+      "sha256": "f3a57d59167c922e68611204479f027fd9a1576bf796c457442bcaec810156f7"
+    },
+    "evidence/single/compiled-settings/llapi/tests/test_cdc_api.tcl": {
+      "path": "evidence/single/compiled-settings/llapi/tests/test_cdc_api.tcl",
+      "bytes": 11683,
+      "sha256": "b58f95cad69f9cd8c06610dad07da4804870142c5e5bb29c430f02dd42ace7a0"
+    },
+    "evidence/single/compiled-settings/old/Jaguar.sdc": {
+      "path": "evidence/single/compiled-settings/old/Jaguar.sdc",
+      "bytes": 1625,
+      "sha256": "094b277de4c457d0bafc865e1a3814df737d5d751ac7bd0d1aea701f82c0b279"
+    },
+    "evidence/single/compiled-settings/rtl/Butch/butch.qip": {
+      "path": "evidence/single/compiled-settings/rtl/Butch/butch.qip",
+      "bytes": 170,
+      "sha256": "9bc163ee27c09fd16c7ef605a77f8a9e60c1abaaf23d6ef83458392c88e4041e"
+    },
+    "evidence/single/compiled-settings/rtl/Jerry/jerry.qip": {
+      "path": "evidence/single/compiled-settings/rtl/Jerry/jerry.qip",
+      "bytes": 1442,
+      "sha256": "81d15713aa135cd0d216d03ce91b5f360f41834c5bcb387eb9ba2ed2dbe665cf"
+    },
+    "evidence/single/compiled-settings/rtl/Tom/tom.qip": {
+      "path": "evidence/single/compiled-settings/rtl/Tom/tom.qip",
+      "bytes": 4447,
+      "sha256": "2e56e1268ae48e0119066c5a385b3b8c7ae24f82ae27c835eadb57b00c3abea7"
+    },
+    "evidence/single/compiled-settings/rtl/fx68k/fx68k.qip": {
+      "path": "evidence/single/compiled-settings/rtl/fx68k/fx68k.qip",
+      "bytes": 367,
+      "sha256": "0ea4e42ad8a4fec528ce18acaa32e7040e90f08f5fa2b8b734588a1169d75a3d"
+    },
+    "evidence/single/compiled-settings/rtl/fx68k/fx68k.sdc": {
+      "path": "evidence/single/compiled-settings/rtl/fx68k/fx68k.sdc",
+      "bytes": 442,
+      "sha256": "e29f7de9a002ca65d10cabfbba4715881a4d30722ceadd6b25ce80e95726b545"
+    },
+    "evidence/single/compiled-settings/rtl/jaguar.qip": {
+      "path": "evidence/single/compiled-settings/rtl/jaguar.qip",
+      "bytes": 445,
+      "sha256": "74646d20b51c5cd68c5b8f8b6a83d9debe3f7780fdae330a82b7d58f2eee744f"
+    },
+    "evidence/single/compiled-settings/rtl/jaguar_common/jaguar_common.qip": {
+      "path": "evidence/single/compiled-settings/rtl/jaguar_common/jaguar_common.qip",
+      "bytes": 2209,
+      "sha256": "cc1b21fbdcf577b2b1bd25a3dd3c0128c9255b6cceca5dba8b9477b3dcea2185"
+    },
+    "evidence/single/compiled-settings/rtl/pll.qip": {
+      "path": "evidence/single/compiled-settings/rtl/pll.qip",
+      "bytes": 51602,
+      "sha256": "5d40e98e5b2bdb98df61ce7048696e891505fefab48dece019e563c8b4d7109d"
+    },
+    "evidence/single/compiled-settings/rtl/pll/pll_0002.qip": {
+      "path": "evidence/single/compiled-settings/rtl/pll/pll_0002.qip",
+      "bytes": 297,
+      "sha256": "98c91540a36e672f25f071bfaae965b8c9f60c679db4fbe226578c8c78c5052a"
+    },
+    "evidence/single/compiled-settings/sys/build_id.tcl": {
+      "path": "evidence/single/compiled-settings/sys/build_id.tcl",
+      "bytes": 2202,
+      "sha256": "148dc6a8124d36ac2898a45d085960cc05178a76d7297fde8877925fc0a74e88"
+    },
+    "evidence/single/compiled-settings/sys/pll.13.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll.13.qip",
+      "bytes": 1185,
+      "sha256": "f25f58e7c0290583f33ee0fdd729a4470cc69312686f0f1ecb95c61115d61cec"
+    },
+    "evidence/single/compiled-settings/sys/pll_audio.13.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_audio.13.qip",
+      "bytes": 1384,
+      "sha256": "60edce734c54e4b9f9d56f078bc797841e52c6817f4d27e0cfe77db5d77b2596"
+    },
+    "evidence/single/compiled-settings/sys/pll_audio.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_audio.qip",
+      "bytes": 55038,
+      "sha256": "278496eefe70d18f6b3ccf624c3a4595ccca74a9a6740eb4520200f1e929a236"
+    },
+    "evidence/single/compiled-settings/sys/pll_audio/pll_audio_0002.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_audio/pll_audio_0002.qip",
+      "bytes": 423,
+      "sha256": "4cedd5394006286e0be61acdcbb6455f35cdf5c1488f4eb4a76b60e20eb43fb8"
+    },
+    "evidence/single/compiled-settings/sys/pll_cfg.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_cfg.qip",
+      "bytes": 540,
+      "sha256": "7c1573f321012132479272242434d02058b1bcfe8d89843130ef11173a901eae"
+    },
+    "evidence/single/compiled-settings/sys/pll_hdmi.13.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_hdmi.13.qip",
+      "bytes": 1361,
+      "sha256": "625df824716313233400454bc1142615fb3a234a494225691c8a554753b1731b"
+    },
+    "evidence/single/compiled-settings/sys/pll_hdmi.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_hdmi.qip",
+      "bytes": 76832,
+      "sha256": "5571604010bf98858a0797a2286d2389e105d32a97b42508865b02ba4237dd0d"
+    },
+    "evidence/single/compiled-settings/sys/pll_hdmi/pll_hdmi_0002.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_hdmi/pll_hdmi_0002.qip",
+      "bytes": 223,
+      "sha256": "de648286a832ee72839dd6abb444231a4238d32b2c26f29426399d2221d7bf5b"
+    },
+    "evidence/single/compiled-settings/sys/pll_q13.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_q13.qip",
+      "bytes": 380,
+      "sha256": "c2b9c95a49d9b1100b0640bbdeea1acff845b0a8cbc11a7259c0913d2c61cfa8"
+    },
+    "evidence/single/compiled-settings/sys/pll_q17.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_q17.qip",
+      "bytes": 341,
+      "sha256": "7139faf33ae28066e805f290b15401eddb092d4b7d31b529a3ce1f0213fbc90a"
+    },
+    "evidence/single/compiled-settings/sys/pll_q20.qip": {
+      "path": "evidence/single/compiled-settings/sys/pll_q20.qip",
+      "bytes": 258,
+      "sha256": "e75f9c07fd5df8a3f9147519566423eaa0a20f85b23612def66f21597b38737d"
+    },
+    "evidence/single/compiled-settings/sys/sys.qip": {
+      "path": "evidence/single/compiled-settings/sys/sys.qip",
+      "bytes": 3306,
+      "sha256": "246a7032e993b5e0591d22122921fd919e55dc49441fe6b2ee2b80e98fd40f84"
+    },
+    "evidence/single/compiled-settings/sys/sys.tcl": {
+      "path": "evidence/single/compiled-settings/sys/sys.tcl",
+      "bytes": 11160,
+      "sha256": "e9ab2b7c89b4347854810387550a65458aa3ec9de1bd26ad74328d73376f6a88"
+    },
+    "evidence/single/compiled-settings/sys/sys_analog.tcl": {
+      "path": "evidence/single/compiled-settings/sys/sys_analog.tcl",
+      "bytes": 3085,
+      "sha256": "e4cbfd22985fa046b546c0cfc626fccf773d9098b7c6a595f8bea66d67d25203"
+    },
+    "evidence/single/compiled-settings/sys/sys_dual_sdram.tcl": {
+      "path": "evidence/single/compiled-settings/sys/sys_dual_sdram.tcl",
+      "bytes": 2559,
+      "sha256": "4f41376069b2070079d8ba4ae4a722c8ecfe3ca4b99798d0bdd8cda986b5ad5b"
+    },
+    "evidence/single/compiled-settings/sys/sys_top.sdc": {
+      "path": "evidence/single/compiled-settings/sys/sys_top.sdc",
+      "bytes": 3642,
+      "sha256": "0a5fa4015b82ad7ce38e56d1ae4aadea6209af59c5dd9eff56a11139cf16ce86"
+    },
+    "evidence/single/experimental/BUILD.json": {
+      "path": "evidence/single/experimental/BUILD.json",
+      "bytes": 49647,
+      "sha256": "6e8a190edc4866b22d49cce542fe0cf076eff0597076c4ac08f8891605a555da"
+    },
+    "evidence/single/experimental/JAGUAR-LICENSE.txt": {
+      "path": "evidence/single/experimental/JAGUAR-LICENSE.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "evidence/single/experimental/README.md": {
+      "path": "evidence/single/experimental/README.md",
+      "bytes": 5728,
+      "sha256": "c8e613a7582062e7eda598b9ad6ab6a1f845dfeb045a012b58dceafb2cd184af"
+    },
+    "evidence/single/original-settings/Jaguar.qpf": {
+      "path": "evidence/single/original-settings/Jaguar.qpf",
+      "bytes": 55,
+      "sha256": "5c930f4b4efca374e3a8866966d82b9d18de12b96eca4ca4330a678eb942ce1a"
+    },
+    "evidence/single/original-settings/Jaguar.qsf": {
+      "path": "evidence/single/original-settings/Jaguar.qsf",
+      "bytes": 3930,
+      "sha256": "9725c6f5102efa9831e146e0dbcfb080bbc6b0cb121b4bf5c7931567cd88121a"
+    },
+    "evidence/single/original-settings/Jaguar.sdc": {
+      "path": "evidence/single/original-settings/Jaguar.sdc",
+      "bytes": 543,
+      "sha256": "c7b2373a9c3b196dd298198ee626d2fba1f21340a5ba38d4a38018790710ac30"
+    },
+    "evidence/single/original-settings/Jaguar_LLAPI.qpf": {
+      "path": "evidence/single/original-settings/Jaguar_LLAPI.qpf",
+      "bytes": 59,
+      "sha256": "f375f7ca82816e7c9879392c55bfbee0bc66915e0f098f444bbdc3743eb3ba1a"
+    },
+    "evidence/single/original-settings/Jaguar_LLAPI.qsf": {
+      "path": "evidence/single/original-settings/Jaguar_LLAPI.qsf",
+      "bytes": 873,
+      "sha256": "d77726ef20db44fc4556e923ffee6f42d62a6c4952160b8feefb644e20bac96e"
+    },
+    "evidence/single/original-settings/Jaguar_LLAPI_Single.qpf": {
+      "path": "evidence/single/original-settings/Jaguar_LLAPI_Single.qpf",
+      "bytes": 66,
+      "sha256": "a10987f22b67ff3ceff6b346ef25be9a86eaba2a451a63fef97411c42f1e7373"
+    },
+    "evidence/single/original-settings/Jaguar_LLAPI_Single.qsf": {
+      "path": "evidence/single/original-settings/Jaguar_LLAPI_Single.qsf",
+      "bytes": 881,
+      "sha256": "632ec47118b39497c99170442f9ec935113e8bb281b334114387db66cc09559f"
+    },
+    "evidence/single/original-settings/Jaguar_Single.qpf": {
+      "path": "evidence/single/original-settings/Jaguar_Single.qpf",
+      "bytes": 62,
+      "sha256": "849250888b04f87b040207be1c40bb89e0eb9c94681e5ec64bf4d291c1e9b3c2"
+    },
+    "evidence/single/original-settings/Jaguar_Single.qsf": {
+      "path": "evidence/single/original-settings/Jaguar_Single.qsf",
+      "bytes": 3937,
+      "sha256": "91056ecf1f589da245ebe817214f4f0481b7a5bf13836d0f9d96f403cb8d2a51"
+    },
+    "evidence/single/original-settings/Jaguar_Single.sdc": {
+      "path": "evidence/single/original-settings/Jaguar_Single.sdc",
+      "bytes": 543,
+      "sha256": "c7b2373a9c3b196dd298198ee626d2fba1f21340a5ba38d4a38018790710ac30"
+    },
+    "evidence/single/original-settings/files.qip": {
+      "path": "evidence/single/original-settings/files.qip",
+      "bytes": 1231,
+      "sha256": "27bd9897acb27b11b18d18aa2878dcd5a0468a8d06c7a8e2ed4a5d4a4a5224e3"
+    },
+    "evidence/single/original-settings/files_Single.qip": {
+      "path": "evidence/single/original-settings/files_Single.qip",
+      "bytes": 1238,
+      "sha256": "3713dd6978d6eec6f9b1b3427630f002acaba1455f31a866d5ff5a77d0018895"
+    },
+    "evidence/single/original-settings/llapi/cdc_assignments.qsf": {
+      "path": "evidence/single/original-settings/llapi/cdc_assignments.qsf",
+      "bytes": 1537,
+      "sha256": "d3c00073340a35e31b41148a8c0c283ca17f2e354950c2ff0417eb98061fcf30"
+    },
+    "evidence/single/original-settings/llapi/constraints.sdc": {
+      "path": "evidence/single/original-settings/llapi/constraints.sdc",
+      "bytes": 5866,
+      "sha256": "ff4beae67e6befe43761f92efd81c07eedf6b3d5455a3fb34812308a0960346e"
+    },
+    "evidence/single/original-settings/llapi/llapi.qip": {
+      "path": "evidence/single/original-settings/llapi/llapi.qip",
+      "bytes": 893,
+      "sha256": "2bc5953a08daf90d5510ed7dc905be81f514256ffd35607b6e7864908f8b563c"
+    },
+    "evidence/single/original-settings/llapi/report_cdc.tcl": {
+      "path": "evidence/single/original-settings/llapi/report_cdc.tcl",
+      "bytes": 26365,
+      "sha256": "f3a57d59167c922e68611204479f027fd9a1576bf796c457442bcaec810156f7"
+    },
+    "evidence/single/original-settings/llapi/tests/test_cdc_api.tcl": {
+      "path": "evidence/single/original-settings/llapi/tests/test_cdc_api.tcl",
+      "bytes": 11683,
+      "sha256": "b58f95cad69f9cd8c06610dad07da4804870142c5e5bb29c430f02dd42ace7a0"
+    },
+    "evidence/single/original-settings/old/Jaguar.sdc": {
+      "path": "evidence/single/original-settings/old/Jaguar.sdc",
+      "bytes": 1625,
+      "sha256": "094b277de4c457d0bafc865e1a3814df737d5d751ac7bd0d1aea701f82c0b279"
+    },
+    "evidence/single/original-settings/rtl/Butch/butch.qip": {
+      "path": "evidence/single/original-settings/rtl/Butch/butch.qip",
+      "bytes": 170,
+      "sha256": "9bc163ee27c09fd16c7ef605a77f8a9e60c1abaaf23d6ef83458392c88e4041e"
+    },
+    "evidence/single/original-settings/rtl/Jerry/jerry.qip": {
+      "path": "evidence/single/original-settings/rtl/Jerry/jerry.qip",
+      "bytes": 1442,
+      "sha256": "81d15713aa135cd0d216d03ce91b5f360f41834c5bcb387eb9ba2ed2dbe665cf"
+    },
+    "evidence/single/original-settings/rtl/Tom/tom.qip": {
+      "path": "evidence/single/original-settings/rtl/Tom/tom.qip",
+      "bytes": 4447,
+      "sha256": "2e56e1268ae48e0119066c5a385b3b8c7ae24f82ae27c835eadb57b00c3abea7"
+    },
+    "evidence/single/original-settings/rtl/fx68k/fx68k.qip": {
+      "path": "evidence/single/original-settings/rtl/fx68k/fx68k.qip",
+      "bytes": 367,
+      "sha256": "0ea4e42ad8a4fec528ce18acaa32e7040e90f08f5fa2b8b734588a1169d75a3d"
+    },
+    "evidence/single/original-settings/rtl/fx68k/fx68k.sdc": {
+      "path": "evidence/single/original-settings/rtl/fx68k/fx68k.sdc",
+      "bytes": 442,
+      "sha256": "e29f7de9a002ca65d10cabfbba4715881a4d30722ceadd6b25ce80e95726b545"
+    },
+    "evidence/single/original-settings/rtl/jaguar.qip": {
+      "path": "evidence/single/original-settings/rtl/jaguar.qip",
+      "bytes": 445,
+      "sha256": "74646d20b51c5cd68c5b8f8b6a83d9debe3f7780fdae330a82b7d58f2eee744f"
+    },
+    "evidence/single/original-settings/rtl/jaguar_common/jaguar_common.qip": {
+      "path": "evidence/single/original-settings/rtl/jaguar_common/jaguar_common.qip",
+      "bytes": 2209,
+      "sha256": "cc1b21fbdcf577b2b1bd25a3dd3c0128c9255b6cceca5dba8b9477b3dcea2185"
+    },
+    "evidence/single/original-settings/rtl/pll.qip": {
+      "path": "evidence/single/original-settings/rtl/pll.qip",
+      "bytes": 51602,
+      "sha256": "5d40e98e5b2bdb98df61ce7048696e891505fefab48dece019e563c8b4d7109d"
+    },
+    "evidence/single/original-settings/rtl/pll/pll_0002.qip": {
+      "path": "evidence/single/original-settings/rtl/pll/pll_0002.qip",
+      "bytes": 297,
+      "sha256": "98c91540a36e672f25f071bfaae965b8c9f60c679db4fbe226578c8c78c5052a"
+    },
+    "evidence/single/original-settings/sys/build_id.tcl": {
+      "path": "evidence/single/original-settings/sys/build_id.tcl",
+      "bytes": 2202,
+      "sha256": "148dc6a8124d36ac2898a45d085960cc05178a76d7297fde8877925fc0a74e88"
+    },
+    "evidence/single/original-settings/sys/pll.13.qip": {
+      "path": "evidence/single/original-settings/sys/pll.13.qip",
+      "bytes": 1185,
+      "sha256": "f25f58e7c0290583f33ee0fdd729a4470cc69312686f0f1ecb95c61115d61cec"
+    },
+    "evidence/single/original-settings/sys/pll_audio.13.qip": {
+      "path": "evidence/single/original-settings/sys/pll_audio.13.qip",
+      "bytes": 1384,
+      "sha256": "60edce734c54e4b9f9d56f078bc797841e52c6817f4d27e0cfe77db5d77b2596"
+    },
+    "evidence/single/original-settings/sys/pll_audio.qip": {
+      "path": "evidence/single/original-settings/sys/pll_audio.qip",
+      "bytes": 55038,
+      "sha256": "278496eefe70d18f6b3ccf624c3a4595ccca74a9a6740eb4520200f1e929a236"
+    },
+    "evidence/single/original-settings/sys/pll_audio/pll_audio_0002.qip": {
+      "path": "evidence/single/original-settings/sys/pll_audio/pll_audio_0002.qip",
+      "bytes": 423,
+      "sha256": "4cedd5394006286e0be61acdcbb6455f35cdf5c1488f4eb4a76b60e20eb43fb8"
+    },
+    "evidence/single/original-settings/sys/pll_cfg.qip": {
+      "path": "evidence/single/original-settings/sys/pll_cfg.qip",
+      "bytes": 540,
+      "sha256": "7c1573f321012132479272242434d02058b1bcfe8d89843130ef11173a901eae"
+    },
+    "evidence/single/original-settings/sys/pll_hdmi.13.qip": {
+      "path": "evidence/single/original-settings/sys/pll_hdmi.13.qip",
+      "bytes": 1361,
+      "sha256": "625df824716313233400454bc1142615fb3a234a494225691c8a554753b1731b"
+    },
+    "evidence/single/original-settings/sys/pll_hdmi.qip": {
+      "path": "evidence/single/original-settings/sys/pll_hdmi.qip",
+      "bytes": 76832,
+      "sha256": "5571604010bf98858a0797a2286d2389e105d32a97b42508865b02ba4237dd0d"
+    },
+    "evidence/single/original-settings/sys/pll_hdmi/pll_hdmi_0002.qip": {
+      "path": "evidence/single/original-settings/sys/pll_hdmi/pll_hdmi_0002.qip",
+      "bytes": 223,
+      "sha256": "de648286a832ee72839dd6abb444231a4238d32b2c26f29426399d2221d7bf5b"
+    },
+    "evidence/single/original-settings/sys/pll_q13.qip": {
+      "path": "evidence/single/original-settings/sys/pll_q13.qip",
+      "bytes": 380,
+      "sha256": "c2b9c95a49d9b1100b0640bbdeea1acff845b0a8cbc11a7259c0913d2c61cfa8"
+    },
+    "evidence/single/original-settings/sys/pll_q17.qip": {
+      "path": "evidence/single/original-settings/sys/pll_q17.qip",
+      "bytes": 341,
+      "sha256": "7139faf33ae28066e805f290b15401eddb092d4b7d31b529a3ce1f0213fbc90a"
+    },
+    "evidence/single/original-settings/sys/pll_q20.qip": {
+      "path": "evidence/single/original-settings/sys/pll_q20.qip",
+      "bytes": 258,
+      "sha256": "e75f9c07fd5df8a3f9147519566423eaa0a20f85b23612def66f21597b38737d"
+    },
+    "evidence/single/original-settings/sys/sys.qip": {
+      "path": "evidence/single/original-settings/sys/sys.qip",
+      "bytes": 3306,
+      "sha256": "246a7032e993b5e0591d22122921fd919e55dc49441fe6b2ee2b80e98fd40f84"
+    },
+    "evidence/single/original-settings/sys/sys.tcl": {
+      "path": "evidence/single/original-settings/sys/sys.tcl",
+      "bytes": 11160,
+      "sha256": "e9ab2b7c89b4347854810387550a65458aa3ec9de1bd26ad74328d73376f6a88"
+    },
+    "evidence/single/original-settings/sys/sys_analog.tcl": {
+      "path": "evidence/single/original-settings/sys/sys_analog.tcl",
+      "bytes": 3085,
+      "sha256": "e4cbfd22985fa046b546c0cfc626fccf773d9098b7c6a595f8bea66d67d25203"
+    },
+    "evidence/single/original-settings/sys/sys_dual_sdram.tcl": {
+      "path": "evidence/single/original-settings/sys/sys_dual_sdram.tcl",
+      "bytes": 2559,
+      "sha256": "4f41376069b2070079d8ba4ae4a722c8ecfe3ca4b99798d0bdd8cda986b5ad5b"
+    },
+    "evidence/single/original-settings/sys/sys_top.sdc": {
+      "path": "evidence/single/original-settings/sys/sys_top.sdc",
+      "bytes": 3642,
+      "sha256": "0a5fa4015b82ad7ce38e56d1ae4aadea6209af59c5dd9eff56a11139cf16ce86"
+    },
+    "evidence/single/quartus-version.original.log": {
+      "path": "evidence/single/quartus-version.original.log",
+      "bytes": 132,
+      "sha256": "c4bd6527040c8b36197a40f734f436967a44722493c6ea43e2c19f833a75860c"
+    },
+    "evidence/single/runtime-after.json": {
+      "path": "evidence/single/runtime-after.json",
+      "bytes": 3965,
+      "sha256": "94627bf1728e841010bd6b2e5c760eef7286733b7720991ccf95cfdb0e42aa8d"
+    },
+    "evidence/single/runtime-before.json": {
+      "path": "evidence/single/runtime-before.json",
+      "bytes": 3964,
+      "sha256": "7325eb8e34f417b8c04b1f048d3af4094b2662345b26d1388e673eeaf3a51a46"
+    },
+    "source/CONTROLLER_PROFILES.md": {
+      "path": "source/CONTROLLER_PROFILES.md",
+      "bytes": 14362,
+      "sha256": "eccabee92feb2784e7e4f370789e7616b498cf080eab980f7b221f229e5ef6dc"
+    },
+    "source/LLAPI-README.md": {
+      "path": "source/LLAPI-README.md",
+      "bytes": 14807,
+      "sha256": "98468aa3d7dbe88ab7d270dc1e5b685dadde9da92b4d941b9a018d7e19f381cf"
+    },
+    "source/TIMING_WORK.md": {
+      "path": "source/TIMING_WORK.md",
+      "bytes": 4362,
+      "sha256": "cd6163372f0a8d201a9df796a63fea4a29353f951264aae58192161c946ed47e"
+    }
+  }
+}

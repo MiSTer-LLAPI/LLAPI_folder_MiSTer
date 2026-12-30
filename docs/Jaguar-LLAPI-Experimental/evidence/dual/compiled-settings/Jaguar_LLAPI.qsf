@@ -1,0 +1,17 @@
+set_global_assignment -name TOP_LEVEL_ENTITY sys_top
+# Dedicated dual-SDRAM LLAPI variant. Original project settings stay in Jaguar.qsf.
+source Jaguar.qsf
+# These entity assignments must be read in project scope, not QIP scope.
+source llapi/cdc_assignments.qsf
+# Keep the mailbox register inventory unique through the router stage.
+set_global_assignment -name ROUTER_REGISTER_DUPLICATION OFF
+# Retain detailed worst paths for the unchanged timing acceptance checks.
+set_global_assignment -name TIMEQUEST_DO_REPORT_TIMING ON
+set_global_assignment -name VERILOG_MACRO "JAGUAR_LLAPI=1"
+# Experimental automatic controller profiles; physical testing is pending.
+# The module's unspecified/disabled profile remains 0; see llapi/README.md.
+set_global_assignment -name VERILOG_MACRO "JAGUAR_LLAPI_PROFILE=3"
+set_global_assignment -name QIP_FILE llapi/llapi.qip
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files_llapi
+
+set_global_assignment -name LAST_QUARTUS_VERSION "20.1.1 Lite Edition"

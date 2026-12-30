@@ -1,0 +1,173 @@
+{
+  "channel": "controller_lab",
+  "date": "20261211",
+  "files": {
+    "binary/Controller_Lab_20261211.rbf": {
+      "bytes": 4309440,
+      "sha256": "46dcb7092f1f985224e3024359e16b2b0c17f7afbb81e96b614189c3e441cd6a"
+    },
+    "documents/README.md": {
+      "bytes": 625,
+      "sha256": "be87b8904505488c750044dcdcc75a7c70dc2d63f1517a9c26f4a8f5c60a8912"
+    },
+    "evidence/compile.log": {
+      "bytes": 190404,
+      "sha256": "96060466d26cebb75ea4ff516657c456ac23b5cc650b14361282f69089aa2e5a"
+    },
+    "evidence/quartus-version.txt": {
+      "bytes": 132,
+      "sha256": "c4bd6527040c8b36197a40f734f436967a44722493c6ea43e2c19f833a75860c"
+    },
+    "evidence/reports/LLAPITest.asm.rpt": {
+      "bytes": 3928,
+      "sha256": "43791c61b2b18ce4e87de6a3aef2354c67b1ccf223f970910560a66edd681715"
+    },
+    "evidence/reports/LLAPITest.done": {
+      "bytes": 25,
+      "sha256": "3ef4dcdbda78eb084f372fecfcb86225191721d08d5a7d9ac0539b6f36217364"
+    },
+    "evidence/reports/LLAPITest.fit.rpt": {
+      "bytes": 4234689,
+      "sha256": "d317e48670717d492acad0f406d8505ae0aa1ba0d4eb558a37b78fde1778c6de"
+    },
+    "evidence/reports/LLAPITest.fit.smsg": {
+      "bytes": 1016,
+      "sha256": "36b0afd4b615db389246885177313c435fc81fadbe97bce7bfa1aade4846b82b"
+    },
+    "evidence/reports/LLAPITest.fit.summary": {
+      "bytes": 680,
+      "sha256": "97bbd3a6bd550a3eeeab144265cc3f0045e3319d25ff6f058a0cee9c0f3058fd"
+    },
+    "evidence/reports/LLAPITest.flow.rpt": {
+      "bytes": 13766,
+      "sha256": "2b950512295ce9a234acef9c6b2cf80ce6a7e0055dfe559c3bff3ebba763eec9"
+    },
+    "evidence/reports/LLAPITest.map.rpt": {
+      "bytes": 2486573,
+      "sha256": "5f07ca62608582ebc5f7039de58963bc54fc104c0137b7d5b6ea39d1dbc75192"
+    },
+    "evidence/reports/LLAPITest.map.smsg": {
+      "bytes": 11953,
+      "sha256": "fd46e0fc2de82ec4107c6f2cf32d8b33268cc2f99a6280426c2f1901a9f08f51"
+    },
+    "evidence/reports/LLAPITest.map.summary": {
+      "bytes": 515,
+      "sha256": "42902ddee860a197916dcaad9bf3a6f4e65ff6034c3659489d1783063fbb11de"
+    },
+    "evidence/reports/LLAPITest.pin": {
+      "bytes": 79538,
+      "sha256": "4bbdf7ddcdb05f2022c6e57c2dd3307481355cc78e39c2e7751871c92d0bd7d4"
+    },
+    "evidence/reports/LLAPITest.sta.rpt": {
+      "bytes": 837225,
+      "sha256": "504a9fac9c64b5e7c77bba712562e5bf78a0a7f7a58e9c4fb65f03ecfb7b62b8"
+    },
+    "evidence/reports/LLAPITest.sta.summary": {
+      "bytes": 16369,
+      "sha256": "a36f17c08977703bfab30c836abf4f0968b185efc6a38a60ce77c4fe9cba2812"
+    },
+    "evidence/source_identity.json": {
+      "bytes": 3710,
+      "sha256": "14e1262da83dea0c961d56446afd4215419ad54374726f3b99e3a739eca77ab8"
+    },
+    "evidence/timing-summary.json": {
+      "bytes": 4207,
+      "sha256": "1419a9ad3f216e2eb296f4c6ca1e4bcbd92339795746a8f71acfcd9c9076696d"
+    },
+    "evidence/timing.log": {
+      "bytes": 308118,
+      "sha256": "7cc59569bea4bc4037fee35cd4de1a644efe5382d698b1680e0c6b20ec1396fe"
+    },
+    "licenses/DRIVER_LICENSE": {
+      "bytes": 1078,
+      "sha256": "4446ac6a1801c7c4f50fd29b00454ef0ab65cdf69c2c9cd4baa59bc78feed9f1"
+    },
+    "licenses/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "licenses/MISTER_LICENSE": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "licenses/NOTICE.md": {
+      "bytes": 7496,
+      "sha256": "085bdb84948a75d6fc9190709423fdba5f44c8f78e2a5dc06609ed8973cd7449"
+    },
+    "runtime/LLAPITool/Firmware/LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "runtime/LLAPITool/Firmware/NOTICE.md": {
+      "bytes": 1394,
+      "sha256": "011ba8cab45c4e17906356ceb03c22afed845f69b8583e213f76a29eed71f87f"
+    },
+    "runtime/LLAPITool/Firmware/PROVENANCE.json": {
+      "bytes": 2944,
+      "sha256": "5f7334c0f1e304aabad9994980fc41418b5196ac0fdc9173ef488c718c3a5a17"
+    },
+    "runtime/LLAPITool/Firmware/README.md": {
+      "bytes": 4428,
+      "sha256": "540ffe65ff319e397bf5582373129d26ba5d6b37b798f559477d6a87b09a03a1"
+    },
+    "runtime/LLAPITool/Firmware/host/blisster_updater.py": {
+      "bytes": 41986,
+      "sha256": "223d0f4f250714481ee498b71baad538d1e75ef4b0dfae3e24680c66dcb1d593"
+    },
+    "runtime/LLAPITool/Firmware/install.py": {
+      "bytes": 9583,
+      "sha256": "3c170bca24efa3c99f163387124962676a49f1bbb67dbddd1c655b9600b1bf35"
+    },
+    "runtime/LLAPITool/Firmware/manifest.json": {
+      "bytes": 3189,
+      "sha256": "8b555173ba7d4cc9a7c85b2b201653510f22f0234c8829bf423f1c37276d6c60"
+    },
+    "runtime/LLAPITool/Firmware/package/3.0.034.1.hex": {
+      "bytes": 80445,
+      "sha256": "9b1069c149c2712a9e0aa020e58f7626224ff352f0e0df49b705a9a84d660a34"
+    },
+    "runtime/LLAPITool/Firmware/package/blisSTer_flash": {
+      "bytes": 9824,
+      "sha256": "98260024c821b3fe7a08188c9edbe0013b88c52c5f8b39508485f3a9ac4c8b3d"
+    },
+    "runtime/LLAPITool/Firmware/reference/FIRMWARE-3.0.034.1.md": {
+      "bytes": 1385,
+      "sha256": "725858782ea7574616d3c95e406ace4dd99d11a3fec172e9100a07b872f89725"
+    },
+    "runtime/LLAPITool/Firmware/reference/NOTICE.md": {
+      "bytes": 1589,
+      "sha256": "3e778fbfebcdc4efad46a67656662b2d159a4bc3d64a19eefcac1d938704ac2f"
+    },
+    "runtime/LLAPITool/Firmware/reference/PROTOCOL.md": {
+      "bytes": 4671,
+      "sha256": "1dd8bda7be4fea5f69bd48c68058f38796018c799c872f682fcba367d5460038"
+    },
+    "runtime/LLAPITool/Firmware/reference/UPSTREAM_LICENSE.txt": {
+      "bytes": 19126,
+      "sha256": "76785e3bff01c1a5e6bcb5bde72c27489a9d70468825e762de7eb99065fbc9fc"
+    },
+    "runtime/LLAPITool/Firmware/reference/upstream-source.tar.gz": {
+      "bytes": 314033,
+      "sha256": "710b16b4ee6b9a749b02ca384577d4653cabeb924ee6f4e63631ec4e62a2c943"
+    },
+    "runtime/LLAPITool/Firmware/start.sh": {
+      "bytes": 605,
+      "sha256": "c77eb54088cfc20b45da69a92443c16691750cb083302c9def22e9eaae7ba892"
+    },
+    "runtime/Scripts/llapi_tool_firmware_install.sh": {
+      "bytes": 259,
+      "sha256": "a854eb3c40ea1f8fa0e0eb84cccfcc98ba84cdb9f6b99508fc11d037d0ee0e4f"
+    },
+    "source/LLAPITest-sources.tar.gz": {
+      "bytes": 3399890,
+      "sha256": "ab1dfd1779c35e4dfbf3028a31fb06f2d30805547fefaa6500cf52f238d250dd"
+    }
+  },
+  "hardware_validation": "pending",
+  "menu_name": "Controller_Lab_20261211.rbf",
+  "project": "Controller Lab",
+  "schema_version": 3,
+  "source_commit": "114ad68064fb8f1f6345573bcd965e9b71ed7c87",
+  "source_repository": "MiSTer-LLAPI/BlisSTer-LLAPI-Enhanced",
+  "version": "1.2.0"
+}
