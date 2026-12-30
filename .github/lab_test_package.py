@@ -117,6 +117,69 @@ def verify_pair(meta,files,q,evidence):
     with zipfile.ZipFile(io.BytesIO(tests[0])) as z:
         require(z.comment.decode()==q['validation_source'] and z.testzip() is None,'fixed pinout tests revision')
 
+# Locally fitted releases carry a SHA-256 source identifier, not a CI run ID.
+GRID_SOURCE = '9974ad3925794fbd73a185759233b4e8423400043760acd6fc267c84b357072a'
+GRID_PAIR = {
+    'vga': ('XSD', 6, 'e4158162359337e5502f1c7f1667696f741aaec4504bfb850fb1137904af66c0',
+            'fff9868fb6e747319b4ce336b41be09c6bad7b829a9d4336a3a929daf2a5480a',
+            '_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v1.2_RC2_XSD_Single_RAM_20261230.rbf'),
+    'dual': ('XDS', 8, '40efabffbbe329989f0562d9ef40e06b4aa86a656f9ee09bb7711fdefd918e9b',
+             '96fa5ade6288dba279a2f2bb5ac661cc877f2b33b76dd47a0b0b2edbe14e3a27',
+             '_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v1.2_RC2_XDS_Dual_RAM_20261230.rbf'),
+}
+
+def verify_grid_pair(meta, files, q, payload):
+    variant = q['variant']
+    label, seed, rbf, archive, core = GRID_PAIR[variant]
+    require(q['version'] == '1.2 RC2' and q['seed'] == seed and q['rows'] == 164, '1.2 build')
+    require(meta['sha256'] == archive and meta['core'] == core and sha(files[core]) == rbf, '1.2 image')
+    prefix = 'docs/Memory-Lab/20261230-' + GRID_SOURCE[:12] + '-' + label.lower() + '/'
+    evidence = prefix + 'evidence/'
+    code = files[prefix + 'source/MemoryLab-1.2-RC2-Sources.zip']
+    require(sha(code) == GRID_SOURCE, '1.2 source digest')
+    qsf = files[evidence + 'Memory_Lab.qsf']
+    require(files[evidence + 'variant.txt'].decode().strip() == variant, '1.2 variant')
+    require((b'source sys/sys_dual_sdram.tcl' in qsf) == (variant == 'dual') and
+            (b'source sys/sys_analog.tcl' in qsf) == (variant == 'vga'), '1.2 header assignment')
+    require(re.search(r'^set_global_assignment -name SEED ' + str(seed) + r'\s*$',
+                      qsf.decode(), re.M), '1.2 fitter seed')
+    with zipfile.ZipFile(io.BytesIO(code)) as z:
+        base = 'MemoryLab-1.2-RC2-Sources/' + label
+        inputs = files[evidence + 'build-inputs.sha256']
+        require(z.read(base + '.inputs') == inputs and z.read(base + '/Memory_Lab.qsf') == qsf,
+                '1.2 project manifest')
+        for line in inputs.decode().splitlines():
+            digest, path = line.split(None, 1)
+            require(sha(z.read(base + '/' + path)) == digest, '1.2 project input ' + path)
+    # Compare every fitted pin row against the existing fixed-pinout release.
+    def pin_rows(raw):
+        return sorted(line.strip() for line in raw.splitlines() if line.count(b':') >= 5)
+    previous = 'docs/Memory-Lab/20261213-9ac37f767a59-' + label.lower() + '/evidence/Memory_Lab.pin'
+    rows = pin_rows(files[evidence + 'Memory_Lab.pin'])
+    require(len(rows) == 673 and rows == pin_rows(payload[previous]), '1.2 pin compatibility')
+    arcs = files[evidence + 'phase-audit.txt'].decode().splitlines()
+    paths = [line.split() for line in arcs if line.startswith('arc ')]
+    require(len(paths) == (512 if variant == 'dual' else 256) and
+            all(float(p[4]) > 0 for p in paths), '1.2 DDIO timing')
+    log = files[evidence + 'simulation.log'].decode().splitlines()
+    require('PASS 26 XDS consent cases, 2 deliberate launches' in log and
+            any('50 runs including late errors' in line for line in log) and
+            any('all OSD visibility' in line and label in line for line in log), '1.2 regression')
+    if variant == 'dual':
+        tests = json.loads(files[evidence + 'board/results.json'])
+        require(set(tests) == {'quick', 'sweep', 'primary100', 'secondary48', 'secondary96'}
+                and all(r['status'] == 'PASS' for r in tests.values()), '1.2 board tests')
+        quick = tests['quick']
+        require(quick['slots'] == 'BOTH' and len(quick['stages']) == 10 and
+                set(quick['stages'].values()) == {'PASS'} and
+                all(quick[slot]['cycles'] >= 3 and quick[slot]['word_errors'] == 0
+                    for slot in ('ram1', 'ram2')), '1.2 Factory Quick')
+        for rate in (48, 96):
+            item = tests['secondary' + str(rate)]
+            require(item['slots'] == 'SECONDARY' and item['clock_MHz'] == rate and
+                    item['ram2']['jt_bank_mask'] == '0000', '1.2 secondary')
+
+
 def install(root):
     here=Path(__file__).resolve().parent
     records=json.loads((here/'lab_test_packages.json').read_text())
@@ -135,6 +198,8 @@ def install(root):
         ('Memory','9ac37f767a59a3f94dfc4d757da7e72f6c99550b','vga'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v1.0_XSD_Single_RAM_20261213.rbf',
         ('Memory','9ac37f767a59a3f94dfc4d757da7e72f6c99550b','dual'):'_Enhanced SNAC+LLAPI/_Utilities/Memory_Lab_v1.0_XDS_Dual_RAM_20261213.rbf',
     }
+    for variant, entry in GRID_PAIR.items():
+        approved[('Memory', GRID_SOURCE, variant)] = entry[-1]
     require(len(records)==len(approved),'package count')
     payload={};identities=set()
     for meta in records:
@@ -142,7 +207,9 @@ def install(root):
         identity=(q['lab'],q['source'],q.get('variant'))
         require(q.get('variant')==meta.get('variant'),'variant identity')
         require(identity in approved and identity not in identities and meta['core']==approved[identity],'lab identity')
-        if identity[2] is not None:
+        if identity[1] == GRID_SOURCE:
+            verify_grid_pair(meta, files, q, payload)
+        elif identity[2] is not None:
             # Bind the original approved CI build, physical configuration and payload.
             variant=identity[2]
             expected={
@@ -212,9 +279,9 @@ def install(root):
     require(len(payload[legacy])==2857632 and sha(payload[legacy])=='fc8f70dc3604dd0286f177d9072557c8c526f10fa45b61c0db984a9d06b90627','retired 0.7 identity')
     # Keep the existing source, evidence and ZIPs. Start from the approved
     # package paths before any historical aliases and omit retired launchers.
-    active={approved[('Memory',source,variant)] for source,variant in PAIR}
+    active={entry[-1] for entry in GRID_PAIR.values()}
     retired={path for (lab,_,_),path in approved.items() if lab=='Memory'}-active
-    require(len(active)==2 and len(retired)==8,'Memory Lab launcher inventory')
+    require(len(active)==2 and len(retired)==10,'Memory Lab launcher inventory')
     for path in retired:
         del payload[path]
     allowed={root/p for p in set(approved.values())-retired}
